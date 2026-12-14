@@ -12,3 +12,17 @@ Each summary should say:
 
 Big MT5 HTML reports are ignored by git; keep them on your PC.
 The project doc's results log stays the source of truth; these files hold the detail.
+
+## Results dashboard (compare tests visually)
+
+Every backtest also writes one **standard results file** to `runs/<test_id>.json`
+(format and helper: `backtests/results_format.py`). It holds the pass bar, data, costs,
+and every trade of every variation, failures included.
+
+- `holdout_log.json` lists every use of the 2026 hold-out, formal or not. Hold-out results never go in `runs/`.
+- `dashboard/build_dashboard.py` checks all files and bakes them into `dashboard/index.html`
+  (equity curves, drawdowns, profit per year, a sortable table of every variation, pass bars, hold-out log).
+  Open it in a browser; Claude republishes the online copy after each new test.
+
+Adding a test: in the backtest script call `write_results(...)`, run it, then
+`python results/dashboard/build_dashboard.py`.

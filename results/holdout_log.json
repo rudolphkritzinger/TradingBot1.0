@@ -1,0 +1,18 @@
+{
+ "about": "Every use of the 2026 hold-out (2026-01-01 onward), formal or not. A formal use is a planned, once-only test of frozen settings. A peek is anything else and must be disclosed here.",
+ "holdout_from": "2026-01-01",
+ "uses": [
+  {
+   "date": "2026-12-14",
+   "kind": "peek",
+   "strategy_id": "ORB",
+   "market": "US500",
+   "test_id": null,
+   "settings": "30 min box, other plan v1 settings",
+   "n": 196,
+   "pf": 0.97,
+   "tot_r": -2.1,
+   "note": "Accidental: Claude ran 2026 once while checking the strategy stress tester page. Disclosed to Rudolph the same day. Not a formal hold-out test. ORB failed in-sample anyway, so it was never going to reach the hold-out."
+  }
+ ]
+}
