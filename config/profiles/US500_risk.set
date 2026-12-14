@@ -1,0 +1,35 @@
+; ============================================================
+; US500 risk profile  -  DEMO ONLY until roadmap step 9 passes
+; Confirmed by Rudolph 2026-12-14 (see project doc, step 1).
+; Load in MT5: bot Inputs tab > Load, or copy to MQL5/Profiles/Tester/
+; Input names match the risk tester page; the bot will use these.
+; ============================================================
+;
+; --- Per trade ---
+InpRiskPerTradePct=0.25
+;
+; --- Loss brakes (account-wide, all markets together) ---
+InpDailyLossCapPct=1.0
+InpWeeklyLossCapPct=3.0
+InpKillSwitchDDPct=12.0
+InpMaxLossStreak=4
+;
+; --- Position limits ---
+; Total open trades across all markets. BTC and US500 count as one.
+InpMaxTradesTotal=2
+InpMaxTradesPerSymbol=1
+; NEW name (not on the risk tester page yet): max new trades per day in this market
+InpMaxNewTradesPerDay=3
+InpMaxExposureX=3.0
+;
+; --- Filters ---
+InpMaxSpreadMult=1.5
+; No trades 30 min either side of the 21:00/22:00 UTC rollover; be flat before it
+InpFlatBeforeRolloverMin=30
+; US500 is not oil: EIA pause off
+InpEIANewsPauseMin=0
+InpUSNewsPauseMin=15
+; Confirmed 2026-12-14: no new US500 trades in the first 15 min after the US open
+InpSkipUSOpenMin=15
+; NEW name: close everything before the weekend (true for US500 and USOIL)
+InpFlatByFriday=true

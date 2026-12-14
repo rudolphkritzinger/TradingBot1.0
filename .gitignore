@@ -1,0 +1,45 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# ---------- Data (too big for git; keep it on your PC) ----------
+data/*
+!data/README.md
+*.csv
+*.parquet
+*.hst
+*.hcc
+*.fxt
+
+# ---------- MetaTrader 5 build / tester leftovers ----------
+*.ex5
+*.ex4
+*.log
+tester/
+Tester/
+*.tst
+*.opt
+# Strategy Tester HTML/XML reports are large; save a summary in results/ instead
+results/**/*.htm
+results/**/*.html
+results/**/*.xml
+
+# ---------- Secrets: NEVER commit account logins or passwords ----------
+.env
+*.env
+secrets*
+credentials*
+*.key
+
+# ---------- OS / editor ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

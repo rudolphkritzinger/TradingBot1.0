@@ -1,0 +1,7 @@
+# Python packages for research and backtesting.
+# The MetaTrader5 package only works on Windows with MT5 installed.
+pandas
+numpy
+matplotlib
+jupyter
+MetaTrader5

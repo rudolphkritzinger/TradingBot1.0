@@ -1,0 +1,7 @@
+# Keep Windows line endings for MetaTrader files so MetaEditor is happy
+*.mq5  text eol=crlf
+*.mqh  text eol=crlf
+*.set  text eol=crlf
+# Python and docs: normal line endings
+*.py   text eol=lf
+*.md   text eol=lf

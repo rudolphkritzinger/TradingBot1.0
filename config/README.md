@@ -1,0 +1,13 @@
+# config/
+
+`profiles/` holds one MT5 settings file (`.set`) per market. Same bot core,
+different numbers per market.
+
+| File | Market | Status |
+|---|---|---|
+| `US500_risk.set` | S&P 500 (Exness US500) | Risk values confirmed 2026-12-14. Demo only. |
+| BTC, USOIL | | Parked until the US500 workflow is proven |
+
+Lines starting with `;` are comments; MT5 ignores them.
+
+Never put your Exness login, password or server here.
