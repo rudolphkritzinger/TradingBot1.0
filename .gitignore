@@ -28,6 +28,7 @@ Tester/
 # Strategy Tester HTML/XML reports are large; save a summary in results/ instead
 results/**/*.htm
 results/**/*.html
+!results/dashboard/template.html
 results/**/*.xml
 
 # ---------- Secrets: NEVER commit account logins or passwords ----------
