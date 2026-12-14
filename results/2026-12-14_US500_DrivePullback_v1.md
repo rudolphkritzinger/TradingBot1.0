@@ -6,7 +6,7 @@ Full data: results/runs/2026-12-14_US500_DrivePullback_v1.json. Script: backtest
 
 ## Headline
 - 0 of 24 passed. 23 of 24 lost money after costs. Best profit factor 1.00 (104 trades, +0.2R).
-- 15 of 24 settings did worse than the median random entry; deeper pullbacks (0.62) were worst, beating only 8-44% of random runs.
+- 21 of 24 settings did worse than the median random entry; deeper pullbacks (0.62) were worst, beating only 8-44% of random runs.
   Pullbacks after a strong drive on the US500 CFD tended to keep going rather than resume the drive.
 - No setting reached 150 trades with the 0.20 ATR drive (fills 86-130), so those could not pass anyway.
 - Consistent with the last-half-hour test: the 9:30-10:00 move carried no useful direction for later in the day in 2024-25.
