@@ -9,7 +9,7 @@ Full data: results/runs/2026-12-15_US500_MultiDayHolds_v1.json. Script: backtest
 - No setting beat 95% of random directions (best 92%). US500 buy and hold over the period: +43.7%.
 - Original intraday stops are far too tight for multi-day holds: all 16 lost money except two gap fade settings.
 - Only lead: gap fade with the 1.0 ATR stop got better with longer holds (PF 1.15 / 1.21 / 1.32 / 1.42 for 1/2/3/5 days),
-  but on 101-175 trades, 2025 weak in three of four, beat only 88-92% of random, and the 3-day and 2-day versions made less
+  but on 101-175 trades, 2025 flat or negative in two of four, beat only 88-92% of random, and the 3-day and 2-day versions made less
   than the same trades taken always long. With 152 tries logged, this is the kind of result luck produces.
 - Opening drive pullback and first-30-min signals lost at every hold length.
 
