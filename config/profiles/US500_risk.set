@@ -2,7 +2,7 @@
 ; US500 risk profile  -  DEMO ONLY until roadmap step 9 passes
 ; Confirmed by Rudolph 2026-12-14 (see project doc, step 1).
 ; Load in MT5: bot Inputs tab > Load, or copy to MQL5/Profiles/Tester/
-; Input names match the risk tester page; the bot will use these.
+; Input names match the risk tester page and mql5/Experts/TradingBot/US500_Skeleton.mq5.
 ; ============================================================
 ;
 ; --- Per trade ---
@@ -33,3 +33,38 @@ InpUSNewsPauseMin=15
 InpSkipUSOpenMin=15
 ; NEW name: close everything before the weekend (true for US500 and USOIL)
 InpFlatByFriday=true
+;
+; ------------------------------------------------------------
+; Added 2026-12-15 for the skeleton bot (step 8). Same values as the
+; confirmed rules in the project doc; new names, so not on the risk tester yet.
+; ------------------------------------------------------------
+; 0 = ORB placeholder (NO tested edge), 1 = plumbing drill
+InpStrategy=0
+; Friday cut-off: 19:00 UTC = 21:00 SA time
+InpFridayFlatHourUTC=19
+; Refuse to trade if the Exness account leverage is above 1:100
+InpMaxLeverage=100
+; These symbols count as ONE open trade (BTC and US500 move together)
+InpCorrelatedSymbols=US500m,US500,BTCUSDm,BTCUSD
+; Demo/live: block new trades if MT5's news calendar cannot be read
+InpBlockIfNoNewsData=true
+InpSpreadLookbackDays=20
+;
+; --- ORB placeholder: the best ORB v1 row, which still FAILED the backtest ---
+InpORBBoxMinutes=30
+InpORBEntryCutoffMin=120
+InpORBExitMin=150
+InpORBUseBoxFilter=true
+InpORBMinBoxMult=0.5
+InpORBMaxBoxMult=2.0
+InpORBSkipFirstFriday=true
+;
+; --- Drill (plumbing test only) ---
+InpDrillStopPoints=10.0
+InpDrillHoldMin=10
+;
+; --- Technical ---
+InpMagic=2612500
+InpServerUTCOffsetHours=0
+InpMaxSlippagePoints=50
+InpHeartbeatMin=60
