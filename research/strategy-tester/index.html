@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy stress tester</title>
+<meta name="claude:search" content="A strategy stress tester for a US500 opening range breakout. Move sliders for box length, stop, target, exit time, filters and costs, and see trades, profit factor and drawdown by year against a random-entry baseline. A heatmap across two settings shows where the idea breaks, a locked hold-out year guards against overfitting, and every setting tried is counted and logged.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1715);--ink:light-dark(#10201d,#e8f1ee);--mute:light-dark(#4f625e,#9db3ad);
+--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f4f8f6,#13221f);--line:light-dark(#d5e2dd,#24403a);
+--acc:light-dark(#00695a,#7fd8c4);--good:light-dark(#1d7a35,#8fe0a0);--bad:light-dark(#c2412c,#ff8f7d);--amber:light-dark(#8a5a00,#f3c56b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:26px;margin-bottom:6px}h3{font-size:17px;margin:18px 0 6px}
+pre,.scroll{overflow-x:auto}
+header{background:var(--green);color:#fff;padding:28px 16px 22px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}header .wrap{padding:0}
+header p{max-width:780px;margin:10px 0 0;color:var(--lime);font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{background:var(--lime);color:var(--green);font-weight:600;font-size:14px;padding:4px 10px;border-radius:6px}
+.pill.tries{background:#fff}.pill.warn{background:#ffe0a3;color:#5a3a00}.pill.bad{background:var(--coral);color:#fff}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+.lead{color:var(--mute);max-width:780px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.row label{font-weight:600;font-size:15px}
+.row output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--acc);font-size:15px;text-align:right}
+.row input[type=range]{grid-column:1/-1;width:100%;height:28px;accent-color:var(--acc)}
+.row small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.35}
+.row.chk{grid-template-columns:auto minmax(0,1fr)}.row.chk input{width:22px;height:22px;accent-color:var(--acc)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:1px;background:light-dark(#fff0d6,#3a2f17);color:var(--amber)}
+.tag.conf{background:light-dark(#d9f0e9,#1d3a33);color:var(--acc)}
+button,select,input[type=text]{font:inherit;font-size:16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 12px;min-height:44px}
+button{cursor:pointer;font-weight:600}button.pri{background:var(--green);color:#fff;border-color:var(--green)}button.ghost{background:transparent}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ck{font-size:13px;font-weight:600;padding:4px 9px;border-radius:6px}
+.ck.ok{background:light-dark(#e3f5e6,#16301d);color:var(--good)}.ck.no{background:light-dark(#fde7e3,#3a1c17);color:var(--bad)}
+.verdict{font-weight:700;padding:10px 12px;border-radius:8px;margin:0 0 6px}
+.verdict.ok{background:light-dark(#e3f5e6,#16301d);color:var(--good)}.verdict.no{background:light-dark(#fde7e3,#3a1c17);color:var(--bad)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:12px 0}
+.fig{border-top:3px solid var(--line);padding-top:6px}
+.fig b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.fig span{font-size:13px;color:var(--mute)}
+svg{display:block;width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#caecc8;color:#10201d;font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--good);font-weight:600}.neg{color:var(--bad);font-weight:600}
+.note{font-size:13px;color:var(--mute)}.status{font-size:14px;color:var(--mute)}
+.warn{color:var(--bad);font-weight:600}
+.hm{display:grid;gap:3px;margin-top:12px}
+.hm div{font-size:13px;text-align:center;padding:8px 2px;border-radius:4px;font-variant-numeric:tabular-nums}
+.hm .ax{color:var(--mute);font-weight:600;background:none}
+.hm button{font-size:13px;min-height:40px;padding:4px 2px;border:2px solid transparent;border-radius:4px;color:#10201d;font-weight:600}
+.hm button.cur{border-color:var(--ink)}
+.hm button.thin{background:repeating-linear-gradient(45deg,#ddd,#ddd 4px,#f3f3f3 4px,#f3f3f3 8px)!important;color:#666}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:8px;align-items:center}
+.legend i{display:inline-block;width:16px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.lock{border:2px dashed var(--coral);border-radius:12px;padding:16px}
+ul.traps{padding-left:20px;margin:6px 0}ul.traps li{margin:4px 0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px}
+footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
+#loading{padding:30px 0;font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.hm button,.hm div{font-size:11px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Strategy stress tester</h1>
+<p>US500 opening range breakout. Push each rule with a slider and watch where the idea holds and where it breaks, year by year, against a coin-flip version of itself.</p>
+<div class="pills"><span class="pill">Build data: Dec 2023 to Dec 2025</span><span class="pill">2026 locked for the final test</span><span class="pill tries" id="triesPill">Settings tried: counting…</span></div>
+</div></header>
+
+<main class="wrap">
+<p id="loading">Loading 3 years of one-minute US500 prices…</p>
+
+<section id="mainSec" hidden>
+<div class="grid">
+<div class="card">
+<h2>Rules</h2>
+<p class="note">Each slider release is one try and is counted. <span class="tag conf">PLAN</span> = from the proposed plan, <span class="tag">GUESS</span> = not checked yet.</p>
+<div id="sliders"></div>
+<div class="bar" style="margin-top:10px"><button class="ghost" id="resetP">Back to plan settings</button></div>
+</div>
+
+<div>
+<div class="card">
+<h2>Results on the build data</h2>
+<p class="lead" style="margin:0 0 10px">Like testing a bridge with heavier and heavier trucks: change one rule at a time and see whether the profit survives. Results are in R, where 1R is the amount risked on one trade (0.25% of the account).</p>
+<div id="verdict"></div>
+<div class="checks" id="checks"></div>
+<div class="figs" id="figs"></div>
+<svg id="curve" role="img" aria-label="Running total of R over the trades, with the random-entry range"></svg>
+<div class="legend"><span><i style="background:var(--acc)"></i>This strategy</span><span><i style="background:var(--coral);opacity:.35"></i>Random entries, middle 90% of 200 runs</span><span id="beatTxt"></span></div>
+<h3>Year by year</h3>
+<div class="scroll"><table class="stack" id="yearsT"></table></div>
+<p class="note" id="whyTxt"></p>
+<div class="bar" style="margin-top:10px"><input type="text" id="runNote" placeholder="Note for this run (optional)" aria-label="Run note" style="flex:1 1 200px"><button class="pri" id="saveRun">Save this run</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="hmSec" hidden>
+<h2>Where does it break?</h2>
+<p class="lead">A heatmap changes two rules at once and keeps the rest as set above. A real pattern shows a wide green area, so nearby settings work too. A single green cell surrounded by red is luck. Every cell counts as one try. Click a cell to load its settings.</p>
+<div class="bar">
+<label class="note">Across <select id="hmX"></select></label>
+<label class="note">Down <select id="hmY"></select></label>
+<label class="note">Show <select id="hmM"><option value="pf">Profit factor</option><option value="totR">Total R</option><option value="avgR">Average R per trade</option></select></label>
+<button class="pri" id="hmGo">Draw heatmap</button>
+</div>
+<div class="scroll"><div class="hm" id="hm"></div></div>
+<div class="legend"><span><i style="background:#e0705c"></i>loses money</span><span><i style="background:#f2e7b8"></i>about break-even</span><span><i style="background:#58b36b"></i>profit factor 1.2 or more</span><span><i style="background:repeating-linear-gradient(45deg,#ddd,#ddd 3px,#f3f3f3 3px,#f3f3f3 6px)"></i>under 100 trades, too few to trust</span><span>Outlined cell = current settings</span></div>
+</section>
+
+<section id="hoSec" hidden>
+<h2>Final test on 2026 (locked)</h2>
+<div class="lock">
+<p style="margin-top:0">2026 is the exam paper we never look at while studying. Use it <b>once</b>, after the settings are frozen in the project doc's strategy spec. Every use is recorded here for good. Pass bar (PLAN): still profitable, profit factor 1.1 or more.</p>
+<div id="hoLog"></div>
+<div class="bar"><input type="text" id="hoWord" placeholder="Type FINAL to unlock" aria-label="Type FINAL to unlock" style="flex:0 1 220px"><button class="pri" id="hoGo" disabled>Run the 2026 test with current settings</button></div>
+<div id="hoOut"></div>
+</div>
+</section>
+
+<section id="runsSec" hidden>
+<h2>Saved runs</h2>
+<p class="lead">Runs you chose to keep, newest first, with every setting. Load puts the settings back on the sliders.</p>
+<div class="scroll"><table class="stack" id="runsT"></table></div>
+<p class="status" id="saveStatus"></p>
+</section>
+
+<section id="setSec" hidden>
+<h2>Settings as bot inputs</h2>
+<p class="lead">The current rules as MT5 bot inputs, for the step 8 bot and the Python backtest. <span class="tag">GUESS</span> The names are a proposal until the bot exists.</p>
+<div class="bar"><button class="pri" id="copySet">Copy settings</button><span class="status" id="setStatus"></span></div>
+<pre id="setText"></pre>
+</section>
+
+<section>
+<h2>Before you trust a number here</h2>
+<ul class="traps">
+<li><b>Too many tries.</b> The counter at the top is the honest count. Past about 24 tries, a good-looking result is more likely luck. Log the count in the project doc's results log with any result you keep.</li>
+<li><b>Peeking at 2026.</b> Nothing here uses 2026 except the locked test. Don't look at 2026 charts in MT5 while tuning, either.</li>
+<li><b>Costs.</b> Spread 0.60 and slippage 0.10 each way are the proposed numbers. Exness spreads were wider in early 2024. Try the cost stress slider at 2x before believing anything.</li>
+<li><b>Fills inside a bar.</b> One-minute bars don't show the order of the high and low. When a bar touches the stop, the tester assumes the stop came first. That is the cautious choice, so real results may be slightly better.</li>
+<li><b>Missing news calendar.</b> Only jobs-report Fridays are skipped, guessed as the first Friday of the month. CPI and Fed days are not filtered yet.</li>
+<li><b>Data.</b> 744 full sessions after dropping US holidays and half days. 135 missing minutes were filled flat.</li>
+</ul>
+</section>
+</main>
+<footer class="wrap">Demo and research only. Nothing here touches the live account. Data: Exness US500m one-minute bars, Dec 2023 to Dec 2026. Checked against an independent Python run of the same rules (same 424 trades on the plan settings).</footer>
+
+<script src="engine.js"></script>
+<script>
+{
+const P0={box:15,obeyOpen:true,cutoff:120,buf:0,dir:0,stopFrac:1,target:1.5,exitMin:150,minBox:0.5,maxBox:2,skipNFP:true,spread:0.6,slip:0.1,costMult:1};
+const tm=m=>{const t=570+ +m;return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' NY'};
+const S=[
+ {k:'box',l:'Box length',min:1,max:60,st:1,f:v=>v+' min',t:'PLAN',h:'Minutes after 9:30 New York used to draw the high/low box.',set:'InpBoxMinutes'},
+ {k:'obeyOpen',l:'No entries before 9:45',chk:1,t:'PLAN',h:'Confirmed risk rule: skip the first 15 minutes after the US open.',set:'InpObeyOpenSkip'},
+ {k:'cutoff',l:'Last entry time',min:20,max:330,st:5,f:tm,t:'PLAN',h:'No new trade after this time.',set:'InpEntryCutoffMin'},
+ {k:'buf',l:'Entry buffer',min:0,max:3,st:0.1,f:v=>v.toFixed(1)+' pts',t:'GUESS',h:'Price must break the box by this much before entering. Filters tiny pokes.',set:'InpEntryBufferPts'},
+ {k:'dir',l:'Direction',sel:[[0,'Both'],[1,'Long only'],[-1,'Short only']],t:'GUESS',h:'Take breakouts both ways or only one way.',set:'InpDirection'},
+ {k:'stopFrac',l:'Stop position',min:0.25,max:1,st:0.05,f:v=>v===1?'other side':v===0.5?'middle':(v*100).toFixed(0)+'% of box',t:'PLAN',h:'How far back into the box the stop sits. Other side = whole box; middle = half.',set:'InpStopFrac'},
+ {k:'target',l:'Profit target',min:0,max:4,st:0.25,f:v=>v===0?'none (time exit)':v.toFixed(2)+' R',t:'PLAN',h:'Take profit at this many times the risk. 0 = hold until the exit time.',set:'InpTargetR'},
+ {k:'exitMin',l:'Exit time',min:30,max:389,st:5,f:tm,t:'PLAN',h:'Close any open trade at this time.',set:'InpExitMin'},
+ {k:'minBox',l:'Skip tiny boxes',min:0,max:1,st:0.05,f:v=>v===0?'off':'under '+v.toFixed(2)+'x usual',t:'GUESS',h:'Skip if the box is smaller than this share of the last 20 days\' median box.',set:'InpMinBoxRatio'},
+ {k:'maxBox',l:'Skip huge boxes',min:1,max:4,st:0.1,f:v=>v>=4?'off':'over '+v.toFixed(1)+'x usual',t:'GUESS',h:'Skip if the box is bigger than this many times the 20-day median.',set:'InpMaxBoxRatio'},
+ {k:'skipNFP',l:'Skip jobs-report Fridays',chk:1,t:'GUESS',h:'First Friday of each month, as a stand-in for the US jobs report.',set:'InpSkipNFP'},
+ {k:'spread',l:'Spread cost',min:0,max:2,st:0.05,f:v=>v.toFixed(2)+' pts',t:'PLAN',h:'Paid once per trade (round trip).',set:null},
+ {k:'slip',l:'Slippage',min:0,max:0.5,st:0.05,f:v=>v.toFixed(2)+' pts each way',t:'PLAN',h:'Worse fill on entry, stop and time exit. Targets fill exactly.',set:null},
+ {k:'costMult',l:'Cost stress',min:1,max:3,st:0.25,f:v=>v.toFixed(2)+'x',t:'PLAN',h:'Multiplies spread and slippage. The plan asks: does it survive 2x?',set:null}
+];
+const HM={
+ box:{l:'Box length',v:[5,10,15,20,30,45,60],f:v=>v+'m'},
+ stopFrac:{l:'Stop position',v:[0.25,0.5,0.75,1],f:v=>v===1?'side':v===0.5?'mid':v*100+'%'},
+ target:{l:'Profit target',v:[0,0.5,1,1.5,2,2.5,3],f:v=>v?v+'R':'none'},
+ exitMin:{l:'Exit time',v:[60,90,120,150,180,240,300,385],f:tm},
+ cutoff:{l:'Last entry time',v:[30,60,90,120,150,180],f:tm},
+ buf:{l:'Entry buffer',v:[0,0.5,1,2,3],f:v=>v+'pt'},
+ minBox:{l:'Skip tiny boxes',v:[0,0.25,0.5,0.75],f:v=>v?'<'+v+'x':'off'},
+ maxBox:{l:'Skip huge boxes',v:[1.5,2,3,4],f:v=>v>=4?'off':'>'+v+'x'},
+ costMult:{l:'Cost stress',v:[1,1.5,2,3],f:v=>v+'x'}
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const key=p=>S.map(s=>s.k+'='+(+p[s.k])).join('&');
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+const f2=v=>(v>=0?'+':'')+v.toFixed(1);
+let p={...P0},data=null,IS=0,res=null,base=null,db=null,tries=[],runs=[],holdouts=[];
+const localTries=new Set();
+
+/* ---------- sliders ---------- */
+function drawSliders(){
+ $('#sliders').innerHTML=S.map(s=>{
+  const tag=`<span class="tag${s.t==='PLAN'?' conf':''}">${s.t}</span>`;
+  if(s.chk)return `<div class="row chk"><input type="checkbox" id="s-${s.k}" ${p[s.k]?'checked':''}><label for="s-${s.k}">${s.l}${tag}</label><small>${s.h}</small></div>`;
+  if(s.sel)return `<div class="row"><label for="s-${s.k}">${s.l}${tag}</label><select id="s-${s.k}">${s.sel.map(([v,t])=>`<option value="${v}" ${+p[s.k]===v?'selected':''}>${t}</option>`).join('')}</select><small>${s.h}</small></div>`;
+  return `<div class="row"><label for="s-${s.k}">${s.l}${tag}</label><output id="s-${s.k}-o">${s.f(+p[s.k])}</output><input type="range" id="s-${s.k}" min="${s.min}" max="${s.max}" step="${s.st}" value="${p[s.k]}"><small>${s.h}</small></div>`;
+ }).join('');
+}
+const readS=el=>{const s=S.find(x=>'s-'+x.k===el.id);if(!s)return null;p[s.k]=s.chk?el.checked:+el.value;if(!s.chk&&!s.sel)$('#s-'+s.k+'-o').textContent=s.f(p[s.k]);return s};
+$('#sliders').addEventListener('input',e=>{const s=readS(e.target);if(s&&!s.chk&&!s.sel)quick()});
+$('#sliders').addEventListener('change',e=>{if(readS(e.target))full(true)});
+$('#resetP').addEventListener('click',()=>{p={...P0};drawSliders();full(true)});
+
+/* ---------- evaluate ---------- */
+let qT=null;
+function quick(){clearTimeout(qT);qT=setTimeout(()=>{res=ORB.run(data,p,0,IS);base=null;render()},60)}
+function full(count){clearTimeout(qT);
+ res=ORB.run(data,p,0,IS);base=res.s.n?ORB.baseline(data,p,res,200):null;render();drawSet();
+ if(count)addTry(key(p),1,{pf:res.s.pf,n:res.s.n});
+}
+function checks(){
+ const s=res.s,y=res.years,y24=y['2024'],y25=y['2025'];
+ return [
+  ['Profit factor 1.2+',s.pf>=1.2,s.pf.toFixed(2)],
+  ['150+ trades',s.n>=150,s.n],
+  ['Profitable in 2024',!!y24&&y24.totR>0,y24?f2(y24.totR)+'R':'none'],
+  ['Profitable in 2025',!!y25&&y25.totR>0,y25?f2(y25.totR)+'R':'none'],
+  ['Worst drop 15R or less',s.ddR<=15,s.ddR.toFixed(1)+'R'],
+  ['Beats 95% of random entries',base?base.beat>=95:null,base?base.beat.toFixed(1)+'%':'updating']
+ ];
+}
+function render(){
+ const s=res.s,c=checks(),pass=c.every(x=>x[1]),pend=c.some(x=>x[1]===null);
+ $('#verdict').innerHTML=pend?'<div class="verdict">Updating…</div>':`<div class="verdict ${pass?'ok':'no'}">${pass?'Passes':'Fails'} the plan's pass bar on the build data (${c.filter(x=>x[1]).length} of ${c.length} checks).</div>`;
+ $('#checks').innerHTML=c.map(([l,ok,v])=>`<span class="ck ${ok===null?'':ok?'ok':'no'}">${ok===null?'…':ok?'Pass':'Fail'}: ${l} (${esc(v)})</span>`).join('');
+ $('#figs').innerHTML=[[s.n,'trades'],[s.win.toFixed(0)+'%','win rate'],[s.pf.toFixed(2),'profit factor'],[f2(s.totR)+'R','total, ≈'+f2(s.totR*0.25)+'% of account'],[s.ddR.toFixed(1)+'R','worst drop'],[s.maxLoss,'longest losing run']]
+  .map(([v,l])=>`<div class="fig"><b>${v}</b><span>${l}</span></div>`).join('');
+ const ys=Object.keys(res.years).sort();
+ $('#yearsT').innerHTML=`<thead><tr><th>Year</th><th class="num">Trades</th><th class="num">Win rate</th><th class="num">Profit factor</th><th class="num">Total R</th><th class="num">Worst drop R</th></tr></thead><tbody>`+
+  ys.map(y=>{const t=res.years[y];return `<tr><td>${y}${y==='2023'?' (Dec only)':''}</td><td class="num">${t.n}</td><td class="num">${t.win.toFixed(0)}%</td><td class="num">${t.pf.toFixed(2)}</td><td class="num ${t.totR>0?'pos':'neg'}">${f2(t.totR)}</td><td class="num">${t.ddR.toFixed(1)}</td></tr>`}).join('')+'</tbody>';
+ const w=res.why,n=s.n||1;
+ $('#whyTxt').textContent=`How trades ended: target ${((w.target||0)/n*100).toFixed(0)}%, stop ${((w.stop||0)/n*100).toFixed(0)}%, gapped past stop ${((w.gap||0)/n*100).toFixed(0)}%, exit time ${((w.time||0)/n*100).toFixed(0)}%. Days with no breakout or skipped by a filter make no trade.`;
+ $('#beatTxt').textContent=base?`Beats ${base.beat.toFixed(0)}% of random runs (random median profit factor ${base.pfMed.toFixed(2)})`:'Random baseline updates when you release the slider.';
+ drawCurve();
+}
+function drawCurve(){
+ const svg=$('#curve'),W=svg.clientWidth||600,H=240,pl=44,pr=10,pt=10,pb=26,tr=res.trades,n=tr.length;
+ if(!n){svg.innerHTML='';return}
+ let cum=0;const pts=tr.map(t=>cum+=t.r);
+ let lo=Math.min(0,...pts),hi=Math.max(0,...pts);
+ if(base)for(const b of base.band){lo=Math.min(lo,b[0]);hi=Math.max(hi,b[2])}
+ const pad=(hi-lo)*0.05||1;lo-=pad;hi+=pad;
+ const x=i=>pl+(W-pl-pr)*(n>1?i/(n-1):0),y=v=>pt+(H-pt-pb)*(hi-v)/(hi-lo);
+ const stp=(hi-lo)>120?40:(hi-lo)>60?20:(hi-lo)>24?10:5,ticks=[];for(let t=Math.ceil(lo/stp)*stp;t<=hi;t+=stp)ticks.push(t);
+ let yrs='';let last='',lx=-99;tr.forEach((t,i)=>{const yy=data.days[t.d].d.slice(0,4);if(yy!==last){last=yy;if((res.years[yy]?.n||0)<30)return;yrs+=`<line x1="${x(i)}" x2="${x(i)}" y1="${pt}" y2="${H-pb}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${x(i)+3}" y="${H-8}" font-size="12" fill="var(--mute)">${yy}</text>`}});
+ let band='';if(base){band=`<path d="M${base.band.map((b,i)=>x(i)+','+y(b[2])).join('L')}L${base.band.map((b,i)=>[x(i),y(b[0])]).reverse().map(a=>a.join(',')).join('L')}Z" fill="var(--coral)" opacity=".22"/><path d="M${base.band.map((b,i)=>x(i)+','+y(b[1])).join('L')}" stroke="var(--coral)" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>`}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+ svg.innerHTML=ticks.map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" ${t===0?'stroke-width="2"':''}/><text x="${pl-6}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${t>0?'+':''}${t}R</text>`).join('')+yrs+band
+  +`<path d="M${pts.map((v,i)=>x(i)+','+y(v)).join('L')}" stroke="var(--acc)" stroke-width="2.5" fill="none"/>`;
+}
+
+/* ---------- heatmap ---------- */
+$('#hmX').innerHTML=Object.entries(HM).map(([k,v])=>`<option value="${k}" ${k==='box'?'selected':''}>${v.l}</option>`).join('');
+$('#hmY').innerHTML=Object.entries(HM).map(([k,v])=>`<option value="${k}" ${k==='target'?'selected':''}>${v.l}</option>`).join('');
+let hmCells=[];
+$('#hmGo').addEventListener('click',()=>{
+ const xk=$('#hmX').value,yk=$('#hmY').value,m=$('#hmM').value;
+ if(xk===yk){$('#hm').innerHTML='<p class="status">Pick two different rules.</p>';return}
+ const X=HM[xk],Y=HM[yk];hmCells=[];
+ let h=`<div class="ax"></div>`+X.v.map(v=>`<div class="ax">${esc(X.f(v))}</div>`).join('');
+ for(const yv of Y.v){
+  h+=`<div class="ax">${esc(Y.f(yv))}</div>`;
+  for(const xv of X.v){
+   const q={...p,[xk]:xv,[yk]:yv},r=ORB.run(data,q,0,IS).s,i=hmCells.push(q)-1;
+   const v=r[m],col=r.pf<1?(r.pf<0.85?'#e0705c':'#f0a58f'):r.pf<1.2?'#f2e7b8':(r.pf<1.4?'#9fd4a5':'#58b36b');
+   const cur=Math.abs(p[xk]-xv)<1e-9&&Math.abs(p[yk]-yv)<1e-9;
+   h+=`<button data-i="${i}" class="${cur?'cur':''} ${r.n<100?'thin':''}" style="background:${col}" title="${r.n} trades, profit factor ${r.pf.toFixed(2)}, total ${f2(r.totR)}R">${m==='pf'?r.pf.toFixed(2):m==='totR'?f2(r.totR):r.avgR.toFixed(3)}</button>`;
+  }
+ }
+ $('#hm').style.gridTemplateColumns=`5.5em repeat(${X.v.length},minmax(3.2em,1fr))`;$('#hm').innerHTML=h;
+ addTry('hm:'+key(p)+'|'+xk+'|'+yk,X.v.length*Y.v.length,{x:xk,y:yk});
+});
+$('#hm').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;p={...hmCells[+b.dataset.i]};drawSliders();full(false);$('#mainSec').scrollIntoView({behavior:'smooth'})});
+
+/* ---------- tries counter ---------- */
+function drawTries(){
+ const n=tries.reduce((a,t)=>a+(t.cells||1),0),el=$('#triesPill');
+ el.textContent=`Settings tried: ${n} (plan budget 24)`;el.className='pill tries'+(n>100?' bad':n>24?' warn':'');
+}
+async function addTry(k,cells,extra){
+ const id='t'+hash(k);if(localTries.has(id))return;localTries.add(id);
+ const doc={id,cells,at:new Date().toISOString(),p:{...p},...extra};
+ if(!tries.find(t=>t.id===id))tries.push(doc);drawTries();
+ await put('tries',id,doc);
+}
+
+/* ---------- runs ---------- */
+$('#saveRun').addEventListener('click',async()=>{
+ const c=checks(),run={id:'r-'+uid(),at:new Date().toISOString(),p:{...p},s:res.s,years:res.years,beat:base?base.beat:null,pass:c.every(x=>x[1]),triesSoFar:tries.reduce((a,t)=>a+(t.cells||1),0),note:$('#runNote').value.trim()};
+ await put('runs',run.id,run);runs=runs.filter(r=>r.id!==run.id).concat(run);drawRuns();$('#runNote').value='';$('#saveRun').textContent='Saved';setTimeout(()=>$('#saveRun').textContent='Save this run',1500);
+});
+function drawRuns(){
+ const l=runs.slice().sort((a,b)=>(b.at||'').localeCompare(a.at||''));
+ if(!l.length){$('#runsT').innerHTML='<tbody><tr><td>No saved runs yet. Press Save this run under the results.</td></tr></tbody>';return}
+ $('#runsT').innerHTML=`<thead><tr><th>Date</th><th class="num">Box</th><th>Stop</th><th>Target</th><th>Exit</th><th>Filters</th><th class="num">Cost</th><th class="num">Trades</th><th class="num">PF</th><th class="num">Total R</th><th class="num">Drop R</th><th class="num">vs random</th><th>Bar</th><th class="num">Tries</th><th>Note</th><th></th></tr></thead><tbody>`+
+ l.map(r=>{const q={...P0,...r.p},s=r.s||{};return `<tr><td>${esc((r.at||'').slice(0,10))}</td><td class="num">${esc(q.box)}m</td><td>${esc(HM.stopFrac.f(q.stopFrac))}</td><td>${esc(q.target?q.target+'R':'none')}</td><td>${esc(tm(q.exitMin))}</td><td>${esc((q.minBox?'<'+q.minBox+'x ':'')+(q.maxBox<4?'>'+q.maxBox+'x ':'')+(q.skipNFP?'NFP ':'')+(q.dir?q.dir>0?'long':'short':''))}</td><td class="num">${esc(q.costMult)}x</td><td class="num">${esc(s.n)}</td><td class="num">${esc((+s.pf||0).toFixed(2))}</td><td class="num">${esc(f2(+s.totR||0))}</td><td class="num">${esc((+s.ddR||0).toFixed(1))}</td><td class="num">${r.beat==null?'':esc(r.beat.toFixed(0))+'%'}</td><td>${r.pass?'Pass':'Fail'}</td><td class="num">${esc(r.triesSoFar)}</td><td>${esc(r.note)}</td><td><button class="ghost" data-load="${esc(r.id)}" style="min-height:36px;padding:4px 10px">Load</button> <button class="ghost" data-del="${esc(r.id)}" style="min-height:36px;padding:4px 10px">Delete</button></td></tr>`}).join('')+'</tbody>';
+}
+$('#runsT').addEventListener('click',async e=>{
+ const l=e.target.closest('[data-load]'),d=e.target.closest('[data-del]');
+ if(l){const r=runs.find(x=>x.id===l.dataset.load);if(!r)return;p={...P0,...r.p};drawSliders();full(false);$('#mainSec').scrollIntoView({behavior:'smooth'})}
+ if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Sure?';setTimeout(()=>{d.dataset.sure='';d.textContent='Delete'},3000);return}
+  await del('runs',d.dataset.del);runs=runs.filter(x=>x.id!==d.dataset.del);drawRuns()}
+});
+
+/* ---------- hold-out ---------- */
+$('#hoWord').addEventListener('input',e=>{$('#hoGo').disabled=e.target.value.trim()!=='FINAL'});
+$('#hoGo').addEventListener('click',async()=>{
+ const r=ORB.run(data,p,IS,data.days.length),s=r.s,pass=s.totR>0&&s.pf>=1.1;
+ const doc={id:'h-'+uid(),at:new Date().toISOString(),p:{...p},s,pass,useNo:holdouts.length+1};
+ await put('holdout',doc.id,doc);holdouts.push(doc);drawHo();
+ $('#hoOut').innerHTML=`<div class="verdict ${pass?'ok':'no'}">2026: ${pass?'Passes':'Fails'} (profit factor ${s.pf.toFixed(2)}, total ${f2(s.totR)}R, ${s.n} trades, worst drop ${s.ddR.toFixed(1)}R).</div><p class="note">Write this in the project doc's results log now, pass or fail.</p>`;
+ $('#hoWord').value='';$('#hoGo').disabled=true;
+});
+function drawHo(){
+ const l=holdouts.slice().sort((a,b)=>(a.at||'').localeCompare(b.at||''));
+ $('#hoLog').innerHTML=l.length?`<p class="warn">The 2026 test has been used ${l.length} time${l.length>1?'s':''}. Only the first result is clean${l.length>1?'; later ones are tainted by what the first one showed':''}.</p><div class="scroll"><table class="stack"><thead><tr><th>Use</th><th>Date</th><th class="num">Trades</th><th class="num">PF</th><th class="num">Total R</th><th>Result</th></tr></thead><tbody>${l.map((h,i)=>`<tr><td>${i+1}</td><td>${esc((h.at||'').slice(0,16).replace('T',' '))}</td><td class="num">${esc(h.s?.n)}</td><td class="num">${esc((+h.s?.pf||0).toFixed(2))}</td><td class="num">${esc(f2(+h.s?.totR||0))}</td><td>${h.pass?'Pass':'Fail'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Not used yet.</p>';
+}
+
+/* ---------- settings text ---------- */
+function setText(){return `; US500 opening range breakout, from Strategy stress tester\n`+S.filter(s=>s.set).map(s=>`${s.set}=${typeof p[s.k]==='boolean'?p[s.k]:+p[s.k]}`).join('\n')+'\n'}
+function drawSet(){$('#setText').textContent=setText()}
+$('#copySet').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(setText());$('#setStatus').textContent='Copied.'}catch{$('#setStatus').textContent='Copy blocked. Select the text and copy it.'}});
+
+/* ---------- storage ---------- */
+const LS='orbTester.v1';
+function lsRead(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch{return {}}}
+function lsWrite(){try{localStorage.setItem(LS,JSON.stringify({tries,runs,holdouts}))}catch{}}
+let useLocal=false;
+async function put(col,id,obj){
+ if(db&&!useLocal){try{await db.doc(col+'/'+id).set(JSON.parse(JSON.stringify(obj)));return}catch{$('#saveStatus').innerHTML='<span class="warn">Could not save to the page store; kept in this browser only.</span>'}}
+ lsWrite();
+}
+async function del(col,id){if(db&&!useLocal){try{await db.doc(col+'/'+id).delete();return}catch{}}lsWrite()}
+function useLS(msg){useLocal=true;const l=lsRead();tries=l.tries||[];runs=l.runs||[];holdouts=l.holdouts||[];drawTries();drawRuns();drawHo();$('#saveStatus').innerHTML=`<span class="warn">${msg}</span>`}
+
+/* ---------- load ---------- */
+async function load(){
+ const meta=await (await fetch('data/us500_meta.json')).json();
+ const r=await fetch('data/us500_bars.b64.txt'),total=+r.headers.get('content-length')||0,rd=r.body.getReader(),chunks=[];let got=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;$('#loading').textContent=`Loading prices… ${(got/1e6).toFixed(1)}${total?' of '+(total/1e6).toFixed(1):''} MB`}
+ const txt=new TextDecoder().decode(await new Blob(chunks).arrayBuffer()),bin=atob(txt.trim()),gz=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)gz[i]=bin.charCodeAt(i);
+ const buf=new Uint8Array(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ data={bars:new Int32Array(buf.buffer),days:meta.days};IS=data.days.findIndex(d=>d.d>='2026');if(IS<0)IS=data.days.length;
+ $('#loading').hidden=true;for(const id of ['#mainSec','#hmSec','#hoSec','#runsSec','#setSec'])$(id).hidden=false;
+ drawSliders();full(false);drawRuns();drawHo();
+ const ro=new ResizeObserver(()=>{if(res)drawCurve()});ro.observe($('#curve'));
+}
+load().catch(e=>{$('#loading').textContent='Could not load the price data. Reload the page to try again.'});
+drawTries();
+const timer=setTimeout(()=>{if(!db)useLS('Page store not reachable: saving in this browser only.')},10000);
+claude.use('db').then(d=>{
+ clearTimeout(timer);if(!d){useLS('Page store not available: saving in this browser only.');return}
+ db=d;useLocal=false;
+ db.collection('tries').onSnapshot(s=>{tries=s.docs.map(x=>({id:x.id,...x.data()}));tries.forEach(t=>localTries.add(t.id));drawTries()},()=>{});
+ db.collection('runs').onSnapshot(s=>{runs=s.docs.map(x=>({id:x.id,...x.data()}));drawRuns()},()=>{});
+ db.collection('holdout').onSnapshot(s=>{holdouts=s.docs.map(x=>({id:x.id,...x.data()}));drawHo()},()=>{});
+}).catch(()=>{clearTimeout(timer);useLS('Saving in this browser only.')});
+}
+</script>
+</body>
+</html>
