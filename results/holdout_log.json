@@ -13,6 +13,21 @@
    "pf": 0.97,
    "tot_r": -2.1,
    "note": "Accidental: Claude ran 2026 once while checking the strategy stress tester page. Disclosed to Rudolph the same day. Not a formal hold-out test. ORB failed in-sample anyway, so it was never going to reach the hold-out."
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "formal",
+   "strategy_id": "TRENDH4",
+   "market": "BTC",
+   "test_id": "2026-12-15_BTC_TRENDH4_v1b",
+   "settings": "Breakout 20 H4 bars, trail 4 ATR, filter sma200, real swap",
+   "n": 62,
+   "pf": 1.2073,
+   "tot_r": 8.161,
+   "dd_r": 9.565,
+   "win": 22.58,
+   "passed": true,
+   "note": "Formal, once, frozen settings. Bar: 2026 profitable and PF >= 1.1. Approved by Rudolph 2026-12-15 13:21 UTC if v1b cleared every check except 2022."
   }
  ]
 }
