@@ -122,6 +122,42 @@ public:
       return(false);
      }
 
+   // Move the stop CLOSER only. If the new stop is already past the price, close now
+   // (the backtest exits at the next bar's open in that case).
+   bool              TightenStop(const ulong ticket, const double newSl, const string reason)
+     {
+      if(!PositionSelectByTicket(ticket))
+         return(false);
+      long type = PositionGetInteger(POSITION_TYPE);
+      double cur = PositionGetDouble(POSITION_SL);
+      int digits = (int)SymbolInfoInteger(m_symbol, SYMBOL_DIGITS);
+      double sl = NormalizeDouble(newSl, digits);
+      bool isBuy = (type == POSITION_TYPE_BUY);
+      if(cur > 0.0 && ((isBuy && sl <= cur) || (!isBuy && sl >= cur)))
+         return(false);                       // not tighter: never move a stop further away
+      int dir = isBuy ? TB_BUY : TB_SELL;
+      double bid = SymbolInfoDouble(m_symbol, SYMBOL_BID);
+      double ask = SymbolInfoDouble(m_symbol, SYMBOL_ASK);
+      if((isBuy && sl >= bid) || (!isBuy && sl <= ask))
+        {
+         m_log.Event("ORDER", "INFO", StringFormat("trailing stop %.2f already passed by price: closing", sl), reason);
+         return(Close(ticket, "trailing stop passed: " + reason));
+        }
+      string why;
+      if(!StopValid(dir, sl, why))
+        {
+         m_log.Event("ORDER", "INFO", "trailing stop not moved: " + why, reason);
+         return(false);
+        }
+      if(m_trade.PositionModify(ticket, sl, PositionGetDouble(POSITION_TP)))
+        {
+         m_log.Event("ORDER", "DONE", StringFormat("stop tightened %.2f -> %.2f", cur, sl), reason);
+         return(true);
+        }
+      m_log.Event("ORDER", "FAIL", StringFormat("stop move to %.2f failed: %u %s", sl, m_trade.ResultRetcode(), m_trade.ResultRetcodeDescription()), reason);
+      return(false);
+     }
+
    bool              Close(const ulong ticket, const string reason)
      {
       if(!PositionSelectByTicket(ticket))

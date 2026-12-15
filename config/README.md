@@ -6,7 +6,8 @@ different numbers per market.
 | File | Market | Status |
 |---|---|---|
 | `US500_risk.set` | S&P 500 (Exness US500) | Risk values confirmed 2026-12-14. Demo only. |
-| BTC, USOIL | | Parked until the US500 workflow is proven |
+| `BTC_trend.set` | Bitcoin (Exness BTCUSDm), BTC trend breakout H4 bot | Confirmed risk values; strategy settings frozen from v1b. Demo only. |
+| USOIL | | Parked |
 
 Lines starting with `;` are comments; MT5 ignores them.
 

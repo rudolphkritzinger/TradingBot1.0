@@ -11,6 +11,7 @@
 #include <TradingBot\Core\Common.mqh>
 #include <TradingBot\Core\TimeUtils.mqh>
 #include <TradingBot\Core\RiskSizer.mqh>
+#include <TradingBot\Core\MarketProfile.mqh>
 #include <TradingBot\Guard\PortfolioGuard.mqh>
 
 int g_pass = 0;
@@ -78,8 +79,25 @@ void OnStart()
    Check("US500m counts with BTC", TB_InList("US500m", "US500m,US500,BTCUSDm,BTCUSD"));
    Check("USOILm does not", !TB_InList("USOILm", "US500m,US500,BTCUSDm,BTCUSD"));
 
-   //--- lot sizing (US500-like: tick 0.01 worth 0.01 USD per lot, step 0.01)
    string why;
+
+   //--- market profiles
+   TBMarketProfile prof;
+   Check("US500m has a profile that goes flat for the weekend", TB_LoadProfile("US500m", prof) && prof.flatForWeekend);
+   Check("BTCUSDm has a profile that holds over the weekend", TB_LoadProfile("BTCUSDm", prof) && !prof.flatForWeekend);
+   Check("USOILm has no profile yet (parked)", !TB_LoadProfile("USOILm", prof));
+
+   //--- H4 bar start (BTC strategy): bars open at 00/04/08/12/16/20 UTC
+   datetime t1337 = CTimeUtils::MakeTime(2026, 12, 15, 13, 37);
+   Check("13:37 UTC is in the 12:00 H4 bar", (datetime)((long)t1337 - (long)t1337 % 14400) == CTimeUtils::MakeTime(2026, 12, 15, 12, 0));
+
+   //--- BTC sizing: 1 lot = 1 BTC, tick 0.01 worth 0.01 USD. Equity 10,000 -> risk 25 USD.
+   CheckNear("BTC: risk $25, stop 2,500 USD -> 0.01 lot",
+             TB_LotsFromRisk(25.0, 2500.0, 0.01, 0.01, 0.01, 0.01, 100.0, why), 0.01);
+   CheckNear("BTC: risk $12.50 (5,000 account), stop 2,500 -> refused",
+             TB_LotsFromRisk(12.5, 2500.0, 0.01, 0.01, 0.01, 0.01, 100.0, why), 0.0);
+
+   //--- lot sizing (US500-like: tick 0.01 worth 0.01 USD per lot, step 0.01)
    CheckNear("risk $25, stop 15 pts -> 1.66 lots (rounded down)",
              TB_LotsFromRisk(25.0, 15.0, 0.01, 0.01, 0.01, 0.01, 100.0, why), 1.66);
    CheckNear("risk $25, stop 10 pts -> 2.50 lots",

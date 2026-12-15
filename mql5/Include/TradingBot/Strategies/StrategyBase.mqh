@@ -38,6 +38,11 @@ public:
    virtual bool      ShouldExit(const datetime openTimeServer, string &why) = 0;
    // Told what happened to its last signal: opened, refused by the guard, or a technical failure
    virtual void      OnEntryResult(const bool opened, const bool refusedByGuard) {}
+   // Trailing stop: return true with a new stop price to move the stop CLOSER.
+   // The core ignores anything that would move it further away.
+   virtual bool      TrailStop(const ulong ticket, double &newSl) { return(false); }
+   // The economic calendar says today is a US holiday (only some strategies care)
+   virtual void      OnHoliday(void) {}
    // Called once at start, so the log shows the settings in use
    virtual string    SettingsText(void) { return(""); }
   };
