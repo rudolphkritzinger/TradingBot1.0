@@ -1,0 +1,85 @@
+{
+ "about": "Plain-English notes the dashboard shows beside the raw results. Edit freely; results/runs/*.json stay untouched. order = timeline order. recheck_of = same settings re-run (not new tries).",
+ "candidate": {
+  "test_id": "2026-12-15_BTC_TRENDH4_v1b",
+  "variation_id": "n20_k4_sma200",
+  "title": "BTC trend breakout (4-hour)",
+  "status": "Current candidate. In the build period (2018 to 2025) it passed every check except one: it lost money in 2022. Rudolph approved one formal 2026 hold-out test on frozen settings, and it passed.",
+  "next": "Step 8: build it as a demo-only MQL5 strategy on the skeleton bot, then step 9: demo forward test. Live trading only after the demo matches the backtest."
+ },
+ "tests": {
+  "2026-12-14_US500_ORB_v1": {
+   "order": 1,
+   "idea": "Trade the first break out of the opening box (the first 5 to 30 minutes after the US open)."
+  },
+  "2026-12-14_US500_GapFade_v1": {
+   "order": 2,
+   "idea": "When US500 opens with a gap from yesterday's close, bet that the gap fills back."
+  },
+  "2026-12-14_US500_LastHalfHour_v1": {
+   "order": 3,
+   "idea": "Use the direction of the first 30 minutes to trade the last 30 minutes of the day."
+  },
+  "2026-12-14_US500_DrivePullback_v1": {
+   "order": 4,
+   "idea": "After a strong opening move, enter on the first pullback in the same direction."
+  },
+  "2026-12-14_US500_OvernightRange_v1": {
+   "order": 5,
+   "idea": "Trade the first touch of the overnight high or low after the US open."
+  },
+  "2026-12-15_US500_MultiDayHolds_v1": {
+   "order": 6,
+   "idea": "Ideas 1 to 4 again, but holding for days instead of minutes."
+  },
+  "2026-12-15_BTC_TRENDH4_v1": {
+   "order": 7,
+   "idea": "Ride Bitcoin trends: enter on a 4-hour breakout, then trail the stop behind the price."
+  },
+  "2026-12-15_XAU_TRENDH4_v1": {
+   "order": 8,
+   "idea": "The same trend breakout on gold."
+  },
+  "2026-12-15_XAU_GOLDASIA_v1": {
+   "order": 9,
+   "idea": "Gold tends to drift in one direction during the Asia session."
+  },
+  "2026-12-15_IDX4_DIPBUY_v1": {
+   "order": 10,
+   "idea": "Buy stock indices after a sharp short-term drop (a washout)."
+  },
+  "2026-12-15_BTC_BTCMONDAY_v1": {
+   "order": 11,
+   "idea": "Follow (or fade) Bitcoin's weekend move when Asia opens on Monday."
+  },
+  "2026-12-15_MULTI6_TOM_v1": {
+   "order": 12,
+   "idea": "Indices, gold and Bitcoin tend to rise around the turn of the month."
+  },
+  "2026-12-15_MULTI6_NR7_v1": {
+   "order": 13,
+   "idea": "After the quietest day of the last seven, trade the breakout."
+  },
+  "2026-12-15_XAU_GOLDLDN_v1": {
+   "order": 14,
+   "idea": "Trade gold's break of the overnight box at the London open."
+  },
+  "2026-12-15_BTC_BTCEVE_v1": {
+   "order": 15,
+   "idea": "Bitcoin tends to rise late in the evening (22:30 to 00:00 UTC)."
+  },
+  "2026-12-15_BTC_CMEGAP_v1": {
+   "order": 16,
+   "idea": "Bitcoin fills the price gap left while CME futures are closed for the weekend."
+  },
+  "2026-12-15_US500_NOISE_v1": {
+   "order": 17,
+   "idea": "Trade US500 only when it moves outside its usual intraday noise band."
+  },
+  "2026-12-15_BTC_TRENDH4_v1b": {
+   "order": 18,
+   "idea": "The Bitcoin trend breakout re-checked with Exness's real swap cost.",
+   "recheck_of": "2026-12-15_BTC_TRENDH4_v1"
+  }
+ }
+}

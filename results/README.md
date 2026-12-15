@@ -26,3 +26,9 @@ and every trade of every variation, failures included.
 
 Adding a test: in the backtest script call `write_results(...)`, run it, then
 `python results/dashboard/build_dashboard.py`.
+
+### Dashboard v2 (2026-12-15)
+`build_dashboard.py` now writes a light `index.html` (every setting's numbers + one point per week)
+and `dashboard/trades/<test>.json` (full trade lists, loaded only when you press Trades; git-ignored,
+rebuilt from `runs/`). Plain-English test names, timeline order, re-checks and the current candidate
+live in `dashboard/notes.json`: add one line there for each new test.
