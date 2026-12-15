@@ -26,6 +26,7 @@ InpMaxExposureX=3.0
 InpMaxSpreadMult=1.5
 ; No trades 30 min either side of the 21:00/22:00 UTC rollover; be flat before it
 InpFlatBeforeRolloverMin=30
+InpRolloverFlatten=true
 ; US500 is not oil: EIA pause off
 InpEIANewsPauseMin=0
 InpUSNewsPauseMin=15

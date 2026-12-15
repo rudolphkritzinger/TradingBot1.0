@@ -9,8 +9,9 @@ holds the rules, the current strategy spec, the decision log and the results log
 This repo holds the code and files. If the two disagree, the doc wins.
 
 **Current focus:** US500 (S&P 500) only. BTC and USOIL are parked.
-**Status:** step 4 (research): 5 intraday US500 ideas tested, all failed. A DEMO-ONLY skeleton bot
-(step 8 plumbing, placeholder strategy with no edge) is in `mql5/`, see [`docs/skeleton-bot.md`](docs/skeleton-bot.md).
+**Status:** step 4 (research): 5 intraday US500 ideas tested, all failed. BTC 4-hour trend breakout
+passed its 2026 hold-out and is built as a DEMO-ONLY MT5 bot, see [`docs/btc-trend-bot.md`](docs/btc-trend-bot.md).
+The US500 skeleton bot (placeholder strategy, no edge) is in [`docs/skeleton-bot.md`](docs/skeleton-bot.md).
 
 ## What's where
 

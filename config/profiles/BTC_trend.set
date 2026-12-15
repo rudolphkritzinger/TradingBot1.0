@@ -1,0 +1,62 @@
+; ============================================================
+; BTC trend breakout H4 (v1b, n20_k4_sma200)  -  DEMO ONLY until roadmap step 9 passes
+; For mql5/Experts/TradingBot/BTC_TrendH4.mq5 on a BTCUSDm chart.
+; Risk values = the confirmed step 1 rules (same as US500_risk.set).
+; Load in MT5: bot Inputs tab > Load, or copy to MQL5/Profiles/Tester/
+; ============================================================
+;
+; 0 = BTC trend breakout H4, 1 = plumbing drill
+InpStrategy=0
+;
+; --- Per trade (risk measured on the initial 2 ATR stop) ---
+InpRiskPerTradePct=0.25
+;
+; --- Loss brakes (account-wide, all markets together) ---
+InpDailyLossCapPct=1.0
+InpWeeklyLossCapPct=3.0
+InpKillSwitchDDPct=12.0
+InpMaxLossStreak=4
+;
+; --- Position limits ---
+InpMaxTradesTotal=2
+InpMaxTradesPerSymbol=1
+InpMaxNewTradesPerDay=3
+InpMaxExposureX=3.0
+InpMaxLeverage=100
+; BTC and US500 count as ONE open trade
+InpCorrelatedSymbols=US500m,US500,BTCUSDm,BTCUSD
+;
+; --- Filters ---
+InpMaxSpreadMult=1.5
+; No NEW trades 30 min either side of rollover (21:00 UTC US summer, 22:00 winter)
+InpFlatBeforeRolloverMin=30
+; PENDING Rudolph's decision: false = hold open BTC trades through rollover, like the backtest
+; (swap is in the backtest's costs). true = close at every rollover, which breaks this strategy.
+InpRolloverFlatten=false
+InpEIANewsPauseMin=0
+InpUSNewsPauseMin=15
+; US-open skip is a US500 rule
+InpSkipUSOpenMin=0
+; BTC is held over weekends (no weekend-flat rule for BTC)
+InpFlatByFriday=false
+InpFridayFlatHourUTC=19
+InpBlockIfNoNewsData=true
+InpSpreadLookbackDays=20
+;
+; --- Strategy: frozen v1b settings. Changing any of these is a NEW test (back to step 6). ---
+InpTrendLookbackBars=20
+InpTrendSMABars=200
+InpTrendATRBars=20
+InpTrendInitStopATR=2.0
+InpTrendTrailATR=4.0
+InpTrendNoEntryHourUTC=20
+;
+; --- Drill (plumbing test only) ---
+InpDrillStopPoints=300.0
+InpDrillHoldMin=10
+;
+; --- Technical ---
+InpMagic=2612100
+InpServerUTCOffsetHours=0
+InpMaxSlippagePoints=2000
+InpHeartbeatMin=60

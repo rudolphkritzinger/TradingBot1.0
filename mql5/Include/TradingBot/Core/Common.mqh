@@ -5,7 +5,7 @@
 #ifndef TB_COMMON_MQH
 #define TB_COMMON_MQH
 
-#define TB_VERSION      "0.1.0-skeleton"
+#define TB_VERSION      "0.2.0"
 
 // Every TradingBot bot uses a magic number (its ID on each order) in this range.
 // The portfolio guard treats any position in this range as "one of ours".
@@ -24,6 +24,13 @@ enum ENUM_TB_STRATEGY
   {
    TB_STRAT_ORB_PLACEHOLDER = 0, // ORB 30-min box: PLACEHOLDER, NO tested edge (failed backtest)
    TB_STRAT_DRILL           = 1  // Plumbing drill: one small test trade per day, then exit
+  };
+
+// Strategy choice for the BTC bot
+enum ENUM_TB_BTC_STRATEGY
+  {
+   TB_BTC_TREND_H4 = 0,  // BTC trend breakout H4 v1b (passed 2026 hold-out; demo test pending)
+   TB_BTC_DRILL    = 1   // Plumbing drill: one small test trade per day, then exit
   };
 
 // What a strategy hands to the core when it wants a trade.

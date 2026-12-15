@@ -3,7 +3,7 @@
 //| Fixed facts per market. The numbers you may want to change       |
 //| (risk %, caps, filters) live in the .set file in                 |
 //| config/profiles/ instead.                                        |
-//| Only US500 is active. BTC and USOIL are parked (project doc).    |
+//| Active: US500 (skeleton) and BTC (trend breakout). USOIL parked. |
 //+------------------------------------------------------------------+
 #ifndef TB_MARKETPROFILE_MQH
 #define TB_MARKETPROFILE_MQH
@@ -35,7 +35,19 @@ bool TB_LoadProfile(const string symbol, TBMarketProfile &p)
       p.eiaRelevant = false;
       return(true);
      }
-   // BTC and USOIL: parked until the US500 workflow is proven. Add their profile here later.
+   // --- Bitcoin CFD (Exness symbol BTCUSDm). Trades 24/7; held over weekends. ---
+   if(TB_InList(symbol, "BTCUSDm,BTCUSD,BTCUSD.,BTCUSDc"))
+     {
+      p.name = "BTC";
+      p.symbols = "BTCUSDm,BTCUSD,BTCUSD.,BTCUSDc";
+      p.newsCurrency = "USD";        // CPI, Fed and other high-impact USD news
+      p.sessionOpenNYMin = 0;
+      p.sessionCloseNYMin = 1440;
+      p.flatForWeekend = false;
+      p.eiaRelevant = false;
+      return(true);
+     }
+   // USOIL: parked. Add its profile here later.
    return(false);
   }
 

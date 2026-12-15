@@ -37,6 +37,7 @@ struct TBRiskSettings
    double            maxExposureX;       // 3.0
    double            maxSpreadMult;      // 1.5
    int               rolloverMin;        // 30
+   bool              rolloverFlatten;    // true: close positions in the rollover window; false: only block new trades
    int               eiaPauseMin;        // 0 for US500
    int               newsPauseMin;       // 15
    int               skipOpenMin;        // 15
@@ -298,14 +299,23 @@ public:
             return(true);
            }
         }
-      if(m_s.rolloverMin > 0)
+      if(m_s.rolloverFlatten && InRollover(why))
+         return(true);
+      return(false);
+     }
+
+   //--- inside the +/- N min window around the daily rollover?
+   bool              InRollover(string &why)
+     {
+      why = "";
+      if(m_s.rolloverMin <= 0)
+         return(false);
+      datetime utc = m_time.NowUTC();
+      datetime r = CTimeUtils::RolloverUTC(utc);
+      if(utc >= r - m_s.rolloverMin * 60 && utc < r + m_s.rolloverMin * 60)
         {
-         datetime r = CTimeUtils::RolloverUTC(utc);
-         if(utc >= r - m_s.rolloverMin * 60 && utc < r + m_s.rolloverMin * 60)
-           {
-            why = StringFormat("rollover window (%s UTC +/- %d min)", TimeToString(r, TIME_MINUTES), m_s.rolloverMin);
-            return(true);
-           }
+         why = StringFormat("rollover window (%s UTC +/- %d min)", TimeToString(r, TIME_MINUTES), m_s.rolloverMin);
+         return(true);
         }
       return(false);
      }
@@ -365,6 +375,8 @@ public:
 
       //--- 3. time rules
       if(TimeFlatten(why))
+         return(false);
+      if(InRollover(why))
          return(false);
       if(m_s.flatByFriday)
         {
