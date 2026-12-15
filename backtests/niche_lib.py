@@ -29,9 +29,13 @@ SEEDS = 200
 # ---------- cost estimates (no swap/spread screenshots were sent: ESTIMATES) ----------
 COSTS = {
     "BTC": dict(point=0.01, pre2021_spread_pct=0.10, slip_pct=0.01, swap_pct=0.05, swap_days="all"),
+    # Real BTCUSDm spec (Rudolph's MT5 screenshot, 2026-12-15): swap long -1047.3 points (= -10.473 USD per BTC
+    # per night, Mon-Thu x1, Fri x3), swap short 0. As % of price at the time (BTC ~45,500): 0.0230% per night.
+    "BTC_REAL": dict(swap_long_pct=10.473 / 45500 * 100, swap_short_pct=0.0, swap_long_usd=10.473),
     "XAU": dict(point=0.001, pre2021_spread_abs=0.30, slip_abs=0.05, swap_pct=0.02, swap_days="wed3"),
     "IDX": dict(spread_pct=0.02, slip_pct=0.005, swap_pct=0.02),
 }
+BTC_SWAP_MODE = "estimate"      # "estimate" (v1) | "real_pct" (v1b main) | "real_usd" (v1b stress)
 
 
 # ---------- M1 data ----------
@@ -94,8 +98,14 @@ def rollovers(name, t0, t1):
     n = int(d1 - d0)
     if n <= 0:
         return 0
-    if name == "BTC":
+    if name == "BTC" and BTC_SWAP_MODE == "estimate":
         return n
+    if name == "BTC":           # real Exness spec: Mon-Thu x1, Fri x3, Sat/Sun none
+        tot = 0
+        for d in range(d0 + 1, d1 + 1):
+            wd = pd.Timestamp(d * 1440 * 60_000_000_000).weekday()
+            tot += 3 if wd == 4 else (0 if wd >= 5 else 1)
+        return tot
     # gold / FX style: weekdays only, Wednesday counts 3 (weekend charge)
     tot = 0
     for d in range(d0 + 1, d1 + 1):
@@ -104,12 +114,20 @@ def rollovers(name, t0, t1):
     return tot
 
 
-def m1_cost(m: M1, i0, i1):
+def m1_cost(m: M1, i0, i1, side=1):
     """Price-unit costs of a round trip entered at bar i0 and left at bar i1: (spread+slippage, swap)."""
     i1 = min(i1, len(m.t) - 1)
     spread = (m.spr[i0] + m.spr[i1]) / 2
     slip = slip_of(m, i0) * 2
-    swap = rollovers(m.name, m.t[i0], m.t[i1]) * m.c[i0] * COSTS[m.name]["swap_pct"] / 100
+    nights = rollovers(m.name, m.t[i0], m.t[i1])
+    if m.name == "BTC" and BTC_SWAP_MODE != "estimate":
+        rb = COSTS["BTC_REAL"]
+        if BTC_SWAP_MODE == "real_usd":
+            per = rb["swap_long_usd"] if side > 0 else 0.0
+        else:
+            per = m.c[i0] * (rb["swap_long_pct"] if side > 0 else rb["swap_short_pct"]) / 100
+        return spread + slip, nights * per
+    swap = nights * m.c[i0] * COSTS[m.name]["swap_pct"] / 100
     return spread + slip, swap
 
 
@@ -164,7 +182,7 @@ def m1_trade(m: M1, i0, side, entry, stop, i_end, target=None, be_r=None):
         return None
     px, i1, why = walk(m, i0, side, entry, stop, i_end, target, be_r)
     gross = (px - entry) * side
-    cs, sw = m1_cost(m, i0, i1)
+    cs, sw = m1_cost(m, i0, i1, side)
     if why == "target":           # limit order: no exit slippage
         cs -= slip_of(m, i0)
     return dict(r=(gross - cs - sw) / risk, c_r=cs / risk, s_r=sw / risk, i0=i0, i1=i1, why=why, side=side)

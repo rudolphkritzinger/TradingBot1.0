@@ -166,12 +166,12 @@ def trend_sim(m, B, j, side, fill, atr, k, weekend_flat):
             break
     i0 = B["i1"][j]
     i1 = min(m.idx(exit_min), len(m.t) - 1)
-    cs, sw = L.m1_cost(m, i0, i1)
+    cs, sw = L.m1_cost(m, i0, i1, side)
     gross = (exit_px - fill) * side
     return dict(r=(gross - cs - sw) / risk, c_r=cs / risk, s_r=sw / risk, why=why, exit_bar=jj)
 
 
-def test_trend(m: L.M1, per: Period, weekend_flat):
+def test_trend(m: L.M1, per: Period, weekend_flat, only_ids=None):
     B = h4_bars(m)
     O, H, Lo, C, T = B["O"], B["H"], B["L"], B["C"], B["T"]
     pc = np.r_[C[0], C[:-1]]
@@ -180,6 +180,8 @@ def test_trend(m: L.M1, per: Period, weekend_flat):
     sma = pd.Series(C).rolling(200).mean().shift(1).values
     out = []
     for N, k, filt in itertools.product([20, 55, 100], [2, 3, 4], ["none", "sma200"]):
+        if only_ids is not None and f"n{N}_k{k}_{filt}" not in only_ids:
+            continue
         hh = pd.Series(H).rolling(N).max().shift(1).values
         ll = pd.Series(Lo).rolling(N).min().shift(1).values
         trades = []
