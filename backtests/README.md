@@ -8,3 +8,4 @@ Rules every script must follow:
 - Only use information available at the moment of the trade (no look-ahead).
 - Keep an out-of-sample period untouched until the final check.
 - Save a summary to `../results/`.
+- Write the standard results file with `results_format.write_results()` so the results dashboard shows the test.

@@ -29,7 +29,9 @@ entry minute between 9:45 and 11:30, the same stop size, target and exit time.
 
 Usage:
     python backtests/us500_orb_backtest.py data/US500m_M1_202312140000_202612141141.csv
-Writes results/2026-12-14_US500_ORB_backtest.json and prints a table.
+Writes results/2026-12-14_US500_ORB_backtest.json (detail), results/runs/2026-12-14_US500_ORB_v1.json
+(standard format for the results dashboard, see backtests/results_format.py) and prints a table.
+Add --seeds 20 for a quick check run (random baseline less precise; standard file is then not written).
 The Strategy stress tester (research/strategy-tester/engine.js) uses the same rules;
 both give identical trades on all 24 settings.
 """
@@ -42,6 +44,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from results_format import make_variation, write_results  # noqa: E402
 
 NY_TZ = "America/New_York"
 OOS_START = "2026-01-01"          # hidden out-of-sample period: never traded here
@@ -238,11 +243,28 @@ def judge(st, years, beat):
     return checks, all(checks.values())
 
 
-def main(csv_path):
+PASS_BAR_TEXT = [
+    "Profit factor 1.2 or more after costs",
+    "150 or more trades",
+    "Profitable in 2024 and in 2025, each on its own",
+    "Worst drawdown 15R or less",
+    "Better than 95% of 200 random-entry runs",
+    "Later, once only, on frozen settings: 2026 profitable with profit factor 1.1 or more",
+]
+CHECK_LABELS = {"pf_1.2": "PF >= 1.2", "trades_150": "150+ trades", "profit_2024": "2024 profitable",
+                "profit_2025": "2025 profitable", "dd_15R": "Drawdown <= 15R", "beats_random_95": "Beats 95% random"}
+
+
+def label_of(box, target, stop_frac):
+    tg = f"{target:g}R target" if target else "time exit"
+    return f"{box} min box, {tg}, stop {'other side' if stop_frac == 1 else 'middle'}"
+
+
+def main(csv_path, seeds=SEEDS):
     dates, wds, bars = load_days(csv_path)
     end = next(i for i, d in enumerate(dates) if d >= OOS_START)   # 2026 is never traded
     print(f"{len(dates)} full sessions; in-sample {dates[0]}..{dates[end - 1]} ({end} days); 2026 untouched")
-    rows = []
+    rows, variations = [], []
     for box, target, stop_frac in itertools.product(GRID["box"], GRID["target"], GRID["stop_frac"]):
         p = dict(PLAN, box=box, target=target, stop_frac=stop_frac)
         trades, arrs = run(dates, wds, bars, p, end)
@@ -251,7 +273,7 @@ def main(csv_path):
         years = {}
         for y in sorted({dates[t[0]][:4] for t in trades}):
             years[y] = stats([t[3] for t in trades if dates[t[0]][:4] == y])
-        pfs = baseline(bars, p, trades, arrs)
+        pfs = baseline(bars, p, trades, arrs, seeds)
         beat = float(np.mean(np.array(pfs) < st["pf"]) * 100)
         stress, _ = run(dates, wds, bars, dict(p, cost_mult=2.0), end)
         checks, passed = judge(st, years, beat)
@@ -263,11 +285,36 @@ def main(csv_path):
                          pf_cost_2x=stats([t[3] for t in stress])["pf"], exits=why,
                          checks=checks, passed=passed,
                          trades=[[dates[t[0]], t[1], int(t[2]), round(t[3], 4)] for t in trades]))
+        variations.append(make_variation(
+            f"box{box}_t{target:g}_s{stop_frac:g}", label_of(box, target, stop_frac),
+            dict(box=box, target=target, stop_frac=stop_frac),
+            [[dates[t[0]], t[2], t[1], t[3], t[5]] for t in trades], checks, passed,
+            baseline=dict(kind="random entry", runs=seeds, pf_median=round(float(np.median(pfs)), 4),
+                          beats_pct=beat),
+            extra=dict(pf_cost_2x=round(stats([t[3] for t in stress])["pf"], 4), exits=why)))
         tg = f"{target}R" if target else "time"
         print(f"box {box:>2}m target {tg:>5} stop {'side' if stop_frac == 1 else 'mid ':>4}: "
               f"n={st['n']:3d} PF={st['pf']:.2f} R={st['tot_r']:+6.1f} DD={st['dd_r']:5.1f} "
               f"2024={years.get('2024', {}).get('tot_r', 0):+6.1f} 2025={years.get('2025', {}).get('tot_r', 0):+6.1f} "
               f"beats random {beat:5.1f}%  {'PASS' if passed else 'fail'}")
+    if seeds != SEEDS:
+        print(f"quick run with {seeds} seeds: no files written")
+        return
+    std = write_results(dict(
+        test_id="2026-12-14_US500_ORB_v1", run_date="2026-12-14", kind="backtest",
+        market="US500", symbol="US500m", strategy="Opening range breakout", strategy_id="ORB", version="v1",
+        period="in_sample", data=dict(file=Path(csv_path).name, **{"from": dates[0]}, to=dates[end - 1], days=end),
+        costs=dict(spread_pts=PLAN["spread"], slippage_pts_per_side=PLAN["slip"],
+                   swap="none, every trade flat by 12:00 New York"),
+        script="backtests/us500_orb_backtest.py",
+        pass_bar=dict(text=PASS_BAR_TEXT, checks=CHECK_LABELS),
+        fixed_settings=PLAN, grid=GRID,
+        verdict="pass" if any(v["passed"] for v in variations) else "fail",
+        summary=("None of the 24 planned settings passed. Best: 30 min box, time exit, stop other side "
+                 "(PF 1.16, +23R) but 2025 only +1R. 5 and 15 min boxes lost money in 2024 at every setting."),
+        next="Log as failed; move to the US500 gap fade without adding ORB variations.",
+        variations=variations))
+    print("standard results file ->", std)
     out = Path(__file__).resolve().parents[1] / "results" / "2026-12-14_US500_ORB_backtest.json"
     json.dump(dict(data=Path(csv_path).name, in_sample=[dates[0], dates[end - 1]], days=end,
                    plan=PLAN, grid=GRID, seeds=SEEDS, results=rows), open(out, "w"), indent=1)
@@ -275,4 +322,8 @@ def main(csv_path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "data/US500m_M1_202312140000_202612141141.csv")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    n_seeds = int(sys.argv[sys.argv.index("--seeds") + 1]) if "--seeds" in sys.argv else SEEDS
+    if "--seeds" in sys.argv:
+        args = [a for a in args if a != str(n_seeds)]
+    main(args[0] if args else "data/US500m_M1_202312140000_202612141141.csv", n_seeds)
