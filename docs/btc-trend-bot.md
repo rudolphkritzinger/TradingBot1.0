@@ -47,8 +47,10 @@ python backtests/btc_trend_mql5_check.py --data <folder with the BTC M1 csv> --m
 3. In MetaEditor (F4), open `Experts/TradingBot/BTC_TrendH4.mq5` and press **F7**. Recompile
    `US500_Skeleton.mq5` and `TB_SelfTest.mq5` as well. You want `0 errors` on all three. **Send me any errors.**
 4. Run **TB_SelfTest** on any chart. It should end with `0 failed`.
-5. Check the demo balance: at 0.25% risk, the smallest BTC trade (0.01 BTC) needs roughly **$10,000 or more**.
-   With less, the bot logs `sizing: smallest lot ... would risk more than allowed` and doesn't trade.
+5. Check the demo balance. At 0.25% risk, the smallest BTC trade (0.01 BTC) needs about **$8,000** of equity
+   at today's volatility. Over the last 90 days that ranged from $4,000 to $23,000 (the stop is 2 x ATR; ATR was
+   $500 to $2,900 with BTC near $45,500). With too little, the bot logs `sizing: smallest lot ... would risk more
+   than allowed` and skips the trade. It never rounds the size up.
 6. Check the demo leverage is **1:100** (Exness Personal Area).
 7. Open a **BTCUSDm** chart (H4 is easiest to watch). Drag **BTC_TrendH4** onto it. Tick *Allow Algo Trading*.
    On the Inputs tab click **Load** and pick `config/profiles/BTC_trend.set`. Click OK, and make sure
