@@ -98,7 +98,7 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 
 <section>
 <h2>Year by year</h2>
-<p class="lead">Profit in R per calendar year for the chosen lines. The pass bar asks for profit in 2024 and in 2025 on their own, because one good year can hide a bad one.</p>
+<p class="lead">Profit in R per calendar year for the chosen lines. The pass bar asks for profit in every in-sample year on its own, because one good year can hide a bad one.</p>
 <div class="two"><div class="yr" id="years"></div>
 <div class="card note" id="yearnote"></div></div>
 </section>
@@ -183,9 +183,11 @@ function drawLines(svg, field, withTip) {
   const m = {l: 44, r: 14, t: 10, b: 24};
   const lines = sel.map(k => byKey[k]).filter(Boolean);
   const pts = lines.flatMap(v => v.curve);
-  const allT = V.flatMap(v => v.curve.map(p => p[0]));
-  const t0 = Math.min(...allT), t1 = Math.max(...allT);
-  let lo = Math.min(0, ...pts.map(p => p[field])), hi = Math.max(0, ...pts.map(p => p[field]));
+  // loops, not Math.min(...arr): spreading 100k+ points overflows the call stack
+  let t0 = Infinity, t1 = -Infinity;
+  for (const v of V) for (const p of v.curve) { if (p[0] < t0) t0 = p[0]; if (p[0] > t1) t1 = p[0]; }
+  let lo = 0, hi = 0;
+  for (const p of pts) { if (p[field] < lo) lo = p[field]; if (p[field] > hi) hi = p[field]; }
   if (hi - lo < 1) hi = lo + 1;
   const pad = (hi - lo) * 0.06; lo -= field === 2 ? pad : pad; hi += field === 2 ? 0 : pad;
   const x = t => m.l + (t - t0) / (t1 - t0 || 1) * (W - m.l - m.r);
@@ -247,7 +249,7 @@ function drawYears() {
     }).join('') + '</div>';
   }).join('') || '<p class="note">Tick a variation to see its years.</p>';
 }
-$('yearnote').innerHTML = `<b>Read the years with this in mind</b><p>Every test charges the same cost each year (${esc(D.tests[0]?.costs.spread_pts)} points spread plus slippage). The broker's listed US500 spread was higher in most of 2024 (about 1.66 points), about 0.55 to 0.86 in 2025, and about 0.40 since August 2026. So a strategy that did well in 2024 may have been helped by costs that were too low for that year.</p><p>Bars use the same scale, so lengths compare across years.</p>`;
+$('yearnote').innerHTML = `<b>Read the years with this in mind</b><p>US500 intraday tests charge a fixed 0.6-point spread every year, but the broker's listed spread was higher in most of 2024 (about 1.66 points), so 2024 may look too good for those. BTC and gold tests use the spread recorded in the data from 2021, and a cautious estimate before that. Swap is the real Exness value for BTC v1b and an estimate elsewhere.</p><p>Bars use the same scale, so lengths compare across years.</p>`;
 
 // table
 const COLS = [
