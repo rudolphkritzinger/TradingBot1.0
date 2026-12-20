@@ -160,8 +160,7 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 3. Attach the BTC bot to a BTCUSDm chart on demo with `BTC_trend.set`.
 
 **Claude**
-1. Walk-forward and Monte Carlo for BTC (step 7), separate thread.
-2. Fix compile errors Rudolph sends.
-3. After demo starts: compare the MT5 trades log with the backtest every Monday.
+1. Fix compile errors Rudolph sends.
+2. After demo starts: compare the MT5 trades log with the backtest every Monday.
 
 **Also open:** [PR 1](https://github.com/rudolphkritzinger/tradingbot1.0/pull/1) (US500 data check and loader, a research PR) has been open since 2026-12-14.
