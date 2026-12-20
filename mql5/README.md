@@ -2,9 +2,14 @@
 
 The MetaTrader 5 bot code (roadmap step 8).
 
-**Now:** `Experts/TradingBot/US500_Skeleton.mq5`, a DEMO-ONLY walking-skeleton bot with the full
-risk guard and a placeholder strategy that has **no tested edge**. Setup, brake tests and known
-gaps: [`docs/skeleton-bot.md`](../docs/skeleton-bot.md).
+**Now (both DEMO ONLY, both refuse live accounts):**
+- `Experts/TradingBot/BTC_TrendH4.mq5`: BTC 4-hour trend breakout (v1b, passed the 2026 hold-out).
+  See [`docs/btc-trend-bot.md`](../docs/btc-trend-bot.md).
+- `Experts/TradingBot/US500_Skeleton.mq5`: walking skeleton with a placeholder strategy that has **no tested
+  edge**. See [`docs/skeleton-bot.md`](../docs/skeleton-bot.md).
+
+Both use the same core: `Include/TradingBot/Core/BotEngine.mqh` runs the loop (demo lock, brakes,
+trailing stop, guard, orders, logs). Each `.mq5` only sets its inputs and picks its strategy.
 
 ```
 mql5/

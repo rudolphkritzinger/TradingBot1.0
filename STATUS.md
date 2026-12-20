@@ -4,7 +4,7 @@
 Update it at the end of every chat. The [project doc](https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB) holds the
 rules, specs and logs; if the two disagree, the doc wins and this file gets fixed.
 
-Last updated: **2026-12-20**.
+Last updated: **2026-12-20** (afternoon).
 
 **In plain words:** one bot (Bitcoin trend) has passed its tests and is built, but it hasn't been switched on
 yet, even on the practice account. Until it runs there, we don't test new ideas. Once it runs there, research
@@ -18,7 +18,7 @@ Source rule: every number here links to the file it came from.
 
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
-| **BTC H4 trend breakout** (the candidate) | **8 Build** | PR 9 open, awaiting Rudolph's OK. Not compiled yet. | Rudolph: OK PR 9, compile, self-test, brake drills, rollover decision |
+| **BTC H4 trend breakout** (the candidate) | **8 Build** | PR 9 merged 2026-12-20 (Rudolph OK). Not compiled yet. | Rudolph: compile, self-test, brake drills, attach on demo |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
 | Small-cap momentum breakout | 2 Idea | Research only, paused (research pause, see section 4) | Platform choice, and the research pause |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
@@ -29,7 +29,7 @@ Roadmap steps: 1 ground rules · 2 idea · 3 data · 4 research · 5 strategy sp
 ### The candidate: BTC trend breakout, 4-hour bars (setting `n20_k4_sma200`, frozen)
 
 Buy (or sell) when Bitcoin breaks its 20-bar high (or low) in the direction of the 200-bar average, first stop
-2 x ATR, trailing stop 4 x ATR. Rules: [docs/btc-trend-bot.md on the PR 9 branch](https://github.com/rudolphkritzinger/tradingbot1.0/blob/claude/project-thread-o81yl8/docs/btc-trend-bot.md).
+2 x ATR, trailing stop 4 x ATR. Rules: [docs/btc-trend-bot.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md).
 
 | Check | Result | Source |
 |---|---|---|
@@ -40,9 +40,9 @@ Buy (or sell) when Bitcoin breaks its 20-bar high (or low) in the direction of t
 | Step 7 walk-forward (settings picked blind on 3 older years, 2021-2025 unseen) | PASS: 4 of 5 unseen years profitable, PF 1.42, +69.8R on 283 trades; the blind pick was the frozen setting every year | [step7.md](results/2026-12-20_BTC_TrendH4_step7.md) |
 | Step 7 Monte Carlo (427 trades, 10,000 shuffles, 0.25% risk) | PASS: 95th-percentile worst drop 7.7% (shuffle), 8.7% (bootstrap), under the 12% kill switch; it fires in 0.05-0.5% of runs | [step7.md](results/2026-12-20_BTC_TrendH4_step7.md) |
 | Monte Carlo, weaker edge like 2026 | Worst drop 95th pct 13.6-17.0%: the 12% kill switch fires in 13-24% of runs. Expect about 4 four-loss pauses a year | [step7.md](results/2026-12-20_BTC_TrendH4_step7.md) |
-| MQL5 rules vs backtest | Same 427 of 427 trades with the backtest's entry-bar shortcut; 404 without it | [BTC_TrendH4_mql5_check.md (PR 9 branch)](https://github.com/rudolphkritzinger/tradingbot1.0/blob/claude/project-thread-o81yl8/results/2026-12-15_BTC_TrendH4_mql5_check.md) |
-| Trades per year to expect | About 50 to 60 | [btc-trend-bot.md (PR 9 branch)](https://github.com/rudolphkritzinger/tradingbot1.0/blob/claude/project-thread-o81yl8/docs/btc-trend-bot.md) |
-| Demo equity needed for the smallest lot at 0.25% risk | About $8,000 at today's volatility | [btc-trend-bot.md (PR 9 branch)](https://github.com/rudolphkritzinger/tradingbot1.0/blob/claude/project-thread-o81yl8/docs/btc-trend-bot.md) |
+| MQL5 rules vs backtest | Same 427 of 427 trades with the backtest's entry-bar shortcut; 404 without it | [BTC_TrendH4_mql5_check.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_BTC_TrendH4_mql5_check.md) |
+| Trades per year to expect | About 50 to 60 | [btc-trend-bot.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md) |
+| Demo equity needed for the smallest lot at 0.25% risk | About $8,000 at today's volatility | [btc-trend-bot.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md) |
 
 ---
 
@@ -53,23 +53,25 @@ override and the reason go in the doc's decision log. Nothing touches the live a
 
 | Step | Open item | Who |
 |---|---|---|
-| 5 Spec | Rules are written in `docs/btc-trend-bot.md` (PR 9) but not yet copied into the doc's Step 5 | Claude |
+| 5 Spec | Done 2026-12-20: rules copied into the doc's Step 5 | - |
 | 7 Stress test | Done 2026-12-20: walk-forward and Monte Carlo both passed ([step7.md](results/2026-12-20_BTC_TrendH4_step7.md)). Nothing open. | - |
-| 8 Build | OK to merge PR 9 (bot code needs Rudolph's explicit OK) | Rudolph |
 | 8 Build | Compile in MetaEditor (F7), send any errors | Rudolph |
 | 8 Build | Run `TB_SelfTest` (should end `0 failed`) and the brake drills on demo | Rudolph |
-| 8 Build | Decide: hold BTC trades through the daily rollover, or close them (section 3) | Rudolph |
 | 9 Demo | Demo pass bar written (section 3b, approved 2026-12-20). Nothing open before step 9 starts. | - |
 
 ---
 
-## 3. Open decisions (Rudolph)
+## 3. Decisions (Rudolph)
 
-1. **BTC rollover:** hold open trades through the daily rollover (what the backtest did; `InpRolloverFlatten=false`
-   in `BTC_trend.set`) or close every trade each evening (what the step 1 rule says, but then it is not the tested
-   strategy). Detail: [btc-trend-bot.md, "Decision for Rudolph"](https://github.com/rudolphkritzinger/tradingbot1.0/blob/claude/project-thread-o81yl8/docs/btc-trend-bot.md).
-2. **PR 9 OK:** [PR 9](https://github.com/rudolphkritzinger/tradingbot1.0/pull/9) changes bot code, so it needs your explicit OK before merging.
-3. **Parked (research pause):** post-earnings drift test, and the small-cap momentum platform path.
+Decided 2026-12-20 (logged in the doc's decision log):
+- **Rollover:** BTC trades stay open through the daily rollover, as in the backtest (`InpRolloverFlatten=false` in
+  `BTC_trend.set`). A BTC-only exception to the step 1 flat-at-rollover rule; no new entries in the rollover window.
+- **Step 7:** walk-forward and Monte Carlo run and both passed ([step7.md](results/2026-12-20_BTC_TrendH4_step7.md)). Not an override.
+- **Live gate:** stays step 9 Part A passed + Part B green (not 100 demo trades).
+- **PR 9:** approved and merged.
+
+Still open:
+1. **Parked (research pause):** post-earnings drift test, and the small-cap momentum platform path.
 
 ---
 
@@ -153,13 +155,12 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 ## 6. What waits on whom
 
 **Rudolph**
-1. OK (or not) PR 9.
-2. Compile, self-test and brake drills on demo; send errors.
-3. Rollover decision.
-4. Attach the BTC bot to a BTCUSDm chart on demo with `BTC_trend.set`.
+1. Pull main, copy `mql5/` into MT5, compile (F7); send errors.
+2. Run the self-test and brake drills on demo.
+3. Attach the BTC bot to a BTCUSDm chart on demo with `BTC_trend.set`.
 
 **Claude**
-1. Copy the BTC rules into the doc's Step 5.
+1. Walk-forward and Monte Carlo for BTC (step 7), separate thread.
 2. Fix compile errors Rudolph sends.
 3. After demo starts: compare the MT5 trades log with the backtest every Monday.
 

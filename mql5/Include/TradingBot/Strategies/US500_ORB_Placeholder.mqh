@@ -138,9 +138,9 @@ public:
      }
 
    // Called by the bot when the calendar says today is a US holiday
-   void              SkipToday(const string reason)
+   virtual void      OnHoliday(void)
      {
-      EndDay(reason);
+      EndDay("US holiday (economic calendar)");
      }
 
    virtual bool      CheckEntry(TBSignal &sig)
