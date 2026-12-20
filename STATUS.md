@@ -37,6 +37,9 @@ Buy (or sell) when Bitcoin breaks its 20-bar high (or low) in the direction of t
 | Strict fixed bar | Not passed (fails "every year profitable" because of 2022); 2026 check approved by Rudolph anyway | [Niche_v1.md](results/2026-12-15_Niche_v1.md), [holdout_log.json](results/holdout_log.json) |
 | 2026 hold-out, used once | PASS: 62 trades, PF 1.21, +8.2R, worst drop 9.6R, 22.6% winners | [holdout_log.json](results/holdout_log.json) |
 | Double costs | PF 1.50 | [Niche_v1.md, v1b update](results/2026-12-15_Niche_v1.md) |
+| Step 7 walk-forward (settings picked blind on 3 older years, 2021-2025 unseen) | PASS: 4 of 5 unseen years profitable, PF 1.42, +69.8R on 283 trades; the blind pick was the frozen setting every year | [step7.md](results/2026-12-20_BTC_TrendH4_step7.md) |
+| Step 7 Monte Carlo (427 trades, 10,000 shuffles, 0.25% risk) | PASS: 95th-percentile worst drop 7.7% (shuffle), 8.7% (bootstrap), under the 12% kill switch; it fires in 0.05-0.5% of runs | [step7.md](results/2026-12-20_BTC_TrendH4_step7.md) |
+| Monte Carlo, weaker edge like 2026 | Worst drop 95th pct 13.6-17.0%: the 12% kill switch fires in 13-24% of runs. Expect about 4 four-loss pauses a year | [step7.md](results/2026-12-20_BTC_TrendH4_step7.md) |
 | MQL5 rules vs backtest | Same 427 of 427 trades with the backtest's entry-bar shortcut; 404 without it | [BTC_TrendH4_mql5_check.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_BTC_TrendH4_mql5_check.md) |
 | Trades per year to expect | About 50 to 60 | [btc-trend-bot.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md) |
 | Demo equity needed for the smallest lot at 0.25% risk | About $8,000 at today's volatility | [btc-trend-bot.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md) |
@@ -51,7 +54,7 @@ override and the reason go in the doc's decision log. Nothing touches the live a
 | Step | Open item | Who |
 |---|---|---|
 | 5 Spec | Done 2026-12-20: rules copied into the doc's Step 5 | - |
-| 7 Stress test | Double costs and neighbour settings done. **Walk-forward and Monte Carlo (shuffled trades) not run yet.** Approved 2026-12-20, running in a separate thread while step 8 finishes. | Claude |
+| 7 Stress test | Done 2026-12-20: walk-forward and Monte Carlo both passed ([step7.md](results/2026-12-20_BTC_TrendH4_step7.md)). Nothing open. | - |
 | 8 Build | Compile in MetaEditor (F7), send any errors | Rudolph |
 | 8 Build | Run `TB_SelfTest` (should end `0 failed`) and the brake drills on demo | Rudolph |
 | 9 Demo | Demo pass bar written (section 3b, approved 2026-12-20). Nothing open before step 9 starts. | - |
@@ -63,7 +66,7 @@ override and the reason go in the doc's decision log. Nothing touches the live a
 Decided 2026-12-20 (logged in the doc's decision log):
 - **Rollover:** BTC trades stay open through the daily rollover, as in the backtest (`InpRolloverFlatten=false` in
   `BTC_trend.set`). A BTC-only exception to the step 1 flat-at-rollover rule; no new entries in the rollover window.
-- **Step 7:** walk-forward and Monte Carlo will be run (separate thread). Not an override.
+- **Step 7:** walk-forward and Monte Carlo run and both passed ([step7.md](results/2026-12-20_BTC_TrendH4_step7.md)). Not an override.
 - **Live gate:** stays step 9 Part A passed + Part B green (not 100 demo trades).
 - **PR 9:** approved and merged.
 
@@ -157,8 +160,7 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 3. Attach the BTC bot to a BTCUSDm chart on demo with `BTC_trend.set`.
 
 **Claude**
-1. Walk-forward and Monte Carlo for BTC (step 7), separate thread.
-2. Fix compile errors Rudolph sends.
-3. After demo starts: compare the MT5 trades log with the backtest every Monday.
+1. Fix compile errors Rudolph sends.
+2. After demo starts: compare the MT5 trades log with the backtest every Monday.
 
 **Also open:** [PR 1](https://github.com/rudolphkritzinger/tradingbot1.0/pull/1) (US500 data check and loader, a research PR) has been open since 2026-12-14.
