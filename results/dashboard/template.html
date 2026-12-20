@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backtest results dashboard</title>
-<meta name="claude:search" content="A results dashboard for trading strategy backtests. It overlays the equity curves of chosen test variations, shows profit by year and drawdowns side by side, and lists every variation tried with its numbers and pass or fail checks against the bar set before the test. It also counts how many variations have been tried and logs every use of the locked hold-out year.">
+<meta name="claude:search" content="A results dashboard for trading strategy backtests. It opens with the current candidate strategy and a plain-English timeline of every test run, then lets you filter by market and test, overlay weekly profit curves, compare profit by year and open any variation's full trade list. Every variation tried is listed with pass or fail checks, and every use of the locked hold-out year is logged.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -12,69 +12,103 @@
 --bg:light-dark(#ffffff,#0c1715);--ink:light-dark(#10201d,#e8f1ee);--mute:light-dark(#4f625e,#9db3ad);
 --green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f4f8f6,#13221f);--line:light-dark(#d5e2dd,#24403a);
 --grid:light-dark(#e6eeeb,#1c302b);--acc:light-dark(#00695a,#7fd8c4);--good:light-dark(#1d7a35,#8fe0a0);--bad:light-dark(#c2412c,#ff8f7d);
+--goodbg:light-dark(#e3f5e6,#16301d);--badbg:light-dark(#fde7e3,#3a1c17);--warnbg:light-dark(#fff0d6,#3a2f17);--warn:light-dark(#8a5a00,#f3c56b);
 --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);
 --s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#6a4ce2,#9887ef)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(32px,5vw,48px)}h2{font-size:26px;margin-bottom:6px}h3{font-size:17px;margin:16px 0 6px}
-.scroll{overflow-x:auto}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:26px;margin-bottom:6px}h3{font-size:17px;margin:16px 0 6px}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px;overflow-x:clip}
 header{background:var(--green);color:#fff;padding:28px 0 22px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 header p{max-width:820px;margin:10px 0 0;color:var(--lime);font-size:17px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pill{background:var(--lime);color:var(--green);font-weight:600;font-size:14px;padding:4px 10px;border-radius:6px}
 .pill.w{background:#fff}.pill.bad{background:var(--coral);color:#fff}.pill.warn{background:#ffe0a3;color:#5a3a00}
-section{padding:26px 0;border-bottom:1px solid var(--line)}
+nav{background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px 18px;white-space:nowrap;overflow-x:auto;padding-block:10px}
+nav a{color:var(--acc);font-weight:600;font-size:15px;text-decoration:none;flex:none}nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
 .lead{color:var(--mute);max-width:820px;margin:0 0 14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px}
+.bar label{font-size:14px;color:var(--mute)}
 button,select{font:inherit;font-size:16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;min-height:44px}
-button{cursor:pointer;font-weight:600}
-button:focus-visible,select:focus-visible,input:focus-visible,th:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button{cursor:pointer;font-weight:600}button.pri{background:var(--green);color:#fff;border-color:var(--green)}
+button.link{border:0;background:none;color:var(--acc);padding:4px 6px;min-height:36px;text-decoration:underline}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.chip.ok{background:var(--goodbg);color:var(--good)}.chip.no{background:var(--badbg);color:var(--bad)}
+.chip.near{background:var(--warnbg);color:var(--warn)}.chip.cnd{background:var(--green);color:var(--lime)}
+.chip.mk{background:light-dark(#d9f0e9,#1d3a33);color:var(--acc);font-weight:600}
+.chip.re{background:light-dark(#ececec,#2a2f2e);color:var(--mute);font-weight:600}
+.cand{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.cand{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.candbox{border:2px solid var(--acc);border-radius:14px;padding:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:14px 0}
+.fig{border-top:3px solid var(--line);padding-top:6px}.fig.hl{border-color:var(--acc)}
+.fig b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.fig span{font-size:13px;color:var(--mute)}
+ul.checks{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
+ul.checks li{display:flex;gap:8px;align-items:baseline;font-size:15px}
+ul.checks b{font-size:14px;width:18px;flex:none;text-align:center}
+.ok-t{color:var(--good)}.no-t{color:var(--bad)}
+ol.tl{list-style:none;margin:0 0 0 10px;padding:0;border-left:3px solid var(--line)}
+ol.tl>li{position:relative;padding:0 0 12px 22px}
+ol.tl>li::before{content:"";position:absolute;left:-9px;top:16px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--bad)}
+ol.tl>li.c::before{border-color:var(--acc);background:var(--acc)}ol.tl>li.r::before{border-color:var(--mute)}
+ol.tl details{background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.tl li.c details{border:2px solid var(--acc)}
+ol.tl summary{cursor:pointer;padding:10px 12px;display:grid;gap:4px 14px;grid-template-columns:minmax(0,1fr);list-style:none}
+ol.tl summary::-webkit-details-marker{display:none}
+@media(min-width:760px){ol.tl summary{grid-template-columns:92px minmax(0,1fr) 140px 150px}}
+.tl .d{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tl .t b{font-size:16px}.tl .t p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.tl .nm{font-size:14px;font-variant-numeric:tabular-nums}.tl .nm small{display:block;color:var(--mute);font-size:13px}
+.tl .body{padding:0 12px 12px;font-size:15px}.tl .body ul{margin:4px 0;padding-left:20px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:8px 0;font-size:14px}dt{color:var(--acc);font-weight:600}dd{margin:0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:4px 0 8px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
-.legend button{min-height:28px;padding:0 6px;font-size:13px;border:0;background:none;color:var(--mute)}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block;flex:none}
 .chart{position:relative}
-svg{display:block;width:100%}
-svg text{fill:var(--mute);font:12px Inter,sans-serif}
-.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px #0002;display:none;z-index:2;min-width:180px}
+svg{display:block;width:100%}svg text{fill:var(--mute);font:12px Inter,sans-serif}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px #0002;display:none;z-index:2;min-width:180px;max-width:360px}
 .tip b{display:block;margin-bottom:4px}.tip div{display:flex;gap:8px;align-items:center;justify-content:space-between}
-.tip i{width:10px;height:3px;display:inline-block;border-radius:2px;margin-right:6px}
-.two{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:980px){.two{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
-.yr{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.yr h3{margin:0 0 4px;font-size:15px}
-.yrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;height:24px;position:relative}
+.tip i{width:10px;height:3px;display:inline-block;border-radius:2px;margin-right:6px;flex:none}
+.yrs{display:grid;gap:10px 18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.yrs h3{margin:0 0 4px;font-size:15px}
+.yrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;height:22px;position:relative}
 .yrow::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--mute)}
-.yrow .neg,.yrow .pos{height:12px;border-radius:4px}
-.yrow .l{display:flex;justify-content:flex-end}.yrow .neg{border-radius:4px 0 0 4px}.yrow .pos{border-radius:0 4px 4px 0}
-.yrow em{position:absolute;font-style:normal;font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums;top:3px}
+.yrow.k{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr)}.yrow.k::after{left:calc(24px + 50%)}
+.yrow .l{display:flex;justify-content:flex-end}.yrow .bn,.yrow .bp{height:12px}
+.yrow .bn{border-radius:4px 0 0 4px}.yrow .bp{border-radius:0 4px 4px 0}
+.yrow em{position:absolute;font-style:normal;font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums;top:2px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
-td.lab{white-space:normal;min-width:210px}
-th{background:#caecc8;color:#10201d;font-weight:600;cursor:pointer;user-select:none}
+td.lab{white-space:normal;min-width:200px}
+th{background:#caecc8;color:#10201d;font-weight:600}th[data-i]{cursor:pointer;user-select:none}
 th[aria-sort=ascending]::after{content:" ▲";font-size:10px}th[aria-sort=descending]::after{content:" ▼";font-size:10px}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .p{color:var(--good);font-weight:600}.n{color:var(--bad);font-weight:600}
 tr.on td{background:light-dark(#eef7f3,#132a24)}
 td input{width:22px;height:22px;accent-color:var(--acc);vertical-align:middle}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:6px;vertical-align:-1px}
-.dots{display:inline-flex;gap:3px}.dots b{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dots{display:inline-flex;gap:3px;vertical-align:middle;margin-right:4px}.dots b{width:10px;height:10px;border-radius:50%;display:inline-block}
 .dots .ok{background:var(--good)}.dots .no{background:transparent;border:2px solid var(--bad)}
-.ver{font-size:13px;font-weight:700;padding:2px 8px;border-radius:5px}
-.ver.ok{background:light-dark(#e3f5e6,#16301d);color:var(--good)}.ver.no{background:light-dark(#fde7e3,#3a1c17);color:var(--bad)}
-.tests{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
-.tests ul{margin:4px 0;padding-left:20px}.tests li{margin:2px 0}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:8px 0;font-size:14px}dt{color:var(--acc);font-weight:600}dd{margin:0}
+.pager{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+#detail{margin-top:18px;scroll-margin-top:70px}
 .lock{border:2px dashed var(--coral);border-radius:12px;padding:16px}
 .note{font-size:13px;color:var(--mute)}
+.gl{display:grid;gap:10px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));font-size:15px}
+.gl p{margin:0}.gl b{color:var(--acc)}
 code{overflow-wrap:anywhere;font-size:14px}
 footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 @media(max-width:600px){table{font-size:13px}}
-@media(prefers-reduced-motion:no-preference){.yrow .neg,.yrow .pos{transition:width .2s}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
@@ -83,237 +117,374 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 <p id="sub"></p>
 <div class="pills" id="pills"></div>
 </div></header>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#now">Where we stand</a><a href="#timeline">Test timeline</a><a href="#compare">Compare</a><a href="#all">Every variation</a><a href="#holdout">2026 hold-out</a><a href="#words">What the words mean</a>
+</div></nav>
 
 <main class="wrap">
-<section>
-<h2>Equity curves</h2>
-<p class="lead">Running profit in R (1R = the amount risked on one trade) after costs, one line per chosen variation. Tick variations in the table below to add or remove lines (up to 6).</p>
-<div class="bar"><label for="pick" class="note">Quick pick</label>
-<select id="pick"><option value="top3">Top 3 by profit factor</option><option value="best">Best of each test</option><option value="worst">Best 3 and worst</option><option value="none">Clear all</option></select></div>
+<section id="now">
+<h2>Where we stand</h2>
+<div id="cand"></div>
+</section>
+
+<section id="timeline">
+<h2>Test timeline</h2>
+<p class="lead">Every test in the order we ran it, failures included. Each one was judged against a pass bar written before it ran. Click a test to see its bar, costs and what we decided.</p>
+<ol class="tl" id="tl"></ol>
+</section>
+
+<section id="compare">
+<h2>Compare</h2>
+<p class="lead">Running profit in R after costs, one point per week. Tick up to 6 variations in the table below, or use a quick pick. Exact numbers are in the table.</p>
+<div class="bar"><label for="pick">Quick pick</label>
+<select id="pick"><option value="">Choose…</option><option value="cand">Candidate vs best of the other tests</option><option value="best">Best of each test in the table filter</option><option value="top">Top 6 by profit factor in the table filter</option><option value="none">Clear the chart</option></select></div>
 <div class="legend" id="legend"></div>
-<div class="chart"><svg id="eq" height="340" role="img" aria-label="Equity curves"></svg><div class="tip" id="tip"></div></div>
+<div class="chart"><svg id="eq" height="320" role="img" aria-label="Weekly running profit of chosen variations"></svg></div>
 <h3>Drawdown: how far below its last high each line was</h3>
-<div class="chart"><svg id="dd" height="150" role="img" aria-label="Drawdown curves"></svg></div>
+<div class="chart"><svg id="dd" height="140" role="img" aria-label="Weekly drawdown of chosen variations"></svg></div>
+<h3>Profit by year</h3>
+<div class="yrs" id="years"></div>
+<p class="note" id="yearnote"></p>
 </section>
 
-<section>
-<h2>Year by year</h2>
-<p class="lead">Profit in R per calendar year for the chosen lines. The pass bar asks for profit in every in-sample year on its own, because one good year can hide a bad one.</p>
-<div class="two"><div class="yr" id="years"></div>
-<div class="card note" id="yearnote"></div></div>
-</section>
-
-<section>
-<h2>Every variation tried</h2>
-<p class="lead">All variations from every test, failures included. Click a column name to sort. Dots are the pass-bar checks: filled = passed, ring = failed (hover a dot for its name).</p>
-<div class="bar"><label for="ftest" class="note">Test</label><select id="ftest"></select>
-<label for="fres" class="note">Show</label><select id="fres"><option value="all">All</option><option value="pass">Passed only</option></select></div>
+<section id="all">
+<h2>Every variation</h2>
+<p class="lead">All settings from every test. Filter, click a column name to sort, tick a box to draw it above, or press Trades to open its full trade list.</p>
+<div class="bar">
+<label for="fmk">Market</label><select id="fmk"></select>
+<label for="ftest">Test</label><select id="ftest"></select>
+<label for="fres">Result</label><select id="fres"><option value="all">All</option><option value="pass">Passed</option><option value="near">Failed only 1 check</option><option value="fail">Failed</option></select>
+<span class="note" id="count"></span></div>
 <div class="scroll"><table id="tbl"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
-<p class="note">PF = profit factor (money won divided by money lost; above 1 makes money). Worst DD = biggest drop from a high, in R. Beats random = share of random-entry runs on the same days that did worse. PF 2x cost = profit factor if spread and slippage were double.</p>
+<div class="pager"><button id="prev">Previous</button><span id="pg"></span><button id="next">Next</button></div>
+<div id="detail"></div>
 </section>
 
-<section>
-<h2>Tests and their pass bars</h2>
-<p class="lead">Each test with the bar written before it ran, its data and costs, and what we decided.</p>
-<div class="tests" id="tests"></div>
-</section>
-
-<section>
+<section id="holdout">
 <h2>2026 hold-out log</h2>
-<p class="lead">2026 is the final exam. It is never shown in the charts above. Every use is listed here, planned or not.</p>
+<p class="lead">2026 is the final exam. It is never drawn in the charts above. A strategy gets one formal try on frozen settings, and any other look is logged as a peek.</p>
 <div class="lock" id="hold"></div>
 </section>
 
+<section id="words">
+<h2>What the words mean</h2>
+<div class="gl">
+<p><b>R</b>: the amount risked on one trade (0.25% of the account). +10R means ten times that risk was won after costs.</p>
+<p><b>Profit factor (PF)</b>: money won divided by money lost. Above 1 makes money; the bar needs 1.2.</p>
+<p><b>Drawdown (DD)</b>: the biggest drop from a high point before recovering, in R. The bar allows 15R at most.</p>
+<p><b>Beats random</b>: the share of 200 runs with random entries on the same days that did worse. The bar needs 95%, so luck alone rarely passes.</p>
+<p><b>Setting (variation)</b>: one combination of a test's rules, such as box length and stop. Every one tried is counted, because the more we try, the more likely a winner is luck.</p>
+<p><b>Build period vs hold-out</b>: rules are chosen on data up to the end of 2025. 2026 stays locked as a one-time final exam for settings that passed.</p>
+</div>
+</section>
 <footer id="foot"></footer>
 </main>
+<div class="tip" id="tip"></div>
 
 <script>
 {
 const D = /*__DATA__*/null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const f1 = x => (x >= 0 ? '+' : '') + x.toFixed(1);
+const f1 = x => (x >= 0 ? '+' : '') + Number(x).toFixed(1);
 const cls = x => x > 0 ? 'p' : x < 0 ? 'n' : '';
 const $ = id => document.getElementById(id);
-const MAXSEL = 6;
+const MAXSEL = 6, PAGE = 50, WEEK = 7 * 864e5, MON0 = Date.UTC(1970, 0, 5);
 
+// ---------- data ----------
+const C = D.candidate || null;
 const V = [];
-D.tests.forEach(t => t.variations.forEach(v => V.push(Object.assign(v, {test: t, key: t.test_id + '/' + v.id}))));
-const years = [...new Set(V.flatMap(v => Object.keys(v.years)))].sort();
+D.tests.forEach((t, i) => { t.no = i + 1; t.variations.forEach(v => { v.test = t; v.key = t.test_id + '/' + v.id; V.push(v); }); });
 const byKey = Object.fromEntries(V.map(v => [v.key, v]));
-const shortTest = t => `${t.market} ${t.strategy_id} ${t.version || ''}`.trim();
-
-// colour follows the line: each chosen line keeps its slot until removed
-let sel = [];
-const slot = {};
-function setSel(keys) {
-  sel = keys.slice(0, MAXSEL);
-  for (const k of Object.keys(slot)) if (!sel.includes(k)) delete slot[k];
-  for (const k of sel) if (!(k in slot)) { const used = new Set(Object.values(slot)); let s = 1; while (used.has(s)) s++; slot[k] = s; }
-  try { localStorage.setItem('dash-sel', JSON.stringify(sel)); } catch (e) {}
-  drawAll();
+const candKey = C ? C.test_id + '/' + C.variation_id : null;
+const candTest = C ? D.tests.find(t => t.test_id === C.test_id) : null;
+const mkName = m => ({US500: 'US500', BTC: 'Bitcoin', XAU: 'Gold', IDX4: '4 indices', MULTI6: '6 markets'}[m] || m);
+const yearsOf = v => Object.keys(v.years).filter(y => v.years[y].n >= 5).sort();
+const yrsProf = v => { const ys = yearsOf(v); return [ys.filter(y => v.years[y].tot_r > 0).length, ys.length]; };
+const worstYear = v => { let w = null; for (const y of yearsOf(v)) if (!w || v.years[y].tot_r < v.years[w].tot_r) w = y; return w; };
+const failed = v => Object.values(v.checks).filter(x => !x).length;
+const status = v => v.key === candKey ? ['cnd', 'Candidate'] : v.passed ? ['ok', 'PASS'] : failed(v) === 1 ? ['near', 'Failed 1 check'] : ['no', 'Fail'];
+const labels = t => t.pass_bar.checks || {};
+for (const v of V) { // weekly running total -> [time, cum, drawdown]
+  v.pts = [];
+  if (!v.w) continue;
+  let peak = 0;
+  v.pts.push([MON0 + (v.w[0] - 1) * WEEK + 4 * 864e5, 0, 0]);
+  v.w[1].forEach((c, i) => { peak = Math.max(peak, c); v.pts.push([MON0 + (v.w[0] + i) * WEEK + 4 * 864e5, c, c - peak]); });
 }
-const col = k => `var(--s${slot[k]})`;
+const tries = D.tests.filter(t => !t.recheck_of).reduce((a, t) => a + t.variations.length, 0);
+const rechecks = D.tests.filter(t => t.recheck_of).reduce((a, t) => a + t.variations.length, 0);
+const passedN = V.filter(v => v.passed).length;
+const hu = D.holdout.uses;
+const candHold = C ? hu.find(u => u.test_id === C.test_id && u.kind === 'formal') : null;
 
-// curves
-for (const v of V) {
-  let c = 0, peak = 0;
-  v.curve = v.trades.map(t => { c += t[3]; peak = Math.max(peak, c); return [Date.parse(t[0]), c, c - peak]; });
-}
-
-// header
+// ---------- header ----------
 {
-  const tried = V.length, passed = V.filter(v => v.passed).length;
-  const best = V.slice().sort((a, b) => b.stats.pf - a.stats.pf)[0];
-  $('title').textContent = passed ? `${passed} of ${tried} variations passed` : `Nothing has passed yet: 0 of ${tried} variations`;
-  $('sub').textContent = best ? `Best so far: ${shortTest(best.test)}, ${best.label}. Profit factor ${best.stats.pf.toFixed(2)}, ${f1(best.stats.tot_r)}R over ${best.stats.n} trades, ${best.years['2025'] ? f1(best.years['2025'].tot_r) + 'R in 2025' : ''}. ` + (passed ? '' : 'Bar: profit factor 1.2+, profitable each year, beats random.') : '';
-  const hu = D.holdout.uses, formal = hu.filter(u => u.kind === 'formal').length, peeks = hu.length - formal;
-  const pills = [
-    [`${D.tests.length} test${D.tests.length > 1 ? 's' : ''} run`, ''],
-    [`${tried} variations tried`, tried > 100 ? 'warn' : 'w'],
-    [`${passed} passed`, passed ? '' : 'bad'],
-    [`2026 hold-out: ${formal} formal use${formal === 1 ? '' : 's'}${peeks ? `, ${peeks} disclosed peek${peeks > 1 ? 's' : ''}` : ''}`, peeks ? 'warn' : '']
-  ];
+  const cv = byKey[candKey];
+  $('title').textContent = cv ? `1 candidate so far: ${C.title}` : passedN ? `${passedN} settings passed` : 'Nothing has passed yet';
+  $('sub').textContent = `${D.tests.length} tests and ${tries} settings tried since ${D.tests.map(t => t.run_date).sort()[0]}. ${passedN} passed the full bar in the build period.` +
+    (cv && candHold ? ` The ${C.title} missed only one check (one losing year), then ${candHold.passed ? 'passed' : 'failed'} its one 2026 hold-out test.` : '');
+  const formal = hu.filter(u => u.kind === 'formal').length, peeks = hu.length - formal;
+  const pills = [[`${D.tests.length} tests`, ''], [`${tries} settings tried` + (rechecks ? ` + ${rechecks} re-checked` : ''), tries > 100 ? 'warn' : 'w'],
+    [`${passedN} passed in full`, passedN ? '' : 'bad'], [`2026 hold-out: ${formal} formal, ${peeks} peek${peeks === 1 ? '' : 's'}`, peeks ? 'warn' : '']];
   $('pills').innerHTML = pills.map(([t, c]) => `<span class="pill ${c}">${esc(t)}</span>`).join('');
 }
 
-// equity + drawdown charts
+// ---------- line chart ----------
 const tip = $('tip');
-function drawLines(svg, field, withTip) {
+function drawLines(svg, lines, field, opt = {}) {
   const W = svg.clientWidth, H = +svg.getAttribute('height');
-  const m = {l: 44, r: 14, t: 10, b: 24};
-  const lines = sel.map(k => byKey[k]).filter(Boolean);
-  const pts = lines.flatMap(v => v.curve);
-  // loops, not Math.min(...arr): spreading 100k+ points overflows the call stack
-  let t0 = Infinity, t1 = -Infinity;
-  for (const v of V) for (const p of v.curve) { if (p[0] < t0) t0 = p[0]; if (p[0] > t1) t1 = p[0]; }
-  let lo = 0, hi = 0;
-  for (const p of pts) { if (p[field] < lo) lo = p[field]; if (p[field] > hi) hi = p[field]; }
+  const m = {l: 46, r: 14, t: 10, b: 24};
+  svg._map = null;
+  if (!W) return;
+  if (!lines.length) { svg.innerHTML = opt.empty === '' ? '' : `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">Tick a variation in the table to draw it</text>`; svg.onpointermove = null; return; }
+  let t0 = Infinity, t1 = -Infinity, lo = 0, hi = 0;
+  for (const L of lines) for (const p of L.pts) { if (p[0] < t0) t0 = p[0]; if (p[0] > t1) t1 = p[0]; if (p[field] < lo) lo = p[field]; if (p[field] > hi) hi = p[field]; }
   if (hi - lo < 1) hi = lo + 1;
-  const pad = (hi - lo) * 0.06; lo -= field === 2 ? pad : pad; hi += field === 2 ? 0 : pad;
+  const pad = (hi - lo) * 0.06; lo -= pad; if (field === 1) hi += pad;
   const x = t => m.l + (t - t0) / (t1 - t0 || 1) * (W - m.l - m.r);
   const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
-  const step = [1, 2, 5, 10, 20, 25, 50, 100].find(s => (hi - lo) / s <= 6) || 200;
+  const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find(s => (hi - lo) / s <= (H < 200 ? 4 : 6)) || 1000;
   let g = '';
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step)
-    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${v === 0 ? 'mute' : 'grid'})" stroke-width="1"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? '+' : ''}${v}R</text>`;
-  for (const yr of years) {
-    const tx = Date.parse(yr + '-01-01');
-    if (tx > t0) g += `<line x1="${x(tx)}" x2="${x(tx)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--grid)"/>`;
-    const mid = Math.max(t0, tx) + (Math.min(t1, Date.parse((+yr + 1) + '-01-01')) - Math.max(t0, tx)) / 2;
-    if (Date.parse((+yr + 1) + '-01-01') - Math.max(t0, tx) > 60 * 864e5) g += `<text x="${x(mid)}" y="${H - 6}" text-anchor="middle">${yr}</text>`;
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${v === 0 ? 'mute' : 'grid'})"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? '+' : ''}${v}R</text>`;
+  const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear();
+  const every = Math.ceil((y1 - y0 + 1) / Math.max(1, Math.floor((W - 60) / 56)));
+  for (let yr = y0; yr <= y1; yr++) {
+    const ys = Date.UTC(yr, 0, 1), a = Math.max(t0, ys), b = Math.min(t1, Date.UTC(yr + 1, 0, 1));
+    if (ys > t0) g += `<line x1="${x(ys)}" x2="${x(ys)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--grid)"/>`;
+    if (b - a > 50 * 864e5 && (yr - y0) % every === 0) g += `<text x="${x((a + b) / 2)}" y="${H - 6}" text-anchor="middle">${yr}</text>`;
   }
-  for (const v of lines) {
-    const d = v.curve.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[field]).toFixed(1)}`).join('');
-    g += `<path d="M${x(v.curve[0][0]).toFixed(1)},${y(0)}${d.replace(/^M/, 'L')}" fill="none" stroke="${col(v.key)}" stroke-width="2" stroke-linejoin="round"/>`;
+  for (const L of lines) {
+    let d = '';
+    L.pts.forEach((p, i) => { d += (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ',' + y(p[field]).toFixed(1); });
+    g += `<path d="${d}" fill="none" stroke="${L.color}" stroke-width="2" stroke-linejoin="round"/>`;
   }
-  if (!lines.length) g += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">Tick a variation in the table to draw it</text>`;
-  g += `<line id="${svg.id}-x" y1="${m.t}" y2="${H - m.b}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  g += `<line class="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>`;
   svg.innerHTML = g;
+  svg._map = {t0, t1, m};
+  const sync = opt.sync || [svg];
   svg.onpointermove = e => {
-    if (!lines.length) return;
-    const r = svg.getBoundingClientRect(), px = e.clientX - r.left;
-    const t = t0 + (px - m.l) / (W - m.l - m.r) * (t1 - t0);
-    if (t < t0 || t > t1) { hide(); return; }
-    for (const id of ['eq-x', 'dd-x']) { const l = $(id); if (l) { const s = l.ownerSVGElement; const Ws = s.clientWidth; const xx = m.l + (t - t0) / (t1 - t0) * (Ws - m.l - m.r); l.setAttribute('x1', xx); l.setAttribute('x2', xx); l.setAttribute('visibility', 'visible'); } }
-    const rows = lines.map(v => { let p = null; for (const c of v.curve) { if (c[0] <= t) p = c; else break; } return [v, p ? p[1] : 0, p ? p[2] : 0]; });
-    const date = new Date(t).toISOString().slice(0, 10);
-    tip.innerHTML = `<b>${date}</b>` + rows.map(([v, c, dd]) => `<div><span><i style="background:${col(v.key)}"></i>${esc(v.label)}</span><span class="${cls(c)}">${f1(c)}R${dd < 0 ? ` <span class="note">(${dd.toFixed(1)})</span>` : ''}</span></div>`).join('');
+    const r = svg.getBoundingClientRect();
+    const t = t0 + (e.clientX - r.left - m.l) / (W - m.l - m.r) * (t1 - t0);
+    if (t < t0 || t > t1) { hideTip(); return; }
+    for (const s of sync) { const l = s.querySelector('.xh'), mm = s._map; if (l && mm) { const xx = mm.m.l + (t - mm.t0) / (mm.t1 - mm.t0) * (s.clientWidth - mm.m.l - mm.m.r); l.setAttribute('x1', xx); l.setAttribute('x2', xx); l.setAttribute('visibility', 'visible'); } }
+    const rows = lines.map(L => { let p = null; for (const c of L.pts) { if (c[0] <= t) p = c; else break; } return [L, p]; });
+    tip.innerHTML = `<b>${opt.weekly ? 'Week of ' : ''}${new Date(t).toISOString().slice(0, 10)}</b>` + rows.map(([L, p]) => `<div><span style="display:flex;align-items:center"><i style="background:${L.color}"></i>${esc(L.name)}</span><span class="${cls(p ? p[field] : 0)}">${p ? f1(p[field]) + 'R' : '–'}</span></div>`).join('');
     tip.style.display = 'block';
-    const host = $('eq').getBoundingClientRect(), tw = tip.offsetWidth;
-    tip.style.left = Math.min(Math.max(0, e.clientX - host.left + 14), host.width - tw) + 'px';
-    tip.style.top = '8px';
-    if (tip.offsetLeft + tw > e.clientX - host.left && e.clientX - host.left > host.width / 2) tip.style.left = Math.max(0, e.clientX - host.left - tw - 14) + 'px';
+    const tw = tip.offsetWidth, vw = document.documentElement.clientWidth;
+    let lx = e.clientX + 14; if (lx + tw > vw - 8) lx = Math.max(8, e.clientX - tw - 14);
+    tip.style.left = (lx + scrollX) + 'px'; tip.style.top = (r.top + scrollY + 8) + 'px';
   };
-  svg.onpointerleave = hide;
+  svg.onpointerleave = hideTip;
 }
-function hide() { tip.style.display = 'none'; for (const id of ['eq-x', 'dd-x']) { const l = $(id); if (l) l.setAttribute('visibility', 'hidden'); } }
+function hideTip() { tip.style.display = 'none'; document.querySelectorAll('.xh').forEach(l => l.setAttribute('visibility', 'hidden')); }
 
-function drawLegend() {
-  $('legend').innerHTML = sel.map(k => { const v = byKey[k]; return `<span><i style="background:${col(k)}"></i>${esc(shortTest(v.test))}: ${esc(v.label)} <button data-rm="${esc(k)}" aria-label="Remove ${esc(v.label)}">✕</button></span>`; }).join('');
+// ---------- selection (colour follows the line) ----------
+let sel = [];
+const slot = {};
+const col = k => `var(--s${slot[k]})`;
+function setSel(keys) {
+  sel = [...new Set(keys)].filter(k => byKey[k]).slice(0, MAXSEL);
+  for (const k of Object.keys(slot)) if (!sel.includes(k)) delete slot[k];
+  for (const k of sel) if (!(k in slot)) { const used = new Set(Object.values(slot)); let s = 1; while (used.has(s)) s++; slot[k] = s; }
+  try { localStorage.setItem('dash-sel2', JSON.stringify(sel)); } catch (e) {}
+  drawCompare(); drawTable();
+}
+const nameOf = v => `${v.test.no}. ${v.test.strategy}: ${v.label}`;
+
+function drawCompareCharts() {
+  const lines = sel.map(k => byKey[k]).map(v => ({pts: v.pts, color: col(v.key), name: nameOf(v)}));
+  const sync = [$('eq'), $('dd')];
+  drawLines($('eq'), lines, 1, {weekly: true, sync});
+  drawLines($('dd'), lines, 2, {weekly: true, sync, empty: ''});
+}
+function drawCompare() {
+  const vs = sel.map(k => byKey[k]);
+  $('legend').innerHTML = vs.map(v => `<span><i style="background:${col(v.key)}"></i>${esc(mkName(v.test.market))} · ${esc(nameOf(v))} <button class="link" data-rm="${esc(v.key)}" aria-label="Remove ${esc(v.label)}">remove</button></span>`).join('');
+  drawCompareCharts();
+  const ys = [...new Set(vs.flatMap(yearsOf))].sort();
+  let mx = 1; for (const v of vs) for (const y of ys) if (v.years[y]) mx = Math.max(mx, Math.abs(v.years[y].tot_r));
+  $('years').innerHTML = ys.map(yr => `<div><h3>${yr}</h3>` + vs.map(v => {
+    const s = v.years[yr]; if (!s || s.n < 5) return `<div class="yrow" title="${esc(v.label)}: no trades in ${yr}"><div></div><div></div></div>`;
+    const w = Math.abs(s.tot_r) / mx * 70, pos = s.tot_r >= 0;
+    return `<div class="yrow" title="${esc(v.label)}: ${f1(s.tot_r)}R, ${s.n} trades, PF ${s.pf.toFixed(2)}"><div class="l">${pos ? '' : `<div class="bn" style="width:${w}%;background:${col(v.key)}"></div>`}</div><div>${pos ? `<div class="bp" style="width:${w}%;background:${col(v.key)}"></div>` : ''}</div><em style="${pos ? `left:calc(50% + ${w / 2}% + 6px)` : `right:calc(50% + ${w / 2}% + 6px)`}">${f1(s.tot_r)}</em></div>`;
+  }).join('') + '</div>').join('') || '<p class="note">Tick a variation to see its years.</p>';
+  $('yearnote').textContent = vs.length ? 'Bars share one scale, in R, one row per chosen line in legend order. An empty row means that line had no trades that year. Tests charge one fixed cost in every year, so a year with a wider real spread (US500 in 2024) can look better than it was.' : '';
 }
 
-function drawYears() {
-  const lines = sel.map(k => byKey[k]);
-  const mx = Math.max(1, ...lines.flatMap(v => Object.values(v.years).map(y => Math.abs(y.tot_r))));
-  $('years').innerHTML = years.map(yr => {
-    const first = V.flatMap(v => v.years[yr] ? [v.years[yr].n] : []);
-    const partial = yr === years[0] && Math.max(...first) < 30;
-    return `<div><h3>${yr}${partial ? ' <span class="note">(only the last 2 weeks)</span>' : ''}</h3>` + lines.map(v => {
-      const s = v.years[yr]; if (!s) return '';
-      const w = Math.abs(s.tot_r) / mx * 75;
-      const pos = s.tot_r >= 0;
-      return `<div class="yrow" title="${esc(v.label)}: ${f1(s.tot_r)}R, ${s.n} trades, PF ${s.pf.toFixed(2)}">
-        <div class="l">${pos ? '' : `<div class="neg" style="width:${w}%;background:${col(v.key)}"></div>`}</div>
-        <div>${pos ? `<div class="pos" style="width:${w}%;background:${col(v.key)}"></div>` : ''}</div>
-        <em style="${pos ? `left:calc(50% + ${w / 2}% + 6px)` : `right:calc(50% + ${w / 2}% + 6px)`}">${f1(s.tot_r)}R</em></div>`;
-    }).join('') + '</div>';
-  }).join('') || '<p class="note">Tick a variation to see its years.</p>';
+// ---------- candidate ----------
+function drawCand() {
+  const v = byKey[candKey];
+  if (!v) { $('cand').innerHTML = '<p class="lead">No candidate yet. Nothing has passed the bar in the build period.</p>'; return; }
+  const s = v.stats, [yp, yn] = yrsProf(v), lb = labels(v.test), h = candHold, wy = worstYear(v);
+  const checks = Object.entries(v.checks).map(([k, ok]) => `<li><b class="${ok ? 'ok-t' : 'no-t'}">${ok ? '✓' : '✗'}</b><span>${esc(lb[k] || k)}${!ok && k === 'every_year' && wy ? `: lost ${Math.abs(v.years[wy].tot_r).toFixed(1)}R in ${wy}` : ''}</span></li>`).join('');
+  $('cand').innerHTML = `<div class="cand"><div class="candbox">
+    <span class="chip cnd">Current candidate</span> <span class="chip mk">${esc(mkName(v.test.market))}</span>
+    <h3 style="font-size:22px;margin:10px 0 4px">${esc(C.title)}</h3>
+    <p style="margin:0 0 6px">${esc(v.test.idea)} Setting: ${esc(v.label)}.</p>
+    <p class="note" style="margin:0">${esc(C.status)}</p>
+    <div class="figs"><div class="fig hl"><b>${s.pf.toFixed(2)}</b><span>Profit factor ${esc(v.first.slice(0, 4))}–${esc(v.last.slice(0, 4))}</span></div>
+    <div class="fig"><b class="${cls(s.tot_r)}">${f1(s.tot_r)}R</b><span>${s.n} trades</span></div>
+    <div class="fig"><b>${s.dd_r.toFixed(1)}R</b><span>Worst drawdown</span></div>
+    <div class="fig"><b>${yp}/${yn}</b><span>Years profitable</span></div></div>
+    ${h ? `<b>2026 hold-out, run once</b><div class="figs" style="margin-top:6px"><div class="fig hl"><b>${Number(h.pf).toFixed(2)}</b><span>Profit factor (bar 1.1)</span></div><div class="fig"><b class="${cls(h.tot_r)}">${f1(Number(h.tot_r))}R</b><span>${esc(h.n)} trades</span></div><div class="fig"><b class="${h.passed ? 'ok-t' : 'no-t'}">${h.passed ? 'Passed' : 'Failed'}</b><span>Hold-out result</span></div></div>` : ''}
+    <b>Pass-bar checks, build period</b><ul class="checks">${checks}</ul>
+    <p style="margin:10px 0 0"><b>Next:</b> ${esc(C.next)}</p>
+    <div class="bar" style="margin:12px 0 0"><button class="pri" id="candcmp">Compare it with the rest</button><button id="candtr">Open its trades</button></div>
+  </div>
+  <div><h3 style="margin-top:0">Running profit, ${esc(v.first.slice(0, 4))} to ${esc(v.last.slice(0, 4))} (weekly, R)</h3>
+  <div class="chart"><svg id="ceq" height="260" role="img" aria-label="Candidate weekly running profit"></svg></div>
+  <h3>Profit by year</h3><div id="cyr"></div></div></div>`;
+  drawCandChart();
+  const ys = yearsOf(v); let mx = 1; for (const y of ys) mx = Math.max(mx, Math.abs(v.years[y].tot_r));
+  $('cyr').innerHTML = ys.map(y => { const r = v.years[y].tot_r, w = Math.abs(r) / mx * 70, pos = r >= 0;
+    return `<div class="yrow k" title="${y}: ${f1(r)}R, ${v.years[y].n} trades"><span class="note">${y}</span><div class="l">${pos ? '' : `<div class="bn" style="width:${w}%;background:var(--bad)"></div>`}</div><div>${pos ? `<div class="bp" style="width:${w}%;background:var(--acc)"></div>` : ''}</div><em style="${pos ? `left:calc(24px + 50% + ${w / 2}% + 6px)` : `right:calc(50% - 24px + ${w / 2}% + 6px)`}">${f1(r)}</em></div>`; }).join('');
+  $('candcmp').onclick = () => { setSel(quick('cand')); $('compare').scrollIntoView(); };
+  $('candtr').onclick = () => openDetail(v.key);
 }
-$('yearnote').innerHTML = `<b>Read the years with this in mind</b><p>US500 intraday tests charge a fixed 0.6-point spread every year, but the broker's listed spread was higher in most of 2024 (about 1.66 points), so 2024 may look too good for those. BTC and gold tests use the spread recorded in the data from 2021, and a cautious estimate before that. Swap is the real Exness value for BTC v1b and an estimate elsewhere.</p><p>Bars use the same scale, so lengths compare across years.</p>`;
+function drawCandChart() { const v = byKey[candKey], s = $('ceq'); if (v && s) drawLines(s, [{pts: v.pts, color: 'var(--acc)', name: v.label}], 1, {weekly: true}); }
 
-// table
+// ---------- timeline ----------
+function bestOf(t) { const vs = t.variations.filter(v => v.stats.n >= 30); return (vs.length ? vs : t.variations).slice().sort((a, b) => b.stats.pf - a.stats.pf)[0]; }
+function drawTimeline() {
+  let run = 0;
+  $('tl').innerHTML = D.tests.map(t => {
+    if (!t.recheck_of) run += t.variations.length;
+    const b = t.test_id === C?.test_id ? byKey[candKey] : bestOf(t), isCand = t === candTest, preCand = candTest?.recheck_of === t.test_id;
+    const pass = t.variations.filter(v => v.passed).length;
+    const chip = isCand ? '<span class="chip cnd">Candidate</span>' : pass ? `<span class="chip ok">${pass} passed</span>` : preCand ? '<span class="chip near">Near miss</span>' : '<span class="chip no">Fail</span>';
+    return `<li class="${isCand ? 'c' : t.recheck_of ? 'r' : ''}"><details><summary>
+      <span class="d">${esc(t.run_date)}<br>Test ${t.no}</span>
+      <span class="t"><span class="chip mk">${esc(mkName(t.market))}</span> <b>${esc(t.strategy)}</b><p>${esc(t.idea || t.summary)}</p></span>
+      <span class="nm">${t.recheck_of ? `${t.variations.length} re-checked` : `${t.variations.length} setting${t.variations.length > 1 ? 's' : ''} tried`}<small>${run} tried so far</small></span>
+      <span class="nm">${chip}<small>${isCand ? 'Chosen' : 'Best'}: PF ${b.stats.pf.toFixed(2)}, ${f1(b.stats.tot_r)}R</small></span></summary>
+      <div class="body"><p style="margin:4px 0 8px">${esc(t.summary)}</p>
+      <dl><dt>Data</dt><dd>${esc(t.symbol || t.market)}, ${esc(t.data.from || b.first || '')} to ${esc(t.data.to)} (build period only)</dd>
+      <dt>Costs</dt><dd>${esc(t.costs.spread_pts ?? '')} spread, ${esc(t.costs.slippage_pts_per_side ?? '')} slippage per side${t.costs.swap ? ', swap: ' + esc(typeof t.costs.swap === 'string' ? t.costs.swap : JSON.stringify(t.costs.swap)) : ''}</dd>
+      <dt>Decided</dt><dd>${esc(t.next || '')}</dd><dt>Script</dt><dd><code>${esc(t.script || '')}</code></dd></dl>
+      <b>Pass bar, written before the test</b><ul>${t.pass_bar.text.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="bar" style="margin:8px 0 0"><button data-show="${esc(t.test_id)}">Show its ${t.variations.length} setting${t.variations.length > 1 ? 's' : ''}</button><button data-best="${esc(b.key)}">Draw its ${isCand ? 'candidate' : 'best'}</button></div></div></details></li>`;
+  }).join('');
+}
+
+// ---------- table ----------
 const COLS = [
-  ['', null], ['Test', v => shortTest(v.test)], ['Variation', v => v.label], ['Trades', v => v.stats.n, 1], ['Win', v => v.stats.win, 1],
-  ['PF', v => v.stats.pf, 1], ['Total R', v => v.stats.tot_r, 1], ['Worst DD', v => v.stats.dd_r, 1],
-  ...years.filter(y => V.some(v => (v.years[y]?.n || 0) >= 30)).map(y => [y + ' R', v => v.years[y]?.tot_r ?? 0, 1]),
-  ['Beats random', v => v.baseline?.beats_pct ?? -1, 1], ['PF 2x cost', v => v.extra?.pf_cost_2x ?? -1, 1],
-  ['Checks', v => Object.values(v.checks).filter(Boolean).length], ['Result', v => v.passed ? 1 : 0]
+  ['Draw', null], ['Test', v => v.test.no], ['Market', v => v.test.market], ['Setting', v => v.label],
+  ['Trades', v => v.stats.n, 1], ['Win', v => v.stats.win, 1], ['PF', v => v.stats.pf, 1], ['Total R', v => v.stats.tot_r, 1],
+  ['Worst DD', v => v.stats.dd_r, 1], ['Years +', v => { const [a, b] = yrsProf(v); return b ? a / b : 0; }, 1],
+  ['Worst year', v => { const w = worstYear(v); return w ? v.years[w].tot_r : 0; }, 1], ['Beats random', v => v.baseline?.beats_pct ?? -1, 1],
+  ['Checks', v => -failed(v)], ['Result', v => v.key === candKey ? 3 : v.passed ? 2 : failed(v) === 1 ? 1 : 0], ['Full list', null]
 ];
-let sortI = 5, sortDir = -1;
-$('ftest').innerHTML = '<option value="all">All tests</option>' + D.tests.map(t => `<option value="${esc(t.test_id)}">${esc(t.test_id)}</option>`).join('');
+let sortI = 6, sortDir = -1, page = 0;
+$('fmk').innerHTML = '<option value="all">All markets</option>' + [...new Set(D.tests.map(t => t.market))].map(m => `<option value="${esc(m)}">${esc(mkName(m))}</option>`).join('');
+function fillTests() {
+  const mk = $('fmk').value, cur = $('ftest').value;
+  const ts = D.tests.filter(t => mk === 'all' || t.market === mk);
+  $('ftest').innerHTML = '<option value="all">All tests</option>' + ts.map(t => `<option value="${esc(t.test_id)}">${t.no}. ${esc(mkName(t.market))}: ${esc(t.strategy)}</option>`).join('');
+  if (ts.some(t => t.test_id === cur)) $('ftest').value = cur;
+}
+function rowsNow() {
+  const mk = $('fmk').value, ft = $('ftest').value, fr = $('fres').value;
+  return V.filter(v => (mk === 'all' || v.test.market === mk) && (ft === 'all' || v.test.test_id === ft) &&
+    (fr === 'all' || (fr === 'pass' && v.passed) || (fr === 'near' && !v.passed && failed(v) === 1) || (fr === 'fail' && !v.passed)))
+    .sort((a, b) => { const fa = COLS[sortI][1](a), fb = COLS[sortI][1](b); return ((fa > fb) - (fa < fb)) * sortDir || b.stats.pf - a.stats.pf; });
+}
 function drawTable() {
-  $('thead').innerHTML = COLS.map((c, i) => `<th scope="col" tabindex="${c[1] ? 0 : -1}" data-i="${i}" class="${c[2] ? 'num' : ''}" ${i === sortI ? `aria-sort="${sortDir > 0 ? 'ascending' : 'descending'}"` : ''}>${c[0] || '<span class="note" style="color:#10201d">Chart</span>'}</th>`).join('');
-  const ft = $('ftest').value, fr = $('fres').value;
-  const rows = V.filter(v => (ft === 'all' || v.test.test_id === ft) && (fr === 'all' || v.passed))
-    .sort((a, b) => { const fa = COLS[sortI][1](a), fb = COLS[sortI][1](b); return (fa > fb ? 1 : fa < fb ? -1 : 0) * sortDir; });
-  const labels = Object.assign({}, ...D.tests.map(t => t.pass_bar.checks));
-  $('tbody').innerHTML = rows.map(v => {
-    const on = sel.includes(v.key), s = v.stats;
-    const yc = COLS.filter(c => /^\d{4} R$/.test(c[0])).map(c => { const r = c[1](v); return `<td class="num ${cls(r)}">${f1(r)}</td>`; }).join('');
-    const dots = Object.entries(v.checks).map(([k, ok]) => `<b class="${ok ? 'ok' : 'no'}" title="${esc(labels[k] || k)}: ${ok ? 'passed' : 'failed'}"></b>`).join('');
+  $('thead').innerHTML = COLS.map((c, i) => `<th scope="col" ${c[1] ? `tabindex="0" data-i="${i}"` : ''} class="${c[2] ? 'num' : ''}" ${i === sortI ? `aria-sort="${sortDir > 0 ? 'ascending' : 'descending'}"` : ''}>${c[0]}</th>`).join('');
+  const rows = rowsNow(), pages = Math.max(1, Math.ceil(rows.length / PAGE));
+  page = Math.max(0, Math.min(page, pages - 1));
+  $('count').textContent = `${rows.length} of ${V.length} settings`;
+  $('pg').textContent = `Page ${page + 1} of ${pages}`;
+  $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1;
+  $('tbody').innerHTML = rows.slice(page * PAGE, page * PAGE + PAGE).map(v => {
+    const on = sel.includes(v.key), s = v.stats, [yp, yn] = yrsProf(v), wy = worstYear(v), lb = labels(v.test), [sc, st] = status(v);
+    const dots = Object.entries(v.checks).map(([k, ok]) => `<b class="${ok ? 'ok' : 'no'}" title="${esc(lb[k] || k)}: ${ok ? 'passed' : 'failed'}"></b>`).join('');
+    const nc = Object.keys(v.checks).length;
     return `<tr class="${on ? 'on' : ''}"><td><input type="checkbox" data-k="${esc(v.key)}" ${on ? 'checked' : ''} aria-label="Draw ${esc(v.label)}">${on ? `<span class="sw" style="background:${col(v.key)}"></span>` : ''}</td>
-      <td>${esc(shortTest(v.test))}</td><td class="lab">${esc(v.label)}</td><td class="num">${s.n}</td><td class="num">${s.win.toFixed(0)}%</td>
-      <td class="num ${s.pf >= 1 ? 'p' : 'n'}">${s.pf.toFixed(2)}</td><td class="num ${cls(s.tot_r)}">${f1(s.tot_r)}</td><td class="num">${s.dd_r.toFixed(1)}</td>${yc}
-      <td class="num">${v.baseline ? v.baseline.beats_pct.toFixed(1) + '%' : '–'}</td><td class="num">${v.extra?.pf_cost_2x != null ? v.extra.pf_cost_2x.toFixed(2) : '–'}</td>
-      <td><span class="dots" aria-label="${Object.values(v.checks).filter(Boolean).length} of ${Object.keys(v.checks).length} checks passed">${dots}</span></td>
-      <td><span class="ver ${v.passed ? 'ok' : 'no'}">${v.passed ? 'PASS' : 'fail'}</span></td></tr>`;
-  }).join('') || `<tr><td colspan="${COLS.length}" class="note">No variations match.</td></tr>`;
+      <td>${v.test.no}. ${esc(v.test.strategy)}</td><td>${esc(mkName(v.test.market))}</td><td class="lab">${esc(v.label)}</td>
+      <td class="num">${s.n}</td><td class="num">${s.win.toFixed(0)}%</td><td class="num ${s.pf >= 1 ? 'p' : 'n'}">${s.pf.toFixed(2)}</td>
+      <td class="num ${cls(s.tot_r)}">${f1(s.tot_r)}</td><td class="num">${s.dd_r.toFixed(1)}</td><td class="num">${yp}/${yn}</td>
+      <td class="num ${wy ? cls(v.years[wy].tot_r) : ''}">${wy ? `${f1(v.years[wy].tot_r)} <span class="note">${wy}</span>` : '–'}</td>
+      <td class="num">${v.baseline ? Number(v.baseline.beats_pct).toFixed(0) + '%' : '–'}</td>
+      <td><span class="dots">${dots}</span>${nc - failed(v)}/${nc}</td><td><span class="chip ${sc}">${st}</span></td>
+      <td><button class="link" data-open="${esc(v.key)}">Trades</button></td></tr>`;
+  }).join('') || `<tr><td colspan="${COLS.length}" class="note">No settings match these filters.</td></tr>`;
 }
 
-// tests + hold-out
-$('tests').innerHTML = D.tests.map(t => `<div class="card"><h3 style="margin-top:0">${esc(t.market)} ${esc(t.strategy)} ${esc(t.version || '')} <span class="ver ${t.verdict === 'pass' ? 'ok' : 'no'}">${esc(t.verdict.toUpperCase())}</span></h3>
-  <p style="margin:4px 0">${esc(t.summary || '')}</p>
-  <dl><dt>Run</dt><dd>${esc(t.run_date)}, ${esc(t.kind)}, ${t.variations.length} variations</dd>
-  <dt>Data</dt><dd>${esc(t.symbol || t.market)} ${esc(t.data.from)} to ${esc(t.data.to)} (${esc(t.period === 'in_sample' ? 'build period only' : 'hold-out')}${t.data.days ? ', ' + esc(t.data.days) + ' days' : ''})</dd>
-  <dt>Costs</dt><dd>${esc(t.costs.spread_pts)} pts spread, ${esc(t.costs.slippage_pts_per_side)} pts slippage per side, swap: ${esc(t.costs.swap)}</dd>
-  <dt>Script</dt><dd><code>${esc(t.script || '')}</code></dd><dt>Next</dt><dd>${esc(t.next || '')}</dd></dl>
-  <b>Pass bar (set before the test)</b><ul>${t.pass_bar.text.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-$('hold').innerHTML = D.holdout.uses.length ? `<div class="scroll"><table><thead><tr><th>Date</th><th>Kind</th><th>Strategy</th><th>Settings</th><th class="num">Trades</th><th class="num">PF</th><th class="num">Total R</th></tr></thead><tbody>` +
-  D.holdout.uses.map(u => `<tr><td>${esc(u.date)}</td><td><span class="ver ${u.kind === 'formal' ? 'ok' : 'no'}">${esc(u.kind === 'formal' ? 'Formal test' : 'Disclosed peek')}</span></td><td>${esc(u.market)} ${esc(u.strategy_id)}</td><td class="lab">${esc(u.settings)}</td><td class="num">${esc(u.n)}</td><td class="num">${Number(u.pf).toFixed(2)}</td><td class="num ${cls(u.tot_r)}">${f1(Number(u.tot_r))}</td></tr><tr><td colspan="7" class="note" style="white-space:normal">${esc(u.note)}</td></tr>`).join('') + '</tbody></table>'
-  : '<p>Not used yet. The hold-out opens once, on frozen settings that passed the build-period bar.</p>';
-$('foot').innerHTML = `Built ${esc(D.built)} from <code>results/runs/*.json</code> and <code>results/holdout_log.json</code> by <code>results/dashboard/build_dashboard.py</code>. Slider tries on the strategy stress tester page are counted on that page, not here.`;
+// ---------- detail: every trade, loaded on demand ----------
+const cache = {};
+let detailPts = null;
+async function openDetail(key) {
+  const v = byKey[key], box = $('detail');
+  box.innerHTML = `<div class="card"><b>Loading every trade of ${esc(v.label)}…</b></div>`;
+  box.scrollIntoView({block: 'start'});
+  let all;
+  try {
+    const id = v.test.test_id;
+    if (!cache[id]) {
+      const r = await fetch(`trades/${encodeURIComponent(id)}.json`);
+      if (!r.ok) throw new Error('the server answered ' + r.status);
+      cache[id] = await r.json();
+    }
+    all = cache[id][v.id];
+    if (!all) throw new Error('this setting is not in the trade file');
+  } catch (e) {
+    box.innerHTML = `<div class="card"><b>Couldn't load the trade list.</b><p class="note">${esc(e.message)}. On the online page it loads by itself. Opened from disk, run <code>python -m http.server -d results/dashboard 8000</code> and open http://localhost:8000. The raw trades are also in <code>results/runs/${esc(v.test.test_id)}.json</code>.</p></div>`;
+    return;
+  }
+  let c = 0, peak = 0;
+  detailPts = {pts: all.map(t => { c += t[3]; peak = Math.max(peak, c); return [Date.parse(t[0]), c, c - peak]; }), color: 'var(--acc)', name: v.label};
+  const exits = {}; for (const t of all) exits[t[4]] = (exits[t[4]] || 0) + 1;
+  const longs = all.filter(t => t[1] > 0), shorts = all.filter(t => t[1] < 0);
+  const sumR = a => a.reduce((s, t) => s + t[3], 0);
+  let shown = 100;
+  const rowsHtml = () => all.slice(-shown).reverse().map(t => `<tr><td>${esc(t[0])}</td><td>${t[1] > 0 ? 'Long' : 'Short'}</td><td class="num ${cls(t[3])}">${f1(t[3])}</td><td>${esc(t[4])}</td></tr>`).join('');
+  box.innerHTML = `<div class="card"><div class="bar" style="justify-content:space-between;margin:0"><h3 style="margin:0">${esc(nameOf(v))}</h3><button id="dclose">Close</button></div>
+    <p class="note" style="margin:4px 0 0">${all.length} trades, each one drawn. Long: ${longs.length} trades, ${f1(sumR(longs))}R. Short: ${shorts.length} trades, ${f1(sumR(shorts))}R. Exits: ${Object.entries(exits).map(([k, n]) => `${esc(k)} ${n}`).join(', ')}.</p>
+    <div class="chart"><svg id="deq" height="240" role="img" aria-label="Running profit trade by trade"></svg></div>
+    <h3>Trades, newest first</h3><div class="scroll" style="max-height:360px;overflow-y:auto"><table><thead><tr><th>Date</th><th>Side</th><th class="num">R</th><th>Exit</th></tr></thead><tbody id="dtb">${rowsHtml()}</tbody></table></div>
+    ${all.length > shown ? `<button id="dmore" style="margin-top:8px">Show all ${all.length} trades</button>` : ''}</div>`;
+  drawLines($('deq'), [detailPts], 1);
+  $('dclose').onclick = () => { box.innerHTML = ''; detailPts = null; };
+  if ($('dmore')) $('dmore').onclick = e => { shown = all.length; $('dtb').innerHTML = rowsHtml(); e.target.remove(); };
+}
 
-function drawAll() { drawLegend(); drawLines($('eq'), 1, true); drawLines($('dd'), 2); drawYears(); drawTable(); }
+// ---------- hold-out ----------
+$('hold').innerHTML = hu.length ? `<div class="scroll"><table><thead><tr><th>Date</th><th>Kind</th><th>Strategy</th><th>Settings</th><th class="num">Trades</th><th class="num">PF</th><th class="num">Total R</th><th>Result</th></tr></thead><tbody>` +
+  hu.map(u => `<tr><td>${esc(u.date)}</td><td><span class="chip ${u.kind === 'formal' ? 'ok' : 'near'}">${u.kind === 'formal' ? 'Formal test' : 'Disclosed peek'}</span></td><td>${esc(mkName(u.market))} ${esc(u.strategy_id)}</td><td class="lab">${esc(u.settings)}</td><td class="num">${esc(u.n)}</td><td class="num">${Number(u.pf).toFixed(2)}</td><td class="num ${cls(u.tot_r)}">${f1(Number(u.tot_r))}</td><td>${u.kind === 'formal' ? `<span class="chip ${u.passed ? 'ok' : 'no'}">${u.passed ? 'PASS' : 'FAIL'}</span>` : '<span class="note">not a test</span>'}</td></tr><tr><td colspan="8" class="note" style="white-space:normal">${esc(u.note)}</td></tr>`).join('') + '</tbody></table></div>'
+  : '<p>Not used yet.</p>';
+$('foot').innerHTML = `Built ${esc(D.built)} from <code>results/runs/*.json</code> (raw, untouched), <code>results/holdout_log.json</code> and <code>results/dashboard/notes.json</code> by <code>results/dashboard/build_dashboard.py</code>. Charts use one point per week; full trade lists load when you press Trades.`;
+
+// ---------- quick picks + events ----------
 function quick(kind) {
-  const r = V.slice().sort((a, b) => b.stats.pf - a.stats.pf);
-  if (kind === 'top3') return r.slice(0, 3).map(v => v.key);
-  if (kind === 'worst') return [...r.slice(0, 3), r[r.length - 1]].map(v => v.key);
-  if (kind === 'best') return D.tests.map(t => r.find(v => v.test === t)).filter(Boolean).map(v => v.key);
+  const shown = rowsNow();
+  if (kind === 'cand') { const others = D.tests.filter(t => t !== candTest && t.test_id !== candTest?.recheck_of).map(bestOf).sort((a, b) => b.stats.pf - a.stats.pf).slice(0, 5).map(v => v.key); return candKey ? [candKey, ...others] : others; }
+  if (kind === 'best') { const ids = new Set(shown.map(v => v.test.test_id)); return D.tests.filter(t => ids.has(t.test_id)).map(bestOf).sort((a, b) => b.stats.pf - a.stats.pf).map(v => v.key); }
+  if (kind === 'top') return shown.slice().sort((a, b) => b.stats.pf - a.stats.pf).map(v => v.key);
   return [];
 }
-
-$('pick').onchange = e => setSel(quick(e.target.value));
-$('ftest').onchange = drawTable; $('fres').onchange = drawTable;
-$('tbody').onchange = e => { const k = e.target.dataset.k; if (!k) return; if (e.target.checked) { if (sel.length >= MAXSEL) { e.target.checked = false; return; } setSel([...sel, k]); } else setSel(sel.filter(x => x !== k)); };
+$('pick').onchange = e => { if (e.target.value) setSel(quick(e.target.value)); e.target.value = ''; };
+$('fmk').onchange = () => { fillTests(); page = 0; drawTable(); };
+$('ftest').onchange = $('fres').onchange = () => { page = 0; drawTable(); };
+$('prev').onclick = () => { page--; drawTable(); }; $('next').onclick = () => { page++; drawTable(); };
+$('tbody').onchange = e => { const k = e.target.dataset.k; if (!k) return; if (e.target.checked) { if (sel.length >= MAXSEL) { e.target.checked = false; $('count').textContent = 'Up to 6 lines: remove one first.'; return; } setSel([...sel, k]); } else setSel(sel.filter(x => x !== k)); };
+$('tbody').onclick = e => { const k = e.target.dataset.open; if (k) openDetail(k); };
 $('legend').onclick = e => { const k = e.target.dataset.rm; if (k) setSel(sel.filter(x => x !== k)); };
+$('tl').onclick = e => {
+  const sh = e.target.dataset.show, b = e.target.dataset.best;
+  if (sh) { $('fmk').value = 'all'; fillTests(); $('ftest').value = sh; $('fres').value = 'all'; page = 0; drawTable(); $('all').scrollIntoView(); }
+  if (b) { setSel(sel.includes(b) ? sel : [...sel.slice(-(MAXSEL - 1)), b]); $('compare').scrollIntoView(); }
+};
 const sortBy = i => { if (!COLS[i][1]) return; if (sortI === i) sortDir = -sortDir; else { sortI = i; sortDir = COLS[i][2] ? -1 : 1; } drawTable(); };
-$('thead').onclick = e => { const th = e.target.closest('th'); if (th) sortBy(+th.dataset.i); };
-$('thead').onkeydown = e => { const th = e.target.closest('th'); if (th && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sortBy(+th.dataset.i); } };
+$('thead').onclick = e => { const th = e.target.closest('th[data-i]'); if (th) sortBy(+th.dataset.i); };
+$('thead').onkeydown = e => { const th = e.target.closest('th[data-i]'); if (th && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sortBy(+th.dataset.i); } };
 
+fillTests(); drawTimeline(); drawCand();
 let saved = null;
-try { saved = JSON.parse(localStorage.getItem('dash-sel') || 'null'); } catch (e) {}
-setSel(Array.isArray(saved) && saved.length && saved.every(k => byKey[k]) ? saved : quick('top3'));
-const ro = new ResizeObserver(() => { drawLines($('eq'), 1, true); drawLines($('dd'), 2); });
+try { saved = JSON.parse(localStorage.getItem('dash-sel2') || 'null'); } catch (e) {}
+setSel(Array.isArray(saved) && saved.length && saved.every(k => byKey[k]) ? saved : quick('cand'));
+let lastW = 0;
+const ro = new ResizeObserver(() => { const w = $('eq').clientWidth; if (w === lastW) return; lastW = w; drawCompareCharts(); drawCandChart(); if (detailPts && $('deq')) drawLines($('deq'), [detailPts], 1); });
 ro.observe($('eq'));
 }
 </script>
