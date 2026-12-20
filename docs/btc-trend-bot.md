@@ -65,7 +65,7 @@ python backtests/btc_trend_mql5_check.py --data <folder with the BTC M1 csv> --m
 **Running both bots:** the US500 bot and the BTC bot can run in the same MT5 at the same time. The guard counts
 BTC and US500 as one trade, so only one of them can hold a position at a time.
 
-## Decision for Rudolph: holding through the daily rollover
+## Decided (Rudolph, 20 Dec 2026): hold BTC trades through the daily rollover
 
 The confirmed rule says "no trades open from 30 min before to 30 min after the rollover". This strategy holds
 trades for days, and the backtest kept them open through rollover, with the swap counted as a cost.

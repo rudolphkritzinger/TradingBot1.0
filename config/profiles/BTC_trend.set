@@ -30,8 +30,8 @@ InpCorrelatedSymbols=US500m,US500,BTCUSDm,BTCUSD
 InpMaxSpreadMult=1.5
 ; No NEW trades 30 min either side of rollover (21:00 UTC US summer, 22:00 winter)
 InpFlatBeforeRolloverMin=30
-; PENDING Rudolph's decision: false = hold open BTC trades through rollover, like the backtest
-; (swap is in the backtest's costs). true = close at every rollover, which breaks this strategy.
+; DECIDED by Rudolph 2026-12-20: hold open BTC trades through rollover, like the backtest
+; (swap is in the backtest's costs). New trades are still blocked 30 min either side.
 InpRolloverFlatten=false
 InpEIANewsPauseMin=0
 InpUSNewsPauseMin=15
