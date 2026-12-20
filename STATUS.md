@@ -111,9 +111,22 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 - **Soft block per strategy** (section 2); each strategy has its own track. **Hard block:** nothing touches live until step 9 passes.
 - **Merging:** research PRs (backtests, results, data, dashboard, docs) merge once checks pass; bot code
   (`mql5/`, `.set` files, risk rules) needs Rudolph's explicit OK.
-- **Weekly check-in:** Mondays, morning (Johannesburg time). Until the bot runs on demo it lists the open items in
+- **Weekly check-in:** Mondays at 07:36 Johannesburg time. Until the bot runs on demo it lists the open items in
   section 2; after that it asks for the MT5 trades log and grades it green, amber or red against the backtest.
 - One open thread per job; finished threads get resolved.
+
+---
+
+## 4b. Pages and docs
+
+| Page | What it's for |
+|---|---|
+| [Project doc](https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB) | Source of truth: rules, roadmap with "done when" lists, specs, decision log, results log |
+| [Risk profile tester](https://claude.ai/artifact/3myuuMv88zigGWcrPHiSen) | Try risk limits with sliders, simulate how often the brakes fire, export MT5 .set settings |
+| [Strategy stress tester](https://claude.ai/artifact/XRbJcY3pAyxqaoQnyzAivd) | Push the US500 opening range breakout with sliders against a random baseline (2026 locked) |
+| [Results dashboard](https://claude.ai/artifact/CRKvkdVXC7cb9s2x6qNb7M) | Compare every backtest, failures included: timeline, filters, trades per setting |
+| [Niche ideas report](https://claude.ai/artifact/YGq5d7V54SyYUFAY2dcHN4) | The ranked list of less common strategy ideas and how the 11 tested ones did |
+| [Small-cap deep dive](https://claude.ai/artifact/XsQ3bGxwZrQC24CYN92Do5) | Small-cap momentum breakouts: how they work, why Exness can't trade them, platform options |
 
 ---
 
