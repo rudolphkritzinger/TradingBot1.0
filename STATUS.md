@@ -50,7 +50,7 @@ override and the reason go in the doc's decision log. Nothing touches the live a
 
 | Step | Open item | Who |
 |---|---|---|
-| 5 Spec | Rules are written in `docs/btc-trend-bot.md` (PR 9) but not yet copied into the doc's Step 5 | Claude |
+| 5 Spec | Done 2026-12-20: rules copied into the doc's Step 5 | - |
 | 7 Stress test | Double costs and neighbour settings done. **Walk-forward and Monte Carlo (shuffled trades) not run yet.** Approved 2026-12-20, running in a separate thread while step 8 finishes. | Claude |
 | 8 Build | Compile in MetaEditor (F7), send any errors | Rudolph |
 | 8 Build | Run `TB_SelfTest` (should end `0 failed`) and the brake drills on demo | Rudolph |
