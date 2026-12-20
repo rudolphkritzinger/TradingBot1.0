@@ -13,7 +13,8 @@ checking the brakes, the seatbelts and the dashboard, not trying to win a race.
 
 | Part | File | Job |
 |---|---|---|
-| Bot | `mql5/Experts/TradingBot/US500_Skeleton.mq5` | Connects everything; the file you attach to a chart |
+| Bot | `mql5/Experts/TradingBot/US500_Skeleton.mq5` | Inputs and strategy choice; the file you attach to a chart |
+| Bot loop | `Include/TradingBot/Core/BotEngine.mqh` | Shared by every market: demo lock, brakes, trailing stop, guard, orders, logs |
 | Time | `Include/TradingBot/Core/TimeUtils.mqh` | Works out New York time and US daylight saving itself (Exness server = UTC all year) |
 | Sizing | `Core/RiskSizer.mqh` | Turns 0.25% risk into a lot size. Rounds down; refuses if even the smallest lot is too big |
 | Orders | `Core/OrderManager.mqh` | Every order carries its stop-loss. If a stop is ever missing, it sets one or closes the trade |
@@ -42,7 +43,7 @@ checking the brakes, the seatbelts and the dashboard, not trying to win a race.
 | 3 new trades a day per market | Counted from today's deal history |
 | 3x exposure, 1:100 leverage | Refuses to trade if the account leverage is above 1:100 |
 | Spread over 1.5x normal | Skips |
-| Rollover ±30 min | Flat from 30 min before until 30 min after (21:00 UTC in US summer, 22:00 in winter) |
+| Rollover ±30 min | Flat from 30 min before until 30 min after (21:00 UTC in US summer, 22:00 in winter). Input `InpRolloverFlatten` = true for US500 |
 | Weekend | Flat by Friday 19:00 UTC (21:00 SA time) |
 | News ±15 min | No new trades around high-impact USD events (all of them, not just CPI/jobs/Fed: stricter on purpose) |
 | First 15 min after US open | No new trades 09:30 to 09:45 NY |
@@ -72,7 +73,7 @@ the terminal.
    - **Inputs** tab: click **Load**, pick `US500_risk.set` (copy it from `config/profiles/`
      to `MQL5/Profiles/Tester/` first, or browse to the repo folder).
    - Click OK. Turn on the **Algo Trading** button in the MT5 toolbar.
-8. The **Experts** tab should show `START INFO TradingBot 0.1.0-skeleton on US500m (DEMO account)`
+8. The **Experts** tab should show `START INFO TradingBot 0.2.0 on US500m [US500] (DEMO account)`
    and a guard status line. If you see `NOT A DEMO ACCOUNT`, it refused to run: good, that's the lock.
 9. Leave MT5 running. The ORB placeholder can only trade between 10:00 and 11:30 New York
    (17:00 to 18:30 SA time in winter, 16:00 to 17:30 in summer).
