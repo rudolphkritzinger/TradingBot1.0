@@ -4,7 +4,7 @@
   "test_id": "2026-12-15_BTC_TRENDH4_v1b",
   "variation_id": "n20_k4_sma200",
   "title": "BTC trend breakout (4-hour)",
-  "status": "Current candidate. In the build period (2018 to 2025) it passed every check except one: it lost money in 2022. Rudolph approved one formal 2026 hold-out test on frozen settings, and it passed.",
+  "status": "Current candidate. In the build period (2018 to 2025) it passed every check except one: it lost money in 2022. Rudolph approved one formal 2026 hold-out test on frozen settings, and it passed. Step 7 stress tests passed 2026-12-20: walk-forward 4 of 5 unseen years profitable (PF 1.42), Monte Carlo 95th-percentile worst drop 7.7-8.7% at 0.25% risk.",
   "next": "Step 8: build it as a demo-only MQL5 strategy on the skeleton bot, then step 9: demo forward test. Live trading only after the demo matches the backtest."
  },
  "tests": {
@@ -80,6 +80,11 @@
    "order": 18,
    "idea": "The Bitcoin trend breakout re-checked with Exness's real swap cost.",
    "recheck_of": "2026-12-15_BTC_TRENDH4_v1"
+  },
+  "2026-12-20_BTC_TRENDH4_WF": {
+   "order": 19,
+   "idea": "Step 7 stress test: the Bitcoin trend breakout's settings picked blind on 3 older years, then traded on the next unseen year (walk-forward). Picks from the same 18 settings, so not new tries.",
+   "recheck_of": "2026-12-15_BTC_TRENDH4_v1b"
   }
  }
 }
