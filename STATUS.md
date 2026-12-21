@@ -4,7 +4,7 @@
 Update it at the end of every chat. The [project doc](https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB) holds the
 rules, specs and logs; if the two disagree, the doc wins and this file gets fixed.
 
-Last updated: **2026-12-20** (afternoon).
+Last updated: **2026-12-21**.
 
 **In plain words:** one bot (Bitcoin trend) has passed its tests and is built, but it hasn't been switched on
 yet, even on the practice account. Until it runs there, we don't test new ideas. Once it runs there, research
@@ -18,7 +18,7 @@ Source rule: every number here links to the file it came from.
 
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
-| **BTC H4 trend breakout** (the candidate) | **8 Build** | PR 9 merged 2026-12-20 (Rudolph OK). Not compiled yet. | Rudolph: compile, self-test, brake drills, attach on demo |
+| **BTC H4 trend breakout** (the candidate) | **8 Build** | PR 9 merged 2026-12-20. Compiled with 0 errors and self-test passed on Rudolph's PC (2026-12-20). | Rudolph: brake drills, attach with `BTC_trend.set`, demo top-up |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
 | Small-cap momentum breakout | 2 Idea | Research only, paused (research pause, see section 4) | Platform choice, and the research pause |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
@@ -55,8 +55,11 @@ override and the reason go in the doc's decision log. Nothing touches the live a
 |---|---|---|
 | 5 Spec | Done 2026-12-20: rules copied into the doc's Step 5 | - |
 | 7 Stress test | Done 2026-12-20: walk-forward and Monte Carlo both passed ([step7.md](results/2026-12-20_BTC_TrendH4_step7.md)). Nothing open. | - |
-| 8 Build | Compile in MetaEditor (F7), send any errors | Rudolph |
-| 8 Build | Run `TB_SelfTest` (should end `0 failed`) and the brake drills on demo | Rudolph |
+| 8 Build | Done 2026-12-20 (reported by Rudolph): compiled with 0 errors; `TB_SelfTest` 44 passed, 0 failed, account DEMO | - |
+| 8 Build | Run the brake drills on demo | Rudolph |
+| 8 Build | Reload `BTC_trend.set` and attach the real BTC strategy to a BTCUSDm chart on demo | Rudolph |
+| 8 Build | Top up the demo balance (now $8,000, reported by Rudolph). The smallest BTC trade needed $4,000 to $23,000 of equity over the last 90 days ([btc-trend-bot.md](docs/btc-trend-bot.md)), so about $25,000 keeps it from skipping trades | Rudolph |
+| 8 Build | Demo leverage is 1:200 (reported by Rudolph); the step 1 rule says 1:100. Set it to 1:100 in the Exness Personal Area, or decide to keep 1:200 and log it | Rudolph |
 | 9 Demo | Demo pass bar written (section 3b, approved 2026-12-20). Nothing open before step 9 starts. | - |
 
 ---
@@ -155,9 +158,9 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 ## 6. What waits on whom
 
 **Rudolph**
-1. Pull main, copy `mql5/` into MT5, compile (F7); send errors.
-2. Run the self-test and brake drills on demo.
-3. Attach the BTC bot to a BTCUSDm chart on demo with `BTC_trend.set`.
+1. Run the brake drills on demo.
+2. Top up the demo balance to about $25,000, and set leverage to 1:100 (or keep 1:200 and log why).
+3. Reload `BTC_trend.set` and attach the BTC bot to a BTCUSDm chart on demo.
 
 **Claude**
 1. Fix compile errors Rudolph sends.
