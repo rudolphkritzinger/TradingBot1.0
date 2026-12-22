@@ -4,11 +4,11 @@
 Update it at the end of every chat. The [project doc](https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB) holds the
 rules, specs and logs; if the two disagree, the doc wins and this file gets fixed.
 
-Last updated: **2026-12-21**.
+Last updated: **2026-12-22**.
 
-**In plain words:** one bot (Bitcoin trend) has passed its tests and is built, but it hasn't been switched on
-yet, even on the practice account. Until it runs there, we don't test new ideas. Once it runs there, research
-starts again while the demo test carries on in the background.
+**In plain words:** the Bitcoin trend bot is now running on the practice (demo) account, after every safety
+brake was tested once. It needs about a month to prove the machinery works and about 30 trades to prove the
+results look like the backtest. Research on new ideas can start again in the meantime.
 
 Source rule: every number here links to the file it came from.
 
@@ -18,9 +18,9 @@ Source rule: every number here links to the file it came from.
 
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
-| **BTC H4 trend breakout** (the candidate) | **8 Build** | PR 9 merged 2026-12-20. Compiled with 0 errors and self-test passed on Rudolph's PC (2026-12-20). | Rudolph: brake drills, attach with `BTC_trend.set`, demo top-up |
+| **BTC H4 trend breakout** (the candidate) | **9 Demo forward test** | Running on demo 492047911 since 2026-12-22 14:07 UTC; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
-| Small-cap momentum breakout | 2 Idea | Research only, paused (research pause, see section 4) | Platform choice, and the research pause |
+| Small-cap momentum breakout | 2 Idea | Research only | Platform choice (research pause ended 2026-12-22) |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
 
 Roadmap steps: 1 ground rules · 2 idea · 3 data · 4 research · 5 strategy spec · 6 backtest · 7 stress test ·
@@ -56,11 +56,8 @@ override and the reason go in the doc's decision log. Nothing touches the live a
 | 5 Spec | Done 2026-12-20: rules copied into the doc's Step 5 | - |
 | 7 Stress test | Done 2026-12-20: walk-forward and Monte Carlo both passed ([step7.md](results/2026-12-20_BTC_TrendH4_step7.md)). Nothing open. | - |
 | 8 Build | Done 2026-12-20 (reported by Rudolph): compiled with 0 errors; `TB_SelfTest` 44 passed, 0 failed, account DEMO | - |
-| 8 Build | Run the brake drills on demo | Rudolph |
-| 8 Build | Reload `BTC_trend.set` and attach the real BTC strategy to a BTCUSDm chart on demo | Rudolph |
-| 8 Build | Top up the demo balance (now $8,000, reported by Rudolph). The smallest BTC trade needed $4,000 to $23,000 of equity over the last 90 days ([btc-trend-bot.md](docs/btc-trend-bot.md)), so about $25,000 keeps it from skipping trades | Rudolph |
-| 8 Build | Demo leverage is 1:200 (reported by Rudolph); the step 1 rule says 1:100. Set it to 1:100 in the Exness Personal Area, or decide to keep 1:200 and log it | Rudolph |
-| 9 Demo | Demo pass bar written (section 3b, approved 2026-12-20). Nothing open before step 9 starts. | - |
+| 8 Build | Done 2026-12-22: brake drills passed (leverage guard, news pause, daily cap, kill switch), demo at $25,000 and 1:100, real strategy attached with `BTC_trend.set` ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | - |
+| 9 Demo | Started 2026-12-22. Pass bar in section 3b. | - |
 
 ---
 
@@ -158,12 +155,12 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 ## 6. What waits on whom
 
 **Rudolph**
-1. Run the brake drills on demo.
-2. Top up the demo balance to about $25,000, and set leverage to 1:100 (or keep 1:200 and log why).
-3. Reload `BTC_trend.set` and attach the BTC bot to a BTCUSDm chart on demo.
+1. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
+2. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
+3. Send the MT5 trades log for the Monday check-in.
 
 **Claude**
 1. Fix compile errors Rudolph sends.
-2. After demo starts: compare the MT5 trades log with the backtest every Monday.
+2. Compare the MT5 trades log with the backtest every Monday (demo running since 2026-12-22).
 
 **Also open:** [PR 1](https://github.com/rudolphkritzinger/tradingbot1.0/pull/1) (US500 data check and loader, a research PR) has been open since 2026-12-14.
