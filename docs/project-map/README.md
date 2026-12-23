@@ -12,7 +12,7 @@ The page Rudolph uses to find anything: https://claude.ai/artifact/AsSBgVf5vT5aJ
 
 The current step, state, blocker, Rudolph's to-do list and the tries count are read from STATUS.md. Fix them there, never here.
 
-## Update it (Claude does this whenever STATUS.md changes, and in every Monday check-in)
+## Update it (Claude does this whenever STATUS.md changes)
 
 1. Update STATUS.md. Keep the table in section 1, the **Rudolph** list in section 6 and the tries line in their current form.
 2. Add an entry to `map.json` for each new decision, result, document, or question answered in chat that Rudolph may look up

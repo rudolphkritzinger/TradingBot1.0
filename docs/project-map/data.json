@@ -15,26 +15,14 @@
  "todo": [
   [
    [
-    "Approve or change the "
+    "Open a free QuantConnect account, run "
    ],
    [
-    "trend breakout test plan",
-    "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
+    "picker_step0.py",
+    "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/research/quantconnect/picker_step0.py"
    ],
    [
-    "."
-   ]
-  ],
-  [
-   [
-    "Approve or change the "
-   ],
-   [
-    "Qullamaggie Test 1 plan",
-    "https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix"
-   ],
-   [
-    "."
+    " there, and send the log lines."
    ]
   ],
   [
@@ -85,7 +73,7 @@
    "kind": "track",
    "name": "Trend breakout, improved",
    "line": "Do the same rules work on other coins? Only then try changing them.",
-   "step": 2,
+   "step": 3,
    "stopped": false,
    "state": [
     [
@@ -93,12 +81,12 @@
      "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
     ],
     [
-     " written, pass bars set, nothing run"
+     " approved 2026-12-23; the coin data gets downloaded and checked before stage 1 runs"
     ]
    ],
    "blocking": [
     [
-     "Your OK on the plan; then step 3 (coin data download and check)"
+     "Claude: coin data, then stage 1"
     ]
    ]
   },
@@ -107,20 +95,30 @@
    "kind": "track",
    "name": "Qullamaggie",
    "line": "Copy how he picks the strongest US stocks. Needs its own bot and broker.",
-   "step": 2,
+   "step": 3,
    "stopped": false,
    "state": [
     [
-     "Test 1 plan",
-     "https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix"
+     "Test 1 plan approved 2026-12-23 ("
     ],
     [
-     " written (his picks against random stocks), pass bars set, nothing run"
+     "plan",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_StockPicker_Test1_plan.md"
+    ],
+    [
+     "); step 0 feasibility code ready ("
+    ],
+    [
+     "picker_step0.py",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/research/quantconnect/picker_step0.py"
+    ],
+    [
+     ")"
     ]
    ],
    "blocking": [
     [
-     "Your OK on the plan; then a free QuantConnect account and a one-year trial run"
+     "Rudolph: free QuantConnect account, paste and run step 0, send the log"
     ]
    ]
   },
@@ -539,12 +537,35 @@
    "tags": "next strategies"
   },
   {
+   "id": "trend-ok",
+   "branch": "trend",
+   "type": "decision",
+   "date": "2026-12-23",
+   "title": "Plan approved: other coins first",
+   "text": "You picked \"Run it: other coins first\". The unchanged rules run on 8 coins. The 23 rule changes run only if that passes, and tuning stops if it fails.",
+   "src": [
+    [
+     "Thread",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M36gNE6e9TvYxeXvGB4TbYb1"
+    ],
+    [
+     "Trend breakout test plan",
+     "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
+    ]
+   ],
+   "rel": [
+    "trend-plan",
+    "trend-bar"
+   ],
+   "tags": "approve go ahead stage 1"
+  },
+  {
    "id": "trend-plan",
    "branch": "trend",
    "type": "doc",
    "date": "2026-12-23",
    "title": "Test plan: other coins first",
-   "text": "Stage 1 runs the unchanged rules on 8 other coins. Stage 2 tries 23 rule changes, only if stage 1 passes. Stage 3 checks the coins' 2026 data once. Nothing has run yet.",
+   "text": "Stage 1 runs the unchanged rules on 8 other coins. Stage 2 tries 23 rule changes, only if stage 1 passes. Stage 3 checks the coins' 2026 data once.",
    "src": [
     [
      "Trend breakout test plan",
@@ -736,6 +757,56 @@
    "tags": "sentiment theme news AI"
   },
   {
+   "id": "qulla-ok",
+   "branch": "qulla",
+   "type": "decision",
+   "date": "2026-12-23",
+   "title": "Test 1 approved, on QuantConnect's free plan",
+   "text": "You approved testing his picks against random stocks, starting with step 0. That is a trial run on the year 2008 that shows whether the free plan copes and whether failed companies like Lehman Brothers are in the data. Norgate is the fallback.",
+   "src": [
+    [
+     "2026-12-23_StockPicker_Test1_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_StockPicker_Test1_plan.md"
+    ],
+    [
+     "Thread",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3Xmh2PKFmuhzpAwR4mbDojc"
+    ],
+    [
+     "PR 18",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/18"
+    ]
+   ],
+   "rel": [
+    "qulla-test1",
+    "qulla-step0",
+    "qulla-data"
+   ],
+   "tags": "approve go ahead"
+  },
+  {
+   "id": "qulla-step0",
+   "branch": "qulla",
+   "type": "doc",
+   "date": "2026-12-23",
+   "title": "Step 0 script for QuantConnect",
+   "text": "Paste the whole file into main.py of a new Python algorithm on QuantConnect, press Backtest, then send the log lines. It places no trades. Don't add a card or connect a broker.",
+   "src": [
+    [
+     "picker_step0.py",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/research/quantconnect/picker_step0.py"
+    ],
+    [
+     "Thread",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3Xmh2PKFmuhzpAwR4mbDojc"
+    ]
+   ],
+   "rel": [
+    "qulla-ok"
+   ],
+   "tags": "picker_step0 paste run account"
+  },
+  {
    "id": "qulla-test1",
    "branch": "qulla",
    "type": "topic",
@@ -764,7 +835,7 @@
    "type": "topic",
    "date": "2026-12-23",
    "title": "Free data: QuantConnect instead of Norgate",
-   "text": "A fair test must include companies that later failed. QuantConnect's free plan does, and Norgate costs $346.50 for 6 months. QuantConnect is Claude's working assumption, not your decision yet. You'd paste the code into their website, and a one-year trial run shows whether the free plan copes.",
+   "text": "A fair test must include companies that later failed. QuantConnect's free plan does, and Norgate costs $346.50 for 6 months. You paste the code into their website, and a one-year trial run shows whether the free plan copes. If not, Norgate is the fallback.",
    "src": [
     [
      "Chat, 23 Dec",
@@ -780,6 +851,7 @@
     ]
    ],
    "rel": [
+    "qulla-ok",
     "qulla-test1"
    ],
    "tags": "free alternatives delisted survivorship"
@@ -1666,7 +1738,7 @@
    "type": "decision",
    "date": "2026-12-20",
    "title": "Monday check-in",
-   "text": "Every Monday at 07:36 SA time Claude asks for the MT5 trades log, grades it against the backtest and brings this map up to date.",
+   "text": "Every Monday at 07:36 SA time Claude asks for the MT5 trades log and grades it against the backtest. STATUS.md and this map are updated whenever something changes.",
    "src": [
     [
      "STATUS.md",

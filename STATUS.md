@@ -20,9 +20,9 @@ Source rule: every number here links to the file it came from.
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
 | **BTC H4 trend breakout** (the candidate) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
-| Trend breakout, improved version (other coins first) | 2 Idea | [Test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) written, pass bars set, nothing run | Rudolph's OK on the plan; then step 3 (coin data download and check) |
+| Trend breakout, improved version (other coins first) | 3 Data | [Test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) approved 2026-12-23; the coin data gets downloaded and checked before stage 1 runs | Claude: coin data, then stage 1 |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
-| Qullamaggie stock picking (was: small-cap momentum breakout) | 2 Idea | [Test 1 plan](https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix) written (his picks against random stocks), pass bars set, nothing run | Rudolph's OK on the plan; then a free QuantConnect account and a one-year trial run |
+| Qullamaggie-style stock picker (US stocks, not Exness) | 3 Data | Test 1 plan approved 2026-12-23 ([plan](results/plans/2026-12-23_StockPicker_Test1_plan.md)); step 0 feasibility code ready ([picker_step0.py](research/quantconnect/picker_step0.py)) | Rudolph: free QuantConnect account, paste and run step 0, send the log |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
 
 Roadmap steps: 1 ground rules · 2 idea · 3 data · 4 research · 5 strategy spec · 6 backtest · 7 stress test ·
@@ -72,10 +72,10 @@ Decided 2026-12-20 (logged in the doc's decision log):
 - **Live gate:** stays step 9 Part A passed + Part B green (not 100 demo trades).
 - **PR 9:** approved and merged.
 
+Decided 2026-12-23: both test plans approved (trend breakout: other coins first; Qullamaggie Test 1 on QuantConnect's free plan, step 0 first).
+
 Still open:
-1. **Trend breakout test plan:** approve or change it (section 6).
-2. **Qullamaggie Test 1 plan:** approve it, change it, or use paid Norgate data instead (section 6).
-3. **Parked:** post-earnings drift test.
+1. **Parked:** post-earnings drift test. Small-cap path replaced by the stock-picker track (QuantConnect free plan, step 0 first).
 
 ---
 
@@ -162,11 +162,10 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 ## 6. What waits on whom
 
 **Rudolph**
-1. Approve or change the [trend breakout test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah).
-2. Approve or change the [Qullamaggie Test 1 plan](https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix).
-3. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
-4. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
-5. Send the MT5 trades log for the Monday check-in.
+1. Open a free QuantConnect account, run [picker_step0.py](research/quantconnect/picker_step0.py) there, and send the log lines.
+2. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
+3. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
+4. Send the MT5 trades log for the Monday check-in.
 
 **Claude**
 1. Fix compile errors Rudolph sends.
