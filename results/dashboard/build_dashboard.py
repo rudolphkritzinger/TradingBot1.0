@@ -89,7 +89,7 @@ def main() -> int:
         trade_files[doc["test_id"]] = full
         meta = {k: doc[k] for k in doc if k != "variations"}
         meta.update(variations=light_vars, idea=note.get("idea", ""), order=note.get("order", 999),
-                    recheck_of=note.get("recheck_of"), combined=note.get("combined", 0))
+                    recheck_of=note.get("recheck_of"), grade=note.get("grade"), grade_note=note.get("grade_note", ""), combined=note.get("combined", 0))
         tests.append(meta)
     for name, errs in bad:
         print(f"SKIPPED {name}:\n  " + "\n  ".join(errs))

@@ -143,7 +143,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const GROUPS=[['decision','Decisions'],['result','Results'],['doc','Documents and pages'],['topic','Explained']];
 const ONE={decision:'Decision',result:'Result',doc:'Document',topic:'Explained'};
-const VERDICT={pass:'Passed',near:'Near miss',fail:'Failed'};
+const VERDICT={pass:'Passed',near:'Near miss',potential:'Potential',fail:'Failed'};
 const COMMON=new Set('a an and are about at be can could decide decided did do does for from how i in is it me my of on or our should that the this to was we were what when where which why with would you your'.split(' '));
 const ICON={vpin:'M12 4v16M6 20h12M4 8h16M4 8l-2 6h5zM20 8l-2 6h5z',adapt:'M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4',btc:'M3 17l6-6 4 4 8-9M15 6h6v6',trend:'M6 21V9a4 4 0 0 1 4-4h9M15 1l4 4-4 4M6 15h9M12 12l3 3-3 3',qulla:'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21',failed:'M5 5l14 14M19 5L5 19',parked:'M8 5v14M16 5v14',rules:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',how:'M4 6h16M4 12h16M4 18h10'};
 /* where each bubble sits, in % of the map: [full map, small map] */

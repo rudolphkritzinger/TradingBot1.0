@@ -1,114 +1,162 @@
 {
- "about": "Plain-English notes the dashboard shows beside the raw results. Edit freely; results/runs/*.json stay untouched. order = timeline order. recheck_of = same settings re-run (not new tries). combined = number of rows that only add up other rows of the same test (not tries).",
+ "about": "Plain-English notes the dashboard shows beside the raw results. Edit freely; results/runs/*.json stay untouched. order = timeline order. recheck_of = same settings re-run (not new tries). combined = number of rows that only add up other rows of the same test (not tries). grade = Drop, Potential or Candidate, with grade_note as the reason or main weakness (results/2026-12-23_Three_Grades_regrade.md).",
  "candidate": {
   "test_id": "2026-12-15_BTC_TRENDH4_v1b",
   "variation_id": "n20_k4_sma200",
   "title": "BTC trend breakout (4-hour)",
-  "status": "Current candidate. In the build period (2018 to 2025) it passed every check except one: it lost money in 2022. Rudolph approved one formal 2026 hold-out test on frozen settings, and it passed. Step 7 stress tests passed 2026-12-20: walk-forward 4 of 5 unseen years profitable (PF 1.42), Monte Carlo 95th-percentile worst drop 7.7-8.7% at 0.25% risk.",
+  "status": "Running on demo. Grade: Potential, because on the years its settings were not picked on (2021 to 2025) it beat 77.5% of random directions, not 95%. In the build period (2018 to 2025) it passed every check except one: it lost money in 2022. Rudolph approved one formal 2026 hold-out test on frozen settings, and it passed. Step 7 stress tests passed 2026-12-20: walk-forward 4 of 5 unseen years profitable (PF 1.42), Monte Carlo 95th-percentile worst drop 7.7-8.7% at 0.25% risk.",
   "next": "Step 9: demo forward test, running since 2026-12-22. Live trading only after the demo matches the backtest."
  },
  "tests": {
   "2026-12-14_US500_ORB_v1": {
    "order": 1,
-   "idea": "Trade the first break out of the opening box (the first 5 to 30 minutes after the US open)."
+   "idea": "Trade the first break out of the opening box (the first 5 to 30 minutes after the US open).",
+   "grade": "Potential",
+   "grade_note": "2025 made only 1.0R"
   },
   "2026-12-14_US500_GapFade_v1": {
    "order": 2,
-   "idea": "When US500 opens with a gap from yesterday's close, bet that the gap fills back."
+   "idea": "When US500 opens with a gap from yesterday's close, bet that the gap fills back.",
+   "grade": "Potential",
+   "grade_note": "Leads when held 5 days, see the multi-day test"
   },
   "2026-12-14_US500_LastHalfHour_v1": {
    "order": 3,
-   "idea": "Use the direction of the first 30 minutes to trade the last 30 minutes of the day."
+   "idea": "Use the direction of the first 30 minutes to trade the last 30 minutes of the day.",
+   "grade": "Drop",
+   "grade_note": "One lucky setting: neighbours lose money"
   },
   "2026-12-14_US500_DrivePullback_v1": {
    "order": 4,
-   "idea": "After a strong opening move, enter on the first pullback in the same direction."
+   "idea": "After a strong opening move, enter on the first pullback in the same direction.",
+   "grade": "Drop",
+   "grade_note": "Beats only 46% of random"
   },
   "2026-12-14_US500_OvernightRange_v1": {
    "order": 5,
-   "idea": "Trade the first touch of the overnight high or low after the US open."
+   "idea": "Trade the first touch of the overnight high or low after the US open.",
+   "grade": "Drop",
+   "grade_note": "Beats only 56% of random"
   },
   "2026-12-15_US500_MultiDayHolds_v1": {
    "order": 6,
-   "idea": "Ideas 1 to 4 again, but holding for days instead of minutes."
+   "idea": "Ideas 1 to 4 again, but holding for days instead of minutes.",
+   "grade": "Potential",
+   "grade_note": "Gap fade held 5 days: only 101 trades"
   },
   "2026-12-15_BTC_TRENDH4_v1": {
    "order": 7,
-   "idea": "Ride Bitcoin trends: enter on a 4-hour breakout, then trail the stop behind the price."
+   "idea": "Ride Bitcoin trends: enter on a 4-hour breakout, then trail the stop behind the price.",
+   "grade": "Potential",
+   "grade_note": "See the re-check with real costs"
   },
   "2026-12-15_XAU_TRENDH4_v1": {
    "order": 8,
-   "idea": "The same trend breakout on gold."
+   "idea": "The same trend breakout on gold.",
+   "grade": "Drop",
+   "grade_note": "Most neighbours lose money. Borderline without overnight fees"
   },
   "2026-12-15_XAU_GOLDASIA_v1": {
    "order": 9,
-   "idea": "Gold tends to drift in one direction during the Asia session."
+   "idea": "Gold tends to drift in one direction during the Asia session.",
+   "grade": "Potential",
+   "grade_note": "Only 1 of 18 versions qualifies"
   },
   "2026-12-15_IDX4_DIPBUY_v1": {
    "order": 10,
-   "idea": "Buy stock indices after a sharp short-term drop (a washout)."
+   "idea": "Buy stock indices after a sharp short-term drop (a washout).",
+   "grade": "Potential",
+   "grade_note": "Lost in 2022 and 2025"
   },
   "2026-12-15_BTC_BTCMONDAY_v1": {
    "order": 11,
-   "idea": "Follow (or fade) Bitcoin's weekend move when Asia opens on Monday."
+   "idea": "Follow (or fade) Bitcoin's weekend move when Asia opens on Monday.",
+   "grade": "Potential",
+   "grade_note": "Tiny gain per trade; lost in 2021 and 2025"
   },
   "2026-12-15_MULTI6_TOM_v1": {
    "order": 12,
-   "idea": "Indices, gold and Bitcoin tend to rise around the turn of the month."
+   "idea": "Indices, gold and Bitcoin tend to rise around the turn of the month.",
+   "grade": "Drop",
+   "grade_note": "Beats 77.5% of random, needs 80%"
   },
   "2026-12-15_MULTI6_NR7_v1": {
    "order": 13,
-   "idea": "After the quietest day of the last seven, trade the breakout."
+   "idea": "After the quietest day of the last seven, trade the breakout.",
+   "grade": "Potential",
+   "grade_note": "Weak: profit factor 1.06, worst drop 39.9R"
   },
   "2026-12-15_XAU_GOLDLDN_v1": {
    "order": 14,
-   "idea": "Trade gold's break of the overnight box at the London open."
+   "idea": "Trade gold's break of the overnight box at the London open.",
+   "grade": "Potential",
+   "grade_note": "Weak: profit factor 1.05, worst drop 51.5R"
   },
   "2026-12-15_BTC_BTCEVE_v1": {
    "order": 15,
-   "idea": "Bitcoin tends to rise late in the evening (22:30 to 00:00 UTC)."
+   "idea": "Bitcoin tends to rise late in the evening (22:30 to 00:00 UTC).",
+   "grade": "Drop",
+   "grade_note": "Loses money"
   },
   "2026-12-15_BTC_CMEGAP_v1": {
    "order": 16,
-   "idea": "Bitcoin fills the price gap left while CME futures are closed for the weekend."
+   "idea": "Bitcoin fills the price gap left while CME futures are closed for the weekend.",
+   "grade": "Drop",
+   "grade_note": "Loses money"
   },
   "2026-12-15_US500_NOISE_v1": {
    "order": 17,
-   "idea": "Trade US500 only when it moves outside its usual intraday noise band."
+   "idea": "Trade US500 only when it moves outside its usual intraday noise band.",
+   "grade": "Potential",
+   "grade_note": "All profit came from 2024"
   },
   "2026-12-15_BTC_TRENDH4_v1b": {
    "order": 18,
    "idea": "The Bitcoin trend breakout re-checked with Exness's real swap cost.",
-   "recheck_of": "2026-12-15_BTC_TRENDH4_v1"
+   "recheck_of": "2026-12-15_BTC_TRENDH4_v1",
+   "grade": "Potential",
+   "grade_note": "On 2021 to 2025 alone it beats 77.5% of random and trails always buying"
   },
   "2026-12-20_BTC_TRENDH4_WF": {
    "order": 19,
    "idea": "Step 7 stress test: the Bitcoin trend breakout's settings picked blind on 3 older years, then traded on the next unseen year (walk-forward). Picks from the same 18 settings, so not new tries.",
-   "recheck_of": "2026-12-15_BTC_TRENDH4_v1b"
+   "recheck_of": "2026-12-15_BTC_TRENDH4_v1b",
+   "grade": "Potential",
+   "grade_note": "Not a Candidate: beats 77.5% of random, needs 95%"
   },
   "2026-12-23_COINS8_TRENDH4_v1": {
    "order": 20,
    "idea": "The Bitcoin bot's exact rules, unchanged, on eight other coins, to see if the edge is real outside Bitcoin. The first row combines all eight.",
-   "combined": 1
+   "combined": 1,
+   "grade": "Drop",
+   "grade_note": "Failed on markets it was not picked on"
   },
   "2026-12-23_ETH_TRENDH4_v2": {
    "order": 21,
    "idea": "40 changes to the trend breakout on ETH: breakout length, trailing stop, entry, longs only, quiet markets, first stop and Bitcoin's trend. The first row is the current rules.",
-   "combined": 1
+   "combined": 1,
+   "grade": "Drop",
+   "grade_note": "The picked version failed on 2026 prices"
   },
   "2026-12-23_BTC_TRENDH4_v2": {
    "order": 22,
    "idea": "The same 40 changes on Bitcoin, with Exness's real costs. The trend filter uses ETH's trend instead of Bitcoin's. The first row is the current rules.",
-   "combined": 1
+   "combined": 1,
+   "grade": "Potential",
+   "grade_note": "Part of the Bitcoin trend idea; no extra round"
   },
   "2026-12-23_BTCETH_TRENDH4_v3": {
    "order": 23,
    "idea": "15 repairs for the high scorers that failed: Bitcoin and ETH together, an answer to falling years, and taking half the profit early. The first row is the current rules on both coins.",
-   "combined": 1
+   "combined": 1,
+   "grade": "Potential",
+   "grade_note": "Current rules on both coins; ETH was picked as the best of eight"
   },
   "2026-12-23_BTC_DEFENDER_v1": {
    "order": 24,
-   "idea": "A defender for the Bitcoin trend bot: bet that failed breakouts and stretched prices come back, always or only in sideways or wild markets."
+   "idea": "A defender for the Bitcoin trend bot: bet that failed breakouts and stretched prices come back, always or only in sideways or wild markets.",
+   "grade": "Drop",
+   "grade_note": "23 of 24 versions lose money"
   }
  }
 }
