@@ -359,6 +359,18 @@
     "adapt-hold"
    ],
    "seen": "2ceac6313dc3"
+  },
+  "2026-12-23 | Open a separate track for a Bitcoin breakout filtered by VPIN": {
+   "map": [
+    "vpin-go"
+   ],
+   "seen": "41505eaceb09"
+  },
+  "2026-12-23 | VPIN feasibility study": {
+   "map": [
+    "vpin-study"
+   ],
+   "seen": "10c40d0a8694"
   }
  },
  "elsewhere": []

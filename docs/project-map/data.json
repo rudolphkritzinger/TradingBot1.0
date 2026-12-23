@@ -32,6 +32,11 @@
    [
     "Decide whether ETH joins the demo test with the Bitcoin bot's rules."
    ]
+  ],
+  [
+   [
+    "Decide whether the VPIN breakout test runs once or gets parked."
+   ]
   ]
  ],
  "tries": 412,
@@ -183,6 +188,40 @@
    "blocking": [
     [
      "Nothing"
+    ]
+   ]
+  },
+  {
+   "id": "vpin",
+   "kind": "track",
+   "name": "VPIN Bitcoin breakout",
+   "short": "VPIN breakout",
+   "tiny": "VPIN",
+   "line": "Only trade Bitcoin breakouts when buying or selling is unusually one-sided.",
+   "step": 4,
+   "stopped": false,
+   "state": [
+    [
+     "Research done, test plan frozen, nothing backtested. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ("
+    ],
+    [
+     "report",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_VPIN_feasibility.md"
+    ],
+    [
+     "). Four versions are ready to run ("
+    ],
+    [
+     "plan",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md"
+    ],
+    [
+     "). Claude advises parking it"
+    ]
+   ],
+   "blocking": [
+    [
+     "Rudolph: run the test once, or park it"
     ]
    ]
   },
@@ -2113,6 +2152,76 @@
     "btc-backtest"
    ],
    "tags": "buy and hold trend filter 100-day 200-day average cash switch near miss"
+  },
+  {
+   "id": "vpin-go",
+   "branch": "vpin",
+   "type": "decision",
+   "date": "2026-12-23",
+   "title": "Research VPIN breakouts as their own track",
+   "text": "Your idea, from a 2026 paper. VPIN measures how one-sided trading is. The plan was to use it as a filter for big moves and let price give the direction. You asked for research, a data check and a frozen test plan first, with no backtest and no bot code. The demo bot stays unchanged.",
+   "src": [
+    [
+     "Your message",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3RiLatKNXUUKbcXFXmeTLpX"
+    ],
+    [
+     "2026-12-23_BTC_VPIN_Breakout_v1_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md"
+    ]
+   ],
+   "rel": [
+    "vpin-study",
+    "btc-leave"
+   ],
+   "tags": "order flow toxicity informed trading jumps binance"
+  },
+  {
+   "id": "vpin-study",
+   "branch": "vpin",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "VPIN mostly repeats what the chart shows",
+   "text": "Free Binance data rebuilds VPIN and lines up with Exness. Bitcoin's moves are 30 to 70 times the trading cost. But high VPIN mostly means the market is already wild: once you know recent wildness and volume, it adds almost nothing. It also gives no direction.",
+   "src": [
+    [
+     "2026-12-23_BTC_VPIN_feasibility.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_VPIN_feasibility.md"
+    ],
+    [
+     "The paper",
+     "https://doi.org/10.1016/j.ribaf.2025.103163"
+    ]
+   ],
+   "rel": [
+    "vpin-go",
+    "vpin-plan",
+    "adapt-map"
+   ],
+   "tags": "feasibility volatility cost spread look-ahead"
+  },
+  {
+   "id": "vpin-plan",
+   "branch": "vpin",
+   "type": "doc",
+   "date": "2026-12-23",
+   "title": "The frozen VPIN test plan",
+   "text": "One candidate and three comparison versions: another way to measure VPIN, no filter, and a plain wildness filter. VPIN only passes if it beats the last two. Not run. Running it would add 4 tries.",
+   "src": [
+    [
+     "2026-12-23_BTC_VPIN_Breakout_v1_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md"
+    ],
+    [
+     "Readable version",
+     "https://claude.ai/artifact/QRsXpN5KKGrrvEmEVzkjkp"
+    ]
+   ],
+   "rel": [
+    "vpin-study",
+    "rule-bar"
+   ],
+   "tags": "spec pass bar 1-hour breakout"
   },
   {
    "id": "rule-swapfree",

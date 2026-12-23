@@ -13,3 +13,6 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+
+`vpin/`: how one-sided Bitcoin trading is (VPIN), from free Binance candles. `vpin_lib.py` downloads and calculates,
+`feasibility.py` checks data, clocks and costs, `signal_count.py` counts signals without any profit or loss.
