@@ -38,12 +38,13 @@ Each strategy has its own track through these steps, so one strategy’s open st
 - [ ] Rudolph: Glance at the Experts tab daily; report any ERROR, FAIL or KILL line.
 - [ ] Rudolph: Send the MT5 trades log for the Monday check-in.
 - [x] Rudolph: Decide whether the picked ETH trend version gets one locked 2026 check. Done 23 Dec: approved, and it failed
+- [ ] Rudolph: Decide whether ETH joins the demo test with the Bitcoin bot’s rules.
 
 ### Other strategies
 
 | Strategy | Where it is | Status | Next |
 | --- | --- | --- | --- |
-| Trend breakout, improved version | Stopped at step 4: the best new version failed its 2026 check | Failed | None |
+| Trend breakout, improved version | Stopped at step 4: the best new version failed its 2026 check | Failed | Rudolph: does ETH join the demo test? |
 | US500 intraday and multi-day ideas | Stopped at step 4: none of the 6 tests passed | Failed | None |
 | Other niche ideas | Stopped at step 4: none passed | Failed | None |
 | Qullamaggie-style stock picker | Stopped at step 4: Test 1 failed on 23 Dec 2026 | In progress | Nothing. The picker had to pass Test 1 for the idea to continue |
@@ -557,6 +558,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-23 | Repair the high-scoring trend versions that failed: 15 new versions, each fixing a named reason for failing. Override: the earlier plans said no second round. The pass bar stayed the same, plus PF 1.2 on eight coins nobody had looked at. | Rudolph asked for it, to see if tweaks could make them pass and be more reliable (results/plans/2026-12-23\_Trend\_Repairs\_v3\_plan.md). |
 | 2026-12-23 | One 2026 check of the frozen ETH version, on seven coins. Override: it had missed one line of the fixed bar (131 trades against 150, 2018 lost), so the plan did not allow the check. | Rudolph approved it on the decision card. It had held up on years and coins it wasn’t picked on, and more tests on old prices could not settle it (results/plans/2026-12-23\_ETH\_TrendH4\_v2\_2026\_check\_plan.md). |
 | 2026-12-23 | Repeat the 40 ETH versions on Bitcoin. Override: the coins plan said rule tuning stops after stage 1 failed. The Bitcoin bot on demo stays unchanged. | Rudolph asked for it, to find a Bitcoin version with a high profit factor. Bitcoin’s 2026 prices are already used, so the final check for a passing version would be a new demo test (results/plans/2026-12-23\_BTC\_TrendH4\_v2\_plan.md). |
 | 2026-12-23 | Deep dive on the ETH trend breakout and 40 new versions. Override: the coins plan said tuning stops after stage 1 failed. Still open for ETH: the missed data check, Exness’s real costs, and three lines of the fixed bar. | Rudolph asked for it, to see if the profit factor of 1.79 can go higher. Plan and pass bar written first (results/plans/2026-12-23\_ETH\_TrendH4\_v2\_plan.md). |
@@ -599,6 +601,7 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 
 | Date | Idea | Result | Lesson |
 | --- | --- | --- | --- |
+| 2026-12-23 | Trend repairs: 15 new versions on Bitcoin and ETH together, half the risk on each, 2018 to 2025. Repairs: two coins, half-size shorts or a 200-day average, and selling half at +3R. results/2026-12-23\_Trend\_Repairs\_v3.md | Failed: no repaired version is better and clears the bar. The Bitcoin bot’s own rules on both coins cleared the fixed bar: 833 trades, PF 1.69, +163.1R, worst drop 13.2R, every year profitable. | On eight coins nobody had looked at, the current rules barely broke even (PF 1.08), so the edge is not general. Trend repairs stop, and new demo trades are the only clean evidence. 2026 not used. Tries so far: 388. |
 | 2026-12-23 | One check of the frozen ETH version on 2026 prices: ETH, XRP, TRX, ADA, ETC, NEO, BNB, January to November, Binance prices, assumed costs. results/2026-12-23\_ETH\_TrendH4\_v2\_2026\_check.md | Failed: 133 trades, PF 0.99, -1.2R. It needed a total above 0 and PF 1.1. | The high score on 2018 to 2025 (PF 2.86) did not carry over. Six of the seven coins fell 36% to 56%. The version is dropped and trend tuning ends. These coins’ 2026 prices are now used. Tries so far: 373 (no new settings). |
 | 2026-12-23 | Bitcoin trend breakout: the same 40 versions, 2018 to 2025, Exness prices and real costs. Pick: 30-bar breakout, 6 ATR trailing stop, enter after the close, longs only. results/2026-12-23\_BTC\_TrendH4\_v2.md | Failed: PF 3.26 against 1.61 and better on 8 of 8 other markets, but 119 trades (needs 150), 2022 lost 7.5R, and less total profit on unseen years (+60.0R against +69.8R). | Buying at random times with the same exits already gives PF 2.00, so much of the score is Bitcoin’s rise. Longs only and a wider trailing stop led on both coins. No new Bitcoin version. 2026 not used. Tries so far: 373. |
 | 2026-12-23 | ETH trend breakout: 40 new versions of the BTC rules, 2018 to 2025, Binance prices, assumed costs. Pick: 30-bar breakout, 6 ATR trailing stop, longs only. results/2026-12-23\_ETH\_TrendH4\_v2.md | Failed the bar, near miss: PF 2.86 against 1.79, better on unseen years (2.03 against 1.38) and on 8 of 8 other markets, but 131 trades (needs 150) and 2018 lost 3.3R. | Longs only and a wider trailing stop helped most. It makes less in total (+154.8R against +176.8R) with a smaller worst drop (10.8R against 19.6R). Current rules stay. 2026 not used. Tries so far: 333. |
