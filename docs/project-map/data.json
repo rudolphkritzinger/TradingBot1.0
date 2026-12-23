@@ -1494,6 +1494,34 @@
    "tags": "spread slippage stocks in play"
   },
   {
+   "id": "nasdaq3x",
+   "branch": "failed",
+   "type": "result",
+   "date": "2026-12-23",
+   "verdict": "fail",
+   "title": "3x Nasdaq only above its 200-day average",
+   "text": "You asked for a deep dive and a test. Over 39 years it made 19.9% a year against 14.7% for the plain Nasdaq, but its worst drop was 88%. The same rule without the leverage gave more for its risk, so the average helps and the leverage doesn't.",
+   "src": [
+    [
+     "2026-12-23_Nasdaq3x_Trend_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Nasdaq3x_Trend_v1.md"
+    ],
+    [
+     "2026-12-23_Nasdaq3x_Trend_v1_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_Nasdaq3x_Trend_v1_plan.md"
+    ],
+    [
+     "Your message",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3VqYqUbnBzsVCRF3W2oKq3f"
+    ]
+   ],
+   "rel": [
+    "stocktrend-report",
+    "adapt-hold"
+   ],
+   "tags": "TQQQ leveraged fund ETF leverage QQQ moving average crash dot-com small pot"
+  },
+  {
    "id": "stocktrend-insiders",
    "branch": "failed",
    "type": "topic",

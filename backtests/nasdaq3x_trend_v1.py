@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "2026-12-23_Nasdaq3x_Trend_v1.json"
 END, YEAR = "2025-12-31", 252
 SETS = ["christophervtan/ndx-3x-dataset", "guillemservera/sp500-nasdaq-spy-qqq-ohlcv-data",
-        "muhammadishahrukh/qq-etf-historical-prices-19992026", "natashk/effective-federal-funds-rate"]
+        "natashk/effective-federal-funds-rate"]
 LENGTHS, SIZES, BANDS = [100, 150, 200, 250], ["3x", "2x", "calm"], [0.0, 0.02]
 VS = list(itertools.product(LENGTHS, SIZES, BANDS))
 HEAD = (200, "3x", 0.0)
@@ -40,25 +40,29 @@ def fetch(d: Path):
         z = d / (s.split("/")[1] + ".zip")
         subprocess.run(["curl", "-sfL", "-o", str(z), "https://www.kaggle.com/api/v1/datasets/download/" + s], check=True)
         zipfile.ZipFile(z).extractall(d / s.split("/")[1])
-    for s in ("TQQQ", "QQQ", "SPY"):
+    for s, adj in itertools.product(("TQQQ", "QQQ", "SPY"), ("all", "raw")):
         url = (f"https://data.alpaca.markets/v2/stocks/{s}/bars?timeframe=1Day&start=2024-04-01&end={END}"
-               "&limit=1000&adjustment=all&feed=sip")
-        subprocess.run(["curl", "-sf", "-o", str(d / f"{s}_alpaca.json"), url], check=True)
+               f"&limit=1000&adjustment={adj}&feed=sip")
+        subprocess.run(["curl", "-sf", "-o", str(d / f"{s}_alpaca_{adj}.json"), url], check=True)
 
 
 def load(d: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Two daily tables, nasdaq and sp500: price index, total return, cash return; nasdaq also has the real 3x fund's return."""
     rd = lambda p: pd.read_csv(d / p, parse_dates=[0], index_col=0).sort_index()[:END]  # noqa: E731
 
-    def alpaca(s):
-        b = pd.DataFrame(json.loads((d / f"{s}_alpaca.json").read_text())["bars"])
+    def alpaca(s, adj):
+        b = pd.DataFrame(json.loads((d / f"{s}_alpaca_{adj}.json").read_text())["bars"])
         i = pd.to_datetime(b.t).dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize()
         return pd.Series(b.c.to_numpy(), index=pd.DatetimeIndex(i))[:END].pct_change().dropna()
 
     old = "sp500-nasdaq-spy-qqq-ohlcv-data/"
     ff = rd("effective-federal-funds-rate/FRB_H15.csv").iloc[:, 0] / 100
 
-    def table(px, div, tail):
+    def table(px, etf, name):
+        div, tail = dividends(etf.adjusted_close.pct_change(), etf.close.pct_change()), alpaca(name, "raw")
+        late = dividends(alpaca(name, "all"), tail)
+        div = pd.concat([div, late[late.index > div.index[-1]]])
+        assert div.groupby(div.index.year).sum().max() < 0.035, "more dividends than possible"
         r = px.pct_change()
         r = pd.concat([r, tail[tail.index > r.index[-1]]])
         t = pd.DataFrame({"price": px.iloc[0] * (1 + r.fillna(0)).cumprod(), "r": r.fillna(0)})
@@ -69,18 +73,16 @@ def load(d: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
         return t
 
     def dividends(adj, plain):
-        x = (adj.pct_change() - plain.pct_change())
-        return x.where(x > 3e-4, 0.0)                                       # smaller gaps are rounding, not dividends
+        x = adj - plain                                                     # both from ONE file, or noise looks like dividends
+        return x.where((x > 1.5e-4) & (x < 0.02), 0.0)                      # smaller is rounding, larger is a share split
 
     ndx = rd("ndx-3x-dataset/NDX_raw.csv").Close
-    qa = rd("qq-etf-historical-prices-19992026/qqq_daily_clean.csv").close
-    n = table(ndx, dividends(qa, rd(old + "QQQ_split_adj.csv").close), alpaca("QQQ"))
+    n = table(ndx, rd(old + "QQQ_raw.csv"), "QQQ")
     real = rd("ndx-3x-dataset/TQQQ_raw.csv").Close.pct_change().dropna()
-    tail = alpaca("TQQQ")
+    tail = alpaca("TQQQ", "all")
     n["real3x"] = pd.concat([real, tail[tail.index > real.index[-1]]]).reindex(n.index)
-    spy = rd(old + "SPY.csv")
     s = rd(old + "SP500.csv").close["1953-06-01":]
-    s = table(s, dividends(spy.adjusted_close, spy.close), alpaca("SPY"))
+    s = table(s, rd(old + "SPY.csv"), "SPY")
     s.loc[:"1993-01-29", "tr"] += 0.03 / YEAR                               # no daily dividends before SPY: assume 3% a year
     return n, s
 
@@ -131,7 +133,7 @@ def stats(v, idx):
     s = pd.Series(np.r_[1.0, v])
     yrs = len(v) / YEAR
     dd = 1 - s / s.cummax()
-    g = s.iloc[-1] ** (1 / yrs) - 1
+    g = float(s.iloc[-1] ** (1 / yrs) - 1)
     k = int(dd.to_numpy().argmax())
     vv = pd.Series(v, index=idx)
     y = vv.resample("YE").last().pct_change()
@@ -141,8 +143,8 @@ def stats(v, idx):
     for u in under:
         run_ = run_ + 1 if u else 0
         longest = max(longest, run_)
-    return dict(cagr=round(100 * g, 2), dd=round(100 * dd.max(), 1), dd_low=str(idx[max(k - 1, 0)])[:10],
-                mar=round(g / dd.max(), 3), x=round(float(s.iloc[-1]), 2), under_water_years=round(longest / YEAR, 1),
+    return dict(cagr=round(100 * g, 2), dd=round(100 * float(dd.max()), 1), dd_low=str(idx[max(k - 1, 0)])[:10],
+                mar=round(g / max(float(dd.max()), 1e-9), 3), x=round(float(s.iloc[-1]), 2), under_water_years=round(longest / YEAR, 1),
                 worst_year=round(100 * y.min(), 1), years={str(a.year): round(100 * b, 1) for a, b in y.items()})
 
 
@@ -236,19 +238,24 @@ def test(n, s):
     res["spells"] = dict(n=len(sp), lost_pct=round(100 * float((sp < 0).mean()), 1),
                          top5_share_of_net_log_growth=round(100 * float(np.sort(lg_)[-5:].sum() / lg_.sum()), 1))
     # a small pot: x% in the strategy, the rest in cash, reset every January
-    c, rs = cash(n).to_numpy()[i0:], np.diff(np.r_[1, curves[h]]) / np.r_[1, curves[h][:-1]]
-    jan = np.r_[True, ix.year[1:] != ix.year[:-1]]
-    res["small_pot"] = {}
-    for x in (0.05, 0.10, 0.15, 0.20, 0.25):
+    c, jan = cash(n).to_numpy()[i0:], np.r_[True, ix.year[1:] != ix.year[:-1]]
+
+    def pot(curve, x):
         a, b, out = x, 1 - x, []
-        for q, z, y in zip(rs, c, jan):
+        for q, z, y in zip(np.diff(np.r_[1, curve]) / np.r_[1, curve[:-1]], c, jan):
             if y:
                 a, b = x * (a + b), (1 - x) * (a + b)
             a, b = a * (1 + q), b * (1 + z)
             out.append(a + b)
         o = stats(np.array(out), ix)
-        res["small_pot"][f"{x:.0%}"] = {k: o[k] for k in ("cagr", "dd", "mar")}
+        return {k: o[k] for k in ("cagr", "dd", "mar")}
+    res["small_pot"] = {f"{x:.0%}": pot(curves[h], x) for x in (0.05, 0.10, 0.15, 0.20, 0.25)}
     res["small_pot"]["cash_only"] = {k: v for k, v in stats(np.cumprod(1 + c), ix).items() if k in ("cagr", "dd")}
+    # added after the first run, for reporting only: the biggest pot whose whole-account drop stays at 12% or less
+    res["pot_at_12pct_drop"] = {}
+    for k, v in {"hold_nasdaq": vq, "nasdaq_1x_above_200d": v1, h: curves[h], "200d_2x_plain": curves["200d_2x_plain"]}.items():
+        x = max(x for x in range(1, 61) if pot(v, x / 100)["dd"] <= 12)
+        res["pot_at_12pct_drop"][k] = {"share_pct": x, **pot(v, x / 100)}
 
     # no look-ahead: cutting the prices off must not change earlier values
     e = n.index.searchsorted(pd.Timestamp("2005-06-30"))
@@ -287,7 +294,7 @@ def test(n, s):
     for b, o in res["blocks"].items():
         for k in o:
             pr(b + " " + k, o[k])
-    for k in ("luck", "five_year_windows", "spells", "small_pot"):
+    for k in ("luck", "five_year_windows", "spells", "small_pot", "pot_at_12pct_drop"):
         print(k, res[k])
     print("HEADLINE", h, "PASS" if res["headline_passed"] else "FAIL", res["checks"][h])
 
