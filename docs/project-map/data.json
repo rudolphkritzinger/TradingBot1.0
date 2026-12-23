@@ -1,0 +1,1758 @@
+{
+ "updated": "2026-12-23",
+ "steps": [
+  "Ground rules",
+  "Idea",
+  "Data",
+  "Research",
+  "Strategy spec",
+  "Backtest",
+  "Stress test",
+  "Build",
+  "Demo test",
+  "Small live test"
+ ],
+ "todo": [
+  [
+   [
+    "Approve or change the "
+   ],
+   [
+    "trend breakout test plan",
+    "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
+   ],
+   [
+    "."
+   ]
+  ],
+  [
+   [
+    "Approve or change the "
+   ],
+   [
+    "Qullamaggie Test 1 plan",
+    "https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix"
+   ],
+   [
+    "."
+   ]
+  ],
+  [
+   [
+    "Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop."
+   ]
+  ],
+  [
+   [
+    "Glance at the Experts tab daily; report any ERROR, FAIL or KILL line."
+   ]
+  ],
+  [
+   [
+    "Send the MT5 trades log for the Monday check-in."
+   ]
+  ]
+ ],
+ "tries": 285,
+ "branches": [
+  {
+   "id": "btc",
+   "kind": "track",
+   "name": "BTC trend bot",
+   "line": "Rides Bitcoin's big moves with a trailing stop. The only idea that passed.",
+   "step": 9,
+   "stopped": false,
+   "state": [
+    [
+     "Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ("
+    ],
+    [
+     "demo_start.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-22_BTC_TrendH4_demo_start.md"
+    ],
+    [
+     ")"
+    ]
+   ],
+   "blocking": [
+    [
+     "Time: Part A about 4 weeks, Part B 30 trades"
+    ]
+   ]
+  },
+  {
+   "id": "trend",
+   "kind": "track",
+   "name": "Trend breakout, improved",
+   "line": "Do the same rules work on other coins? Only then try changing them.",
+   "step": 2,
+   "stopped": false,
+   "state": [
+    [
+     "Test plan",
+     "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
+    ],
+    [
+     " written, pass bars set, nothing run"
+    ]
+   ],
+   "blocking": [
+    [
+     "Your OK on the plan; then step 3 (coin data download and check)"
+    ]
+   ]
+  },
+  {
+   "id": "qulla",
+   "kind": "track",
+   "name": "Qullamaggie",
+   "line": "Copy how he picks the strongest US stocks. Needs its own bot and broker.",
+   "step": 2,
+   "stopped": false,
+   "state": [
+    [
+     "Test 1 plan",
+     "https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix"
+    ],
+    [
+     " written (his picks against random stocks), pass bars set, nothing run"
+    ]
+   ],
+   "blocking": [
+    [
+     "Your OK on the plan; then a free QuantConnect account and a one-year trial run"
+    ]
+   ]
+  },
+  {
+   "id": "failed",
+   "kind": "side",
+   "name": "Ideas that failed",
+   "line": "Kept so we don't test them twice."
+  },
+  {
+   "id": "parked",
+   "kind": "side",
+   "name": "Parked ideas",
+   "line": "Discussed, not tested."
+  },
+  {
+   "id": "rules",
+   "kind": "side",
+   "name": "Rules and safety",
+   "line": "Risk limits, pass bars and the live lock."
+  },
+  {
+   "id": "how",
+   "kind": "side",
+   "name": "How we work",
+   "line": "Pages, tools, merging and check-ins."
+  }
+ ],
+ "items": [
+  {
+   "id": "btc-rules",
+   "branch": "btc",
+   "type": "topic",
+   "date": "2026-12-15",
+   "title": "What the bot does, in plain words",
+   "text": "It waits for Bitcoin to break above its high of the last 20 four-hour bars (or below the low), in the direction of the longer trend. A hard stop limits the loss, then a trailing stop follows the price. Most trades lose a little and a few win big: about 1 in 3 wins in the backtest.",
+   "src": [
+    [
+     "btc-trend-bot.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md"
+    ]
+   ],
+   "rel": [
+    "btc-losing-streaks",
+    "trend-plan"
+   ],
+   "tags": "strategy rules ATR 200-bar average entry exit mostly losing trades wins rarely but wins big"
+  },
+  {
+   "id": "btc-losing-streaks",
+   "branch": "btc",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Losing streaks are normal",
+   "text": "In the 8-year backtest, 4 or more losses in a row happened 27 times and the longest streak was 10. After 4 losses in a row the bot pauses new trades for the rest of that day. Don't change settings or switch it off because of a few losses.",
+   "src": [
+    [
+     "btc-trend-bot.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md"
+    ],
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M31ehUCHkC15s5icMabcQCR7"
+    ]
+   ],
+   "rel": [
+    "btc-demo-bar"
+   ],
+   "tags": "drawdown pause four losses"
+  },
+  {
+   "id": "btc-first-test",
+   "branch": "btc",
+   "type": "result",
+   "date": "2026-12-15",
+   "verdict": "near",
+   "title": "First test: near miss",
+   "text": "One of 11 niche ideas. With estimated costs it made 427 trades at profit factor 1.51 and +129R, and beat every random run. It missed one check: 2022 lost money.",
+   "src": [
+    [
+     "2026-12-15_Niche_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_Niche_v1.md"
+    ]
+   ],
+   "rel": [
+    "niche-round",
+    "btc-holdout-ok"
+   ],
+   "tags": "PF 2022 backtest"
+  },
+  {
+   "id": "btc-holdout-ok",
+   "branch": "btc",
+   "type": "decision",
+   "date": "2026-12-15",
+   "title": "Re-test with real swap, then use 2026 once",
+   "text": "You sent Exness's real overnight fee ($10.47 per BTC per night on buys, nothing on sells) and approved one check on the hidden 2026 data, even though the idea missed the every-year rule because of 2022.",
+   "src": [
+    [
+     "Chat, 15 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3V8F2zpJDQW2kKsFvvcZfCz"
+    ],
+    [
+     "2026-12-15_Niche_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_Niche_v1.md"
+    ]
+   ],
+   "rel": [
+    "btc-backtest",
+    "btc-2026"
+   ],
+   "tags": "swap overnight fee hold-out exception"
+  },
+  {
+   "id": "btc-backtest",
+   "branch": "btc",
+   "type": "result",
+   "date": "2026-12-15",
+   "verdict": "pass",
+   "title": "Backtest 2018 to 2025 with real costs",
+   "text": "427 trades, profit factor 1.61, +149.3R, worst drop 12.2R. 2022 was the only losing year (-2.8R). At double costs the profit factor was still 1.50.",
+   "src": [
+    [
+     "2026-12-15_Niche_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_Niche_v1.md"
+    ],
+    [
+     "2026-12-15_BTC_TRENDH4_v1b.json",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/runs/2026-12-15_BTC_TRENDH4_v1b.json"
+    ]
+   ],
+   "rel": [
+    "btc-2026",
+    "btc-stress"
+   ],
+   "tags": "PF step 6"
+  },
+  {
+   "id": "btc-2026",
+   "branch": "btc",
+   "type": "result",
+   "date": "2026-12-15",
+   "verdict": "pass",
+   "title": "Hidden 2026 data: passed",
+   "text": "62 trades, profit factor 1.21, +8.2R, worst drop 9.6R. It's a small sample, so luck is still possible and the demo test decides. 2026 is now used up for this strategy.",
+   "src": [
+    [
+     "holdout_log.json",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/holdout_log.json"
+    ],
+    [
+     "2026-12-15_Niche_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_Niche_v1.md"
+    ]
+   ],
+   "rel": [
+    "btc-demo-bar",
+    "trend-plan"
+   ],
+   "tags": "hold-out holdout unseen"
+  },
+  {
+   "id": "btc-build-ok",
+   "branch": "btc",
+   "type": "decision",
+   "date": "2026-12-15",
+   "title": "Build it as a demo-only bot",
+   "text": "You approved merging PRs 2 to 7 and building the BTC trend breakout on the skeleton bot. The bot refuses to start on a live account.",
+   "src": [
+    [
+     "Chat, 15 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3EvDTHErP1oa77L88wcdU2o"
+    ],
+    [
+     "PR 9",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/9"
+    ]
+   ],
+   "rel": [
+    "skeleton-bot"
+   ],
+   "tags": "step 8 MQL5"
+  },
+  {
+   "id": "btc-match",
+   "branch": "btc",
+   "type": "result",
+   "date": "2026-12-15",
+   "verdict": "pass",
+   "title": "The MT5 bot matches the backtest",
+   "text": "A replay of the bot's rules takes the same 427 of 427 trades when it copies the backtest's cautious shortcut. Without the shortcut it takes 404 of them and no extra ones.",
+   "src": [
+    [
+     "2026-12-15_BTC_TrendH4_mql5_check.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_BTC_TrendH4_mql5_check.md"
+    ]
+   ],
+   "rel": [
+    "btc-build-ok"
+   ],
+   "tags": "replay MQL5 check"
+  },
+  {
+   "id": "btc-small-account",
+   "branch": "btc",
+   "type": "topic",
+   "date": "2026-12-16",
+   "title": "How much money does it need?",
+   "text": "About $8,000 at the volatility measured then. The smallest trade Exness allows is 0.01 BTC, and at 0.25% risk a smaller account can't fit it, so the bot skips the trade. Over 90 days the need ranged from $4,000 to $23,000.",
+   "src": [
+    [
+     "btc-trend-bot.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md"
+    ],
+    [
+     "Chat, 16 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3H1d1bpBxX5ewxq3V3xAQhb"
+    ]
+   ],
+   "rel": [
+    "btc-25k",
+    "rule-risk"
+   ],
+   "tags": "minimum lot account size less money 8000 dollars"
+  },
+  {
+   "id": "btc-rollover",
+   "branch": "btc",
+   "type": "decision",
+   "date": "2026-12-20",
+   "title": "Hold trades through the daily rollover",
+   "text": "An exception for Bitcoin only. The backtest held trades for days and already paid the overnight fee, so closing every evening would be a different, untested strategy. No new trades open around rollover.",
+   "src": [
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3E4aj2iE5GgF8GqhbmY6AAJ"
+    ],
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "rule-limits"
+   ],
+   "tags": "swap overnight flat"
+  },
+  {
+   "id": "btc-stress",
+   "branch": "btc",
+   "type": "result",
+   "date": "2026-12-20",
+   "verdict": "pass",
+   "title": "Both stress tests passed (step 7)",
+   "text": "Walk-forward: settings picked blind made money in 4 of 5 unseen years, at profit factor 1.42. Monte Carlo: shuffling the trades 10,000 times gave a realistic worst drop of 7.7% to 8.7%, under the 12% kill switch. If the edge weakens to 2026's level, the kill switch would fire in 13% to 24% of runs.",
+   "src": [
+    [
+     "2026-12-20_BTC_TrendH4_step7.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-20_BTC_TrendH4_step7.md"
+    ],
+    [
+     "PR 14",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/14"
+    ]
+   ],
+   "rel": [
+    "what-is-wf",
+    "btc-2026",
+    "rule-risk"
+   ],
+   "tags": "walk-forward monte carlo robustness"
+  },
+  {
+   "id": "what-is-wf",
+   "branch": "btc",
+   "type": "topic",
+   "date": "2026-12-20",
+   "title": "What are walk-forward and Monte Carlo?",
+   "text": "Walk-forward is like studying last year's exam papers, then sitting this year's: pick settings on older years, test them on the next one. Monte Carlo reshuffles the trades thousands of times to see how bad a losing run could realistically get.",
+   "src": [
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3GqVz9kkcm3rU7gK5ucGgAB"
+    ]
+   ],
+   "rel": [
+    "btc-stress"
+   ],
+   "tags": "explain stress test"
+  },
+  {
+   "id": "btc-25k",
+   "branch": "btc",
+   "type": "decision",
+   "date": "2026-12-22",
+   "title": "Demo set to $25,000 and 1:100 leverage",
+   "text": "At $8,000 the bot would skip trades whenever Bitcoin is jumpy, so the demo wouldn't match the backtest. The bot also refused to trade at 1:200, as the rules require.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "2026-12-22_BTC_TrendH4_demo_start.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-22_BTC_TrendH4_demo_start.md"
+    ]
+   ],
+   "rel": [
+    "btc-small-account",
+    "rule-limits"
+   ],
+   "tags": "balance top up account 492047911"
+  },
+  {
+   "id": "btc-drills",
+   "branch": "btc",
+   "type": "result",
+   "date": "2026-12-22",
+   "verdict": "pass",
+   "title": "All brake drills passed, demo started",
+   "text": "The leverage guard, news pause, daily cap and kill switch each blocked or closed a demo trade as designed. The self-test ended with 44 passed and 0 failed. The real strategy started on 22 December at 16:07 SA time.",
+   "src": [
+    [
+     "2026-12-22_BTC_TrendH4_demo_start.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-22_BTC_TrendH4_demo_start.md"
+    ],
+    [
+     "PR 16",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/16"
+    ]
+   ],
+   "rel": [
+    "btc-demo-bar"
+   ],
+   "tags": "step 8 step 9 self-test kill switch"
+  },
+  {
+   "id": "btc-demo-bar",
+   "branch": "btc",
+   "type": "decision",
+   "date": "2026-12-20",
+   "title": "What counts as passing the demo test",
+   "text": "Part A, about 4 weeks: the machinery works, trades match the backtest and costs stay within 1.5 times what we assumed. Part B, the first 30 trades: green at -0.2R or better with a worst drop of 9.6R or less, red below -10R or a drop over 14.4R, otherwise run to 60 trades. Losing money alone isn't a fail: about 1 in 4 runs of 30 trades would.",
+   "src": [
+    [
+     "STATUS.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md"
+    ],
+    [
+     "2026-12-20_BTC_TrendH4_demo_range.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-20_BTC_TrendH4_demo_range.md"
+    ],
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3NzEJgmJE7xHSCDe8gaA34r"
+    ]
+   ],
+   "rel": [
+    "rule-live",
+    "how-monday"
+   ],
+   "tags": "pass bar part A part B green amber red step 9"
+  },
+  {
+   "id": "btc-leave",
+   "branch": "btc",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Why the running bot stays untouched",
+   "text": "Changing it mid-test is like swapping runners halfway through a race: the finish time tells you nothing. Improvements are tested as a separate version.",
+   "src": [
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M36QWFff52iBhEfXaErCNbAF"
+    ]
+   ],
+   "rel": [
+    "trend-focus",
+    "btc-demo-bar"
+   ],
+   "tags": "don't change settings"
+  },
+  {
+   "id": "btc-guide",
+   "branch": "btc",
+   "type": "doc",
+   "date": "2026-12-15",
+   "title": "BTC bot guide",
+   "text": "The exact rules, how to install the bot in MT5 and what to expect from it.",
+   "src": [
+    [
+     "btc-trend-bot.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md"
+    ]
+   ],
+   "rel": [],
+   "tags": "setup install"
+  },
+  {
+   "id": "trend-focus",
+   "branch": "trend",
+   "type": "decision",
+   "date": "2026-12-23",
+   "title": "Focus on two tracks next",
+   "text": "You chose to improve the trend breakout with a trailing stop, and to copy Qullamaggie's strategy and stock picking. Each gets its own test plan, and the BTC bot on demo stays as it is.",
+   "src": [
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3D9je2UC1rnufKDoSnT6k4y"
+    ]
+   ],
+   "rel": [
+    "qulla-test1",
+    "btc-leave"
+   ],
+   "tags": "next strategies"
+  },
+  {
+   "id": "trend-plan",
+   "branch": "trend",
+   "type": "doc",
+   "date": "2026-12-23",
+   "title": "Test plan: other coins first",
+   "text": "Stage 1 runs the unchanged rules on 8 other coins. Stage 2 tries 23 rule changes, only if stage 1 passes. Stage 3 checks the coins' 2026 data once. Nothing has run yet.",
+   "src": [
+    [
+     "Trend breakout test plan",
+     "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
+    ],
+    [
+     "Thread",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M36gNE6e9TvYxeXvGB4TbYb1"
+    ]
+   ],
+   "rel": [
+    "trend-bar",
+    "trend-why-coins"
+   ],
+   "tags": "ETH XRP ADA crypto stage 1 stage 2"
+  },
+  {
+   "id": "trend-bar",
+   "branch": "trend",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "The pass bar for stage 1",
+   "text": "The 8 coins together must clear the fixed bar for 2018 to 2025, and at least 5 of the 8 must reach a profit factor of 1.2 on their own. If it fails, we stop tuning and let the Bitcoin demo decide.",
+   "src": [
+    [
+     "Trend breakout test plan",
+     "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
+    ]
+   ],
+   "rel": [
+    "rule-bar",
+    "trend-plan"
+   ],
+   "tags": "criteria"
+  },
+  {
+   "id": "trend-why-coins",
+   "branch": "trend",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Why not just tune it on Bitcoin?",
+   "text": "16 of the 18 versions we tried lost money in 2025, so more tuning could just find a lucky setting. Testing the same rules elsewhere shows whether the edge is real.",
+   "src": [
+    [
+     "2026-12-15_BTC_TRENDH4_v1b.json",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/runs/2026-12-15_BTC_TRENDH4_v1b.json"
+    ],
+    [
+     "Trend breakout test plan",
+     "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
+    ]
+   ],
+   "rel": [
+    "luck",
+    "btc-2026"
+   ],
+   "tags": "overfitting"
+  },
+  {
+   "id": "trend-stop",
+   "branch": "trend",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "A wider trailing stop, not a tighter one",
+   "text": "Profit factor rose from 1.17 to 1.47 to 1.61 as the trailing stop widened from 2 to 3 to 4 ATR (ATR is the average size of a recent 4-hour bar). The best 10 of 427 trades made +122R of the +149R, so winners need room.",
+   "src": [
+    [
+     "2026-12-15_BTC_TRENDH4_v1b.json",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/runs/2026-12-15_BTC_TRENDH4_v1b.json"
+    ],
+    [
+     "Trend breakout test plan",
+     "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
+    ]
+   ],
+   "rel": [
+    "btc-rules"
+   ],
+   "tags": "trailing stop width few huge winners"
+  },
+  {
+   "id": "trend-stocks",
+   "branch": "trend",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Could it work on stocks or gold?",
+   "text": "The same rules failed on gold (profit factor 0.91, -26.6R), so for now this looks like a crypto pattern at best. Stock indices are left out of the plan because we mostly have daily bars, and closing before weekends cuts off long trends.",
+   "src": [
+    [
+     "2026-12-15_XAU_TRENDH4_v1.json",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/runs/2026-12-15_XAU_TRENDH4_v1.json"
+    ],
+    [
+     "Trend breakout test plan",
+     "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
+    ]
+   ],
+   "rel": [
+    "niche-round",
+    "qulla-exness"
+   ],
+   "tags": "adapt other stocks indices XAU"
+  },
+  {
+   "id": "qulla-who",
+   "branch": "qulla",
+   "type": "topic",
+   "date": "2026-12-20",
+   "title": "Who is Qullamaggie?",
+   "text": "Kristjan Kullamägi, a Swedish swing trader. He buys the strongest stocks when they break out of a tight pause, keeps losses small and lets a few winners run for weeks. His results are self-reported and not audited, so his method is something to test, not a proven edge.",
+   "src": [
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M39AHWW6mYrFvc2Tn8TN4rX4"
+    ],
+    [
+     "Stock-picking doc",
+     "https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix"
+    ]
+   ],
+   "rel": [
+    "qulla-cousin"
+   ],
+   "tags": "Kullamagi explain strategy"
+  },
+  {
+   "id": "qulla-picks",
+   "branch": "qulla",
+   "type": "doc",
+   "date": "2026-12-23",
+   "title": "How he picks stocks, and how the bot can copy it",
+   "text": "Each day he lists the 1 to 2% of US stocks that rose most over 1, 3 and 6 months, keeps the lively ones resting near their averages, and presses only when the Nasdaq trends up. The doc turns this into bot rules and holds the Test 1 plan.",
+   "src": [
+    [
+     "Stock-picking doc",
+     "https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix"
+    ]
+   ],
+   "rel": [
+    "qulla-clean",
+    "qulla-story",
+    "qulla-test1"
+   ],
+   "tags": "scan screener watchlist momentum"
+  },
+  {
+   "id": "qulla-clean",
+   "branch": "qulla",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Teaching the bot to see a clean chart",
+   "text": "Your challenge. Eight equal rules score each chart from 0 to 100 (a straight climb, shallow shrinking dips, quiet volume in the pause), and 70 or more is tradable. First you mark 200 past charts yourself: if the score agrees with you 80% of the time, it has captured the eye. These are proposed settings, not results.",
+   "src": [
+    [
+     "Stock-picking doc",
+     "https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix"
+    ],
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3C1oo151KxzGutxQLdFAcL6"
+    ]
+   ],
+   "rel": [
+    "qulla-story",
+    "qulla-picks"
+   ],
+   "tags": "clean chart score staircase"
+  },
+  {
+   "id": "qulla-story",
+   "branch": "qulla",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Tracking the story the market is chasing",
+   "text": "Only partly sentiment. Layer 1 uses prices: the strongest industry groups and stocks that move together. Layer 2 adds news and social attention, where a rise from a low level is good and record attention is a warning. Layer 1 gets built first.",
+   "src": [
+    [
+     "Stock-picking doc",
+     "https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix"
+    ],
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3C1oo151KxzGutxQLdFAcL6"
+    ]
+   ],
+   "rel": [
+    "qulla-clean"
+   ],
+   "tags": "sentiment theme news AI"
+  },
+  {
+   "id": "qulla-test1",
+   "branch": "qulla",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Test 1 plan: his picks against random stocks",
+   "text": "Each month the bot's 20 picks go up against 1,000 random handfuls from the same list, 2005 to 2025. They must beat 95% of them, win by more than luck, beat the whole list in 14 of 21 years, and have a worst drop no more than 1.5 times the list's. If the picks can't win, no entry rule will save the strategy.",
+   "src": [
+    [
+     "Stock-picking doc",
+     "https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix"
+    ],
+    [
+     "Thread",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3Xmh2PKFmuhzpAwR4mbDojc"
+    ]
+   ],
+   "rel": [
+    "qulla-data",
+    "rule-bar"
+   ],
+   "tags": "pass bar step 0 QuantConnect"
+  },
+  {
+   "id": "qulla-data",
+   "branch": "qulla",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Free data: QuantConnect instead of Norgate",
+   "text": "A fair test must include companies that later failed. QuantConnect's free plan does, and Norgate costs $346.50 for 6 months. QuantConnect is Claude's working assumption, not your decision yet. You'd paste the code into their website, and a one-year trial run shows whether the free plan copes.",
+   "src": [
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3VQ5eNrqHi57rkxu32tr3bS"
+    ],
+    [
+     "QuantConnect pricing",
+     "https://www.quantconnect.com/pricing.md"
+    ],
+    [
+     "Norgate pricing",
+     "https://norgatedata.com/stockmarketpackages.php"
+    ]
+   ],
+   "rel": [
+    "qulla-test1"
+   ],
+   "tags": "free alternatives delisted survivorship"
+  },
+  {
+   "id": "qulla-exness",
+   "branch": "qulla",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Why it can't run on Exness",
+   "text": "Picking the top 2% needs thousands of stocks, and Exness lists a few dozen of the biggest. The real version needs Interactive Brokers and a bot rebuilt in Python. Whether Interactive Brokers accepts South African residents is still unchecked.",
+   "src": [
+    [
+     "Stock-picking doc",
+     "https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix"
+    ],
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3G5WddX8uP1ewkPUkFMDtuV"
+    ]
+   ],
+   "rel": [
+    "qulla-switch",
+    "qulla-data"
+   ],
+   "tags": "IBKR broker platform small caps"
+  },
+  {
+   "id": "qulla-switch",
+   "branch": "qulla",
+   "type": "decision",
+   "date": "2026-12-20",
+   "title": "Open to changing platform",
+   "text": "You said you'd change platforms for small caps if it's more effective. Nothing has been switched or opened. A test comes first.",
+   "src": [
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M326Xug42pCyBtPA8KKCuMMx"
+    ]
+   ],
+   "rel": [
+    "qulla-exness"
+   ],
+   "tags": "Interactive Brokers small caps"
+  },
+  {
+   "id": "qulla-smallcaps",
+   "branch": "qulla",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "He mostly trades mid and large caps",
+   "text": "\"Small cap\" came from the Reddit post, not from him. Small caps do move further and fewer professionals watch them, but they also bring more false breakouts and wider spreads.",
+   "src": [
+    [
+     "Stock-picking doc",
+     "https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix"
+    ],
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3VFJESYr1yFWdu4fBogUF9q"
+    ]
+   ],
+   "rel": [
+    "qulla-deepdive"
+   ],
+   "tags": "small caps reddit"
+  },
+  {
+   "id": "qulla-screens",
+   "branch": "qulla",
+   "type": "topic",
+   "date": "2026-12-20",
+   "title": "The Reddit screenshots prove nothing",
+   "text": "They look AI-made: garbled price scales, \"Brekout\", no ticker or date. The one idea worth keeping is 30/30/40 scaling: start small and add as the trade works, moving the stop up each time.",
+   "src": [
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3DegAuhF5bkpBML3RRRueSJ"
+    ],
+    [
+     "Small-cap deep dive",
+     "https://claude.ai/artifact/XsQ3bGxwZrQC24CYN92Do5"
+    ]
+   ],
+   "rel": [
+    "qulla-deepdive"
+   ],
+   "tags": "images scaling position"
+  },
+  {
+   "id": "qulla-cousin",
+   "branch": "qulla",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "How it relates to the BTC bot",
+   "text": "Both buy strength, cut losers fast and let a few winners run. The difference: he picks the strongest from thousands of stocks, while the bot waits for one market to move.",
+   "src": [
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M31ehUCHkC15s5icMabcQCR7"
+    ]
+   ],
+   "rel": [
+    "btc-rules",
+    "trend-focus"
+   ],
+   "tags": "similar mostly losing trades"
+  },
+  {
+   "id": "qulla-one-project",
+   "branch": "qulla",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Should this be its own project?",
+   "text": "Claude's advice: not yet. It shares the risk rules, pass bars and lessons. Split it off if the stock picker passes its first test, because it would then need its own bot, broker and data.",
+   "src": [
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3Q2AHTyu85qUykXdg33hDhp"
+    ]
+   ],
+   "rel": [
+    "qulla-test1"
+   ],
+   "tags": "separate project split"
+  },
+  {
+   "id": "qulla-deepdive",
+   "branch": "qulla",
+   "type": "doc",
+   "date": "2026-12-20",
+   "title": "Small-cap breakout: deep dive",
+   "text": "The first write-up: the rules, the evidence, why Exness can't trade it, and what switching to Interactive Brokers takes.",
+   "src": [
+    [
+     "Small-cap deep dive",
+     "https://claude.ai/artifact/XsQ3bGxwZrQC24CYN92Do5"
+    ]
+   ],
+   "rel": [
+    "qulla-picks"
+   ],
+   "tags": "research"
+  },
+  {
+   "id": "orb",
+   "branch": "failed",
+   "type": "result",
+   "date": "2026-12-14",
+   "verdict": "fail",
+   "title": "US500 opening range breakout",
+   "text": "Trade the first break out of the morning range. 0 of 24 settings passed. The best reached profit factor 1.16, but made only +1.0R in 2025.",
+   "src": [
+    [
+     "2026-12-14_US500_ORB_backtest.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-14_US500_ORB_backtest.md"
+    ],
+    [
+     "PR 2",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/2"
+    ]
+   ],
+   "rel": [
+    "why-us500",
+    "tester"
+   ],
+   "tags": "ORB S&P 500 box"
+  },
+  {
+   "id": "gapfade",
+   "branch": "failed",
+   "type": "result",
+   "date": "2026-12-14",
+   "verdict": "fail",
+   "title": "US500 gap fade",
+   "text": "Bet that the overnight gap closes. 0 of 24 passed and 17 lost money. The best reached profit factor 1.10 with a 19R worst drop.",
+   "src": [
+    [
+     "2026-12-14_US500_GapFade_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-14_US500_GapFade_v1.md"
+    ],
+    [
+     "PR 4",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/4"
+    ]
+   ],
+   "rel": [
+    "why-us500",
+    "gap-lead"
+   ],
+   "tags": "S&P 500 gap"
+  },
+  {
+   "id": "lasthalf",
+   "branch": "failed",
+   "type": "result",
+   "date": "2026-12-14",
+   "verdict": "fail",
+   "title": "First 30 minutes predicts the last 30",
+   "text": "0 of 24 passed. The morning's direction matched the last half hour on about 51% of days, which is a coin flip.",
+   "src": [
+    [
+     "2026-12-14_US500_LastHalfHour_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-14_US500_LastHalfHour_v1.md"
+    ],
+    [
+     "PR 5",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/5"
+    ]
+   ],
+   "rel": [
+    "why-us500"
+   ],
+   "tags": "US500 S&P 500 last half hour"
+  },
+  {
+   "id": "pullback",
+   "branch": "failed",
+   "type": "result",
+   "date": "2026-12-14",
+   "verdict": "fail",
+   "title": "US500 opening drive pullback",
+   "text": "Buy the first dip after a strong open. 0 of 24 passed, 23 lost money, and random entries did better in 21 of them.",
+   "src": [
+    [
+     "2026-12-14_US500_DrivePullback_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-14_US500_DrivePullback_v1.md"
+    ],
+    [
+     "PR 5",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/5"
+    ]
+   ],
+   "rel": [
+    "why-us500"
+   ],
+   "tags": "S&P 500 dip"
+  },
+  {
+   "id": "overnight",
+   "branch": "failed",
+   "type": "result",
+   "date": "2026-12-14",
+   "verdict": "fail",
+   "title": "US500 overnight range",
+   "text": "Trade the first touch of the overnight high or low. 0 of 24 passed and 21 lost money.",
+   "src": [
+    [
+     "2026-12-14_US500_OvernightRange_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-14_US500_OvernightRange_v1.md"
+    ],
+    [
+     "PR 5",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/5"
+    ]
+   ],
+   "rel": [
+    "why-us500"
+   ],
+   "tags": "S&P 500"
+  },
+  {
+   "id": "why-us500",
+   "branch": "failed",
+   "type": "topic",
+   "date": "2026-12-14",
+   "title": "Why the five US500 ideas failed",
+   "text": "The moves were too small to pay for the trade. Before costs the middle setting only broke even (profit factor 1.02), and costs took it to 0.88. A 30-minute move carried on in the same direction 50.5% of the time.",
+   "src": [
+    [
+     "2026-12-14_US500_intraday_review.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-14_US500_intraday_review.md"
+    ],
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3LhPCk3YcLPVfgVB45TcErF"
+    ]
+   ],
+   "rel": [
+    "multiday",
+    "leverage",
+    "less-traded"
+   ],
+   "tags": "costs spread random walk review"
+  },
+  {
+   "id": "multiday",
+   "branch": "failed",
+   "type": "result",
+   "date": "2026-12-15",
+   "verdict": "fail",
+   "title": "The same US500 ideas, held for days",
+   "text": "0 of 32 passed and 23 lost money. Longer holds alone don't create an edge.",
+   "src": [
+    [
+     "2026-12-15_US500_MultiDayHolds_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_US500_MultiDayHolds_v1.md"
+    ],
+    [
+     "PR 5",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/5"
+    ]
+   ],
+   "rel": [
+    "gap-lead"
+   ],
+   "tags": "multi-day longer holds"
+  },
+  {
+   "id": "niche-round",
+   "branch": "failed",
+   "type": "result",
+   "date": "2026-12-15",
+   "verdict": "fail",
+   "title": "11 niche ideas on BTC, gold and indices",
+   "text": "0 of 133 settings passed. Gold trend, gold sessions, index dip-buying, turn of the month, quiet-day breakouts, Bitcoin evening hours and Bitcoin gap fills all failed. The BTC trend breakout was the near miss that became the bot.",
+   "src": [
+    [
+     "2026-12-15_Niche_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_Niche_v1.md"
+    ],
+    [
+     "PR 7",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/7"
+    ]
+   ],
+   "rel": [
+    "btc-first-test",
+    "monday-btc",
+    "niche-list"
+   ],
+   "tags": "gold XAU asia london NR7 CME noise"
+  },
+  {
+   "id": "brent",
+   "branch": "failed",
+   "type": "result",
+   "date": "2026-12-14",
+   "dateLabel": "Before Dec 2026",
+   "verdict": "fail",
+   "title": "Brent Trend Bot (grid, no stop-loss)",
+   "text": "It kept adding to losing oil trades with no stop, and wiped the account in every test. This is why every bot needs hard stops, a daily cap and a kill switch.",
+   "src": [
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "rule-never"
+   ],
+   "tags": "martingale oil USOIL lesson"
+  },
+  {
+   "id": "tries",
+   "branch": "failed",
+   "type": "topic",
+   "date": "2026-12-20",
+   "title": "How many settings have we tried?",
+   "text": "285 across 17 tests, and none passed the strict bar. Older notes say 286, which was an adding-up mistake.",
+   "src": [
+    [
+     "STATUS.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md"
+    ]
+   ],
+   "rel": [
+    "luck",
+    "rule-bar"
+   ],
+   "tags": "tries count 286 285"
+  },
+  {
+   "id": "pead",
+   "branch": "parked",
+   "type": "topic",
+   "date": "2026-12-20",
+   "title": "Trading around earnings",
+   "text": "Guessing the jump before the news is close to a coin flip, and the jump skips past your stop. The version worth testing is the slow drift after the news. It needs daily data for 20 to 30 Exness stocks. Parked, not dropped.",
+   "src": [
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3VEM4y2J2zxSuwfdHbce5hM"
+    ],
+    [
+     "Project doc, Other strategies",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "qulla-picks",
+    "event-lists"
+   ],
+   "tags": "post-earnings drift PEAD volatility events"
+  },
+  {
+   "id": "event-lists",
+   "branch": "parked",
+   "type": "topic",
+   "date": "2026-12-20",
+   "title": "Where to find stocks with events coming up",
+   "text": "The free Finviz screener lists small caps with earnings coming up. For biotech, use an FDA decision calendar. They tell you which companies have news coming, not which way the price will go.",
+   "src": [
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M35pyNrzF53ZeGri7gna65hk"
+    ],
+    [
+     "Finviz screener",
+     "https://finviz.com/screener.ashx"
+    ]
+   ],
+   "rel": [
+    "pead"
+   ],
+   "tags": "reddit list upcoming volatility"
+  },
+  {
+   "id": "wheel",
+   "branch": "parked",
+   "type": "topic",
+   "date": "2026-12-20",
+   "title": "Covered calls and the Wheel",
+   "text": "Real strategies, but no edge: small steady income in exchange for giving up the big wins, while keeping the full losses. Exness doesn't offer options, so they stay out of the bot.",
+   "src": [
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3J5gew1VVsBcSef2chdd3dS"
+    ]
+   ],
+   "rel": [],
+   "tags": "options income"
+  },
+  {
+   "id": "gap-lead",
+   "branch": "parked",
+   "type": "topic",
+   "date": "2026-12-15",
+   "title": "Weak lead: gap fade held 5 days",
+   "text": "Profit factor 1.42, but on only 101 trades after 152 tries, which is what luck looks like. A fair check needs US500 one-minute data from before December 2023.",
+   "src": [
+    [
+     "2026-12-15_US500_MultiDayHolds_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_US500_MultiDayHolds_v1.md"
+    ]
+   ],
+   "rel": [
+    "gapfade",
+    "luck"
+   ],
+   "tags": "US500"
+  },
+  {
+   "id": "monday-btc",
+   "branch": "parked",
+   "type": "topic",
+   "date": "2026-12-15",
+   "title": "Close call: Bitcoin on Mondays",
+   "text": "Following Bitcoin's weekend move for 8 hours made money in all 8 years, but its profit factor of 1.19 just missed the 1.2 bar and it nearly vanishes at double costs.",
+   "src": [
+    [
+     "2026-12-15_Niche_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_Niche_v1.md"
+    ]
+   ],
+   "rel": [
+    "niche-round"
+   ],
+   "tags": "weekend momentum asia"
+  },
+  {
+   "id": "oil",
+   "branch": "parked",
+   "type": "decision",
+   "date": "2026-12-14",
+   "title": "USOIL is parked",
+   "text": "You chose to prove the whole workflow on US500 first. Bitcoin came back when its trend idea passed. Oil hasn't been tested, and we have no oil data yet.",
+   "src": [
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M33zodQvbj51wuTSzHuWY7yr"
+    ],
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "brent"
+   ],
+   "tags": "crude EIA"
+  },
+  {
+   "id": "less-traded",
+   "branch": "parked",
+   "type": "topic",
+   "date": "2026-12-15",
+   "title": "Would a less popular market be easier?",
+   "text": "Only if its moves are big compared with its spread. Quiet markets have fewer professionals, but usually cost more to trade.",
+   "src": [
+    [
+     "Chat, 15 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3EFcPoELZfgC3K3k2ck3WC4"
+    ]
+   ],
+   "rel": [
+    "why-us500",
+    "niche-list"
+   ],
+   "tags": "obscure ticker"
+  },
+  {
+   "id": "niche-list",
+   "branch": "parked",
+   "type": "doc",
+   "date": "2026-12-15",
+   "title": "The 14 niche ideas list",
+   "text": "Ranked by evidence, with sources and the main reason each might be fake. 11 tests were run from it.",
+   "src": [
+    [
+     "Niche ideas report",
+     "https://claude.ai/artifact/YGq5d7V54SyYUFAY2dcHN4"
+    ]
+   ],
+   "rel": [
+    "niche-round"
+   ],
+   "tags": "obscure uncommon"
+  },
+  {
+   "id": "rule-live",
+   "branch": "rules",
+   "type": "decision",
+   "date": "2026-12-20",
+   "title": "Nothing touches the live account until step 9 passes",
+   "text": "No override. Step 10 needs Part A passed and Part B green on demo. It then starts at the smallest size and half risk (0.125%) for 50 trades. This replaced the old rule of 3 months and 100 trades, which would have taken about 2 years.",
+   "src": [
+    [
+     "Project doc, Step 10",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "STATUS.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md"
+    ]
+   ],
+   "rel": [
+    "btc-demo-bar",
+    "rule-soft"
+   ],
+   "tags": "live gate hard block real money"
+  },
+  {
+   "id": "rule-risk",
+   "branch": "rules",
+   "type": "decision",
+   "date": "2026-12-14",
+   "title": "Risk 0.25% per trade",
+   "text": "Halved from 0.5%. In simulated years the kill switch fired about 60% of the time at the old limits and under 2% at the new ones. That simulation used a made-up strategy.",
+   "src": [
+    [
+     "Project doc, Step 1",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M385UGVtY4gnZYhhZnp4FS8M"
+    ]
+   ],
+   "rel": [
+    "rule-limits",
+    "risk-tester"
+   ],
+   "tags": "position size"
+  },
+  {
+   "id": "rule-limits",
+   "branch": "rules",
+   "type": "decision",
+   "date": "2026-12-14",
+   "title": "The loss limits",
+   "text": "Daily cap 1%, weekly cap 3%, kill switch 12% below the account's high point, pause after 4 losses in a row. At most 1 trade per market and 2 in total, 3 new trades a day per market, and 1:100 leverage.",
+   "src": [
+    [
+     "Project doc, Step 1",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "rule-risk",
+    "rule-trades",
+    "btc-rollover"
+   ],
+   "tags": "daily loss cap kill switch leverage news pause spread weekend"
+  },
+  {
+   "id": "rule-trades",
+   "branch": "rules",
+   "type": "topic",
+   "date": "2026-12-14",
+   "title": "Why only 3 trades a day?",
+   "text": "It's a ceiling, not a target. Every trade pays the spread, good patterns are rare, and a bot that suddenly wants 20 trades is usually broken. While testing, each strategy has its own cap.",
+   "src": [
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3NQ6saH6UtetieBino7Sa7n"
+    ],
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3Y49u9fBSn8haYPyFsA8zy3"
+    ]
+   ],
+   "rel": [
+    "rule-limits"
+   ],
+   "tags": "trade cap"
+  },
+  {
+   "id": "rule-never",
+   "branch": "rules",
+   "type": "decision",
+   "date": "2026-12-14",
+   "title": "Never allowed",
+   "text": "Trading without a hard stop-loss, moving a stop further away, adding to a losing trade, or running a test before its pass bar is written down.",
+   "src": [
+    [
+     "Project doc, Step 1",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "brent",
+    "rule-limits"
+   ],
+   "tags": "martingale grid"
+  },
+  {
+   "id": "rule-bar",
+   "branch": "rules",
+   "type": "decision",
+   "date": "2026-12-14",
+   "title": "One fixed pass bar for every test",
+   "text": "Profit factor 1.2 or more after costs, 150+ trades, every year profitable, worst drop 15R or less, and better than 95% of random runs. Then the hidden 2026 data once, then demo. You asked for a fixed bar instead of one that rises with every test.",
+   "src": [
+    [
+     "Project doc, Step 6",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3RfgjuqQX7i72kYLVPM9Nyc"
+    ]
+   ],
+   "rel": [
+    "luck",
+    "tries"
+   ],
+   "tags": "criteria PF"
+  },
+  {
+   "id": "luck",
+   "branch": "rules",
+   "type": "topic",
+   "date": "2026-12-14",
+   "title": "Why testing many ideas can fool us",
+   "text": "Ask 100 people to flip a coin 10 times and one will look skilled. Testing lots is fine, as long as the winner also works on data it has never seen.",
+   "src": [
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M35YxY2n1RgkWksEwxApEKhe"
+    ],
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3DLtE8qHDyNwzjgttd1oyPw"
+    ]
+   ],
+   "rel": [
+    "rule-bar",
+    "tries"
+   ],
+   "tags": "overfitting luck"
+  },
+  {
+   "id": "leverage",
+   "branch": "rules",
+   "type": "topic",
+   "date": "2026-12-14",
+   "title": "Would more leverage help?",
+   "text": "No. It magnifies wins, losses and costs by the same amount, so a losing strategy stays a losing one, only faster.",
+   "src": [
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M34jyWSB8zX3KvQc6cnJ7RTJ"
+    ]
+   ],
+   "rel": [
+    "why-us500",
+    "rule-limits"
+   ],
+   "tags": "bigger profit"
+  },
+  {
+   "id": "rule-r",
+   "branch": "rules",
+   "type": "topic",
+   "date": "2026-12-15",
+   "title": "What does R mean?",
+   "text": "R is the amount risked on one trade. At 0.25% risk, +20R is roughly 5% of the account. Profit factor is money won divided by money lost, so 1.0 breaks even.",
+   "src": [
+    [
+     "Chat, 15 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3FtNM3JxTZu4MDbyHLCFk7T"
+    ],
+    [
+     "Project doc, Step 6",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "rule-risk"
+   ],
+   "tags": "glossary profit factor PF starting amount backtest"
+  },
+  {
+   "id": "rule-soft",
+   "branch": "rules",
+   "type": "decision",
+   "date": "2026-12-20",
+   "title": "Soft block between steps",
+   "text": "Your idea. Before a strategy starts a later step, Claude lists what's still open and you confirm. If you go ahead anyway, the reason is logged. Each strategy has its own track, so one doesn't hold up another.",
+   "src": [
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3BLUeo94q3oeKB8dov4QaRe"
+    ],
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "rule-live"
+   ],
+   "tags": "done when checklist"
+  },
+  {
+   "id": "risk-tester",
+   "branch": "rules",
+   "type": "doc",
+   "date": "2026-12-14",
+   "title": "Risk profile tester",
+   "text": "Sliders for every risk limit, and a simulation of how often each brake fires. A finished tool from step 1.",
+   "src": [
+    [
+     "Risk profile tester",
+     "https://claude.ai/artifact/3myuuMv88zigGWcrPHiSen"
+    ]
+   ],
+   "rel": [
+    "rule-risk"
+   ],
+   "tags": "page sliders"
+  },
+  {
+   "id": "project-doc",
+   "branch": "how",
+   "type": "doc",
+   "date": "2026-12-14",
+   "title": "Project doc",
+   "text": "The source of truth for rules, specs, the decision log and the results log. The roadmap is at the top.",
+   "src": [
+    [
+     "Project doc",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "status-md"
+   ],
+   "tags": "source of truth roadmap"
+  },
+  {
+   "id": "status-md",
+   "branch": "how",
+   "type": "doc",
+   "date": "2026-12-20",
+   "title": "STATUS.md",
+   "text": "The snapshot of where each strategy stands and who has to act. This map takes its \"now\" information straight from it.",
+   "src": [
+    [
+     "STATUS.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md"
+    ]
+   ],
+   "rel": [
+    "project-doc",
+    "how-monday"
+   ],
+   "tags": "status"
+  },
+  {
+   "id": "dashboard",
+   "branch": "how",
+   "type": "doc",
+   "date": "2026-12-14",
+   "title": "Backtest results dashboard",
+   "text": "Compares every test we've run, failures included, with a timeline, filters and the trades behind each setting.",
+   "src": [
+    [
+     "Results dashboard",
+     "https://claude.ai/artifact/CRKvkdVXC7cb9s2x6qNb7M"
+    ]
+   ],
+   "rel": [
+    "tries"
+   ],
+   "tags": "charts page compare"
+  },
+  {
+   "id": "tester",
+   "branch": "how",
+   "type": "doc",
+   "date": "2026-12-14",
+   "title": "Strategy stress tester",
+   "text": "Sliders for the US500 opening range breakout. A finished tool from step 4.",
+   "src": [
+    [
+     "Strategy stress tester",
+     "https://claude.ai/artifact/XRbJcY3pAyxqaoQnyzAivd"
+    ]
+   ],
+   "rel": [
+    "orb"
+   ],
+   "tags": "page sliders heatmap"
+  },
+  {
+   "id": "how-grids",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-14",
+   "title": "Claude picks and runs the variations",
+   "text": "Moving sliders by hand isn't a priority for you. Claude proposes the full set of variations, states the pass bar first and runs them all. Rather test more than less.",
+   "src": [
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3RMkPcFJcoaUsYnperJGd64"
+    ],
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3MePumpkEYoNHh1ukYdNbjD"
+    ]
+   ],
+   "rel": [
+    "rule-bar"
+   ],
+   "tags": "preference grid"
+  },
+  {
+   "id": "how-prs",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-20",
+   "title": "Research merges itself, bot code waits for you",
+   "text": "A PR is a proposed change waiting to join the main version. Research PRs (tests, results, pages, docs) merge automatically once checks pass. Anything that changes the bot or its risk settings needs your OK.",
+   "src": [
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3Be2gGEpMUqecyuCA6VNdw9"
+    ],
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3QEzXCpp1HpU5xCvJtJVMjj"
+    ]
+   ],
+   "rel": [
+    "how-data"
+   ],
+   "tags": "pull request merge github"
+  },
+  {
+   "id": "how-monday",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-20",
+   "title": "Monday check-in",
+   "text": "Every Monday at 07:36 SA time Claude asks for the MT5 trades log, grades it against the backtest and brings this map up to date.",
+   "src": [
+    [
+     "STATUS.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md"
+    ],
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3RWYZ6GB3SoMksS9QK9FrxP"
+    ]
+   ],
+   "rel": [
+    "btc-demo-bar",
+    "status-md"
+   ],
+   "tags": "weekly"
+  },
+  {
+   "id": "how-sources",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-20",
+   "title": "Every number links to its source",
+   "text": "No source, no number. It was one of the 8 process changes you approved, along with STATUS.md and one open thread per job.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "Chat, 20 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3RWYZ6GB3SoMksS9QK9FrxP"
+    ]
+   ],
+   "rel": [
+    "status-md"
+   ],
+   "tags": "source rule process changes 1-8"
+  },
+  {
+   "id": "how-data",
+   "branch": "how",
+   "type": "topic",
+   "date": "2026-12-14",
+   "title": "Where everything is stored",
+   "text": "Big price files sit in the project's files. Code, settings and results are in GitHub. Rules and decisions are in the project doc.",
+   "src": [
+    [
+     "Chat, 14 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3DgJUkT29Xm84v6uaqSU5xA"
+    ],
+    [
+     "data-log.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/data-log.md"
+    ]
+   ],
+   "rel": [
+    "project-doc",
+    "status-md"
+   ],
+   "tags": "data storage github"
+  },
+  {
+   "id": "skeleton-bot",
+   "branch": "how",
+   "type": "topic",
+   "date": "2026-12-15",
+   "title": "One shared core for every bot",
+   "text": "Risk limits, stops, the kill switch and logging are built once, and each strategy plugs in. A bug gets fixed in one place instead of in three copies.",
+   "src": [
+    [
+     "Chat, 15 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3JvWUnuQp9etB2drwHersQy"
+    ],
+    [
+     "skeleton-bot.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/skeleton-bot.md"
+    ],
+    [
+     "PR 6",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/6"
+    ]
+   ],
+   "rel": [
+    "btc-build-ok"
+   ],
+   "tags": "skeleton engine clone markets"
+  }
+ ]
+}
