@@ -22,7 +22,7 @@ c.execute(f"""create table b as select ticker, date::date as date, open, high, l
 c.execute(f"create table act as select old_symbol, new_symbol, process_date::date d from read_parquet('{A}/actions_name_change.parquet')")
 c.execute(f"create table assets as select symbol, any_value(name) as name from read_parquet('{A}/assets.parquet') group by 1")
 c.execute("""create view stocks as select distinct b.ticker as symbol from b left join assets on symbol = ticker
-  where not regexp_matches(ticker, '^[A-Z]{4}[WURP]$|\.(WS|U|R|P)') and not regexp_matches(coalesce(name,''),
+  where not regexp_matches(ticker, '^[A-Z]{4}[WURP]$|[.](WS|U|R|P)') and not regexp_matches(coalesce(name,''),
   '(?i)\\b(ETF|ETN|ETP|fund|trust units|warrants?|rights?|units?|preferred|notes? due|debentures?|index|ishares|proshares|direxion|SPDR|2x|3x)\\b')""")
 ok = True
 
