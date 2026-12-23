@@ -15,14 +15,14 @@
  "todo": [
   [
    [
-    "Open a free QuantConnect account, run "
+    "Approve or change the stock picker's "
    ],
    [
-    "picker_step0.py",
-    "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/research/quantconnect/picker_step0.py"
+    "updated Test 1 plan",
+    "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_StockPicker_Test1_v2_plan.md"
    ],
    [
-    " there, and send the log lines."
+    ", which uses Alpaca's free data instead of QuantConnect."
    ]
   ],
   [
@@ -122,11 +122,11 @@
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_StockPicker_Test1_plan.md"
     ],
     [
-     "); step 0 feasibility code ready ("
+     "); step 0 code is loaded in your QuantConnect account but not run. Free WIKI archive checked: no failed stocks before April 2014, so not enough for Test 1 ("
     ],
     [
-     "picker_step0.py",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/research/quantconnect/picker_step0.py"
+     "check",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/free-stock-data-check.md"
     ],
     [
      ")"
@@ -134,7 +134,14 @@
    ],
    "blocking": [
     [
-     "Rudolph: free QuantConnect account, paste and run step 0, send the log"
+     "Rudolph: OK on the "
+    ],
+    [
+     "updated plan",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_StockPicker_Test1_v2_plan.md"
+    ],
+    [
+     " using Alpaca's free data (QuantConnect needs a payment card)"
     ]
    ]
   },
@@ -861,7 +868,7 @@
    "type": "doc",
    "date": "2026-12-23",
    "title": "Step 0 script for QuantConnect",
-   "text": "Paste the whole file into main.py of a new Python algorithm on QuantConnect, press Backtest, then send the log lines. It places no trades. Don't add a card or connect a broker.",
+   "text": "Loaded in your QuantConnect account, but not run yet: QuantConnect wants a payment card on file before any backtest, even on the free plan. Their page says it is verified, not charged. The script places no trades.",
    "src": [
     [
      "picker_step0.py",
@@ -926,6 +933,29 @@
     "qulla-test1"
    ],
    "tags": "free alternatives delisted survivorship"
+  },
+  {
+   "id": "qulla-wiki",
+   "branch": "qulla",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Free stock data: WIKI and Stooq fall short, Alpaca is next",
+   "text": "WIKI has clean prices but no stock leaves it before April 2014, so only about four years are fair. Stooq had none of five departed stocks looked up, such as Twitter and Silicon Valley Bank. Alpaca's free plan starts in 2016 and is reported to include them. That still has to be checked.",
+   "src": [
+    [
+     "free-stock-data-check.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/free-stock-data-check.md"
+    ],
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3XjQx9eYP8N7qY5qG345An4"
+    ]
+   ],
+   "rel": [
+    "qulla-data",
+    "qulla-test1"
+   ],
+   "tags": "Quandl Kaggle Stooq free data survivorship delisted"
   },
   {
    "id": "qulla-exness",
