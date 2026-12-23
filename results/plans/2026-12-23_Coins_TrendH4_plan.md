@@ -43,3 +43,7 @@ The BTC bot on demo is not changed.
 ## Traps
 Coins are highly correlated, so 8 coins are far fewer than 8 independent tests. Costs for coins are assumptions, not Exness
 quotes. Closed-trade drops understate open losses when several coins fall together.
+
+## Override (2026-12-23 09:33 UTC, before the stage 1 run)
+The data gate was missed (87.4%, bar 90%; [data check](../2026-12-23_Coins_data_check.md)). Rudolph chose "Continue on Binance data":
+the mismatch is mostly 2018-2020, and 94.0% of trades match since 2021. The stage 1 pass bar is unchanged.
