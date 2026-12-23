@@ -41,8 +41,8 @@
   "2026-12-15_US500_MultiDayHolds_v1": {
    "order": 6,
    "idea": "Ideas 1 to 4 again, but holding for days instead of minutes.",
-   "grade": "Potential",
-   "grade_note": "Gap fade held 5 days: only 101 trades"
+   "grade": "Drop",
+   "grade_note": "Its lead, the gap fade held 5 days, failed on unseen 2016 to 2023"
   },
   "2026-12-15_BTC_TRENDH4_v1": {
    "order": 7,
@@ -157,6 +157,12 @@
    "idea": "A defender for the Bitcoin trend bot: bet that failed breakouts and stretched prices come back, always or only in sideways or wild markets.",
    "grade": "Drop",
    "grade_note": "23 of 24 versions lose money"
+  },
+  "2026-12-23_US500_GapFade_v2": {
+   "order": 25,
+   "idea": "The gap fade held for up to 5 days, with three repairs (with the trend or buy only, wider stop, bigger gaps), on 2005 to 2015. The one pick was then checked once on 2016 to 2023.",
+   "grade": "Drop",
+   "grade_note": "The pick failed on unseen 2016 to 2023: buying on random days did better"
   }
  }
 }

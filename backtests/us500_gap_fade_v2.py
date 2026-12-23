@@ -280,7 +280,7 @@ def refine(d):
               f"{', '.join(k for k, x in s['checks'].items() if not x) or 'none: QUALIFIES'}")
         out.append(make_variation(
             vid(s["v"]), label(s["v"]), s["v"], [[P.dates[k], sd, ENTRY, r, w] for k, sd, r, w in s["trades"]],
-            {k: bool(x) for k, x in s["checks"].items()}, bool(s["ok"]),
+            {k: bool(x) for k, x in s["checks"].items()}, False,   # step 1 only picks; passing is step 2
             baseline=dict(kind="random direction", runs=RUNS, pf_median=round(s["med_direction"], 4), beats_pct=round(s["beats_direction"], 2)),
             extra=dict(random_days_beats_pct=round(s["beats_days"], 2), random_days_pf_median=round(s["med_days"], 4),
                        always_long_tot_r=round(s["always_long"], 2), pf_overnight_fee=s["pf_fee"], pf_cost_2x=s["pf_2x"],
@@ -307,7 +307,7 @@ def save(P, variations, pick, summary, nxt):
                               "random_days_80": "Beats 80% random days", "neighbours": "Half of neighbours profitable",
                               "trades_21y": "21+ trades a year"}),
         fixed_settings=dict(entry="9:45 New York", hold_sessions=HOLD, tries_before=412), grid=GRID,
-        verdict="pass" if pick else "fail", summary=summary, next=nxt, variations=variations))
+        verdict="fail", summary=summary, next=nxt, variations=variations))
 
 
 def check(d, version):

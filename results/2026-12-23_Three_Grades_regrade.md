@@ -1,6 +1,6 @@
 # Past tests, graded again: Drop, Potential or Candidate (2026-12-23)
 
-**Result: no Candidates, 12 Potential, 12 Drop.** No new versions, no new tries, 2026 not used.
+**Result: no Candidates, 12 Potential, 12 Drop** (since then the US500 gap fade was refined and dropped, so 11 and 13). No new versions, no new tries, 2026 not used.
 Definitions, committed before the results files were opened for grading: [three grades](plans/2026-12-23_Three_Grades_plan.md).
 Scripts: `research/grade_past_tests.py` (every version's grade: [grades_first_look.json](grades_first_look.json)) and `research/grade_extra_checks.py`.
 
@@ -27,7 +27,7 @@ The last two lines are new (`grade_extra_checks.py --btc`); step 7 did not measu
 | Idea, leading version | Trades | Profit factor | Beats random | Main weakness | Unseen prices that could settle it |
 |---|---|---|---|---|---|
 | **Bitcoin trend breakout** (on demo) | 427 | 1.61 | 100% | See above. Together with ETH: 1.69, but ETH was picked as the best of eight | New demo trades |
-| **US500 gap fade, held 5 days** | 101 | 1.42 | 90% | Few trades; only 0.6R better than always buying | US500 before Dec 2023 (being refined now) |
+| **US500 gap fade, held 5 days** | 101 | 1.42 | 90% | Few trades; only 0.6R better than always buying | **Refined the same day and dropped:** PF 1.11 on unseen 2016 to 2023 ([result](2026-12-23_US500_GapFade_v2.md)) |
 | **Bitcoin: follow the weekend move on Monday, 24 hours** | 409 | 1.29 | 100% | Tiny gain per trade (0.04R); lost in 2021 and 2025 | The same rule on other coins |
 | **Nasdaq only above its 200-day average, no leverage** | about 7 a year | 12.6% a year, worst drop 39.8% | 99.8% on return for risk | Grows slower than just holding (14.7%), and its drop is over three times the 12% kill switch | Other countries' indices |
 | **US500 outside its usual noise band** | 213 | 1.30 | 96% | All profit came from 2024; 2025 lost 6.1R | US500 before 2024 |

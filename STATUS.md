@@ -21,7 +21,7 @@ Source rule: every number here links to the file it came from.
 |---|---|---|---|
 | **BTC H4 trend breakout** (on demo, grade Potential) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
 | Trend breakout, improved version (other coins first) | Stopped at 4 Research | Grade: **Drop**. **Failed** its one 2026 check on 2026-12-23: the picked ETH version scored PF 0.99, -1.2R over 133 trades on seven coins, needed PF 1.1 ([2026 check](results/2026-12-23_ETH_TrendH4_v2_2026_check.md)). Before that: eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)), the ETH pick was a near miss at PF 2.86 on 2018-2025 ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)), and the same 40 versions on Bitcoin failed ([BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). A last round of 15 repairs also failed; the demo bot's own rules, on Bitcoin and ETH together, held up best (PF 1.69, every year profitable) ([repairs](results/2026-12-23_Trend_Repairs_v3.md)). Tuning ends | Rudolph: does ETH join the demo test? |
-| US500 intraday and multi-day ideas | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: gap fade held 5 days, noise band, opening range breakout. **Drop**: the rest ([grades](results/2026-12-23_Three_Grades_regrade.md)) | Nothing |
+| US500 intraday and multi-day ideas | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: noise band, opening range breakout. **Drop**: the rest ([grades](results/2026-12-23_Three_Grades_regrade.md)). The gap fade held 5 days had its one refining round on 2026-12-23 and **failed** on unseen years, 2016 to 2023: PF 1.11 (needed 1.2), and buying on random days did better ([result](results/2026-12-23_US500_GapFade_v2.md)) | Nothing |
 | Qullamaggie-style stock picker (US stocks, not Exness) | Stopped at 4 Research | Grade: **Drop**. Test 1 **failed** 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ([result](results/2026-12-23_StockPicker_Test1.md)). Version A had to pass for the idea to continue | Nothing |
 | Adaptive idea: a defender next to the BTC trend bot, or holding Bitcoin in uptrends | Stopped at 4 Research | Grades: holding in uptrends **Potential**, defender **Drop**. **Holding in uptrends failed** 2026-12-23, 5 of 6 checks: it beat buy and hold, but gave less for its risk than the demo bot alone (1.19 against 1.55) ([result](results/2026-12-23_BTC_HoldSwitch_v1.md)). **The defender failed** 2026-12-23: 0 of 24 versions passed, and the best one next to the trend bot gave less for its risk than the bot alone ([result](results/2026-12-23_BTC_Defender_v1.md)). The condition map stays useful: the bot earns most in quiet markets, almost nothing in wild ones ([map](results/2026-12-23_BTC_Condition_Map.md)) | Nothing |
 | VPIN Bitcoin breakout (one-sided trading as a filter) | Stopped at 4 Research | **Parked by Rudolph** 2026-12-23, nothing backtested. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ([report](results/2026-12-23_BTC_VPIN_feasibility.md)). A frozen four-version test stays on file ([plan](results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md)). | Nothing |
@@ -184,7 +184,7 @@ update and at the Monday check-in.
 
 ## 5. Tries count
 
-**412 settings tried** across 22 tests, 4 passed the strict bar (3 ETH and 1 Bitcoin trend versions, none of them the one picked: [ETH v2](results/2026-12-23_ETH_TrendH4_v2.md), [BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). Counted from the standard results files in
+**424 settings tried** across 23 tests, 4 passed the strict bar (3 ETH and 1 Bitcoin trend versions, none of them the one picked: [ETH v2](results/2026-12-23_ETH_TrendH4_v2.md), [BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). Counted from the standard results files in
 [`results/runs/`](results/runs/) (one entry per setting), leaving out the BTC trend v1b re-run (18 settings, same
 settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`](results/dashboard/notes.json)).
 
@@ -198,7 +198,8 @@ settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`]
 | Bitcoin trend versions | 40 | [2026-12-23_BTC_TRENDH4_v2.json](results/runs/2026-12-23_BTC_TRENDH4_v2.json) (its first row repeats the current rules) |
 | Trend repairs, Bitcoin + ETH | 15 | [2026-12-23_BTCETH_TRENDH4_v3.json](results/runs/2026-12-23_BTCETH_TRENDH4_v3.json) (its first row is the current rules on both coins, the yardstick) |
 | Defender for the Bitcoin trend bot | 24 | [2026-12-23_BTC_DEFENDER_v1.json](results/runs/2026-12-23_BTC_DEFENDER_v1.json) |
-| **Total** | **412** | |
+| US500 gap fade held for days, refined | 12 | [2026-12-23_US500_GapFade_v2.json](results/runs/2026-12-23_US500_GapFade_v2.json) (its first row is the original on older years) |
+| **Total** | **424** | |
 
 **Counted apart:** 3 stock-picker versions (Test 1, 2026-12-23), 18 hold-Bitcoin-in-uptrends versions
 ([2026-12-23](results/2026-12-23_BTC_HoldSwitch_v1.md)), 24 versions of 3x Nasdaq above its average
