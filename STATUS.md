@@ -23,6 +23,7 @@ Source rule: every number here links to the file it came from.
 | Trend breakout, improved version (other coins first) | Stopped at 4 Research | **Failed** its one 2026 check on 2026-12-23: the picked ETH version scored PF 0.99, -1.2R over 133 trades on seven coins, needed PF 1.1 ([2026 check](results/2026-12-23_ETH_TrendH4_v2_2026_check.md)). Before that: eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)), the ETH pick was a near miss at PF 2.86 on 2018-2025 ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)), and the same 40 versions on Bitcoin failed ([BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). A last round of 15 repairs also failed; the demo bot's own rules, on Bitcoin and ETH together, held up best (PF 1.69, every year profitable) ([repairs](results/2026-12-23_Trend_Repairs_v3.md)). Tuning ends | Rudolph: does ETH join the demo test? |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
 | Qullamaggie-style stock picker (US stocks, not Exness) | Stopped at 4 Research | Test 1 **failed** 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ([result](results/2026-12-23_StockPicker_Test1.md)). Version A had to pass for the idea to continue | Nothing |
+| Adaptive idea: a "defender" next to the BTC trend bot | 4 Research | Condition map done: the trend bot earns most in quiet markets and almost nothing in wild ones ([map](results/2026-12-23_BTC_Condition_Map.md)). Plan with 24 versions written, not run yet ([plan](results/plans/2026-12-23_BTC_Defender_v1_plan.md)) | Rudolph: OK to run the plan |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
 | Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
 
@@ -197,6 +198,7 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 2. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
 3. Send the MT5 trades log for the Monday check-in.
 4. Decide whether ETH joins the demo test with the Bitcoin bot's rules.
+5. Say whether the 24 defender versions may run ([plan](results/plans/2026-12-23_BTC_Defender_v1_plan.md)).
 
 **Claude**
 1. Fix compile errors Rudolph sends.
