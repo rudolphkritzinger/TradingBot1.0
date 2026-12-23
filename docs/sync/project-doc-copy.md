@@ -39,13 +39,13 @@ Each strategy has its own track through these steps, so one strategy’s open st
 - [ ] Rudolph: Send the MT5 trades log for the Monday check-in.
 - [x] Rudolph: Decide whether the picked ETH trend version gets one locked 2026 check. Done 23 Dec: approved, and it failed
 - [ ] Rudolph: Decide whether ETH joins the demo test with the Bitcoin bot’s rules.
-- [ ] Rudolph: Decide whether the VPIN breakout test runs once or gets parked.
+- [x] Rudolph: Decide whether the VPIN breakout test runs once or gets parked. Done 23 Dec: parked
 
 ### Other strategies
 
 | Strategy | Where it is | Status | Next |
 | --- | --- | --- | --- |
-| VPIN Bitcoin breakout | Step 4: research done, test written but not run | Waiting | Rudolph: run the test once, or park it (Claude advises parking) |
+| VPIN Bitcoin breakout | Stopped at step 4: parked 23 Dec 2026, test written but not run | Parked | None |
 | Trend breakout, improved version | Stopped at step 4: the best new version failed its 2026 check | Failed | Rudolph: does ETH join the demo test? |
 | Adaptive idea: a defender next to the BTC trend bot, or holding Bitcoin in uptrends | Stopped at step 4: none of 24 defenders passed, and holding in uptrends gave less for its risk than the bot alone | Failed | None |
 | US500 intraday and multi-day ideas | Stopped at step 4: none of the 6 tests passed | Failed | None |
@@ -562,6 +562,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-23 | Park the VPIN breakout idea. Its frozen test is not run and stays on file. | Rudolph’s choice. VPIN added almost nothing to recent price wildness and volume, so a pass was unlikely. Tries stay at 412. |
 | 2026-12-23 | Open a separate track for a Bitcoin breakout filtered by VPIN (how one-sided trading is). Research, data check and a frozen test plan first; no backtest and no bot code yet. The Bitcoin trend bot, its settings and its demo stay unchanged. | Rudolph’s idea and brief, from a 2026 paper on VPIN and Bitcoin price jumps. Plan: results/plans/2026-12-23\_BTC\_VPIN\_Breakout\_v1\_plan.md. |
 | 2026-12-23 | Test holding Bitcoin in uptrends and switching to cash or the bot in downtrends: 18 versions, judged as whole accounts with their own pass bar. New tests count no overnight fee as the main case and show the recorded fee as a second case. | Rudolph’s idea, and Rudolph said the Exness account is swap-free. Exness can withdraw that, so both cases are shown. Rudolph was sent the plan but had not replied; Claude ran it as written (results/plans/2026-12-23\_BTC\_HoldSwitch\_v1\_plan.md). |
 | 2026-12-23 | Look into an adaptive strategy in three steps: map when the trend bot wins and loses, find a “defender” that earns when it struggles, then backtest both side by side. No switching rule yet, and the Bitcoin bot on demo stays unchanged. | Rudolph’s idea, because some strategies suit some market conditions better. Rudolph approved the three steps; Claude chose the 24-version plan on that basis (results/plans/2026-12-23\_BTC\_Defender\_v1\_plan.md). |

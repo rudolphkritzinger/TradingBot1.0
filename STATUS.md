@@ -24,7 +24,7 @@ Source rule: every number here links to the file it came from.
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
 | Qullamaggie-style stock picker (US stocks, not Exness) | Stopped at 4 Research | Test 1 **failed** 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ([result](results/2026-12-23_StockPicker_Test1.md)). Version A had to pass for the idea to continue | Nothing |
 | Adaptive idea: a defender next to the BTC trend bot, or holding Bitcoin in uptrends | Stopped at 4 Research | **Holding in uptrends failed** 2026-12-23, 5 of 6 checks: it beat buy and hold, but gave less for its risk than the demo bot alone (1.19 against 1.55) ([result](results/2026-12-23_BTC_HoldSwitch_v1.md)). **The defender failed** 2026-12-23: 0 of 24 versions passed, and the best one next to the trend bot gave less for its risk than the bot alone ([result](results/2026-12-23_BTC_Defender_v1.md)). The condition map stays useful: the bot earns most in quiet markets, almost nothing in wild ones ([map](results/2026-12-23_BTC_Condition_Map.md)) | Nothing |
-| VPIN Bitcoin breakout (one-sided trading as a filter) | 4 Research | Research done, test plan frozen, **nothing backtested**. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ([report](results/2026-12-23_BTC_VPIN_feasibility.md)). Four versions are ready to run ([plan](results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md)). Claude advises parking it | Rudolph: run the test once, or park it |
+| VPIN Bitcoin breakout (one-sided trading as a filter) | Stopped at 4 Research | **Parked by Rudolph** 2026-12-23, nothing backtested. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ([report](results/2026-12-23_BTC_VPIN_feasibility.md)). A frozen four-version test stays on file ([plan](results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md)). | Nothing |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
 | Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
 | Stock trend (small and mid-size US stocks at new highs, not Exness) | 2 Idea | Test plan drafted 2026-12-23, **nothing run** ([plan](results/plans/2026-12-23_StockTrend_v1_plan.md)). Real trading costs measured first ([cost check](results/2026-12-23_SmallMid_cost_check.md)) | Rudolph: approve the test plan or not |
@@ -208,7 +208,6 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 2. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
 3. Send the MT5 trades log for the Monday check-in.
 4. Decide whether ETH joins the demo test with the Bitcoin bot's rules.
-5. Decide whether the VPIN breakout test runs once or gets parked.
 
 **Claude**
 1. Fix compile errors Rudolph sends.
