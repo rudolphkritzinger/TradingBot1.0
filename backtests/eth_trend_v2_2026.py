@@ -81,9 +81,9 @@ def main():
         q = X.quality(L.M1("COIN", *(getattr(m, k)[m.t >= L.to_min(L.HOLDOUT)] for k in ("t", "o", "h", "l", "c", "spr"))))
         full = mk.run(FROZEN)
         if c == "ETH":          # the rules must still give the saved 2018-2025 trades (up to those open at year end)
-            x = [(t["date"], round(t["r"], 3)) for t in full if t["date"] < "2025-11"]
-            y = [(t[0], round(t[3], 3)) for t in saved["trades"] if t[0] < "2025-11"]
-            assert x == y, "frozen version changed"
+            x = [(t["date"], t["r"]) for t in full if t["date"] < "2025-11"]
+            y = [(t[0], t[3]) for t in saved["trades"] if t[0] < "2025-11"]      # saved R has 4 decimals
+            assert [i[0] for i in x] == [i[0] for i in y] and np.allclose([i[1] for i in x], [i[1] for i in y], atol=1e-4)
         ts = [dict(t, coin=c) for t in full if t["date"] >= L.HOLDOUT]
         cs = [dict(t, coin=c) for t in mk.run(E.BASE) if t["date"] >= L.HOLDOUT]
         T = mk.B["T"]
