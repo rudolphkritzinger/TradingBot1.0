@@ -67,7 +67,7 @@ a separate account with its own limits.
 
 ## Traps
 - **Few big decisions.** A few dozen holds, a handful of them decisive. Eight years hold only two or three big Bitcoin cycles.
-- **Same Bitcoin prices** as over 200 earlier tries, and the 200-day average is famous because it worked on Bitcoin's past.
+- **Same Bitcoin prices** as many earlier tries (412 across the whole project), and the 200-day average is famous because it worked on Bitcoin's past.
 - **The demo bot already does part of this.** 125.3R of its 149.3R came from buys
   ([v1b file](../runs/2026-12-15_BTC_TRENDH4_v1b.json)), so in uptrends the two overlap.
 - **An average reacts late.** On 12 March 2020 Bitcoin lost about 39% in one day (BTCUSDm price file). Neither the switch nor a stop fully protects against that.
