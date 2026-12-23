@@ -20,7 +20,7 @@ Source rule: every number here links to the file it came from.
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
 | **BTC H4 trend breakout** (the candidate) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
-| Trend breakout, improved version (other coins first) | 3 Data | [Test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) approved 2026-12-23. Coin data downloaded, but the Bitcoin match check missed its 90% gate at 87.4% ([data check](results/2026-12-23_Coins_data_check.md)). No coin tested yet | Rudolph: continue on Binance data, use Exness exports, or stop |
+| Trend breakout, improved version (other coins first) | Stopped at 4 Research | Stage 1 failed on 2026-12-23: eight coins together PF 1.30, but 2023 lost and the worst drop was 16.3R against 15R. Rule changes cancelled as planned ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md), [plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah)) | Nothing. The BTC demo decides |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
 | Qullamaggie-style stock picker (US stocks, not Exness) | 3 Data | Test 1 plan approved 2026-12-23 ([plan](results/plans/2026-12-23_StockPicker_Test1_plan.md)); step 0 feasibility code ready ([picker_step0.py](research/quantconnect/picker_step0.py)) | Rudolph: free QuantConnect account, paste and run step 0, send the log |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
@@ -143,7 +143,7 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 
 ## 5. Tries count
 
-**285 settings tried** across 17 tests, 0 passed the strict bar. Counted from the standard results files in
+**293 settings tried** across 18 tests, 0 passed the strict bar. Counted from the standard results files in
 [`results/runs/`](results/runs/) (one entry per setting), leaving out the BTC trend v1b re-run (18 settings, same
 settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`](results/dashboard/notes.json)).
 
@@ -152,9 +152,10 @@ settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`]
 | US500 intraday, tests 1 to 5 | 120 | [results/runs/](results/runs/) `2026-12-14_US500_*` (24 each) |
 | US500 multi-day holds | 32 | [2026-12-15_US500_MultiDayHolds_v1.json](results/runs/2026-12-15_US500_MultiDayHolds_v1.json) |
 | Niche ideas, 11 tests | 133 | [results/runs/](results/runs/) `2026-12-15_*` except MultiDayHolds and TRENDH4_v1b |
-| **Total** | **285** | |
+| Trend breakout on eight other coins | 8 | [2026-12-23_COINS8_TRENDH4_v1.json](results/runs/2026-12-23_COINS8_TRENDH4_v1.json) (its ninth row only adds up the other eight) |
+| **Total** | **293** | |
 
-**285 vs 286:** the niche report said 134 settings and 286 tries, but its own table adds up to 133, and so do the
+**285 vs 286 (count up to 2026-12-15):** the niche report said 134 settings and 286 tries, but its own table adds up to 133, and so do the
 results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is corrected in this PR.
 
 ---
@@ -166,7 +167,6 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 2. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
 3. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
 4. Send the MT5 trades log for the Monday check-in.
-5. Decide what to do about the missed coin data check ([data check](results/2026-12-23_Coins_data_check.md)).
 
 **Claude**
 1. Fix compile errors Rudolph sends.

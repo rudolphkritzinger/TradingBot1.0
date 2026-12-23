@@ -39,21 +39,9 @@
    [
     "Send the MT5 trades log for the Monday check-in."
    ]
-  ],
-  [
-   [
-    "Decide what to do about the missed coin data check ("
-   ],
-   [
-    "data check",
-    "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Coins_data_check.md"
-   ],
-   [
-    ")."
-   ]
   ]
  ],
- "tries": 285,
+ "tries": 293,
  "branches": [
   {
    "id": "btc",
@@ -85,27 +73,30 @@
    "kind": "track",
    "name": "Trend breakout, improved",
    "line": "Do the same rules work on other coins? Only then try changing them.",
-   "step": 3,
-   "stopped": false,
+   "step": 4,
+   "stopped": true,
    "state": [
     [
-     "Test plan",
+     "Stage 1 failed on 2026-12-23: eight coins together PF 1.30, but 2023 lost and the worst drop was 16.3R against 15R. Rule changes cancelled as planned ("
+    ],
+    [
+     "stage 1",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Coins_TrendH4_stage1.md"
+    ],
+    [
+     ", "
+    ],
+    [
+     "plan",
      "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
     ],
     [
-     " approved 2026-12-23. Coin data downloaded, but the Bitcoin match check missed its 90% gate at 87.4% ("
-    ],
-    [
-     "data check",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Coins_data_check.md"
-    ],
-    [
-     "). No coin tested yet"
+     ")"
     ]
    ],
    "blocking": [
     [
-     "Rudolph: continue on Binance data, use Exness exports, or stop"
+     "Nothing. The BTC demo decides"
     ]
    ]
   },
@@ -537,6 +528,28 @@
    "tags": "setup install"
   },
   {
+   "id": "trend-stage1",
+   "branch": "trend",
+   "type": "result",
+   "date": "2026-12-23",
+   "verdict": "fail",
+   "title": "Eight coins: failed, tuning stops",
+   "text": "The unchanged rules made money on 7 of 8 coins, with a profit factor of 1.30 together. But 2023 lost 5.5R and the worst drop was 16.3R against a 15R limit. Almost all the profit came before 2022. The 23 rule changes are cancelled, and the Bitcoin demo decides.",
+   "src": [
+    [
+     "2026-12-23_Coins_TrendH4_stage1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Coins_TrendH4_stage1.md"
+    ]
+   ],
+   "rel": [
+    "trend-bar",
+    "trend-plan",
+    "btc-leave",
+    "tries"
+   ],
+   "tags": "ETH EOS XRP TRX ADA ETC NEO BNB crypto altcoins fading edge"
+  },
+  {
    "id": "trend-focus",
    "branch": "trend",
    "type": "decision",
@@ -650,16 +663,21 @@
    "date": "2026-12-23",
    "verdict": "fail",
    "title": "Coin data check missed its gate",
-   "text": "On Bitcoin, 87.4% of the Exness trades also appear on Binance prices; the plan asked for 90%. The mismatch is mostly 2018 to 2020. Since 2021 it is 94%. No coin was tested, and the next step is your call.",
+   "text": "On Bitcoin, 87.4% of the Exness trades also appear on Binance prices; the plan asked for 90%. The mismatch is mostly 2018 to 2020. Since 2021 it is 94%. You chose to continue on Binance data.",
    "src": [
     [
      "2026-12-23_Coins_data_check.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Coins_data_check.md"
+    ],
+    [
+     "Your choice",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3GxUAnYmv2uSoALvoCHak62"
     ]
    ],
    "rel": [
     "trend-plan",
-    "trend-bar"
+    "trend-bar",
+    "trend-stage1"
    ],
    "tags": "Binance Exness USDT gate 90%"
   },
@@ -1250,7 +1268,7 @@
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
-   "text": "285 across 17 tests, and none passed the strict bar. Older notes say 286, which was an adding-up mistake.",
+   "text": "293 across 18 tests, and none passed the strict bar. Older notes say 286, which was an adding-up mistake.",
    "src": [
     [
      "STATUS.md",

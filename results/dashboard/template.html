@@ -211,7 +211,8 @@ for (const v of V) { // weekly running total -> [time, cum, drawdown]
   v.pts.push([MON0 + (v.w[0] - 1) * WEEK + 4 * 864e5, 0, 0]);
   v.w[1].forEach((c, i) => { peak = Math.max(peak, c); v.pts.push([MON0 + (v.w[0] + i) * WEEK + 4 * 864e5, c, c - peak]); });
 }
-const tries = D.tests.filter(t => !t.recheck_of).reduce((a, t) => a + t.variations.length, 0);
+const tried = t => t.variations.length - (t.combined || 0);   // combined = rows that only add up other rows
+const tries = D.tests.filter(t => !t.recheck_of).reduce((a, t) => a + tried(t), 0);
 const rechecks = D.tests.filter(t => t.recheck_of).reduce((a, t) => a + t.variations.length, 0);
 const passedN = V.filter(v => v.passed).length;
 const hu = D.holdout.uses;
@@ -349,14 +350,14 @@ function bestOf(t) { const vs = t.variations.filter(v => v.stats.n >= 30); retur
 function drawTimeline() {
   let run = 0;
   $('tl').innerHTML = D.tests.map(t => {
-    if (!t.recheck_of) run += t.variations.length;
+    if (!t.recheck_of) run += tried(t);
     const b = t.test_id === C?.test_id ? byKey[candKey] : bestOf(t), isCand = t === candTest, preCand = candTest?.recheck_of === t.test_id;
     const pass = t.variations.filter(v => v.passed).length;
     const chip = isCand ? '<span class="chip cnd">Candidate</span>' : pass ? `<span class="chip ok">${pass} passed</span>` : preCand ? '<span class="chip near">Near miss</span>' : '<span class="chip no">Fail</span>';
     return `<li class="${isCand ? 'c' : t.recheck_of ? 'r' : ''}"><details><summary>
       <span class="d">${esc(t.run_date)}<br>Test ${t.no}</span>
       <span class="t"><span class="chip mk">${esc(mkName(t.market))}</span> <b>${esc(t.strategy)}</b><p>${esc(t.idea || t.summary)}</p></span>
-      <span class="nm">${t.recheck_of ? `${t.variations.length} re-checked` : `${t.variations.length} setting${t.variations.length > 1 ? 's' : ''} tried`}<small>${run} tried so far</small></span>
+      <span class="nm">${t.recheck_of ? `${t.variations.length} re-checked` : `${tried(t)} setting${tried(t) > 1 ? 's' : ''} tried`}<small>${run} tried so far</small></span>
       <span class="nm">${chip}<small>${isCand ? 'Chosen' : 'Best'}: PF ${b.stats.pf.toFixed(2)}, ${f1(b.stats.tot_r)}R</small></span></summary>
       <div class="body"><p style="margin:4px 0 8px">${esc(t.summary)}</p>
       <dl><dt>Data</dt><dd>${esc(t.symbol || t.market)}, ${esc(t.data.from || b.first || '')} to ${esc(t.data.to)} (build period only)</dd>

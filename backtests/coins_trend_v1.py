@@ -108,6 +108,7 @@ def judge(vid, label, rows, coins_ok=None):
     if coins_ok is None:
         del checks["coins_5of8"]
     extra = dict(pf_cost_2x=round(L.pf_of([t["r"] - t["c_r"] - t["s_r"] for t in rows]), 3),
+                 pf_no_swap=round(L.pf_of([t["r"] + t["s_r"] for t in rows]), 3),
                  pf_no_cost=round(L.pf_of([t["r"] + t["c_r"] + t["s_r"] for t in rows]), 3),
                  dd_exit_order=round(drop(rows, "t_exit"), 3), always_long_tot_r=round(long_tot, 2),
                  years_profitable=f"{ny}/{n}")
