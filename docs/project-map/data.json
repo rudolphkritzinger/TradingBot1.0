@@ -39,6 +39,18 @@
    [
     "Send the MT5 trades log for the Monday check-in."
    ]
+  ],
+  [
+   [
+    "Decide what to do about the missed coin data check ("
+   ],
+   [
+    "data check",
+    "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Coins_data_check.md"
+   ],
+   [
+    ")."
+   ]
   ]
  ],
  "tries": 285,
@@ -81,12 +93,19 @@
      "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
     ],
     [
-     " approved 2026-12-23; the coin data gets downloaded and checked before stage 1 runs"
+     " approved 2026-12-23. Coin data downloaded, but the Bitcoin match check missed its 90% gate at 87.4% ("
+    ],
+    [
+     "data check",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Coins_data_check.md"
+    ],
+    [
+     "). No coin tested yet"
     ]
    ],
    "blocking": [
     [
-     "Claude: coin data, then stage 1"
+     "Rudolph: continue on Binance data, use Exness exports, or stop"
     ]
    ]
   },
@@ -623,6 +642,26 @@
     "btc-2026"
    ],
    "tags": "overfitting"
+  },
+  {
+   "id": "trend-data-check",
+   "branch": "trend",
+   "type": "result",
+   "date": "2026-12-23",
+   "verdict": "fail",
+   "title": "Coin data check missed its gate",
+   "text": "On Bitcoin, 87.4% of the Exness trades also appear on Binance prices; the plan asked for 90%. The mismatch is mostly 2018 to 2020. Since 2021 it is 94%. No coin was tested, and the next step is your call.",
+   "src": [
+    [
+     "2026-12-23_Coins_data_check.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Coins_data_check.md"
+    ]
+   ],
+   "rel": [
+    "trend-plan",
+    "trend-bar"
+   ],
+   "tags": "Binance Exness USDT gate 90%"
   },
   {
    "id": "trend-stop",

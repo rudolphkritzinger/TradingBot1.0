@@ -20,7 +20,7 @@ Source rule: every number here links to the file it came from.
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
 | **BTC H4 trend breakout** (the candidate) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
-| Trend breakout, improved version (other coins first) | 3 Data | [Test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) approved 2026-12-23; the coin data gets downloaded and checked before stage 1 runs | Claude: coin data, then stage 1 |
+| Trend breakout, improved version (other coins first) | 3 Data | [Test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) approved 2026-12-23. Coin data downloaded, but the Bitcoin match check missed its 90% gate at 87.4% ([data check](results/2026-12-23_Coins_data_check.md)). No coin tested yet | Rudolph: continue on Binance data, use Exness exports, or stop |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
 | Qullamaggie-style stock picker (US stocks, not Exness) | 3 Data | Test 1 plan approved 2026-12-23 ([plan](results/plans/2026-12-23_StockPicker_Test1_plan.md)); step 0 feasibility code ready ([picker_step0.py](research/quantconnect/picker_step0.py)) | Rudolph: free QuantConnect account, paste and run step 0, send the log |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
@@ -166,6 +166,7 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 2. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
 3. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
 4. Send the MT5 trades log for the Monday check-in.
+5. Decide what to do about the missed coin data check ([data check](results/2026-12-23_Coins_data_check.md)).
 
 **Claude**
 1. Fix compile errors Rudolph sends.
