@@ -144,6 +144,7 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 | [Results dashboard](https://claude.ai/artifact/CRKvkdVXC7cb9s2x6qNb7M) | Compare every backtest, failures included: timeline, filters, trades per setting |
 | [Niche ideas report](https://claude.ai/artifact/YGq5d7V54SyYUFAY2dcHN4) | The ranked list of less common strategy ideas and how the 11 tested ones did |
 | [Trend breakout test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) | Same rules on eight other coins first, then 23 rule changes only if that passes |
+| [VPIN breakout: research and test plan](https://claude.ai/artifact/QRsXpN5KKGrrvEmEVzkjkp) | What the VPIN paper shows, whether we can use it, and the frozen test |
 | [Qullamaggie stock picking](https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix) | How he picks stocks, how the bot can copy it, and the Test 1 plan |
 | [Small-cap deep dive](https://claude.ai/artifact/XsQ3bGxwZrQC24CYN92Do5) | Small-cap momentum breakouts: how they work, why Exness can't trade them, platform options |
 
