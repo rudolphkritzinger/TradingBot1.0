@@ -1,7 +1,7 @@
 # Hold Bitcoin in uptrends, switch in downtrends (plan, written before any run)
 
 Written 2026-12-23. Rudolph's idea (15:31 UTC): hold Bitcoin while it is in an uptrend, and switch to a trading bot in a downtrend to prevent losses.
-**Nothing has been run yet. It runs only after Rudolph has seen this plan** (STATUS.md, section 4).
+Sent to Rudolph at 15:35 UTC. The coordinator chat then chose to run it as written and told Rudolph so; Rudolph had not replied to the plan itself.
 
 **In plain words:** when it's sunny, leave the washing outside (hold Bitcoin). When clouds come, bring it in, and either wait (cash) or do another job (the bot).
 The test asks two things: do we see the clouds in time, and is the other job worth doing?
@@ -9,7 +9,7 @@ The test asks two things: do we see the clouds in time, and is the other job wor
 
 The demo bot, its account and all bot code stay unchanged.
 
-## 18 versions (tries 412 -> 430)
+## 18 versions
 | Choice | Options |
 |---|---|
 | **When is it an uptrend?** Checked once a day after the 00:00 UTC close | Price above its 100-day average / price above its 200-day average / 50-day average above the 200-day average |
@@ -24,6 +24,13 @@ Shared rules
 - The bot uses its frozen demo rules (`n20_k4_sma200`) at 0.25% risk per trade.
 - "Wild" = 30-day volatility against its own middle value of the previous 365 days.
 - Exness prices, March 2018 to December 2025. Binance daily closes from August 2017 are used only to warm up the averages.
+
+Details filled in before the run (they change no choice above)
+- The hold is set back to its target size on the first day of each month, and so is the "always hold 20%" yardstick. Otherwise a long rise would turn 20% into over half the account.
+- Accounts are valued every 4 hours, open trades included, for every line in the comparison. The worst drop is measured on those values.
+- The clock starts on 22 March 2018, when both the averages and the bot have enough history.
+- The sliding calendar in line 4 moves by at least 30 days and wraps around.
+- These versions are judged as whole accounts, not trades, so they are **counted apart** from the 412 tries, like the stock picker's 3.
 
 **Why 20% and not everything?** Bitcoin fell 77% at its worst in these years (BTCUSDm price file). A full-size hold can't live under the 12% kill switch.
 The same results are also shown five times bigger (hold 100%, bot 1.25%), only to compare with "just buy Bitcoin".
