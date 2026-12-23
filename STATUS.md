@@ -27,6 +27,7 @@ Source rule: every number here links to the file it came from.
 | VPIN Bitcoin breakout (one-sided trading as a filter) | 4 Research | Research done, test plan frozen, **nothing backtested**. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ([report](results/2026-12-23_BTC_VPIN_feasibility.md)). Four versions are ready to run ([plan](results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md)). Claude advises parking it | Rudolph: run the test once, or park it |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
 | Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
+| Stock trend (small and mid-size US stocks at new highs, not Exness) | 2 Idea | Test plan drafted 2026-12-23, **nothing run** ([plan](results/plans/2026-12-23_StockTrend_v1_plan.md)). Real trading costs measured first ([cost check](results/2026-12-23_SmallMid_cost_check.md)) | Rudolph: approve the test plan or not |
 
 Roadmap steps: 1 ground rules · 2 idea · 3 data · 4 research · 5 strategy spec · 6 backtest · 7 stress test ·
 8 build · 9 demo forward test · 10 small live test. Each step's "done when" list is in the project doc.
@@ -146,6 +147,7 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 | [Trend breakout test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) | Same rules on eight other coins first, then 23 rule changes only if that passes |
 | [VPIN breakout: research and test plan](https://claude.ai/artifact/QRsXpN5KKGrrvEmEVzkjkp) | What the VPIN paper shows, whether we can use it, and the frozen test |
 | [Qullamaggie stock picking](https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix) | How he picks stocks, how the bot can copy it, and the Test 1 plan |
+| [High-return strategies outside Bitcoin](https://claude.ai/artifact/JdP55qHV79Aq2na5N3SXZ3) | Which non-Bitcoin ideas hold up after costs, ranked, and the stock trend test plan |
 | [Small-cap deep dive](https://claude.ai/artifact/XsQ3bGxwZrQC24CYN92Do5) | Small-cap momentum breakouts: how they work, why Exness can't trade them, platform options |
 
 ## 4c. One home per fact

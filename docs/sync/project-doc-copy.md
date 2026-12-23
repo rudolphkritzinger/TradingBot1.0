@@ -52,6 +52,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Other niche ideas | Stopped at step 4: none passed | Failed | None |
 | Qullamaggie-style stock picker | Stopped at step 4: Test 1 failed on 23 Dec 2026 | In progress | Nothing. The picker had to pass Test 1 for the idea to continue |
 | Post-earnings drift | Step 2: idea only | Parked | Needs daily data for 20 to 30 Exness stocks |
+| Stock trend | Step 2: test plan drafted for small and mid-size US stocks at new highs, nothing run | In progress | Rudolph: approve the test plan or not |
 
 Find anything, including why ideas were picked or dropped: [Project map](https://claude.ai/artifact/AsSBgVf5vT5aJky3Agf33d).
 
