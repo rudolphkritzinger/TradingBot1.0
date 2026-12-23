@@ -1,0 +1,610 @@
+<!-- COPY of the project doc, for checking only. Never edit this file: change the doc, then run check_sync.py --doc. -->
+# Algo trading bot: project doc (source of truth)
+
+Dec 14, 2026 · @Rudolph Kritzinger
+
+## Roadmap
+
+A step is done only when its "done when" is true and written in the logs at the end. Each step has its own section below, in the same order.
+
+Each strategy has its own track through these steps, so one strategy’s open steps don’t block another’s. Before a strategy starts a later step, Claude lists what is still open in its earlier steps and Rudolph confirms; an override and its reason go in the decision log. Current step per track: [STATUS.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md).
+
+**You are here: step 9, Demo test** (BTC 4-hour trend bot, running on the Exness demo since 22 Dec 2026).
+
+| # | Step | Done when (full list under each step) | Status |
+| --- | --- | --- | --- |
+| 1 | Ground rules | Rudolph confirms the risk limits | Done |
+| 2 | Idea | One pattern written as a testable sentence | Done |
+| 3 | Data | 2+ years of clean price data with real spreads | Done |
+| 4 | Research | The pattern makes money after costs | Done |
+| 5 | Strategy spec | Rules are clear enough that two people would build the same bot | Done |
+| 6 | Backtest | Passes the bar on old data, then once on held-back data | Done |
+| 7 | Stress test | Still works with higher costs and small rule changes | Done |
+| 8 | Build | The MQL5 bot makes the same trades as the Python test | Done |
+| **9** | **Demo test** | **Demo pass bar Part A and Part B pass** | **YOU ARE HERE** |
+| 10 | Small live test | Live matches demo at the smallest size | Not started |
+
+### To do now
+
+- [x] Rudolph: OK PR 9 (the BTC bot code). Done 20 Dec
+- [x] Rudolph: compile BTC\_TrendH4.mq5 in MetaEditor (F7) and send any errors. Done 20 Dec: 0 errors
+- [x] Rudolph: run the TB\_SelfTest script (it should end with 0 failed). Done 20 Dec: 44 passed, 0 failed
+- [x] Rudolph: run the brake drills on demo. Done 22 Dec: leverage guard, news pause, daily cap and kill switch all passed
+- [x] Rudolph: attach the bot to a BTCUSDm chart on demo with BTC\_trend.set. Done 22 Dec, demo 492047911, $25,000, 1:100
+- [x] Decided 20 Dec: BTC trades stay open through the daily rollover
+- [x] Decided 20 Dec: live gate stays Part A + Part B green
+- [x] Claude: run walk-forward and Monte Carlo for step 7 (done 20 Dec: both passed, PR 14)
+- [ ] Rudolph: Open a free QuantConnect account, run picker\_step0.py there, and send the log lines.
+- [ ] Rudolph: Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
+- [ ] Rudolph: Glance at the Experts tab daily; report any ERROR, FAIL or KILL line.
+- [ ] Rudolph: Send the MT5 trades log for the Monday check-in.
+
+### Other strategies
+
+| Strategy | Where it is | Status | Next |
+| --- | --- | --- | --- |
+| Trend breakout, improved version | Stopped at step 4: stage 1 failed on eight other coins | Failed | None. The BTC demo decides |
+| US500 intraday and multi-day ideas | Stopped at step 4: none of the 6 tests passed | Failed | None |
+| Other niche ideas | Stopped at step 4: none passed | Failed | None |
+| Qullamaggie-style stock picker | Step 3: Test 1 plan approved 23 Dec 2026, trial run (step 0) ready | In progress | Rudolph runs step 0 on QuantConnect’s free plan |
+| Post-earnings drift | Step 2: idea only | Parked | Needs daily data for 20 to 30 Exness stocks |
+
+Find anything, including why ideas were picked or dropped: [Project map](https://claude.ai/artifact/AsSBgVf5vT5aJky3Agf33d).
+
+Counts and sources: [STATUS.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md).
+
+## At a glance
+
+We're building a bot that trades repeatable price patterns, **Bitcoin first**. The **BTC 4-hour trend bot** is the only strategy that passed its tests. It has been running on the demo account since 22 Dec 2026 (step 9). The US500 ideas were tested and failed; USOIL is parked. Each strategy moves through the roadmap on its own track (table under Roadmap).
+
+**Where each strategy stands right now:** [STATUS.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md) in the repo (read it first in every chat; updated at the end of each chat).
+
+> **3 rules that never bend:** every trade has a hard stop-loss · losses are capped every day · demo account only until step 9 passes.
+
+|  |  |
+| --- | --- |
+| **Platform** | MetaTrader 5 on Exness |
+| **Research** | Python |
+| **Final bot** | MQL5 |
+| **Account** | Demo only (live is locked) |
+| **Code storage** | GitHub: [TradingBot1.0](https://github.com/rudolphkritzinger/tradingbot1.0) |
+
+How to use this doc: read it before each work session, update it after. **PROPOSED** = waiting for Rudolph's yes. **GUESS** = not checked yet.
+
+## To do
+
+- [x] Rudolph: confirm or change each risk limit
+- [ ] Rudolph: check the exact Bitcoin, USOIL and US500 symbol names and rollover time in MT5
+- [x] Rudolph: note the demo account balance
+- [x] Rudolph: create a GitHub account and connect it, so Claude can set up the code repo
+- [ ] Rudolph: once the bot is running, review the filter ideas in Step 2 (quiet-day breakout, day of the week, start or end of the month, news days)
+
+## Step 1: Ground rules
+
+These protect the account. They come from the Brent Trend Bot lesson: a bot with no stop-loss eventually loses everything.
+
+**Done when** (checked per strategy track):
+
+- Every risk limit confirmed by Rudolph
+- Hard stop, daily loss cap and kill switch written down
+- Demo-only rule written: nothing touches live until step 9 passes
+
+### Never allowed
+
+- Trading without a hard stop-loss placed with the broker
+- Moving a stop further away
+- Martingale, grid, or adding to a losing trade
+- Touching the live account before step 9 passes
+- Running a test without writing its pass bar here first
+
+### Risk limits
+
+Confirmed by Rudolph on 14 Dec 2026. The first draft was too loose: in 2,000 simulated years its kill switch fired in about 6 of every 10. The revised limits halve the risk and stop bad days earlier. In the same test the kill switch fired in under 2 of every 100 years, and a typical year was still clearly positive. That test used a made-up strategy, so treat these numbers as a safe starting point, not a promise.
+
+Important: on Exness Standard accounts the broker's **stop-out level is 0%**. The broker only force-closes trades when the money is completely gone, so the bot's own limits are the only real protection.
+
+| Rule | New limit | Was | Why | Agreed |
+| --- | --- | --- | --- | --- |
+| Risk per trade | **0.25%** of the account | 0.5% | Halving it cut kill-switch years from about 60% to under 2%. A typical year still grew about 20% in the simulation. | Confirmed |
+| Daily loss cap | **1%**, counted across all markets together | 2% | That's 4 full losses at 0.25%. Counting all markets together stops 3 bots each losing their own cap on the same day. | Confirmed |
+| Weekly loss cap | **3%**, then stop for the week | 4% | About 3 capped days. Stops a bad week from turning into a bad month. | Confirmed |
+| Kill switch | **12%** below the account's high point; restart by hand | 10% | That's 48 losses' worth at the new risk. Normal bad luck won't trip it, but a strategy with no edge still does within months. | Confirmed |
+| Losing streak | **4** losses in a row, then stop for the day | 6 | At the old numbers 6 losses could never happen before the daily cap. 4 now acts as an early brake. | Confirmed |
+| Open trades | 1 per market, 2 in total; **only 1 across BTC and US500** | 1 per market, 2 total | BTC and the S&P 500 often move together, so two trades there act like one double-size bet. | Confirmed |
+| New trades per day | **3 per market** | none | Stops the bot from overtrading after a signal glitch. | Confirmed |
+| Exposure and leverage | Total trade size at most **3x** the account; account leverage set to **1:100** | 3x | Exness allows up to unlimited leverage. 1:100 limits the damage if a bug sends a huge order. | Confirmed |
+| Spread filter | Skip if the spread is over **1.5x** normal for that hour | 2x | Intraday profits are small. A spread 2x wider can eat the whole edge. | Confirmed |
+| Rollover | No trades open from **30 min before** until 30 min after the daily rollover | Close before rollover | Exness spreads widen and trading can pause at rollover. It's also when overnight fees are charged. | Confirmed |
+| Weekends | USOIL and US500 flat by **Friday 21:00 SA time**; BTC paused during Exness weekend maintenance | none | Oil and index prices can jump over the weekend, past any stop-loss. | Confirmed |
+| News pause | No new trades from **15 min before to 15 min after** high-impact news for that market (see below) | EIA only | Exness raises margin from 15 min before big news, and prices jump past stops. | Confirmed |
+
+**Trades per day with several strategies:** while backtesting, the 3-trades-a-day cap applies to each strategy on its own, because each is tested separately. In the demo test, each strategy runs on its own demo account, or with its own ID in MT5 (magic number) and its own cap. How strategies share the cap is decided before any of them run together on one account. The daily and weekly loss caps always count across everything on the account.
+
+### Per-market settings
+
+Times are SA time (UTC+2). Exness server time is UTC+0. The daily rollover is at 23:00 SA time in the northern summer and 00:00 in winter.
+
+|  | Bitcoin (BTCUSD) | USOIL | S&P 500 (US500) |
+| --- | --- | --- | --- |
+| When to trade | Every day, but research weekdays and weekends separately | Mon to Fri, mainly when the US is open (16:00 to 21:30 SA time in winter, an hour earlier in summer) | US market hours: 16:30 to 23:00 SA time in winter, 15:30 to 22:00 in summer |
+| Skip | Exness weekend maintenance (Sat and Sun mornings) | API report day evening (Tue 23:30 SA time), OPEC+ meeting days | First 15 min after the US open |
+| Big news to pause for | US inflation (CPI), Fed rate decisions | EIA oil stocks report (Wed 16:30 or 17:30 SA time), OPEC+ | CPI, US jobs report (first Friday of the month), Fed rate decisions |
+| Overnight fee (swap) | Charged Mon to Fri; triple on Friday | Triple on Friday | Triple on Friday, plus a dividend adjustment |
+| Contract size on Exness | 1 BTC | 1,000 barrels | 1 index point = 1 USD |
+| Trades together with | US500 (counts as one) | Mostly on its own | BTC (counts as one) |
+
+GUESS / to check in MT5: the exact symbol names and current spreads. Margin and swap details change often; the [Exness help pages](https://get.exness.help/hc/en-us/articles/360014709151-About-swap) were checked on 14 Dec 2026.
+
+### Risk profile tester
+
+Try different risk settings before confirming the table above: [open the Risk profile tester](https://claude.ai/artifact/3myuuMv88zigGWcrPHiSen). It has a slider for every rule, saves named profiles, and keeps every run with the exact values used so runs can be compared side by side.
+
+- **Quick simulation:** 2,000 random years of trades against the brakes. It tests the brakes, not a strategy, because the win rate and win size are GUESSES until step 4.
+- **Real tests:** log each MT5 Strategy Tester or demo run against the profile used.
+- **Send to MT5:** copies the profile as bot inputs (a .set file) for the step 8 bot. Input names are PROPOSED.
+
+First finding (simulation, guessed edge of +0.1R per trade): with 0.5% risk and about 3 trades a day, the 10% kill switch fires in roughly half of simulated years. Before confirming, decide whether to lower risk per trade, trade less often, or widen the kill switch.
+
+### Kill switch
+
+Closes every trade and blocks new ones until a person switches it back on. It fires when:
+
+- you press it (manual button)
+- any loss cap or the losing streak is hit
+- the broker connection is lost for 5+ minutes
+- fills are far worse than normal, or orders keep failing
+
+Each firing is logged. Every trigger is tested on demo before any strategy runs.
+
+## Step 2: Idea
+
+Done 14 Dec 2026. First pick: the US500 opening range breakout. Its rules and pass bar are below the candidates.
+
+**Done when** (checked per strategy track):
+
+- The idea is one testable sentence: market, timeframe, entry and exit
+- Why it might work is written down
+- It has a line in the results log, even before testing
+
+| Market | Time window | What happens (the pattern) | Why it should exist | What would prove it wrong |
+| --- | --- | --- | --- | --- |
+| US500: opening range breakout (first pick, simplest) | First 15 min after the US open sets the range (16:30 to 16:45 SA time in winter); trade for about 2 hours after | Mark the high and low of the first 15 minutes. Trade a break above or below, with the stop on the other side of the range. | Overnight orders and news pile up at the open; once a direction is set, big funds keep pushing it. | Breaks fall back into the range more often than they follow through, after costs. |
+| US500: gap fade | First hour after the US open, entering after the first 15 min | When the market opens well above or below the previous day's close, trade back toward that close. Stop beyond the opening high or low. | Overnight moves happen on thin trading and often overshoot; when the full market opens, part of the gap gets taken back. | Large gaps keep running in the gap direction more often than they fill, after costs. |
+| US500: first 30 min predicts last 30 min | Signal from the first 30 min after the open; trade the last 30 min before the close (22:30 to 23:00 SA time in winter) | If the first 30 minutes moved strongly one way, trade the same direction in the last 30 minutes. One trade a day. | Published research on the S&P 500 found this; late traders and funds rebalancing tend to push the same way as the morning move. | The first 30 minutes no longer predict the last 30 minutes, after costs. Check that the Exness rollover and daily break don't cut into the window. |
+| US500: opening drive pullback | First 30 min to about 2 hours after the open | If the first 30 minutes trend strongly, wait for a dip back toward the day's average price (VWAP), then trade with the trend. | Strong opening moves come from big buyers or sellers who keep adding on dips. | Dips after strong opens keep going against the trend more often than they recover, after costs. |
+| US500: overnight range test | At the US open and the first hour after | Mark the high and low from the hours before the US open. Trade a clean break of those levels, or a failed break that comes back inside. | Many traders watch the same overnight levels, so orders cluster there. | Price crosses the overnight levels with no follow-through or reversal, after costs. |
+
+Filter ideas, not strategies on their own: breakout after a quiet day (narrowest range in 7 days), day of the week, start or end of the month, and skipping big-news days. Review these once the bot is running.
+
+### First test: opening range breakout, version 1
+
+Hypothesis: after the first 15 minutes of the US open, a break out of that range keeps going far enough to pay more than it costs.
+
+| Rule | Setting |
+| --- | --- |
+| Box | High and low from 9:30 to 9:45 New York time (16:30 to 16:45 SA time in winter) |
+| Entry | First break above or below the box, up to 11:30 New York. One trade a day |
+| Stop | Other side of the box |
+| Size | 0.25% risk |
+| Exit | Target at 1.5x the risk, or close at 12:00 New York, whichever comes first |
+| Skip the day | Box unusually tiny or huge compared with recent days, news days, US holidays |
+
+**Variations, kept small on purpose (24 in total, all logged):** box length 5, 15 or 30 minutes; target 1x, 1.5x, 2x or time exit only; stop at the other side or the middle of the box. Pick a setting whose neighbours also work, not the single best one.
+
+**Pass bar (set before looking at any results):**
+
+- Built on Dec 2023 to Dec 2025, with costs of 0.60 per round trip plus 0.10 slippage per side
+- Profit factor 1.2 or more after costs
+- 150 or more trades, profitable in 2024 and in 2025 separately
+- Worst drop no more than 15 losing trades' worth
+- Beats a random-entry version with the same exits
+- Then, once only, on the held-back 2026 data: still profitable, with a profit factor of 1.1 or more
+
+If none of the 24 pass, that is a valid result: log it and move on to the gap fade, without adding more variations.
+
+### Niche and higher-upside idea list (2026-12-15)
+
+[Niche strategy ideas to test](https://claude.ai/artifact/YGq5d7V54SyYUFAY2dcHN4) ranks 14 ideas by testability and evidence, with sources, why each might be fake, data to export and a first test grid on the fixed pass bar. Suggested top 3: trend breakout with trailing stop on BTC and gold (H4), gold Asia-session drift, and index washout dip-buy with Friday exit. Not tested yet.
+
+## Step 3: Data
+
+Checked 2026-12-14: US500m 1-minute data, 3 years (Dec 2023 to Dec 2026), passes. Clean enough for a US-open strategy. One catch: the recorded spread is a broker setting, not the real cost at the open, so backtests use our own cost figure. Full report in the repo: docs/data-log.md.
+
+**Done when** (checked per strategy track):
+
+- 2+ years of clean data for that market, gaps and clock checked
+- Real spread, slippage and swap written down (from Exness where possible)
+- Build period and hold-out period fixed before any test
+
+* [x] Export 1-minute (or tick) data from MT5 for the chosen market
+* [ ] Record the real Exness spread for each hour of the day (recorded spread is a stepped broker setting; a live check at 9:30 on demo would firm up the cost figure)
+* [x] Check for gaps, bad prices and weekends
+* [x] Split the data: build on Dec 2023 to Dec 2025 (504 days, about 68%), hold back Jan to Dec 2026 (237 days, about 32%), untouched until the spec is frozen
+
+Step 3 is done. Follow-up, optional: check the live spread on demo at 9:30 New York to firm up the cost figure.
+
+| Finding | Result |
+| --- | --- |
+| Bad or duplicate bars | None in 1,053,096 rows |
+| Usable full trading days | 741. US holidays and half days are excluded (the CFD trades until 1 pm New York on holidays) |
+| Broker clock | UTC, no daylight saving. 9:30 New York = 13:30 server / 15:30 SA in US summer time, 14:30 server / 16:30 SA in US winter time. The bot must apply the US DST rule itself |
+| Spread | Fell from about 1.6 index points (2024) to 0.40 (since Aug 2026). Doesn't widen at the open in the data, which understates real cost |
+| Cost to use in backtests | 0.60 per round trip (0.40 x 1.5) plus 0.10 slippage per side; stress test at 2x |
+
+## Step 4: Research
+
+Each strategy’s status is in the track table under Roadmap. First US500 round: 5 ideas tested, all failed. Done when an idea passes the fixed pass bar in Step 6 on Dec 2023 to Dec 2025 only. Every idea tried goes in the results log at the end, including the ones that fail.
+
+**Done when** (checked per strategy track):
+
+- Plan and pass bar committed before any results are seen
+- Run with full costs; results file in results/runs/; tries counted
+- Passes the fixed bar (Step 6) on the build period only
+
+### Strategy stress tester
+
+To push the opening range breakout until it breaks, use the [Strategy stress tester](https://claude.ai/artifact/XRbJcY3pAyxqaoQnyzAivd). It has a slider for each rule (box length, entry cut-off, stop, target, exit time, box-size filters, costs) and runs on the build data (Dec 2023 to Dec 2025) in the browser.
+
+### Results dashboard
+
+To compare test results side by side, open the [Backtest results dashboard](https://claude.ai/artifact/CRKvkdVXC7cb9s2x6qNb7M). It overlays the profit curves of chosen variations, shows drawdowns and profit per year, lists every variation tried with its pass/fail checks, and logs every use of the 2026 hold-out. Every backtest writes a standard results file (repo `results/runs/`), and Claude republishes the page after each new test.
+
+- **Results:** trades, profit factor, worst drop and a check against each line of the pass bar, shown year by year.
+- **Random baseline:** each result is compared with 200 runs that enter at random times on the same days.
+- **Heatmap:** changes two rules at once so the edges where it breaks show up. A wide green area means the result holds up; one lucky green cell doesn't.
+- **Honesty guards:** every setting tried is counted (the plan's budget is 24). 2026 is locked behind a one-time final test that records each use.
+
+The engine was checked against an independent Python run: both found the same 424 trades on the plan settings. GUESS: the jobs-report filter assumes the first Friday of the month, and the CPI and Fed calendars are not in yet.
+
+### Second test: gap fade, version 1
+
+Plan written and committed on 14 Dec 2026 before any result was seen (repo: results/plans/2026-12-14\_US500\_GapFade\_v1\_plan.md).
+
+Hypothesis: when the US500 opens well away from the previous 4 pm New York close, part of that overnight move is taken back once the full market trades. Fading the gap from 9:45 New York pays more than it costs.
+
+| Rule | Setting |
+| --- | --- |
+| Gap | 9:30 New York open minus the previous day's 4 pm close, measured against the average daily range of the last 20 days (ATR). Days after a holiday or half day are skipped |
+| Direction | Against the gap: sell a gap up, buy a gap down |
+| Entry | Not before 9:45 New York. Skip if the gap already filled before entry |
+| Exit | Target, stop, or close at 12:00 New York. One trade a day, 0.25% risk |
+
+Variations (24 in total, all logged): gap size 0.10, 0.25 or 0.40 x ATR; enter at 9:45, or wait until a 1-minute bar closes back past the 9:30 open (by 10:30); target the full gap or half of it; stop beyond the high or low since the open, or a fixed 0.25 x ATR (never closer than 0.10 x ATR). Entering right at the open is not tested, because it breaks the skip-the-first-15-minutes rule.
+
+Pass bar (set before looking at any results). Raised from the ORB test, because this is tries 25 to 48 and more tries make a lucky result more likely:
+
+- Built on Dec 2023 to Dec 2025, costs 0.60 per round trip plus 0.10 slippage per side
+- Profit factor 1.3 or more after costs (was 1.2)
+- 150 or more trades, profitable in 2024 and in 2025 separately
+- Worst drop no more than 15 losing trades' worth
+- Beats 95% of 200 random-entry runs with the same stop and target sizes
+- New: still at least break-even (profit factor 1.0) with double costs
+- New: at least half of its neighbouring settings have profit factor 1.1 or more
+- Then, once only, on the held-back 2026 data: profitable, profit factor 1.1 or more
+
+If none of the 24 pass: log it as failed and do not add variations.
+
+Result (14 Dec 2026): failed, 0 of 24 passed and 17 of 24 lost money. Best was profit factor 1.10. Details in the results log below and on the results dashboard.
+
+### Third test: first 30 minutes predicts the last 30 minutes (v1)
+
+Plan written and committed 14 Dec 2026 before any results, the first test under the fixed pass bar in Step 6. Result: **failed, 0 of 24 passed**.
+
+Hypothesis: published S&P 500 research (Gao, Han, Li and Zhou, 2018) found the move from the previous close to 10:00 New York predicts the 15:30-16:00 move. We trade that direction at 15:30, hard stop, and close at 15:59.
+
+| Rule | Options |
+| --- | --- |
+| Signal | previous close to 10:00 / 9:30 open to 10:00 / previous close to 10:00 and 15:00-15:30 agree / 15:00-15:30 only |
+| Size filter | any move / only moves bigger than their 20-day median |
+| Stop | 0.10 / 0.20 / 0.30 x ATR, no target, exit at 15:59 |
+
+Before costs, the signal matched the last half hour's direction on about 51% of days, a coin flip. 20 of 24 settings lost money; the best had profit factor 1.08 on only 64 trades. Exits fall 61+ minutes before the broker rollover in summer and winter. Exness often has no 15:59 bar, so the test exits at the 15:58 bar's close. [PR 5](https://github.com/rudolphkritzinger/TradingBot1.0/pull/5)
+
+### Fourth test: opening drive pullback (v1)
+
+Plan written and committed 14 Dec 2026 before any results, after Rudolph picked this idea. Result: **failed, 0 of 24 passed**.
+
+Hypothesis: after a strong 9:30-10:00 move, buying the first pullback (selling the first bounce after a down move) catches the continuation.
+
+| Rule | Options |
+| --- | --- |
+| Drive size (9:30 to 10:00) | 0.10 / 0.20 x ATR |
+| Pullback depth (limit order, 10:00 to 11:29) | 0.33 / 0.50 / 0.62 of the drive |
+| Stop | at the 9:30 open / fixed 0.15 x ATR, at least 0.10 ATR |
+| Exit | target the drive's high or low, else out at 12:00 / no target, out at 15:59 |
+
+23 of 24 settings lost money; the best broke even (profit factor 1.00, 104 trades). 21 of 24 did worse than the average random entry: pullbacks after a strong drive tended to keep going. 10:00 news releases were not filtered (no calendar), which was flagged in the plan before the run. [PR 5](https://github.com/rudolphkritzinger/TradingBot1.0/pull/5)
+
+### Fifth test: overnight range test (v1)
+
+Plan written and committed 14 Dec 2026 before any results, at Rudolph's request before the review. Result: **failed, 0 of 24 passed**.
+
+Hypothesis: the overnight high and low (16:00 the day before to 9:30) are levels traders watch, so the first touch after 9:45 either bounces (fade) or breaks through (break).
+
+| Rule | Options |
+| --- | --- |
+| Direction | fade the level / trade the break |
+| Trigger | order resting at the level / wait for the test bar to close, enter next bar |
+| Stop | 0.10 / 0.20 x ATR |
+| Exit | target 1R / 2R / no target, all out by 15:59 |
+
+21 of 24 settings lost money. Fading lost in 11 of 12 settings, often far worse than random entries. Breaking was closer to break-even; the best made profit factor 1.07 (157 trades, +9.3R), but only +0.2R in 2025. [PR 5](https://github.com/rudolphkritzinger/TradingBot1.0/pull/5)
+
+### Review: why the five ideas failed (14 Dec 2026)
+
+The settings were not the problem. Before any costs, the 120 settings tried were break-even on average (median profit factor 1.02, +0.01R per trade). Costs of about 0.08R per trade then turned that into a median profit factor of 0.88.
+
+| Test | Median profit factor before costs | After costs | Settings above 1.0 after costs |
+| --- | --- | --- | --- |
+| Opening range breakout | 1.07 | 0.93 | 5 of 24 |
+| Gap fade | 1.04 | 0.90 | 7 of 24 |
+| First 30 min predicts last 30 min | 1.11 | 0.89 | 4 of 24 |
+| Opening drive pullback | 0.93 | 0.81 | 1 of 24 |
+| Overnight range test | 1.00 | 0.88 | 3 of 24 |
+
+- From 5 minutes to 1 hour, US500 moves in 2024-25 behaved like a random walk: a 30-minute move was followed by one in the same direction 50.5% of the time.
+- A typical 30-minute move is 5.1 points; a round trip costs 0.80 points, about 16% of it.
+- Simple price patterns on the S&P 500 are some of the most traded in the world, so faster players have taken any easy edge.
+
+Recommendation: build the walking-skeleton bot on demo now with a placeholder strategy labelled as having no edge (proves step 8), and move research to longer holding periods (days to weeks) on daily data, where costs are small next to the moves. Stop testing more US500 intraday price patterns. Full review: results/2026-12-14\_US500\_intraday\_review.md in [PR 5](https://github.com/rudolphkritzinger/TradingBot1.0/pull/5).
+
+### Sixth test: ideas 1-4 with multi-day holds (v1)
+
+Plan written and committed 15 Dec 2026 before any results, at Rudolph's request. Result: **failed, 0 of 32 passed**.
+
+Each idea kept its middle entry setting (chosen by rule, not by results) and was held for 1, 2, 3 or 5 sessions, with its original stop or a 1.0 ATR stop. Forced exit by Friday 21:00 SA time and before holidays. New check for multi-day holds: profits must beat the same trades taken always long, because the US500 rose 43.7% over the period.
+
+- 23 of 32 settings lost money; none beat 95% of random directions (best 92%).
+- Original intraday stops are too tight for multi-day holds: 14 of 16 lost money.
+- Only lead: gap fade with a 1.0 ATR stop improved with longer holds (profit factor 1.42 at 5 days), but on 101 trades, beating 90% of random. With 152 tries, that is what luck looks like. It can only be checked on fresh data.
+- Swap is an ESTIMATE (0.02% of price per night, long and short). Rudolph to read Swap long and Swap short for US500m in MT5. [PR 5](https://github.com/rudolphkritzinger/TradingBot1.0/pull/5)
+
+### Seventh test: niche ideas v1 (11 tests, 134 settings)
+
+The plan was written and committed before the run (15 Dec 2026). Rudolph left the choice of ideas and filters to Claude. Result: **failed, 0 of 134 passed**. The tests used BTC 1-minute data (2018-2025), gold 1-minute data (Apr 2017-2025) and daily bars for US500, USTEC, US30 and DE30 (2018-2025). Swap and spread are estimates. Gold is now treated as weekend-flat. The 2026 hold-out was not used. Details are in the [niche ideas report](https://claude.ai/artifact/YGq5d7V54SyYUFAY2dcHN4) and [PR 7](https://github.com/rudolphkritzinger/TradingBot1.0/pull/7).
+
+- **Near miss:** BTC 4-hour trend breakout (20 bars, trailing stop 4 ATR, 200-bar filter). It had 427 trades, profit factor 1.51, +129R and worst drawdown 12.7R, and it beat 100% of random runs and always-long. It failed one check: 2022 lost 5.5R. The setting with a 3 ATR trailing stop was similar.
+- **Close but cost-sensitive:** BTC Monday weekend momentum (8 h hold) was profitable in all 8 years and beat 95.5% of random runs, but its profit factor was 1.19.
+- **Clear fails:** gold trend, gold Asia drift, gold London breakout, narrow-range breakouts, BTC late-evening hours and the BTC CME gap fill.
+- **Open decision:** Rudolph asked for a re-test on the real BTCUSDm swap and, if the result still cleared every check except 2022, one 2026 check. It did.
+
+**BTC trend v1b: real swap and the 2026 hold-out (15 Dec 2026).** Real swap: longs pay 10.47 USD per BTC per night (Friday counts 3), shorts pay 0. With it, the frozen setting (20 bars, trailing stop 4 ATR, 200-bar filter) made 427 trades, profit factor 1.61, +149R, worst drawdown 12.2R. Its only losing year was 2022 (-2.8R). **The one-time 2026 check passed:** 62 trades, profit factor 1.21, +8.2R, worst drawdown 9.6R, 23% winners. 62 trades is a small sample, so the demo forward test is the real filter. This is the first idea to reach Step 8. Details: [PR 7](https://github.com/rudolphkritzinger/TradingBot1.0/pull/7).
+
+## Step 5: Strategy spec
+
+Empty until step 5. Once filled, it is frozen before the final test.
+
+**Done when** (checked per strategy track):
+
+- Entry, exit, stop, sizing and no-trade rules written so two people would build the same bot
+- Settings frozen; changing one means a new test
+- Spec copied into this step
+
+| Part | Rule |
+| --- | --- |
+| Name and version |  |
+| Market and timeframe |  |
+| Why it should work |  |
+| Entry |  |
+| Stop-loss |  |
+| Exit |  |
+| Trade size | From risk per trade and stop distance |
+| Filters |  |
+| Frozen on |  |
+
+### BTC 4-hour trend breakout (v1b, frozen 15 Dec 2026)
+
+Buy when Bitcoin breaks above its recent range in the direction of the longer trend (sell for the mirror case), then trail a safety stop behind the price. Settings are frozen: changing any of them makes it a new test.
+
+| Part | Rule |
+| --- | --- |
+| Market and bars | BTCUSDm, 4-hour bars opening 00/04/08/12/16/20 UTC (server time is UTC) |
+| Direction | Longs only if the last completed close is above the 200-bar average; shorts only if below |
+| Entry | Buy when price passes the highest high of the previous 20 bars; sell when it passes the lowest low |
+| No entry | In the 20:00 UTC bar (rollover); in the bar where the last trade closed; while a trade is open |
+| First stop | 2 x ATR from the fill (ATR = average 4-hour range of the previous 20 bars) |
+| Trailing stop | After each 4-hour bar closes: best price since entry minus 4 x ATR; it only ever tightens |
+| Exit | Only the stop: no target, no time limit, held over weekends |
+| Size | 0.25% of the account at risk on the first stop, plus every step 1 guard rule |
+| Costs tested | Recorded spread, 0.01% slippage per side, real swap (long 0.023% of price a night, Friday x3; short 0) |
+| Rollover | Open trades stay open through the daily rollover, as tested (decided 20 Dec 2026; a BTC-only exception to the step 1 flat-at-rollover rule) |
+
+Source: [docs/btc-trend-bot.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/claude/project-thread-o81yl8/docs/btc-trend-bot.md) (PR 9) and [results/runs/2026-12-15\_BTC\_TRENDH4\_v1b.json](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/runs/2026-12-15_BTC_TRENDH4_v1b.json).
+
+## Step 6: Backtest
+
+Write the pass bar before the test. A result only counts if it clears every check below.
+
+**Done when** (checked per strategy track):
+
+- Passes the fixed bar on the build period
+- 2026 hold-out used once on frozen settings and passed
+- Hold-out use logged in results/holdout\_log.json
+
+### Default pass bar (PROPOSED)
+
+| Check | Pass if |
+| --- | --- |
+| Data | 2+ years per market |
+| Trades | 150+ in the build period (Dec 2023 to Dec 2025) |
+| Split | Build on Dec 2023 to Dec 2025. 2026 is held back and tested once, only by settings that pass. No retuning after that look. |
+| Profit factor | 1.2+ after costs on the build period, profitable in 2024 and in 2025 separately; then 1.1+ on 2026 |
+| Worst drop | 15R or less (R = the amount risked on one trade) |
+| Higher costs | Reported for every test with double spread and slippage; a warning sign, not a pass check |
+| Luck check | Better than 95% of 200 random-entry runs on the same days |
+
+Profit factor = money won ÷ money lost. 1.0 means break-even.
+
+**One fixed bar for every test (from 14 Dec 2026).** The bar above no longer rises with the number of ideas tried. Luck is filtered by data the idea has never seen: the one 2026 check, then the demo forward test. We still count every variation tried (48 before the first-30-min test) and report it with each result, so a pass is judged knowing how many tries it took.
+
+### Trap check (tick before trusting a result)
+
+- [ ] **Overfitting:** 5 or fewer settings, and nearby settings work too
+- [ ] **Peeking at the future:** no rule uses a price before that candle has closed
+- [ ] **Costs:** spread, slippage and overnight fees all included
+- [ ] **Enough data:** 200+ trades, not driven by one lucky month
+- [ ] **Too many tries:** every version tried is in the results log
+- [ ] **Held-back data:** the last 30% was used only once
+- [ ] **Clean data:** gaps and bad prices checked
+
+## Step 7: Stress test
+
+**BTC 4-hour trend bot: done 20 Dec 2026, both stress tests passed.** Picking the settings blind on older years still made money in 4 of the 5 next years, and 10,000 shuffles of its trades stayed well under the 12% kill switch at 0.25% risk. A strategy passes this step when:
+
+- spread and slippage are doubled
+- each setting is nudged up and down a little
+- it is tested period by period, building on one stretch and testing on the next (walk-forward)
+- the order of trades is shuffled thousands of times and the worst drop stays within the risk limits (Monte Carlo)
+
+| Check (BTC trend bot) | Pass bar, set before the run | Result |
+| --- | --- | --- |
+| Walk-forward: pick the best of the 18 settings on 3 older years, trade the next unseen year (2021 to 2025) | 3 of 5 unseen years profitable and combined PF 1.2 or more | **Pass:** 4 of 5 profitable (only 2022 lost, -2.8R), PF 1.42, +69.8R on 283 trades. The blind pick was the frozen setting every year. |
+| Monte Carlo: 427 trades shuffled, and resampled, 10,000 times each at 0.25% risk | 95th-percentile worst drop under 12% | **Pass:** 7.7% shuffled, 8.7% resampled. Kill switch fires in 0.05% to 0.5% of runs. About 4 four-loss pauses a year. |
+| Reported only: weaker edge, every trade cut to 2026’s average | none | 95th-percentile worst drop 13.6% to 17.0%; the kill switch would fire in 13% to 24% of runs. |
+| Reported only: 0.5% and 1% risk | none | Kill switch fires in 21% to 26% of runs at 0.5%, and 97% to 99% at 1%. Stay at 0.25%. |
+
+Source: [results/2026-12-20\_BTC\_TrendH4\_step7.md](https://github.com/rudolphkritzinger/TradingBot1.0/blob/main/results/2026-12-20_BTC_TrendH4_step7.md), plan written first, [PR 14](https://github.com/rudolphkritzinger/TradingBot1.0/pull/14). Uses only 2018 to 2025 trades; 2026 untouched. Not new tries.
+
+## Step 8: Build
+
+Done for BTC 22 Dec 2026: compiled with 0 errors, self-test 44 passed, all brake drills passed on demo (demo skeleton built 15 Dec 2026). The MQL5 bot is built as one shared core, with a settings profile and a strategy for each market. Build in this order:
+
+1. **Shared core:** risk sizing, stops, loss caps, kill switch, order handling and logging. Test every kill switch trigger on demo before any strategy runs.
+2. **Portfolio guard:** loss caps and trade limits count across all markets together.
+3. **Settings profile per market:** trading hours, news pauses, normal spreads, contract size and swap times (see step 1).
+4. **Strategy per market:** the entry and exit rules from step 5.
+
+Done when the MQL5 bot makes the same trades as the Python test on the same data. Its input names match the risk profile tester's Send to MT5 settings.
+
+**Done when** (checked per strategy track):
+
+- Compiles in MetaEditor with 0 errors
+- Self-test ends with 0 failed; every brake drill logged on demo
+- A replay of the MQL5 rules takes the same trades as the backtest
+- Open rule questions decided (for BTC: rollover hold or close)
+- Bot-code PR merged with Rudolph’s OK
+
+**Skeleton bot (15 Dec 2026, demo only):** [PR 6](https://github.com/rudolphkritzinger/TradingBot1.0/pull/6) adds `US500_Skeleton.mq5` with the shared core, the portfolio guard (every step 1 rule), a US500 profile and a swappable strategy slot. The strategy inside is the 30-min opening range breakout as a **placeholder with no tested edge**; it failed its backtest. The bot refuses to start unless the account is demo. It logs every trade and guard decision to CSV for the step 9 comparison. Setup and brake tests: `docs/skeleton-bot.md` in the repo.
+
+- [ ] Rudolph: compile in MetaEditor (F7) and send any errors to Claude
+- [ ] Rudolph: run the self-test script and the brake tests on demo (drill strategy)
+- [ ] Check the MQL5 trades match the Python backtest on the same days (the "done when" above)
+
+**BTC trend breakout bot (15 Dec 2026, demo only):** [PR 9](https://github.com/rudolphkritzinger/TradingBot1.0/pull/9) adds `BTC_TrendH4.mq5`. It runs the frozen v1b setting (20-bar breakout, 200-bar trend filter, 2 ATR first stop, 4 ATR trailing stop) on the same shared core and risk guard as the skeleton bot. Settings file: `config/profiles/BTC_trend.set`. Checked against the backtest: a replay of the bot's rules takes the same 427 of 427 trades when it copies the backtest's cautious entry-bar stop. Without that shortcut, the bot takes 404 of them and no others, because it can't be stopped out by prices from before its entry. Setup: `docs/btc-trend-bot.md`.
+
+- [x] Rudolph: decide whether open BTC trades may be held through the daily rollover (the backtest held them; the rule says flat)
+- [x] Rudolph: compile `BTC_TrendH4.mq5` (F7), run the self-test, attach to a BTCUSDm chart on demo with `BTC_trend.set`
+
+## Step 9: Demo test
+
+In progress since 22 Dec 2026 14:07 UTC (BTC trend bot on demo 492047911, $25,000, 1:100; see results/2026-12-22\_BTC\_TrendH4\_demo\_start.md). Run the bot on the Exness demo account with the confirmed risk limits. Log each test period in the risk profile tester (Log a real test). Done when Part A and Part B of the demo pass bar below both pass. Research does not wait for this step: the research pause ends as soon as the bot is running on demo.
+
+### Demo pass bar (BTC trend bot)
+
+First check the machine works (Part A, about a month), then check the results look like the backtest’s normal good and bad stretches (Part B, about 30 trades). A losing stretch alone is not a fail: even with a real edge, about 1 in 4 runs of 30 trades lose money ([range file](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-20_BTC_TrendH4_demo_range.md)). R = the amount risked on one trade (0.25% of the account).
+
+**Part A: machinery (about 4 weeks).** Passes when all are true:
+
+1. Ran 4+ weeks on demo with no crash or unexplained stop; brake state kept after any restart.
+2. Every demo trade matches the Python replay (same 4-hour bar, same side); any skipped backtest trade has a logged reason.
+3. Real spread plus slippage per trade, and swap per night, are no worse than 1.5x the backtest’s.
+4. The trailing stop moved every 4-hour bar and only tightened; no risk rule broken in the event log.
+5. Brake drills logged before the bot started.
+
+**Part B: results (first 30 demo trades, about 6 months).** Graded against 20,000 random 30-trade draws from the backtest ([range file](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-20_BTC_TrendH4_demo_range.md)):
+
+| Grade | Total R after 30 trades | Worst drop | Then |
+| --- | --- | --- | --- |
+| Green | -0.2R or better | 9.6R or less | Part B passed |
+| Amber | -10.0R to -0.2R | 9.6R to 14.4R | Run to 60 trades, re-check |
+| Red | worse than -10.0R | more than 14.4R | Stop the bot, find out why |
+
+Any Part A failure counts as red. Detail and status: [STATUS.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md).
+
+## Step 10: Small live test
+
+Not started. Live money only after every item in the gate below is true. This is the only step that touches the live account.
+
+**Done when** (checked per strategy track):
+
+- Step 9 passed (Part A and Part B green)
+- Live runs at the smallest size and half risk for the first 50 trades
+- Live trades match the demo’s
+
+### Gate to live money
+
+All must be true before step 10:
+
+1. Step 9 **Part A** (machinery) passed
+2. Step 9 **Part B** (first 30 demo trades) graded **green**
+3. Every demo trade matches what the backtest would have done
+4. Live starts at the smallest size, at half the normal risk (**0.125%**), for the first 50 trades
+
+### If we scale up 10 to 100x
+
+Trading costs bite first, before the strategy itself breaks.
+
+| What grows | What hurts first |
+| --- | --- |
+| Trade size | Worse fills, especially oil around news and Bitcoin on weekends |
+| Running on a home PC | Power or internet cuts; move to a rented server (VPS) before live |
+| More bots or markets | Several bots can lose on the same day; add an account-wide loss cap |
+| More versions tested | More chance of a lucky fake result |
+
+## Decision log
+
+Newest first.
+
+| Date | Decision | Why |
+| --- | --- | --- |
+| 2026-12-23 | One home per fact: this doc holds the rules, specs and logs; STATUS.md holds the current step and to-do list; results files hold the numbers. The project map and dashboard are built from those, and a sync check flags anything that doesn’t match. | Rudolph: the project doc and the map must not drift apart. How it works: STATUS.md, section 4c. |
+| 2026-12-23 | Stock picker Test 1 approved: Qullamaggie-style picks against random stocks, on QuantConnect’s free plan, starting with a trial run (step 0). | Rudolph approved the plan (results/plans/2026-12-23\_StockPicker\_Test1\_plan.md). If the picks can’t beat random stocks, no entry rule will save the strategy. |
+| 2026-12-23 | Next focus is two tracks: improve the trend breakout with its trailing stop, and copy Qullamaggie’s strategy and stock picking. The BTC bot on demo stays unchanged. | Rudolph’s choice. |
+| 2026-12-23 | Test the trend breakout on eight other coins before changing any rule. Override: carry on with Binance data although the data check missed its gate (87.4% matching trades, bar 90%). | Rudolph, choosing “Continue on Binance data”. The mismatch is mostly 2018 to 2020; since 2021, 94% of trades match (results/2026-12-23\_Coins\_data\_check.md). |
+| 2026-12-22 | BTC trend bot started on the Exness demo (account 492047911) at 14:07 UTC. Step 9 begins, and the research pause ends. | Rudolph. All brake drills passed first (results/2026-12-22\_BTC\_TrendH4\_demo\_start.md). |
+| 2026-12-22 | Demo balance topped up to $25,000 and leverage set to 1:100. | Rudolph. At $8,000 the smallest BTC trade would be skipped whenever volatility is high (it needed $4,000 to $23,000 over 90 days), so the demo would not match the backtest. 1:100 is the step 1 rule; the bot refused to trade at 1:200. |
+| 2026-12-20 | BTC trend bot holds open trades through the daily rollover (InpRolloverFlatten=false). A BTC-only exception to the step 1 flat-at-rollover rule; no new entries in the rollover window. | Rudolph. The backtest held trades for days and already paid the real swap; closing every evening would be a different, untested strategy. |
+| 2026-12-20 | Step 7 for the BTC trend bot: walk-forward and Monte Carlo will be run (separate thread) while the bot is compiled and set up on demo. Not an override. | Rudolph. Closes the soft-block gap in step 7 without delaying step 8. |
+| 2026-12-20 | Live gate stays: step 9 Part A passed and Part B green (not 100 demo trades). PR 9 (BTC bot code) approved for merging. | Rudolph. 100 trades would take about 2 years at this bot’s trade rate. |
+| 2026-12-20 | Step 9 demo pass bar for the BTC trend bot: Part A machinery (about 4 weeks: trades match the Python replay, costs no worse than 1.5x, brakes and logs work) and Part B results (first 30 trades graded green, amber or red against the backtest’s normal 30-trade range). Replaces the live gate’s 3 months and 100 trades, average-trade and worst-drop items. | Rudolph approved. At 50 to 60 trades a year, 100 trades would take about 2 years; 30 trades judged against the backtest’s range takes about 6 months. |
+| 2026-12-20 | Research pause: no new strategy tests until the BTC trend bot runs on demo. The pause ends as soon as it runs on demo; research carries on during the demo test. | Rudolph: get the candidate running before adding ideas, but don’t wait 5 to 6 months for the demo result. |
+| 2026-12-20 | Soft block per strategy: before a later step, Claude lists what is open in that strategy’s earlier steps and Rudolph confirms; any override and its reason go in this log. Hard block: nothing touches live until step 9 passes, no override. | Rudolph (suggestion 8): stop unfinished work piling up. Separate tracks so one bot’s demo test doesn’t freeze research. |
+| 2026-12-20 | STATUS.md in the repo is read first in every chat; every number links to its source file; weekly Monday check-in; one open thread per job. | Rudolph approved the 18 Dec suggestions 1, 2, 5, 6 and 7. |
+| 2026-12-20 | Research PRs (backtests, results, data, dashboard, docs) merge automatically once checks pass. Bot code, .set files and risk rules still need Rudolph’s OK. | Rudolph: “Going forward you can merge all research PR’s automatically.” |
+| 2026-12-20 | Open to changing platform for small-cap stocks if that is more effective. Nothing switched or opened; a test comes first. | Rudolph. Exness lists no small caps. |
+| 2026-12-15 | PRs 2 to 7 approved for merging, and the BTC trend breakout gets built on the skeleton bot, demo only. | Rudolph, after the 2026 check passed. |
+| 2026-12-15 | Re-test the BTC trend breakout with the real swap; if it clears everything except 2022, run the 2026 check once. | Rudolph, an exception to the every-year-profitable line of the fixed bar. |
+| 2026-12-14 | One fixed pass bar for every test: profit factor 1.2+ after costs, 150+ trades, profitable in 2024 and 2025 separately, worst drop 15R or less, beats 95% of random entries. Then 2026 once (profit factor 1.1+, no retuning after) and the demo forward test. Tries are still counted and reported, but no longer raise the bar. | Rudolph: judge each idea on its own merits. Unseen data filters out lucky passes better than a rising bar. Gap fade (best profit factor 1.10, worst drop 19R) fails this bar too. |
+| 2026-12-14 | Claude proposes the full set of test variations and runs them all; moving sliders by hand is not a priority. | Rudolph, after seeing the 24 planned variations of the first test. |
+| 2026-12-14 | Gap fade v1 approved as the second test: 24 logged variations, pass bar raised to profit factor 1.3 plus a double-cost and a neighbour check (see Step 4). Same data split and costs as ORB v1. | ORB v1 failed. Rudolph said go ahead; plan and pass bar written before any results were seen |
+| 2026-12-14 | Opening range breakout v1 approved as the first test, with 24 logged variations and the pass bar in Step 2. Build on Dec 2023 to Dec 2025; hold back 2026 for one final test. Backtest costs: 0.60 per round trip plus 0.10 slippage per side. Steps 2 and 3 done. | Rudolph approved the plan; settings and pass bar fixed before any results were seen |
+| 2026-12-14 | Code goes in the GitHub repo TradingBot1.0 | Version control from day one |
+| 2026-12-14 | Focus on US500 strategies only; Bitcoin and USOIL parked until the workflow is proven. First candidates: opening range breakout and gap fade. | Prove the whole workflow on one market first (a simple first bot), then add markets |
+| 2026-12-14 | Revised risk limits confirmed, including 0.25% risk per trade. Step 1 (ground rules) done. | Rudolph approved the revised proposal |
+| 2026-12-14 | Risk limits revised (proposal): 0.25% risk, 1% daily cap across all markets, 3% weekly, 12% kill switch, 4-loss pause, news, weekend and rollover rules, per-market settings | The first draft's kill switch fired in about 60% of simulated years. Exness Standard stop-out is 0%, so the bot's own limits are the only protection. |
+| 2026-12-14 | Add the S&P 500 (US500) as a third candidate market; research one market at a time | Busy market with clear daily rhythms and low trading costs |
+| 2026-12-14 | Risk limits drafted, waiting for Rudolph | Step 1 closes when agreed |
+| 2026-12-14 | Hard stops, loss caps and kill switch in every bot; no martingale or grid | Brent Trend Bot lost everything |
+| 2026-12-14 | Demo only until step 9 passes | Protect real money |
+| 2026-12-14 | Python for research, MQL5 for the bot | Fast testing, native MT5 trading |
+| 2026-12-14 | Bitcoin and USOIL, intraday, MT5 on Exness, 10-step roadmap | Rudolph's chosen setup |
+
+## Results log
+
+Every test, pass or fail. Failed ideas stay here so we don't repeat them.
+
+| Date | Idea | Result | Lesson |
+| --- | --- | --- | --- |
+| 2026-12-23 | BTC trend breakout rules, unchanged, on eight other coins (ETH, EOS, XRP, TRX, ADA, ETC, NEO, BNB), 2018 to 2025, Binance prices, assumed costs. Fixed bar plus 5 of 8 coins at PF 1.2. results/2026-12-23\_Coins\_TrendH4\_stage1.md | Failed: PF 1.30, +72.9R, beat 99.6% of random and 5 of 8 coins reached PF 1.2, but 2023 lost 5.5R and the worst drop was 16.3R (limit 15R). | The pattern is not only Bitcoin, but it faded: PF 1.66 in 2018 to 2021, 1.04 in 2022 to 2025. The 23 planned rule changes are cancelled; the BTC demo decides. 2026 not used. Tries so far: 293. |
+| 2026-12-22 | BTC H4 trend bot, step 8 checks on the Exness demo: compile, TB\_SelfTest, brake drills (plumbing, leverage guard, news pause, daily cap, kill switch). results/2026-12-22\_BTC\_TrendH4\_demo\_start.md, PR 16 | Passed: 0 compile errors, self-test 44 passed, 0 failed; every brake blocked or closed a demo trade as designed. Drills cost 0.24% of the account. Real strategy started 22 Dec 14:07 UTC. | The bot only trades with its own Allow Algo Trading box ticked, at 1:100 leverage and outside news pauses. Step 9 (demo forward test) starts now. Not a new try (285). |
+| 2026-12-20 | Step 7 for the BTC H4 trend bot: walk-forward (rolling 3-year pick from the same 18 settings, 2021-2025 unseen) and Monte Carlo (427 trades, 10,000 shuffles and resamples, 0.25% risk). PR 14 | Passed both. Walk-forward: 4 of 5 unseen years profitable, PF 1.42, +69.8R. Monte Carlo: 95th-percentile worst drop 7.7% to 8.7%, under the 12% kill switch. | The setting is not a lucky pick: chosen blind, the same one won every window. If the edge shrinks to 2026’s level, the kill switch could fire (13% to 24% of runs), so the demo test still decides. Re-check, not new tries (285). |
+| 2026-12-15 | MQL5 rules of the BTC trend bot replayed against the backtest. results/2026-12-15\_BTC\_TrendH4\_mql5\_check.md | Passed: the same 427 of 427 trades with the backtest’s entry-bar shortcut; 404 without it, and no others. | The bot trades the tested rules. A check, not a new try. |
+| 2026-12-15 | BTC H4 trend breakout v1b with real swap (long 10.47 USD per night, short 0), then the formal 2026 hold-out on frozen settings: 20 bars, trail 4 ATR, 200-bar filter. PR 7 | In-sample PF 1.61, 427 trades, +149R, DD 12.2R, only 2022 lost (-2.8R). 2026 hold-out PASSED: 62 trades, PF 1.21, +8.2R, DD 9.6R. | First idea to survive the hold-out. Small 2026 sample, so the demo forward test decides. Rudolph approved this path on 15 Dec despite the every-year rule. 2026 is now used for this strategy. |
+| 2026-12-15 | Niche ideas v1: 11 tests, 134 settings (BTC and gold trend H4, gold Asia drift, index dip-buy, BTC Monday Asia open, turn of month, narrow-range breakout, gold London breakout, BTC evening hours, CME gap, US500 noise-area momentum). Estimated swap and spread. Fixed bar. PR 7 | Failed: 0 of 134 passed. Closest: BTC H4 trend breakout, 20 bars, trail 4 ATR, 200-bar filter: 427 trades, PF 1.51, +129R, DD 12.7R, beats 100% random, but 2022 lost 5.5R. | Slow trend following on BTC is the first idea to come close on 8 years of data. Gold breakouts and session ideas lose to costs. Hold-out on the BTC near miss awaits Rudolph's decision; 2026 not used. Tries so far: 285 (first logged as 134 settings and 286 tries, an adding-up mistake; see STATUS.md). |
+| 2026-12-15 | US500 ideas 1-4 with multi-day holds v1: 32 settings (4 ideas, middle entry each x hold 1/2/3/5 sessions x original or 1.0 ATR stop), Friday and holiday forced exits, swap estimated at 0.02% per night, Dec 2023 to Dec 2025. Fixed bar plus always-long drift check. PR 5 | **Failed:** 0 of 32 passed, 23 of 32 lost money, none beat 95% of random. Closest: gap fade, hold 5 days, 1.0 ATR stop: 101 trades, profit factor 1.42, +22.2R, beat 90% of random, only +0.6R above always long. | Longer holds alone don't create an edge. Intraday stops are too tight for multi-day trades. Gap fade multi-day is a lead to check on fresh data only (US500 before Dec 2023), not to tune. 2026 not used. Tries so far: 152. |
+| 2026-12-14 | US500 overnight range test v1: 24 planned settings (fade or break x touch or confirm x stop 0.10/0.20 ATR x target 1R/2R/none), first test of the overnight high or low 9:45-12:59, Dec 2023 to Dec 2025, costs 0.60 + 0.10 slippage. Fixed pass bar. PR 5 | **Failed:** 0 of 24 passed, 21 of 24 lost money. Best: break, confirm, stop 0.10 ATR, no target: 157 trades, profit factor 1.07, +9.3R, 2025 only +0.2R. | The overnight high and low did not act as walls on the US500 CFD in 2024-25: fading them lost badly. Breaks only broke even. 2026 not used. Tries so far: 120. Next: review why five ideas failed. |
+| 2026-12-14 | US500 opening drive pullback v1: 24 planned settings (drive 0.10/0.20 ATR x pullback 0.33/0.50/0.62 x stop at open or 0.15 ATR x target-by-12:00 or hold to 15:59), Dec 2023 to Dec 2025, costs 0.60 + 0.10 slippage. Fixed pass bar. PR 5 | **Failed:** 0 of 24 passed, 23 of 24 lost money. Best: drive 0.20 ATR, pullback 0.50, stop 0.15 ATR, no target: 104 trades, profit factor 1.00. 21 of 24 did worse than the average random entry. | Pullbacks after a strong first half hour usually kept going on the US500 CFD in 2024-25. With the last-30-min result, the morning move gave no useful direction for later. Not flipped into a fade test (that would be picking a rule after seeing results). 2026 not used. Tries so far: 96. |
+| 2026-12-14 | US500 first 30 min predicts last 30 min v1: 24 planned settings (4 signals x size filter x stop 0.10/0.20/0.30 ATR), enter 15:30, exit 15:59 New York, Dec 2023 to Dec 2025, costs 0.60 + 0.10 slippage. First test under the fixed pass bar. PR 5 | **Failed:** 0 of 24 passed, 20 of 24 lost money. Best: both signals agree, big moves only, stop 0.10 ATR: 64 trades, profit factor 1.08, +3.5R, beat 80% of random directions. | The morning predicted the last half hour on only about 51% of days before costs: no edge on the US500 CFD in 2024-25. No further tuning (flipping the direction now would be fitting to noise). 2026 not used. Tries so far: 72. |
+| 2026-12-14 | US500 gap fade v1: 24 planned settings (gap 0.10/0.25/0.40 x ATR, enter 9:45 or on confirmation, full or half gap target, stop at the opening extreme or fixed), Dec 2023 to Dec 2025, costs 0.60 + 0.10 slippage. PR 4 | Failed: 0 of 24 passed, 17 of 24 lost money. Best: gap 0.10 ATR, enter 9:45, full fill, stop at the opening extreme: 324 trades, profit factor 1.10, +22R, but worst drop 19R, beat only 90% of random entries, and lost money at double costs. | Overnight gaps on the US500 CFD don't fade reliably after 9:45. Waiting for the fade to start lost money in all 12 settings; half-gap targets were worse than full. No further tuning. 2026 not used. Tries so far: 48. |
+| 2026-12-14 | US500 opening range breakout v1: 24 planned settings (box 5/15/30 min, target 1R/1.5R/2R/time exit, stop at the other side or the middle), Dec 2023 to Dec 2025, costs 0.60 + 0.10 slippage. [PR 2](https://github.com/rudolphkritzinger/TradingBot1.0/pull/2) | **Failed:** 0 of 24 passed. Best: 30-min box, time exit, stop at the other side, profit factor 1.16, +23R, but only +1.0R in 2025. All 5- and 15-min box settings lost money in 2024. | Longer boxes do better, but the edge is too small to survive costs. No further tuning, to avoid overfitting. Next: gap fade. 2026 was not used by this test. Claude ran one 2026 check while building the stress tester (30-min box, profit factor 0.97). |
+| Before Dec 2026 | Brent Trend Bot (martingale grid, no stop-loss) on oil | **Failed:** account wiped in every test | One long move against the grid wipes the account. Always use hard stops. |

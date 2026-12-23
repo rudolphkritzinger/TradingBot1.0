@@ -2,7 +2,7 @@
 
 **Read this first in every chat.** It says where each strategy stands, what is open, and who has to act.
 Update it at the end of every chat, then **update the [project map](https://claude.ai/artifact/AsSBgVf5vT5aJky3Agf33d)**
-([how](docs/project-map/README.md)). The [project doc](https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB) holds the
+([how](docs/project-map/README.md)) and **run the [sync check](docs/sync/README.md)**. The [project doc](https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB) holds the
 rules, specs and logs; if the two disagree, the doc wins and this file gets fixed.
 
 Last updated: **2026-12-23**.
@@ -24,6 +24,7 @@ Source rule: every number here links to the file it came from.
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
 | Qullamaggie-style stock picker (US stocks, not Exness) | 3 Data | Test 1 plan approved 2026-12-23 ([plan](results/plans/2026-12-23_StockPicker_Test1_plan.md)); step 0 feasibility code ready ([picker_step0.py](research/quantconnect/picker_step0.py)) | Rudolph: free QuantConnect account, paste and run step 0, send the log |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
+| Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
 
 Roadmap steps: 1 ground rules · 2 idea · 3 data · 4 research · 5 strategy spec · 6 backtest · 7 stress test ·
 8 build · 9 demo forward test · 10 small live test. Each step's "done when" list is in the project doc.
@@ -120,7 +121,8 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 - **Merging:** research PRs (backtests, results, data, dashboard, docs) merge once checks pass; bot code
   (`mql5/`, `.set` files, risk rules) needs Rudolph's explicit OK.
 - **Weekly check-in:** Mondays at 07:36 Johannesburg time. Until the bot runs on demo it lists the open items in
-  section 2; after that it asks for the MT5 trades log and grades it green, amber or red against the backtest.
+  section 2; after that it asks for the MT5 trades log and grades it green, amber or red against the backtest. It also runs the full
+  [sync check](docs/sync/README.md) against the live doc, map and dashboard, fixes what it finds and reports any mismatch.
 - One open thread per job; finished threads get resolved.
 
 ---
@@ -138,6 +140,27 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 | [Trend breakout test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) | Same rules on eight other coins first, then 23 rule changes only if that passes |
 | [Qullamaggie stock picking](https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix) | How he picks stocks, how the bot can copy it, and the Test 1 plan |
 | [Small-cap deep dive](https://claude.ai/artifact/XsQ3bGxwZrQC24CYN92Do5) | Small-cap momentum breakouts: how they work, why Exness can't trade them, platform options |
+
+## 4c. One home per fact
+
+Every fact has one home. The other places copy it or link to it, and the [sync check](docs/sync/README.md) flags any copy
+that no longer matches. If two places disagree, the home wins.
+
+| Fact | Its home | Who copies it | How a mismatch is caught |
+|---|---|---|---|
+| Rules, risk limits, strategy specs | Project doc | Bot settings (`config/profiles/*.set`), map | Check compares the risk limits and BTC settings, number by number |
+| Decisions and lessons | Project doc, decision log and results log | Map | Every row must be linked to a map entry; a new or edited row is flagged |
+| Current step, blockers, to-do list | STATUS.md | Project doc (roadmap, to do now), map | Map copies it when built; check compares the doc |
+| Test numbers | `results/runs/`, `results/*.md`, `results/holdout_log.json` | Dashboard, STATUS.md, doc, map | Dashboard is built from them; check recounts the tries; every results report must be on the map |
+| Demo pass bar | Project doc, Step 9 | STATUS.md section 3b | Check compares the grades |
+| Explanations (why, what if) | Map (`docs/project-map/map.json`) | Nobody | Every entry must link to its source |
+
+**Not covered:** the check compares steps, to-dos, limits, grades, counts and log rows. It can't tell whether a sentence written in
+plain words still says the right thing, so a changed log row is flagged for Claude to reread. Claude's own notes (project memory) are
+never a source.
+
+**When it runs:** on every PR (GitHub, against the repo's copy of the doc), and by Claude against the live doc and pages after each
+update and at the Monday check-in.
 
 ---
 

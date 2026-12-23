@@ -454,7 +454,7 @@ async function openDetail(key) {
 $('hold').innerHTML = hu.length ? `<div class="scroll"><table><thead><tr><th>Date</th><th>Kind</th><th>Strategy</th><th>Settings</th><th class="num">Trades</th><th class="num">PF</th><th class="num">Total R</th><th>Result</th></tr></thead><tbody>` +
   hu.map(u => `<tr><td>${esc(u.date)}</td><td><span class="chip ${u.kind === 'formal' ? 'ok' : 'near'}">${u.kind === 'formal' ? 'Formal test' : 'Disclosed peek'}</span></td><td>${esc(mkName(u.market))} ${esc(u.strategy_id)}</td><td class="lab">${esc(u.settings)}</td><td class="num">${esc(u.n)}</td><td class="num">${Number(u.pf).toFixed(2)}</td><td class="num ${cls(u.tot_r)}">${f1(Number(u.tot_r))}</td><td>${u.kind === 'formal' ? `<span class="chip ${u.passed ? 'ok' : 'no'}">${u.passed ? 'PASS' : 'FAIL'}</span>` : '<span class="note">not a test</span>'}</td></tr><tr><td colspan="8" class="note" style="white-space:normal">${esc(u.note)}</td></tr>`).join('') + '</tbody></table></div>'
   : '<p>Not used yet.</p>';
-$('foot').innerHTML = `Built ${esc(D.built)} from <code>results/runs/*.json</code> (raw, untouched), <code>results/holdout_log.json</code> and <code>results/dashboard/notes.json</code> by <code>results/dashboard/build_dashboard.py</code>. Charts use one point per week; full trade lists load when you press Trades.`;
+$('foot').innerHTML = `Newest result: ${esc(D.built)}. Built from <code>results/runs/*.json</code> (raw, untouched), <code>results/holdout_log.json</code> and <code>results/dashboard/notes.json</code> by <code>results/dashboard/build_dashboard.py</code>. Charts use one point per week; full trade lists load when you press Trades.`;
 
 // ---------- quick picks + events ----------
 function quick(kind) {
