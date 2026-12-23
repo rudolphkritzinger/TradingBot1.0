@@ -34,7 +34,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 - [x] Decided 20 Dec: BTC trades stay open through the daily rollover
 - [x] Decided 20 Dec: live gate stays Part A + Part B green
 - [x] Claude: run walk-forward and Monte Carlo for step 7 (done 20 Dec: both passed, PR 14)
-- [ ] Rudolph: Open a free QuantConnect account, run picker\_step0.py there, and send the log lines.
+- [ ] Rudolph: Approve or change the stock picker’s updated Test 1 plan, which uses Alpaca’s free data instead of QuantConnect.
 - [ ] Rudolph: Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
 - [ ] Rudolph: Glance at the Experts tab daily; report any ERROR, FAIL or KILL line.
 - [ ] Rudolph: Send the MT5 trades log for the Monday check-in.
@@ -46,7 +46,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Trend breakout, improved version | Stopped at step 4: stage 1 failed on eight other coins | Failed | None. The BTC demo decides |
 | US500 intraday and multi-day ideas | Stopped at step 4: none of the 6 tests passed | Failed | None |
 | Other niche ideas | Stopped at step 4: none passed | Failed | None |
-| Qullamaggie-style stock picker | Step 3: Test 1 plan approved 23 Dec 2026, trial run (step 0) ready | In progress | Rudolph runs step 0 on QuantConnect’s free plan |
+| Qullamaggie-style stock picker | Step 3: Test 1 plan approved 23 Dec 2026, trial run (step 0) ready | In progress | Rudolph’s OK on the updated plan: QuantConnect needs a payment card, so version 2 uses Alpaca’s free data |
 | Post-earnings drift | Step 2: idea only | Parked | Needs daily data for 20 to 30 Exness stocks |
 
 Find anything, including why ideas were picked or dropped: [Project map](https://claude.ai/artifact/AsSBgVf5vT5aJky3Agf33d).

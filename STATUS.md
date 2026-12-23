@@ -22,7 +22,7 @@ Source rule: every number here links to the file it came from.
 | **BTC H4 trend breakout** (the candidate) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
 | Trend breakout, improved version (other coins first) | Stopped at 4 Research | Stage 1 failed on 2026-12-23: eight coins together PF 1.30, but 2023 lost and the worst drop was 16.3R against 15R. Rule changes cancelled as planned ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md), [plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah)) | Nothing. The BTC demo decides |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
-| Qullamaggie-style stock picker (US stocks, not Exness) | 3 Data | Test 1 plan approved 2026-12-23 ([plan](results/plans/2026-12-23_StockPicker_Test1_plan.md)); step 0 feasibility code ready ([picker_step0.py](research/quantconnect/picker_step0.py)) | Rudolph: free QuantConnect account, paste and run step 0, send the log |
+| Qullamaggie-style stock picker (US stocks, not Exness) | 3 Data | Test 1 plan approved 2026-12-23 ([plan](results/plans/2026-12-23_StockPicker_Test1_plan.md)); step 0 code is loaded in Rudolph's QuantConnect account but not run. Free WIKI archive checked: no failed stocks before April 2014, so not enough for Test 1 ([check](docs/free-stock-data-check.md)) | Rudolph: OK on the [updated plan](results/plans/2026-12-23_StockPicker_Test1_v2_plan.md) using Alpaca's free data (QuantConnect needs a payment card) |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
 | Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
 
@@ -186,7 +186,7 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 ## 6. What waits on whom
 
 **Rudolph**
-1. Open a free QuantConnect account, run [picker_step0.py](research/quantconnect/picker_step0.py) there, and send the log lines.
+1. Approve or change the stock picker's [updated Test 1 plan](results/plans/2026-12-23_StockPicker_Test1_v2_plan.md), which uses Alpaca's free data instead of QuantConnect.
 2. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
 3. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
 4. Send the MT5 trades log for the Monday check-in.
