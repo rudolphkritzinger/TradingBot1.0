@@ -34,7 +34,7 @@
    ]
   ]
  ],
- "tries": 333,
+ "tries": 373,
  "branches": [
   {
    "id": "btc",
@@ -86,6 +86,13 @@
     [
      "ETH v2",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_ETH_TrendH4_v2.md"
+    ],
+    [
+     "). The same 40 on Bitcoin also failed: PF 3.26 against 1.61, but 119 trades, 2022 lost 7.5R, and less total profit on unseen years ("
+    ],
+    [
+     "BTC v2",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_TrendH4_v2.md"
     ],
     [
      "). Current rules stay"
@@ -526,6 +533,50 @@
    ],
    "rel": [],
    "tags": "setup install"
+  },
+  {
+   "id": "trend-btc-go",
+   "branch": "trend",
+   "type": "decision",
+   "date": "2026-12-23",
+   "title": "Try the same 40 versions on Bitcoin",
+   "text": "You asked for the ETH tests to be repeated on Bitcoin, to find a high profit factor. That goes past the plan's rule to stop tuning, so it is logged. The demo bot stays unchanged.",
+   "src": [
+    [
+     "Your message",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3BkJuqb9xFGQfqvLj7FAZxk"
+    ],
+    [
+     "2026-12-23_BTC_TrendH4_v2_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_BTC_TrendH4_v2_plan.md"
+    ]
+   ],
+   "rel": [
+    "trend-btc",
+    "trend-eth"
+   ],
+   "tags": "override BTC"
+  },
+  {
+   "id": "trend-btc",
+   "branch": "trend",
+   "type": "result",
+   "date": "2026-12-23",
+   "verdict": "fail",
+   "title": "40 Bitcoin versions: high score, bar missed",
+   "text": "The pick (30-bar breakout, wider 6 ATR trailing stop, enter after the close, longs only) scored a profit factor of 3.26 against 1.61. It failed two of four checks: 119 trades with a losing 2022, and less total profit than the current rules on years it wasn't picked on. Random buying with the same exits already scores about 2.00.",
+   "src": [
+    [
+     "2026-12-23_BTC_TrendH4_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_TrendH4_v2.md"
+    ]
+   ],
+   "rel": [
+    "trend-btc-go",
+    "trend-eth",
+    "tries"
+   ],
+   "tags": "Bitcoin BTC longs only trailing stop profit factor 3.26"
   },
   {
    "id": "trend-eth-go",
@@ -1385,7 +1436,7 @@
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
-   "text": "333 across 19 tests. Only 3 cleared the strict bar in full: ETH trend versions that weren't the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
+   "text": "373 across 20 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
    "src": [
     [
      "STATUS.md",

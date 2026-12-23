@@ -20,7 +20,7 @@ Source rule: every number here links to the file it came from.
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
 | **BTC H4 trend breakout** (the candidate) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
-| Trend breakout, improved version (other coins first) | 4 Research | Eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)). Then 40 new ETH versions, an override Rudolph asked for: the pick scored PF 2.86 against 1.79 and passed the unseen-year and other-market checks, but missed the fixed bar (131 trades against 150, 2018 lost 3.3R) ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)). Current rules stay | Rudolph: one locked 2026 check, or stop |
+| Trend breakout, improved version (other coins first) | 4 Research | Eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)). Then 40 new ETH versions, an override Rudolph asked for: the pick scored PF 2.86 against 1.79 and passed the unseen-year and other-market checks, but missed the fixed bar (131 trades against 150, 2018 lost 3.3R) ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)). The same 40 on Bitcoin also failed: PF 3.26 against 1.61, but 119 trades, 2022 lost 7.5R, and less total profit on unseen years ([BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). Current rules stay | Rudolph: one locked 2026 check, or stop |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
 | Qullamaggie-style stock picker (US stocks, not Exness) | Stopped at 4 Research | Test 1 **failed** 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ([result](results/2026-12-23_StockPicker_Test1.md)). Version A had to pass for the idea to continue | Nothing |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
@@ -166,7 +166,7 @@ update and at the Monday check-in.
 
 ## 5. Tries count
 
-**333 settings tried** across 19 tests, 3 passed the strict bar (all ETH trend versions, none of them the one picked: [ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)). Counted from the standard results files in
+**373 settings tried** across 20 tests, 4 passed the strict bar (3 ETH and 1 Bitcoin trend versions, none of them the one picked: [ETH v2](results/2026-12-23_ETH_TrendH4_v2.md), [BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). Counted from the standard results files in
 [`results/runs/`](results/runs/) (one entry per setting), leaving out the BTC trend v1b re-run (18 settings, same
 settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`](results/dashboard/notes.json)).
 
@@ -177,7 +177,8 @@ settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`]
 | Niche ideas, 11 tests | 133 | [results/runs/](results/runs/) `2026-12-15_*` except MultiDayHolds and TRENDH4_v1b |
 | Trend breakout on eight other coins | 8 | [2026-12-23_COINS8_TRENDH4_v1.json](results/runs/2026-12-23_COINS8_TRENDH4_v1.json) (its ninth row only adds up the other eight) |
 | ETH trend versions | 40 | [2026-12-23_ETH_TRENDH4_v2.json](results/runs/2026-12-23_ETH_TRENDH4_v2.json) (its first row repeats the current rules) |
-| **Total** | **333** | |
+| Bitcoin trend versions | 40 | [2026-12-23_BTC_TRENDH4_v2.json](results/runs/2026-12-23_BTC_TRENDH4_v2.json) (its first row repeats the current rules) |
+| **Total** | **373** | |
 
 **Counted apart:** 3 stock-picker versions (Test 1, 2026-12-23), 0 passed. They compare monthly portfolios, not trades, so they are not in
 `results/runs/`.
