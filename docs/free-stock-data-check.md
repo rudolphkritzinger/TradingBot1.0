@@ -4,7 +4,7 @@
 |---|---|---|
 | Quandl WIKI | Only from April 2014 | Checked in full below. Not enough alone |
 | Stooq | No, in a 5-stock check | Not usable for a fair test |
-| Alpaca, free plan | Reported yes, from 2016 | Best free candidate. **Not checked yet: needs an account** |
+| Alpaca, free plan | Yes, from 2016 | **Checked and used for Test 1** ([result](../results/2026-12-23_StockPicker_Test1.md)) |
 
 ## Quandl WIKI
 
@@ -43,7 +43,7 @@ Republic (FRC), Activision (ATVI) and Splunk (SPLK). All five came back as "does
 (AAPL) loaded normally. The bulk file was not downloaded: it sits behind a captcha, and I assume it matches the
 website.
 
-## Alpaca (from documents, not from the data)
+## Alpaca (what the documents said before we checked)
 
 - The [free plan](https://docs.alpaca.markets/us/docs/about-market-data-api) covers US stocks since 2016, 200 requests a minute.
 - Another project [reports prices for 4,176 stocks that stopped trading](https://github.com/nick-fournier/portfolio-lab/pull/14) from it.

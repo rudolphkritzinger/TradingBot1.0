@@ -273,6 +273,19 @@
     "brent"
    ],
    "seen": "45782b13a566"
+  },
+  "2026-12-23 | Stock picker Test 1 moved to Alpaca": {
+   "map": [
+    "qulla-result",
+    "qulla-wiki"
+   ],
+   "seen": "73dfca49dd70"
+  },
+  "2026-12-23 | Stock picker Test 1: the 20 strongest": {
+   "map": [
+    "qulla-result"
+   ],
+   "seen": "cf05ceea2f44"
   }
  },
  "elsewhere": []

@@ -93,7 +93,7 @@ def holdings_return(b, start, stop, companies):
 
 def stats(r, dates):
     eq = np.cumprod(1 + r); peak = np.maximum.accumulate(np.r_[1, eq])[1:]
-    y = pd.Series(1 + r, index=pd.to_datetime(dates).year).groupby(level=0).prod() - 1
+    y = pd.Series(1 + r, index=pd.DatetimeIndex(dates).year).groupby(level=0).prod() - 1
     return {"total": eq[-1] - 1, "per_year": eq[-1] ** (12 / len(r)) - 1, "worst_drop": (1 - eq / peak).max(),
             "years": {int(k): float(x) for k, x in y.items()}}
 
