@@ -95,7 +95,9 @@ def main() -> int:
         print(f"SKIPPED {name}:\n  " + "\n  ".join(errs))
     tests.sort(key=lambda t: (t["order"], t["run_date"], t["test_id"]))
     holdout = json.load(open(ROOT / "results" / "holdout_log.json"))
-    data = dict(built=dt.date.today().isoformat(), tests=tests, holdout=holdout,
+    # newest result, not today's date: the same inputs always give the same page, so the sync check can compare it
+    newest = max([t["run_date"] for t in tests] + [u["date"] for u in holdout["uses"]])
+    data = dict(built=newest, tests=tests, holdout=holdout,
                 candidate=notes.get("candidate"))
     blob = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     html = (HERE / "template.html").read_text().replace("/*__DATA__*/null", blob)

@@ -47,6 +47,8 @@
    "id": "btc",
    "kind": "track",
    "name": "BTC trend bot",
+   "short": "BTC trend bot",
+   "tiny": "BTC",
    "line": "Rides Bitcoin's big moves with a trailing stop. The only idea that passed.",
    "step": 9,
    "stopped": false,
@@ -72,6 +74,8 @@
    "id": "trend",
    "kind": "track",
    "name": "Trend breakout, improved",
+   "short": "Trend breakout",
+   "tiny": "Trend",
    "line": "Do the same rules work on other coins? Only then try changing them.",
    "step": 4,
    "stopped": true,
@@ -104,6 +108,8 @@
    "id": "qulla",
    "kind": "track",
    "name": "Qullamaggie",
+   "short": "Qullamaggie",
+   "tiny": "Qulla",
    "line": "Copy how he picks the strongest US stocks. Needs its own bot and broker.",
    "step": 3,
    "stopped": false,
@@ -136,24 +142,32 @@
    "id": "failed",
    "kind": "side",
    "name": "Ideas that failed",
+   "short": "Failed",
+   "tiny": "Failed",
    "line": "Kept so we don't test them twice."
   },
   {
    "id": "parked",
    "kind": "side",
    "name": "Parked ideas",
+   "short": "Parked",
+   "tiny": "Parked",
    "line": "Discussed, not tested."
   },
   {
    "id": "rules",
    "kind": "side",
    "name": "Rules and safety",
+   "short": "Rules",
+   "tiny": "Rules",
    "line": "Risk limits, pass bars and the live lock."
   },
   {
    "id": "how",
    "kind": "side",
    "name": "How we work",
+   "short": "How we work",
+   "tiny": "How",
    "line": "Pages, tools, merging and check-ins."
   }
  ],
@@ -1633,6 +1647,29 @@
    "tags": "glossary profit factor PF starting amount backtest"
   },
   {
+   "id": "rule-pause",
+   "branch": "rules",
+   "type": "decision",
+   "date": "2026-12-20",
+   "title": "Research pause, now over",
+   "text": "No new strategy tests until the BTC bot ran on demo, so the one candidate got finished first. It ended on 22 December when the bot started. Research carries on during the demo test, but no test runs until you've seen its plan.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "STATUS.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md"
+    ]
+   ],
+   "rel": [
+    "btc-drills",
+    "rule-soft"
+   ],
+   "tags": "pause new tests ideas"
+  },
+  {
    "id": "rule-soft",
    "branch": "rules",
    "type": "decision",
@@ -1795,7 +1832,7 @@
    "type": "decision",
    "date": "2026-12-20",
    "title": "Monday check-in",
-   "text": "Every Monday at 07:36 SA time Claude asks for the MT5 trades log and grades it against the backtest. STATUS.md and this map are updated whenever something changes.",
+   "text": "Every Monday at 07:36 SA time Claude asks for the MT5 trades log and grades it against the backtest. It also checks that the project doc, STATUS.md, this map and the dashboard still agree.",
    "src": [
     [
      "STATUS.md",
@@ -1835,12 +1872,41 @@
    "tags": "source rule process changes 1-8"
   },
   {
+   "id": "how-sync",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-23",
+   "title": "One home per fact, checked for mismatches",
+   "text": "You didn't want the project doc and this map to drift apart. The doc holds the rules, specs and logs, STATUS.md holds the current step and to-do list, and the results files hold the test numbers. The map and dashboard are built from those. A check flags any copy that no longer matches. It runs on every change on GitHub, and Claude runs it against the live doc after each update and every Monday.",
+   "src": [
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3VsHLqMTGdGZ3qGuAssvYY6"
+    ],
+    [
+     "STATUS.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md"
+    ],
+    [
+     "README.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/sync/README.md"
+    ]
+   ],
+   "rel": [
+    "project-doc",
+    "status-md",
+    "how-monday",
+    "dashboard"
+   ],
+   "tags": "in sync source of truth consistent accurate drift data sources dashboards"
+  },
+  {
    "id": "how-data",
    "branch": "how",
    "type": "topic",
    "date": "2026-12-14",
    "title": "Where everything is stored",
-   "text": "Big price files sit in the project's files. Code, settings and results are in GitHub. Rules and decisions are in the project doc.",
+   "text": "Big price files sit in the project's files. Code, settings and results are in GitHub. Rules and decisions are in the project doc. Research runs in Python, and the bot itself is written in MQL5, the language MT5 uses.",
    "src": [
     [
      "Chat, 14 Dec",

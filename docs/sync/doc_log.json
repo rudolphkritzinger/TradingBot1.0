@@ -1,0 +1,279 @@
+{
+ "about": "Links every row of the project doc's decision log and results log to the map entries that tell it. 'rows': start of the row -> map ids, plus a fingerprint of the row when it was last checked against them. 'elsewhere': map decisions or results that need no row in the doc's logs.",
+ "rows": {
+  "2026-12-23 | One home per fact": {
+   "map": [
+    "how-sync"
+   ],
+   "seen": "e36295bb1f89"
+  },
+  "2026-12-23 | Stock picker Test 1 approved": {
+   "map": [
+    "qulla-ok"
+   ],
+   "seen": "0da2f48f9c15"
+  },
+  "2026-12-23 | Next focus is two tracks": {
+   "map": [
+    "trend-focus"
+   ],
+   "seen": "df1fe04918e4"
+  },
+  "2026-12-23 | Test the trend breakout on eight other coins": {
+   "map": [
+    "trend-ok",
+    "trend-data-check"
+   ],
+   "seen": "0b3be4f9d931"
+  },
+  "2026-12-22 | BTC trend bot started": {
+   "map": [
+    "btc-drills"
+   ],
+   "seen": "df3d9f9068e5"
+  },
+  "2026-12-22 | Demo balance topped up": {
+   "map": [
+    "btc-25k"
+   ],
+   "seen": "1e533bb5f43a"
+  },
+  "2026-12-20 | BTC trend bot holds open trades": {
+   "map": [
+    "btc-rollover"
+   ],
+   "seen": "5ccb93b494d9"
+  },
+  "2026-12-20 | Step 7 for the BTC trend bot": {
+   "map": [
+    "btc-stress"
+   ],
+   "seen": "356d6336a437"
+  },
+  "2026-12-20 | Live gate stays": {
+   "map": [
+    "rule-live"
+   ],
+   "seen": "95fd55791884"
+  },
+  "2026-12-20 | Step 9 demo pass bar": {
+   "map": [
+    "btc-demo-bar",
+    "rule-live"
+   ],
+   "seen": "8414c218a8f6"
+  },
+  "2026-12-20 | Research pause": {
+   "map": [
+    "rule-pause"
+   ],
+   "seen": "9ee42c5e7005"
+  },
+  "2026-12-20 | Soft block per strategy": {
+   "map": [
+    "rule-soft",
+    "rule-live"
+   ],
+   "seen": "a990592e75bb"
+  },
+  "2026-12-20 | STATUS.md in the repo is read first": {
+   "map": [
+    "how-sources",
+    "how-monday"
+   ],
+   "seen": "effbef0fa7b2"
+  },
+  "2026-12-20 | Research PRs": {
+   "map": [
+    "how-prs"
+   ],
+   "seen": "7606fc646351"
+  },
+  "2026-12-20 | Open to changing platform": {
+   "map": [
+    "qulla-switch"
+   ],
+   "seen": "d89f2dbc95d6"
+  },
+  "2026-12-15 | PRs 2 to 7 approved": {
+   "map": [
+    "btc-build-ok"
+   ],
+   "seen": "f1d0db600d07"
+  },
+  "2026-12-15 | Re-test the BTC trend breakout": {
+   "map": [
+    "btc-holdout-ok"
+   ],
+   "seen": "84a7a41d9b75"
+  },
+  "2026-12-14 | One fixed pass bar": {
+   "map": [
+    "rule-bar"
+   ],
+   "seen": "dbd5ddd3e0fc"
+  },
+  "2026-12-14 | Claude proposes the full set": {
+   "map": [
+    "how-grids"
+   ],
+   "seen": "a187413f8018"
+  },
+  "2026-12-14 | Gap fade v1 approved": {
+   "map": [
+    "gapfade"
+   ],
+   "seen": "80302e68be60"
+  },
+  "2026-12-14 | Opening range breakout v1 approved": {
+   "map": [
+    "orb"
+   ],
+   "seen": "46ba3cf342e0"
+  },
+  "2026-12-14 | Code goes in the GitHub repo": {
+   "map": [
+    "how-data"
+   ],
+   "seen": "b31d4796100e"
+  },
+  "2026-12-14 | Focus on US500 strategies only": {
+   "map": [
+    "oil"
+   ],
+   "seen": "8612278d82a0"
+  },
+  "2026-12-14 | Revised risk limits confirmed": {
+   "map": [
+    "rule-risk",
+    "rule-limits"
+   ],
+   "seen": "4448e239014f"
+  },
+  "2026-12-14 | Risk limits revised (proposal)": {
+   "map": [
+    "rule-risk",
+    "rule-limits"
+   ],
+   "seen": "718d2deffa31"
+  },
+  "2026-12-14 | Add the S&P 500": {
+   "map": [
+    "oil"
+   ],
+   "seen": "6cda67f8f59a"
+  },
+  "2026-12-14 | Risk limits drafted": {
+   "map": [
+    "rule-risk"
+   ],
+   "seen": "6faba84d3351"
+  },
+  "2026-12-14 | Hard stops, loss caps": {
+   "map": [
+    "rule-never",
+    "brent"
+   ],
+   "seen": "73f069c7eb47"
+  },
+  "2026-12-14 | Demo only until step 9": {
+   "map": [
+    "rule-live"
+   ],
+   "seen": "90277f867779"
+  },
+  "2026-12-14 | Python for research": {
+   "map": [
+    "how-data"
+   ],
+   "seen": "d246fb38c3c3"
+  },
+  "2026-12-14 | Bitcoin and USOIL, intraday": {
+   "map": [
+    "oil"
+   ],
+   "seen": "59b0515abbff"
+  },
+  "2026-12-23 | BTC trend breakout rules, unchanged": {
+   "map": [
+    "trend-stage1"
+   ],
+   "seen": "ab2a1d176930"
+  },
+  "2026-12-22 | BTC H4 trend bot, step 8 checks": {
+   "map": [
+    "btc-drills"
+   ],
+   "seen": "3b2fca85d4ac"
+  },
+  "2026-12-20 | Step 7 for the BTC H4 trend bot": {
+   "map": [
+    "btc-stress"
+   ],
+   "seen": "fe06e222349f"
+  },
+  "2026-12-15 | MQL5 rules of the BTC trend bot": {
+   "map": [
+    "btc-match"
+   ],
+   "seen": "ac1f27a49562"
+  },
+  "2026-12-15 | BTC H4 trend breakout v1b": {
+   "map": [
+    "btc-backtest",
+    "btc-2026"
+   ],
+   "seen": "3440fc697cc2"
+  },
+  "2026-12-15 | Niche ideas v1": {
+   "map": [
+    "niche-round",
+    "btc-first-test"
+   ],
+   "seen": "09c0e8131999"
+  },
+  "2026-12-15 | US500 ideas 1-4": {
+   "map": [
+    "multiday"
+   ],
+   "seen": "8ddfc8b78540"
+  },
+  "2026-12-14 | US500 overnight range": {
+   "map": [
+    "overnight"
+   ],
+   "seen": "fd3761d36811"
+  },
+  "2026-12-14 | US500 opening drive pullback": {
+   "map": [
+    "pullback"
+   ],
+   "seen": "871b77a2fc30"
+  },
+  "2026-12-14 | US500 first 30 min": {
+   "map": [
+    "lasthalf"
+   ],
+   "seen": "bc93807dd02b"
+  },
+  "2026-12-14 | US500 gap fade v1": {
+   "map": [
+    "gapfade"
+   ],
+   "seen": "aaed6e9a0c54"
+  },
+  "2026-12-14 | US500 opening range breakout v1": {
+   "map": [
+    "orb"
+   ],
+   "seen": "b9e2d5ac09fb"
+  },
+  "Before Dec 2026 | Brent Trend Bot": {
+   "map": [
+    "brent"
+   ],
+   "seen": "45782b13a566"
+  }
+ },
+ "elsewhere": []
+}
