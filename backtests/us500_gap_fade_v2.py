@@ -47,6 +47,7 @@ def fetch(d: Path):
                     "https://github.com/FutureSharks/financial-data", str(d / "repo")], check=True)
     subprocess.run(["git", "-C", str(d / "repo"), "sparse-checkout", "set", "--no-cone", src], check=True)
     o = pd.concat(pd.read_csv(f) for y in range(2005, 2016) for f in sorted((d / "repo" / src / str(y)).glob("*.csv")))
+    o = o.sort_values("time")                                # the file names sort month 10 before month 2
     o.rename(columns=dict(time="t", open="o", high="h", low="l", close="c"))[list("tohlc")].to_csv(d / "oanda.csv.gz", index=False)
     rows, tok = [], None
     while True:
