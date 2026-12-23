@@ -27,7 +27,7 @@ Source rule: every number here links to the file it came from.
 | VPIN Bitcoin breakout (one-sided trading as a filter) | Stopped at 4 Research | **Parked by Rudolph** 2026-12-23, nothing backtested. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ([report](results/2026-12-23_BTC_VPIN_feasibility.md)). A frozen four-version test stays on file ([plan](results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md)). | Nothing |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
 | Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
-| Stock trend (small and mid-size US stocks at new highs, not Exness) | 2 Idea | Test plan drafted 2026-12-23, **nothing run** ([plan](results/plans/2026-12-23_StockTrend_v1_plan.md)). Real trading costs measured first ([cost check](results/2026-12-23_SmallMid_cost_check.md)) | Rudolph: approve the test plan or not |
+| Stock trend (small and mid-size US stocks at new highs, not Exness) | Stopped at 4 Research | **Failed** 2026-12-23, 0 of 3 versions: the best made 87.6% in 2017-2025, less than a small-company fund (104.7%) and less than random stocks with the same stops ([result](results/2026-12-23_StockTrend_v1.md)) | Nothing |
 | 3x Nasdaq above its 200-day average (US fund, not Exness) | Stopped at 4 Research | **Failed** 2026-12-23, 5 of 8 checks: 19.9% a year against 14.7% for the plain Nasdaq, but a worst drop of 88.1%. None of 24 versions beat the same rule without leverage on return for risk ([result](results/2026-12-23_Nasdaq3x_Trend_v1.md)) | Nothing |
 | Trend following across many markets (18 to 28 markets, not only Exness) | Stopped at 4 Research | **Failed** 2026-12-23: 0 of 6 versions passed. The best made 2.3% a year at a 12% worst drop (needed 4%). It paid well from 2000 to 2011 (Sharpe 0.80) and almost nothing from 2012 to 2023 (0.14) ([result](results/2026-12-23_MultiMarketTrend_v1.md)) | Nothing |
 
@@ -149,7 +149,7 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 | [Trend breakout test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) | Same rules on eight other coins first, then 23 rule changes only if that passes |
 | [VPIN breakout: research and test plan](https://claude.ai/artifact/QRsXpN5KKGrrvEmEVzkjkp) | What the VPIN paper shows, whether we can use it, and the frozen test |
 | [Qullamaggie stock picking](https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix) | How he picks stocks, how the bot can copy it, and the Test 1 plan |
-| [High-return strategies outside Bitcoin](https://claude.ai/artifact/JdP55qHV79Aq2na5N3SXZ3) | Which non-Bitcoin ideas hold up after costs, ranked, and the stock trend test plan |
+| [High-return strategies outside Bitcoin](https://claude.ai/artifact/JdP55qHV79Aq2na5N3SXZ3) | Which non-Bitcoin ideas hold up after costs, ranked, and how the stock trend test went |
 | [Small-cap deep dive](https://claude.ai/artifact/XsQ3bGxwZrQC24CYN92Do5) | Small-cap momentum breakouts: how they work, why Exness can't trade them, platform options |
 
 ## 4c. One home per fact
@@ -195,8 +195,9 @@ settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`]
 
 **Counted apart:** 3 stock-picker versions (Test 1, 2026-12-23), 18 hold-Bitcoin-in-uptrends versions
 ([2026-12-23](results/2026-12-23_BTC_HoldSwitch_v1.md)), 24 versions of 3x Nasdaq above its average
-([2026-12-23](results/2026-12-23_Nasdaq3x_Trend_v1.md)) and 6 versions of trend following across many markets
-([2026-12-23](results/2026-12-23_MultiMarketTrend_v1.md)), 0 passed. They compare whole accounts, not trades, so they are not in `results/runs/`.
+([2026-12-23](results/2026-12-23_Nasdaq3x_Trend_v1.md)), 6 versions of trend following across many markets
+([2026-12-23](results/2026-12-23_MultiMarketTrend_v1.md)) and 4 of the stock trend
+([2026-12-23](results/2026-12-23_StockTrend_v1.md)), 0 passed. They compare whole accounts, not trades, so they are not in `results/runs/`.
 
 **VPIN study (2026-12-23):** 0 tries. It measured the size of moves, not trades ([report](results/2026-12-23_BTC_VPIN_feasibility.md)). Running its plan would add 4.
 
