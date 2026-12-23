@@ -21,7 +21,7 @@ Source rule: every number here links to the file it came from.
 | **BTC H4 trend breakout** (the candidate) | **9 Demo forward test** | Running on demo 492047911 since 2026-12-22 14:07 UTC; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
 | Trend breakout, improved version (other coins first) | 2 Idea | [Test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) written, pass bars set, nothing run | Rudolph's OK on the plan; then step 3 (coin data download and check) |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
-| Small-cap momentum breakout | 2 Idea | Research only | Platform choice (research pause ended 2026-12-22) |
+| Qullamaggie-style stock picker (US stocks, not Exness) | 3 Data | Test 1 plan approved 2026-12-23 ([plan](results/plans/2026-12-23_StockPicker_Test1_plan.md)); step 0 feasibility code ready ([picker_step0.py](research/quantconnect/picker_step0.py)) | Rudolph: free QuantConnect account, paste and run step 0, send the log |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
 
 Roadmap steps: 1 ground rules · 2 idea · 3 data · 4 research · 5 strategy spec · 6 backtest · 7 stress test ·
@@ -72,7 +72,7 @@ Decided 2026-12-20 (logged in the doc's decision log):
 - **PR 9:** approved and merged.
 
 Still open:
-1. **Parked (research pause):** post-earnings drift test, and the small-cap momentum platform path.
+1. **Parked:** post-earnings drift test. Small-cap path replaced by the stock-picker track (QuantConnect free plan, step 0 first).
 
 ---
 
