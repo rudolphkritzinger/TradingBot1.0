@@ -13,6 +13,7 @@
 .btc{--c:light-dark(#23734f,#2f8560);--t:light-dark(#e5f4ec,#173528)}
 .trend{--c:light-dark(#17688a,#2b7a9e);--t:light-dark(#e2f1f7,#143241)}
 .qulla{--c:light-dark(#6a4aa5,#8161c0);--t:light-dark(#efe9f9,#2a2142)}
+.adapt{--c:light-dark(#0f766e,#2a8d84);--t:light-dark(#dff3f1,#123634)}
 .failed{--c:light-dark(#b0414c,#c5545f);--t:light-dark(#fbe9ea,#3b1f23)}
 .parked{--c:light-dark(#8a6410,#a07720);--t:light-dark(#faf1da,#352a12)}
 .rules{--c:light-dark(#4c5b69,#6d7d8e);--t:light-dark(#eaeef2,#222c35)}
@@ -137,7 +138,7 @@ const GROUPS=[['decision','Decisions'],['result','Results'],['doc','Documents an
 const ONE={decision:'Decision',result:'Result',doc:'Document',topic:'Explained'};
 const VERDICT={pass:'Passed',near:'Near miss',fail:'Failed'};
 const COMMON=new Set('a an and are about at be can could decide decided did do does for from how i in is it me my of on or our should that the this to was we were what when where which why with would you your'.split(' '));
-const ICON={btc:'M3 17l6-6 4 4 8-9M15 6h6v6',trend:'M6 21V9a4 4 0 0 1 4-4h9M15 1l4 4-4 4M6 15h9M12 12l3 3-3 3',qulla:'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21',failed:'M5 5l14 14M19 5L5 19',parked:'M8 5v14M16 5v14',rules:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',how:'M4 6h16M4 12h16M4 18h10'};
+const ICON={adapt:'M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4',btc:'M3 17l6-6 4 4 8-9M15 6h6v6',trend:'M6 21V9a4 4 0 0 1 4-4h9M15 1l4 4-4 4M6 15h9M12 12l3 3-3 3',qulla:'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21',failed:'M5 5l14 14M19 5L5 19',parked:'M8 5v14M16 5v14',rules:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',how:'M4 6h16M4 12h16M4 18h10'};
 /* where each bubble sits, in % of the map: [full map, small map] */
 const PLACE={btc:[[50,13],[50,10]],trend:[[19,34],[16,24]],qulla:[[81,34],[84,24]],failed:[[15,65],[10,66]],parked:[[85,65],[90,66]],rules:[[32,89],[31,83]],how:[[68,89],[69,83]]};
 const wide=matchMedia('(min-width:900px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');

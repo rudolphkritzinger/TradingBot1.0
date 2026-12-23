@@ -34,7 +34,7 @@
    ]
   ]
  ],
- "tries": 388,
+ "tries": 412,
  "branches": [
   {
    "id": "btc",
@@ -137,6 +137,40 @@
     ],
     [
      "). Version A had to pass for the idea to continue"
+    ]
+   ],
+   "blocking": [
+    [
+     "Nothing"
+    ]
+   ]
+  },
+  {
+   "id": "adapt",
+   "kind": "track",
+   "name": "Adaptive strategy",
+   "short": "Adaptive",
+   "tiny": "Adapt",
+   "line": "Pair the trend bot with a strategy that earns when it struggles.",
+   "step": 4,
+   "stopped": true,
+   "state": [
+    [
+     "Failed 2026-12-23: 0 of 24 versions passed, and the best one next to the trend bot gave less for its risk than the bot alone ("
+    ],
+    [
+     "result",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_Defender_v1.md"
+    ],
+    [
+     "). The condition map stays useful: the bot earns most in quiet markets, almost nothing in wild ones ("
+    ],
+    [
+     "map",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_Condition_Map.md"
+    ],
+    [
+     ")"
     ]
    ],
    "blocking": [
@@ -1541,7 +1575,7 @@
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
-   "text": "388 across 21 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
+   "text": "412 across 22 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
    "src": [
     [
      "STATUS.md",
@@ -1985,6 +2019,68 @@
     "status-md"
    ],
    "tags": "source of truth roadmap"
+  },
+  {
+   "id": "adapt-go",
+   "branch": "adapt",
+   "type": "decision",
+   "date": "2026-12-23",
+   "title": "Look for a defender before any switching",
+   "text": "You suggested a strategy that changes with market conditions and approved three steps: map when the trend bot wins and loses, find a strategy that earns when it struggles, then test both side by side. The demo bot stays unchanged.",
+   "src": [
+    [
+     "Your message",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3Ksqt43iD6PR8q6pnVWFbnb"
+    ],
+    [
+     "2026-12-23_BTC_Defender_v1_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_BTC_Defender_v1_plan.md"
+    ]
+   ],
+   "rel": [
+    "adapt-map",
+    "btc-leave"
+   ],
+   "tags": "adaptive regime switch market conditions defender"
+  },
+  {
+   "id": "adapt-map",
+   "branch": "adapt",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "When the trend bot wins and loses",
+   "text": "It earns most when the market is quiet at entry (+143.6R) and almost nothing when it is wild (+5.8R). It does lose in months that turn out sideways, but nobody can see that in advance: markets that looked sideways at entry gave +119.4R of its +149.3R.",
+   "src": [
+    [
+     "2026-12-23_BTC_Condition_Map.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_Condition_Map.md"
+    ]
+   ],
+   "rel": [
+    "adapt-go",
+    "btc-backtest"
+   ],
+   "tags": "regime sideways trending wild quiet volatility"
+  },
+  {
+   "id": "adapt-result",
+   "branch": "adapt",
+   "type": "result",
+   "date": "2026-12-23",
+   "verdict": "fail",
+   "title": "The defender failed",
+   "text": "None of 24 versions passed, and 23 lost money. They did earn in the trend bot's losing months, but lost more in the others. Next to the bot, half risk each, the best one gave +82.5R with a worst drop of 10.4R. The bot alone at half risk gives nearly as much with a much smaller drop.",
+   "src": [
+    [
+     "2026-12-23_BTC_Defender_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_Defender_v1.md"
+    ]
+   ],
+   "rel": [
+    "adapt-go",
+    "adapt-map"
+   ],
+   "tags": "adaptive fade failed breakout mean reversion side by side"
   },
   {
    "id": "status-md",
