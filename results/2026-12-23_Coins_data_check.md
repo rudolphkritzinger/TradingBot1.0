@@ -27,4 +27,4 @@ This script gives exactly the original 427 trades on Exness data.
 
 ## Data quality (all nine coins)
 Checksums match Binance's. No impossible bars. 0.13-0.16% of minutes are missing; the longest hole is 10 hours.
-XRP has one 80% move within a minute; not yet investigated.
+XRP's one 80% one-minute move is on its first day of trading (2018-05-04), inside the warm-up before any trade can start.
