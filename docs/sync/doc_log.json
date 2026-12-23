@@ -310,6 +310,18 @@
     "trend-btc-go"
    ],
    "seen": "d99193e3dd26"
+  },
+  "2026-12-23 | One check of the frozen ETH version on 2026 prices": {
+   "map": [
+    "trend-2026"
+   ],
+   "seen": "f8ba622b6985"
+  },
+  "2026-12-23 | One 2026 check of the frozen ETH version": {
+   "map": [
+    "trend-2026-go"
+   ],
+   "seen": "81bef3dcff38"
   }
  },
  "elsewhere": []

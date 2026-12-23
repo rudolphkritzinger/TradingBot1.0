@@ -20,7 +20,7 @@ Source rule: every number here links to the file it came from.
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
 | **BTC H4 trend breakout** (the candidate) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
-| Trend breakout, improved version (other coins first) | 4 Research | Eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)). Then 40 new ETH versions, an override Rudolph asked for: the pick scored PF 2.86 against 1.79 and passed the unseen-year and other-market checks, but missed the fixed bar (131 trades against 150, 2018 lost 3.3R) ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)). The same 40 on Bitcoin also failed: PF 3.26 against 1.61, but 119 trades, 2022 lost 7.5R, and less total profit on unseen years ([BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). Current rules stay | Rudolph: one locked 2026 check, or stop |
+| Trend breakout, improved version (other coins first) | Stopped at 4 Research | **Failed** its one 2026 check on 2026-12-23: the picked ETH version scored PF 0.99, -1.2R over 133 trades on seven coins, needed PF 1.1 ([2026 check](results/2026-12-23_ETH_TrendH4_v2_2026_check.md)). Before that: eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)), the ETH pick was a near miss at PF 2.86 on 2018-2025 ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)), and the same 40 versions on Bitcoin failed ([BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). Tuning ends | Nothing |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
 | Qullamaggie-style stock picker (US stocks, not Exness) | Stopped at 4 Research | Test 1 **failed** 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ([result](results/2026-12-23_StockPicker_Test1.md)). Version A had to pass for the idea to continue | Nothing |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
@@ -74,6 +74,7 @@ Decided 2026-12-20 (logged in the doc's decision log):
 - **PR 9:** approved and merged.
 
 Decided 2026-12-23: both test plans approved (trend breakout: other coins first; Qullamaggie Test 1, later moved from QuantConnect to Alpaca's free data; it failed the same day).
+Later that day, as overrides: 40 new ETH versions, the same 40 on Bitcoin, and one 2026 check of the ETH pick on seven coins. All failed ([2026 check](results/2026-12-23_ETH_TrendH4_v2_2026_check.md)). The 2026 prices of ETH, XRP, TRX, ADA, ETC, NEO and BNB are now used.
 
 Still open:
 1. **Parked:** post-earnings drift test. The small-cap path became the stock-picker track, which failed Test 1.
@@ -194,7 +195,6 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 1. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
 2. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
 3. Send the MT5 trades log for the Monday check-in.
-4. Decide whether the picked ETH trend version gets one locked 2026 check, or ETH tuning ends.
 
 **Claude**
 1. Fix compile errors Rudolph sends.

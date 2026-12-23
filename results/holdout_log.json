@@ -28,6 +28,21 @@
    "win": 22.58,
    "passed": true,
    "note": "Formal, once, frozen settings. Bar: 2026 profitable and PF >= 1.1. Approved by Rudolph 2026-12-15 13:21 UTC if v1b cleared every check except 2022."
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "formal",
+   "strategy_id": "TRENDH4",
+   "market": "ETH+XRP+TRX+ADA+ETC+NEO+BNB",
+   "test_id": "2026-12-23_ETH_TRENDH4_v2",
+   "settings": "Frozen ETH v2: breakout 30 H4 bars, trail 6 ATR, longs only, filter sma200",
+   "n": 133,
+   "pf": 0.988,
+   "tot_r": -1.191,
+   "dd_r": 41.583,
+   "win": 24.06,
+   "passed": false,
+   "note": "Formal, once, frozen settings, seven coins added together at 1R per trade, Binance prices, assumed costs. Bar: total above 0 and PF >= 1.1. Approved by Rudolph 2026-12-23 14:43 UTC as an override, because the version missed the fixed bar."
   }
  ]
 }
