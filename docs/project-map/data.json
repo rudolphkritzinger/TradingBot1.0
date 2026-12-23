@@ -156,7 +156,14 @@
    "stopped": true,
    "state": [
     [
-     "Failed 2026-12-23: 0 of 24 versions passed, and the best one next to the trend bot gave less for its risk than the bot alone ("
+     "Holding in uptrends failed 2026-12-23, 5 of 6 checks: it beat buy and hold, but gave less for its risk than the demo bot alone (1.19 against 1.55) ("
+    ],
+    [
+     "result",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_HoldSwitch_v1.md"
+    ],
+    [
+     "). The defender failed 2026-12-23: 0 of 24 versions passed, and the best one next to the trend bot gave less for its risk than the bot alone ("
     ],
     [
      "result",
@@ -2081,6 +2088,54 @@
     "adapt-map"
    ],
    "tags": "adaptive fade failed breakout mean reversion side by side"
+  },
+  {
+   "id": "adapt-hold",
+   "branch": "adapt",
+   "type": "result",
+   "date": "2026-12-23",
+   "verdict": "fail",
+   "title": "Hold Bitcoin in uptrends, switch in downtrends",
+   "text": "Your idea passed 5 of 6 checks. Selling below the 100-day average cut the worst drop from 22.7% to 9.5%, so it clearly beats buy and hold. But the demo bot alone gives more for its risk: 1.55 against 1.19.",
+   "src": [
+    [
+     "2026-12-23_BTC_HoldSwitch_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_HoldSwitch_v1.md"
+    ],
+    [
+     "2026-12-23_BTC_HoldSwitch_v1_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_BTC_HoldSwitch_v1_plan.md"
+    ]
+   ],
+   "rel": [
+    "adapt-go",
+    "adapt-result",
+    "btc-backtest"
+   ],
+   "tags": "buy and hold trend filter 100-day 200-day average cash switch near miss"
+  },
+  {
+   "id": "rule-swapfree",
+   "branch": "rules",
+   "type": "decision",
+   "date": "2026-12-23",
+   "title": "Count no overnight fee in new tests",
+   "text": "You said your Exness account is swap-free. New tests use no fee as the main case and show the recorded fee second, because Exness can withdraw swap-free status. Older results include the fee.",
+   "src": [
+    [
+     "Your message",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M37CQBHzSdT4iaitJMBYz5eU"
+    ],
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "btc-holdout-ok",
+    "adapt-hold"
+   ],
+   "tags": "swap overnight fee costs swap-free"
   },
   {
    "id": "status-md",
