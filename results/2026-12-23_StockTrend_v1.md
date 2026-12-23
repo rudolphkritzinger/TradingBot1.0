@@ -74,7 +74,7 @@ dividends included). We picked that fund knowing it had done well, so it is a ya
 - 300 trades were worked out again with separate pandas code and matched; one account of 340 trades was rebuilt from its trade log and matched.
 - Counting stocks that stopped trading without a takeover on record as 30% losers lowers A to 40%. Shell companies are 0.1% of signals by name, and 1% of signals are nearly
   motionless stocks.
-- The biggest winner is GameStop (51 times the money, August 2020 to January 2021), a real move. Capping every gain at three times the money barely changes A (68%) and
+- The biggest winner is GameStop (a gain of 5,100%, August 2020 to January 2021), a real move. Capping every gain at +300% barely changes A (68%) and
   lowers random to 115%, so the verdict doesn't depend on freak winners.
 - The same years were used by the failed [stock picker](2026-12-23_StockPicker_Test1.md), so this was not a fresh look. A fail on reused prices is still a fail.
 
