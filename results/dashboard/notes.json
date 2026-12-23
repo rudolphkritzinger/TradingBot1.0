@@ -100,6 +100,11 @@
    "order": 22,
    "idea": "The same 40 changes on Bitcoin, with Exness's real costs. The trend filter uses ETH's trend instead of Bitcoin's. The first row is the current rules.",
    "combined": 1
+  },
+  "2026-12-23_BTCETH_TRENDH4_v3": {
+   "order": 23,
+   "idea": "15 repairs for the high scorers that failed: Bitcoin and ETH together, an answer to falling years, and taking half the profit early. The first row is the current rules on both coins.",
+   "combined": 1
   }
  }
 }

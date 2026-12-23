@@ -322,6 +322,18 @@
     "trend-2026-go"
    ],
    "seen": "81bef3dcff38"
+  },
+  "2026-12-23 | Trend repairs: 15 new versions": {
+   "map": [
+    "trend-repair"
+   ],
+   "seen": "3aa8c5c7d645"
+  },
+  "2026-12-23 | Repair the high-scoring trend versions": {
+   "map": [
+    "trend-repair-go"
+   ],
+   "seen": "cdc4e3c033d9"
   }
  },
  "elsewhere": []
