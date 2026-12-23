@@ -19,7 +19,7 @@ PULL = "https://github.com/rudolphkritzinger/tradingbot1.0/pull/"
 DOC = "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
 CHAT = "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3"
 TYPES = {"decision", "result", "doc", "topic"}
-VERDICTS = {"pass", "near", "fail"}
+VERDICTS = {"pass", "near", "potential", "fail"}
 STEPS = ["Ground rules", "Idea", "Data", "Research", "Strategy spec", "Backtest", "Stress test", "Build",
          "Demo test", "Small live test"]
 

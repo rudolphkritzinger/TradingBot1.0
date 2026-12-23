@@ -1,0 +1,2136 @@
+{
+ "2026-12-14_US500_DrivePullback_v1": {
+  "grade": "Drop",
+  "versions": 24,
+  "good": 0,
+  "profitable": 1,
+  "lead": {
+   "id": "drive0.2_pb0.5_fixed_close",
+   "pf": 1.0026,
+   "n": 104,
+   "tot_r": 0.227,
+   "dd_r": 18.798,
+   "beats": 46.0,
+   "near": 5,
+   "near_ok": 0,
+   "middle": 0.919,
+   "ok": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "trades_150",
+    "profit_2025",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "drive0.2_pb0.5_fixed_close",
+   "pf": 1.0026,
+   "n": 104,
+   "tot_r": 0.227,
+   "dd_r": 18.798,
+   "beats": 46.0,
+   "near": 5,
+   "near_ok": 0,
+   "middle": 0.919,
+   "ok": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "trades_150",
+    "profit_2025",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-14_US500_GapFade_v1": {
+  "grade": "Potential",
+  "versions": 24,
+  "good": 2,
+  "profitable": 7,
+  "lead": {
+   "id": "gap0.1_945_full_extreme",
+   "pf": 1.0989,
+   "n": 324,
+   "tot_r": 22.293,
+   "dd_r": 19.364,
+   "beats": 90.0,
+   "near": 4,
+   "near_ok": 3,
+   "middle": 1.044,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "2/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.3",
+    "dd_15R",
+    "beats_random_95",
+    "cost2x_pf_1",
+    "neighbours"
+   ]
+  },
+  "best": {
+   "id": "gap0.1_945_full_extreme",
+   "pf": 1.0989,
+   "n": 324,
+   "tot_r": 22.293,
+   "dd_r": 19.364,
+   "beats": 90.0,
+   "near": 4,
+   "near_ok": 3,
+   "middle": 1.044,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "2/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.3",
+    "dd_15R",
+    "beats_random_95",
+    "cost2x_pf_1",
+    "neighbours"
+   ]
+  }
+ },
+ "2026-12-14_US500_LastHalfHour_v1": {
+  "grade": "Drop",
+  "versions": 24,
+  "good": 0,
+  "profitable": 4,
+  "lead": {
+   "id": "both_big_s0.1",
+   "pf": 1.0798,
+   "n": 64,
+   "tot_r": 3.452,
+   "dd_r": 11.566,
+   "beats": 80.0,
+   "near": 5,
+   "near_ok": 1,
+   "middle": 0.961,
+   "ok": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "trades_150",
+    "profit_2024",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "both_big_s0.1",
+   "pf": 1.0798,
+   "n": 64,
+   "tot_r": 3.452,
+   "dd_r": 11.566,
+   "beats": 80.0,
+   "near": 5,
+   "near_ok": 1,
+   "middle": 0.961,
+   "ok": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "trades_150",
+    "profit_2024",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-14_US500_ORB_v1": {
+  "grade": "Potential",
+  "versions": 24,
+  "good": 3,
+  "profitable": 5,
+  "lead": {
+   "id": "box30_t0_s1",
+   "pf": 1.1581,
+   "n": 401,
+   "tot_r": 23.377,
+   "dd_r": 11.39,
+   "beats": 97.5,
+   "near": 3,
+   "near_ok": 2,
+   "middle": 1.078,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "2/3",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2"
+   ]
+  },
+  "best": {
+   "id": "box30_t0_s1",
+   "pf": 1.1581,
+   "n": 401,
+   "tot_r": 23.377,
+   "dd_r": 11.39,
+   "beats": 97.5,
+   "near": 3,
+   "near_ok": 2,
+   "middle": 1.078,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "2/3",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2"
+   ]
+  }
+ },
+ "2026-12-14_US500_OvernightRange_v1:fade": {
+  "grade": "Drop",
+  "versions": 12,
+  "good": 0,
+  "profitable": 1,
+  "lead": {
+   "id": "fade_touch_s0.1_t0",
+   "pf": 1.0021,
+   "n": 307,
+   "tot_r": 0.601,
+   "dd_r": 80.594,
+   "beats": 56.49999999999999,
+   "near": 3,
+   "near_ok": 0,
+   "middle": 0.863,
+   "ok": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "profit_2025",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "fade_touch_s0.1_t0",
+   "pf": 1.0021,
+   "n": 307,
+   "tot_r": 0.601,
+   "dd_r": 80.594,
+   "beats": 56.49999999999999,
+   "near": 3,
+   "near_ok": 0,
+   "middle": 0.863,
+   "ok": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "profit_2025",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-14_US500_OvernightRange_v1:break": {
+  "grade": "Drop",
+  "versions": 12,
+  "good": 0,
+  "profitable": 2,
+  "lead": {
+   "id": "break_confirm_s0.1_t0",
+   "pf": 1.0664,
+   "n": 157,
+   "tot_r": 9.253,
+   "dd_r": 15.643,
+   "beats": 56.00000000000001,
+   "near": 3,
+   "near_ok": 1,
+   "middle": 0.984,
+   "ok": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "2/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "break_confirm_s0.1_t0",
+   "pf": 1.0664,
+   "n": 157,
+   "tot_r": 9.253,
+   "dd_r": 15.643,
+   "beats": 56.00000000000001,
+   "near": 3,
+   "near_ok": 1,
+   "middle": 0.984,
+   "ok": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "2/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-15_BTC_BTCEVE_v1": {
+  "grade": "Drop",
+  "versions": 1,
+  "good": 0,
+  "profitable": 0,
+  "lead": {
+   "id": "long_2230_0000",
+   "pf": 0.6942,
+   "n": 2860,
+   "tot_r": -56.249,
+   "dd_r": 56.395,
+   "beats": 94.0,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 0.694,
+   "ok": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "potential": false,
+   "years": "0/8",
+   "pf_no_swap": 0.694,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "long_2230_0000",
+   "pf": 0.6942,
+   "n": 2860,
+   "tot_r": -56.249,
+   "dd_r": 56.395,
+   "beats": 94.0,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 0.694,
+   "ok": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "potential": false,
+   "years": "0/8",
+   "pf_no_swap": 0.694,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-15_BTC_BTCMONDAY_v1:momentum": {
+  "grade": "Potential",
+  "versions": 4,
+  "good": 4,
+  "profitable": 4,
+  "lead": {
+   "id": "momentum_h24_k2.0",
+   "pf": 1.2875,
+   "n": 409,
+   "tot_r": 15.312,
+   "dd_r": 4.216,
+   "beats": 100.0,
+   "near": 2,
+   "near_ok": 2,
+   "middle": 1.256,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "6/8",
+   "pf_no_swap": 1.342,
+   "failed": [
+    "every_year"
+   ]
+  },
+  "best": {
+   "id": "momentum_h24_k2.0",
+   "pf": 1.2875,
+   "n": 409,
+   "tot_r": 15.312,
+   "dd_r": 4.216,
+   "beats": 100.0,
+   "near": 2,
+   "near_ok": 2,
+   "middle": 1.256,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "6/8",
+   "pf_no_swap": 1.342,
+   "failed": [
+    "every_year"
+   ]
+  }
+ },
+ "2026-12-15_BTC_BTCMONDAY_v1:breakout": {
+  "grade": "Potential",
+  "versions": 4,
+  "good": 4,
+  "profitable": 4,
+  "lead": {
+   "id": "breakout_h24_k1.0",
+   "pf": 1.2009,
+   "n": 179,
+   "tot_r": 10.751,
+   "dd_r": 7.966,
+   "beats": 96.0,
+   "near": 2,
+   "near_ok": 2,
+   "middle": 1.218,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "4/8",
+   "pf_no_swap": 1.244,
+   "failed": [
+    "every_year"
+   ]
+  },
+  "best": {
+   "id": "breakout_h8_k1.0",
+   "pf": 1.2578,
+   "n": 179,
+   "tot_r": 7.567,
+   "dd_r": 4.391,
+   "beats": 96.0,
+   "near": 2,
+   "near_ok": 2,
+   "middle": 1.201,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "4/8",
+   "pf_no_swap": 1.258,
+   "failed": [
+    "every_year"
+   ]
+  }
+ },
+ "2026-12-15_BTC_BTCMONDAY_v1:long": {
+  "grade": "Potential",
+  "versions": 4,
+  "good": 1,
+  "profitable": 2,
+  "lead": {
+   "id": "long_h24_k2.0",
+   "pf": 1.1198,
+   "n": 409,
+   "tot_r": 6.894,
+   "dd_r": 7.416,
+   "beats": 81.0,
+   "near": 2,
+   "near_ok": 1,
+   "middle": 1.028,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "3/8",
+   "pf_no_swap": 1.166,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "long_h24_k2.0",
+   "pf": 1.1198,
+   "n": 409,
+   "tot_r": 6.894,
+   "dd_r": 7.416,
+   "beats": 81.0,
+   "near": 2,
+   "near_ok": 1,
+   "middle": 1.028,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "3/8",
+   "pf_no_swap": 1.166,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-15_BTC_CMEGAP_v1": {
+  "grade": "Drop",
+  "versions": 6,
+  "good": 0,
+  "profitable": 0,
+  "lead": {
+   "id": "g0.25_gap",
+   "pf": 0.785,
+   "n": 236,
+   "tot_r": -27.591,
+   "dd_r": 35.023,
+   "beats": 18.0,
+   "near": 2,
+   "near_ok": 0,
+   "middle": 0.785,
+   "ok": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "1/8",
+   "pf_no_swap": 0.8,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95",
+    "beats_long"
+   ]
+  },
+  "best": {
+   "id": "g0.5_gap",
+   "pf": 0.8526,
+   "n": 125,
+   "tot_r": -9.27,
+   "dd_r": 17.575,
+   "beats": 34.0,
+   "near": 3,
+   "near_ok": 0,
+   "middle": 0.768,
+   "ok": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "2/8",
+   "pf_no_swap": 0.877,
+   "failed": [
+    "pf_1.2",
+    "trades_150",
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-15_BTC_TRENDH4_v1": {
+  "grade": "Potential",
+  "versions": 18,
+  "good": 8,
+  "profitable": 13,
+  "lead": {
+   "id": "n20_k4_sma200",
+   "pf": 1.5115,
+   "n": 427,
+   "tot_r": 128.941,
+   "dd_r": 12.729,
+   "beats": 100.0,
+   "near": 3,
+   "near_ok": 3,
+   "middle": 1.332,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 1.642,
+   "failed": [
+    "every_year"
+   ]
+  },
+  "best": {
+   "id": "n20_k4_sma200",
+   "pf": 1.5115,
+   "n": 427,
+   "tot_r": 128.941,
+   "dd_r": 12.729,
+   "beats": 100.0,
+   "near": 3,
+   "near_ok": 3,
+   "middle": 1.332,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 1.642,
+   "failed": [
+    "every_year"
+   ]
+  }
+ },
+ "2026-12-15_BTC_TRENDH4_v1b": {
+  "grade": "Potential",
+  "versions": 18,
+  "good": 10,
+  "profitable": 15,
+  "lead": {
+   "id": "n20_k4_sma200",
+   "pf": 1.6091,
+   "n": 427,
+   "tot_r": 149.35,
+   "dd_r": 12.204,
+   "beats": 100.0,
+   "near": 3,
+   "near_ok": 3,
+   "middle": 1.401,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 1.642,
+   "failed": [
+    "every_year"
+   ]
+  },
+  "best": {
+   "id": "n20_k4_sma200",
+   "pf": 1.6091,
+   "n": 427,
+   "tot_r": 149.35,
+   "dd_r": 12.204,
+   "beats": 100.0,
+   "near": 3,
+   "near_ok": 3,
+   "middle": 1.401,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 1.642,
+   "failed": [
+    "every_year"
+   ]
+  }
+ },
+ "2026-12-15_IDX4_DIPBUY_v1": {
+  "grade": "Potential",
+  "versions": 12,
+  "good": 3,
+  "profitable": 8,
+  "lead": {
+   "id": "low5_s1.5_3days",
+   "pf": 1.1864,
+   "n": 473,
+   "tot_r": 27.426,
+   "dd_r": 12.937,
+   "beats": 85.0,
+   "near": 4,
+   "near_ok": 3,
+   "middle": 1.14,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "5/7",
+   "pf_no_swap": 1.244,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "low5_s1.5_sma5",
+   "pf": 1.1939,
+   "n": 477,
+   "tot_r": 25.871,
+   "dd_r": 12.029,
+   "beats": 93.0,
+   "near": 4,
+   "near_ok": 4,
+   "middle": 1.124,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "5/7",
+   "pf_no_swap": 1.237,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-15_MULTI6_NR7_v1": {
+  "grade": "Potential",
+  "versions": 12,
+  "good": 4,
+  "profitable": 5,
+  "lead": {
+   "id": "nr7_any_1d",
+   "pf": 1.064,
+   "n": 1907,
+   "tot_r": 46.461,
+   "dd_r": 39.933,
+   "beats": 100.0,
+   "near": 4,
+   "near_ok": 2,
+   "middle": 1.031,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "5/9",
+   "pf_no_swap": 1.064,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R"
+   ]
+  },
+  "best": {
+   "id": "nr7_any_1d",
+   "pf": 1.064,
+   "n": 1907,
+   "tot_r": 46.461,
+   "dd_r": 39.933,
+   "beats": 100.0,
+   "near": 4,
+   "near_ok": 2,
+   "middle": 1.031,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "5/9",
+   "pf_no_swap": 1.064,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R"
+   ]
+  }
+ },
+ "2026-12-15_MULTI6_TOM_v1": {
+  "grade": "Drop",
+  "versions": 12,
+  "good": 0,
+  "profitable": 8,
+  "lead": {
+   "id": "w1_s3_none",
+   "pf": 1.2135,
+   "n": 513,
+   "tot_r": 18.601,
+   "dd_r": 10.844,
+   "beats": 77.5,
+   "near": 3,
+   "near_ok": 3,
+   "middle": 1.117,
+   "ok": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "potential": false,
+   "years": "6/8",
+   "pf_no_swap": 1.292,
+   "failed": [
+    "every_year",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "w1_s3_none",
+   "pf": 1.2135,
+   "n": 513,
+   "tot_r": 18.601,
+   "dd_r": 10.844,
+   "beats": 77.5,
+   "near": 3,
+   "near_ok": 3,
+   "middle": 1.117,
+   "ok": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "potential": false,
+   "years": "6/8",
+   "pf_no_swap": 1.292,
+   "failed": [
+    "every_year",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-15_US500_MultiDayHolds_v1:ORB": {
+  "grade": "Potential",
+  "versions": 8,
+  "good": 1,
+  "profitable": 3,
+  "lead": {
+   "id": "orb_h5_wide",
+   "pf": 1.115,
+   "n": 106,
+   "tot_r": 7.045,
+   "dd_r": 12.939,
+   "beats": 83.0,
+   "near": 2,
+   "near_ok": 1,
+   "middle": 1.063,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "trades_150",
+    "profit_2025",
+    "beats_random_95",
+    "beats_long"
+   ]
+  },
+  "best": {
+   "id": "orb_h5_wide",
+   "pf": 1.115,
+   "n": 106,
+   "tot_r": 7.045,
+   "dd_r": 12.939,
+   "beats": 83.0,
+   "near": 2,
+   "near_ok": 1,
+   "middle": 1.063,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "trades_150",
+    "profit_2025",
+    "beats_random_95",
+    "beats_long"
+   ]
+  }
+ },
+ "2026-12-15_US500_MultiDayHolds_v1:GAPFADE": {
+  "grade": "Potential",
+  "versions": 8,
+  "good": 5,
+  "profitable": 6,
+  "lead": {
+   "id": "gapfade_h5_wide",
+   "pf": 1.4156,
+   "n": 101,
+   "tot_r": 22.231,
+   "dd_r": 9.935,
+   "beats": 90.0,
+   "near": 2,
+   "near_ok": 2,
+   "middle": 1.321,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "2/2",
+   "pf_no_swap": null,
+   "failed": [
+    "trades_150",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "gapfade_h5_wide",
+   "pf": 1.4156,
+   "n": 101,
+   "tot_r": 22.231,
+   "dd_r": 9.935,
+   "beats": 90.0,
+   "near": 2,
+   "near_ok": 2,
+   "middle": 1.321,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "2/2",
+   "pf_no_swap": null,
+   "failed": [
+    "trades_150",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-15_US500_MultiDayHolds_v1:LASTHALF": {
+  "grade": "Drop",
+  "versions": 8,
+  "good": 0,
+  "profitable": 1,
+  "lead": {
+   "id": "lasthalf_h2_wide",
+   "pf": 1.0615,
+   "n": 182,
+   "tot_r": 4.236,
+   "dd_r": 12.821,
+   "beats": 78.0,
+   "near": 3,
+   "near_ok": 0,
+   "middle": 0.908,
+   "ok": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "profit_2024",
+    "beats_random_95",
+    "beats_long"
+   ]
+  },
+  "best": {
+   "id": "lasthalf_h2_wide",
+   "pf": 1.0615,
+   "n": 182,
+   "tot_r": 4.236,
+   "dd_r": 12.821,
+   "beats": 78.0,
+   "near": 3,
+   "near_ok": 0,
+   "middle": 0.908,
+   "ok": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "profit_2024",
+    "beats_random_95",
+    "beats_long"
+   ]
+  }
+ },
+ "2026-12-15_US500_MultiDayHolds_v1:DRIVEPB": {
+  "grade": "Drop",
+  "versions": 8,
+  "good": 0,
+  "profitable": 0,
+  "lead": {
+   "id": "drivepb_h5_wide",
+   "pf": 0.9572,
+   "n": 96,
+   "tot_r": -2.365,
+   "dd_r": 14.813,
+   "beats": 60.5,
+   "near": 2,
+   "near_ok": 0,
+   "middle": 0.855,
+   "ok": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "trades_150",
+    "profit_2024",
+    "beats_random_95",
+    "beats_long"
+   ]
+  },
+  "best": {
+   "id": "drivepb_h5_wide",
+   "pf": 0.9572,
+   "n": 96,
+   "tot_r": -2.365,
+   "dd_r": 14.813,
+   "beats": 60.5,
+   "near": 2,
+   "near_ok": 0,
+   "middle": 0.855,
+   "ok": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "1/2",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "trades_150",
+    "profit_2024",
+    "beats_random_95",
+    "beats_long"
+   ]
+  }
+ },
+ "2026-12-15_US500_NOISE_v1": {
+  "grade": "Potential",
+  "versions": 12,
+  "good": 11,
+  "profitable": 11,
+  "lead": {
+   "id": "L14_s60_w1.5",
+   "pf": 1.3032,
+   "n": 213,
+   "tot_r": 23.723,
+   "dd_r": 14.927,
+   "beats": 96.0,
+   "near": 3,
+   "near_ok": 3,
+   "middle": 1.253,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "1/2",
+   "pf_no_swap": 1.303,
+   "failed": [
+    "every_year"
+   ]
+  },
+  "best": {
+   "id": "L14_s30_w1.5",
+   "pf": 1.3468,
+   "n": 279,
+   "tot_r": 30.906,
+   "dd_r": 12.742,
+   "beats": 97.5,
+   "near": 3,
+   "near_ok": 3,
+   "middle": 1.238,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "1/2",
+   "pf_no_swap": 1.347,
+   "failed": [
+    "every_year"
+   ]
+  }
+ },
+ "2026-12-15_XAU_GOLDASIA_v1": {
+  "grade": "Potential",
+  "versions": 18,
+  "good": 1,
+  "profitable": 4,
+  "lead": {
+   "id": "x12_k1.0_sma50",
+   "pf": 1.1457,
+   "n": 1031,
+   "tot_r": 45.039,
+   "dd_r": 20.231,
+   "beats": 84.5,
+   "near": 4,
+   "near_ok": 3,
+   "middle": 1.04,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "6/9",
+   "pf_no_swap": 1.146,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "x12_k1.0_sma50",
+   "pf": 1.1457,
+   "n": 1031,
+   "tot_r": 45.039,
+   "dd_r": 20.231,
+   "beats": 84.5,
+   "near": 4,
+   "near_ok": 3,
+   "middle": 1.04,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "6/9",
+   "pf_no_swap": 1.146,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-15_XAU_GOLDLDN_v1": {
+  "grade": "Potential",
+  "versions": 12,
+  "good": 6,
+  "profitable": 6,
+  "lead": {
+   "id": "b00_tp3.0_f",
+   "pf": 1.0461,
+   "n": 1762,
+   "tot_r": 38.204,
+   "dd_r": 51.475,
+   "beats": 99.5,
+   "near": 3,
+   "near_ok": 2,
+   "middle": 1.033,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "5/9",
+   "pf_no_swap": 1.048,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R"
+   ]
+  },
+  "best": {
+   "id": "b00_tp3.0_f",
+   "pf": 1.0461,
+   "n": 1762,
+   "tot_r": 38.204,
+   "dd_r": 51.475,
+   "beats": 99.5,
+   "near": 3,
+   "near_ok": 2,
+   "middle": 1.033,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "5/9",
+   "pf_no_swap": 1.048,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R"
+   ]
+  }
+ },
+ "2026-12-15_XAU_TRENDH4_v1": {
+  "grade": "Drop",
+  "versions": 18,
+  "good": 0,
+  "profitable": 2,
+  "lead": {
+   "id": "n100_k4_sma200",
+   "pf": 1.0702,
+   "n": 313,
+   "tot_r": 11.935,
+   "dd_r": 35.047,
+   "beats": 91.0,
+   "near": 3,
+   "near_ok": 1,
+   "middle": 0.992,
+   "ok": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "6/9",
+   "pf_no_swap": 1.175,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95",
+    "beats_long"
+   ]
+  },
+  "best": {
+   "id": "n100_k4_sma200",
+   "pf": 1.0702,
+   "n": 313,
+   "tot_r": 11.935,
+   "dd_r": 35.047,
+   "beats": 91.0,
+   "near": 3,
+   "near_ok": 1,
+   "middle": 0.992,
+   "ok": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "6/9",
+   "pf_no_swap": 1.175,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95",
+    "beats_long"
+   ]
+  }
+ },
+ "2026-12-23_BTCETH_TRENDH4_v3": {
+  "grade": "Potential",
+  "versions": 16,
+  "good": 16,
+  "profitable": 16,
+  "lead": {
+   "id": "close_slow_bankno",
+   "pf": 2.8303,
+   "n": 162,
+   "tot_r": 96.86,
+   "dd_r": 4.979,
+   "beats": 95.6,
+   "near": 4,
+   "near_ok": 4,
+   "middle": 2.655,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "6/7",
+   "pf_no_swap": 2.96,
+   "failed": [
+    "every_year"
+   ]
+  },
+  "best": {
+   "id": "close_none_bankno",
+   "pf": 3.0059,
+   "n": 235,
+   "tot_r": 148.312,
+   "dd_r": 8.724,
+   "beats": 99.3,
+   "near": 6,
+   "near_ok": 6,
+   "middle": 2.389,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 3.143,
+   "failed": [
+    "every_year"
+   ]
+  }
+ },
+ "2026-12-23_BTC_DEFENDER_v1:failed": {
+  "grade": "Drop",
+  "versions": 12,
+  "good": 0,
+  "profitable": 1,
+  "lead": {
+   "id": "failed_1_far_wild",
+   "pf": 1.0692,
+   "n": 341,
+   "tot_r": 15.734,
+   "dd_r": 28.387,
+   "beats": 90.5,
+   "near": 4,
+   "near_ok": 0,
+   "middle": 0.975,
+   "ok": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "3/8",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "failed_1_far_wild",
+   "pf": 1.0692,
+   "n": 341,
+   "tot_r": 15.734,
+   "dd_r": 28.387,
+   "beats": 90.5,
+   "near": 4,
+   "near_ok": 0,
+   "middle": 0.975,
+   "ok": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "3/8",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-23_BTC_DEFENDER_v1:stretched": {
+  "grade": "Drop",
+  "versions": 12,
+  "good": 0,
+  "profitable": 0,
+  "lead": {
+   "id": "stretched_2.5_3_wild",
+   "pf": 0.99,
+   "n": 152,
+   "tot_r": -0.662,
+   "dd_r": 19.192,
+   "beats": 58.2,
+   "near": 4,
+   "near_ok": 0,
+   "middle": 0.949,
+   "ok": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "3/8",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95",
+    "beats_long",
+    "defends"
+   ]
+  },
+  "best": {
+   "id": "stretched_2.5_3_wild",
+   "pf": 0.99,
+   "n": 152,
+   "tot_r": -0.662,
+   "dd_r": 19.192,
+   "beats": 58.2,
+   "near": 4,
+   "near_ok": 0,
+   "middle": 0.949,
+   "ok": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "potential": false,
+   "years": "3/8",
+   "pf_no_swap": null,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95",
+    "beats_long",
+    "defends"
+   ]
+  }
+ },
+ "2026-12-23_BTC_TRENDH4_v2": {
+  "grade": "Potential",
+  "versions": 41,
+  "good": 40,
+  "profitable": 41,
+  "lead": {
+   "id": "n30_k6_close_long_qoff_s2_btcoff",
+   "pf": 3.2623,
+   "n": 119,
+   "tot_r": 167.183,
+   "dd_r": 10.368,
+   "beats": 95.2,
+   "near": 4,
+   "near_ok": 4,
+   "middle": 2.818,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 3.419,
+   "failed": [
+    "trades_150",
+    "every_year"
+   ]
+  },
+  "best": {
+   "id": "n30_k6_close_long_qoff_s2_btcoff",
+   "pf": 3.2623,
+   "n": 119,
+   "tot_r": 167.183,
+   "dd_r": 10.368,
+   "beats": 95.2,
+   "near": 4,
+   "near_ok": 4,
+   "middle": 2.818,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 3.419,
+   "failed": [
+    "trades_150",
+    "every_year"
+   ]
+  }
+ },
+ "2026-12-23_COINS8_TRENDH4_v1:BASKET8_n20_k4_sma200": {
+  "grade": "Potential",
+  "versions": 1,
+  "good": 1,
+  "profitable": 1,
+  "lead": {
+   "id": "BASKET8_n20_k4_sma200",
+   "pf": 1.2984,
+   "n": 3365,
+   "tot_r": 72.947,
+   "dd_r": 16.324,
+   "beats": 99.6,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.298,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 1.315,
+   "failed": [
+    "every_year",
+    "dd_15R"
+   ]
+  },
+  "best": {
+   "id": "BASKET8_n20_k4_sma200",
+   "pf": 1.2984,
+   "n": 3365,
+   "tot_r": 72.947,
+   "dd_r": 16.324,
+   "beats": 99.6,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.298,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 1.315,
+   "failed": [
+    "every_year",
+    "dd_15R"
+   ]
+  }
+ },
+ "2026-12-23_COINS8_TRENDH4_v1:ETH_n20_k4_sma200": {
+  "grade": "Potential",
+  "versions": 1,
+  "good": 1,
+  "profitable": 1,
+  "lead": {
+   "id": "ETH_n20_k4_sma200",
+   "pf": 1.7885,
+   "n": 406,
+   "tot_r": 176.823,
+   "dd_r": 19.554,
+   "beats": 94.1,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.788,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "8/8",
+   "pf_no_swap": 1.815,
+   "failed": [
+    "dd_15R",
+    "beats_random_95",
+    "beats_long"
+   ]
+  },
+  "best": {
+   "id": "ETH_n20_k4_sma200",
+   "pf": 1.7885,
+   "n": 406,
+   "tot_r": 176.823,
+   "dd_r": 19.554,
+   "beats": 94.1,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.788,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "8/8",
+   "pf_no_swap": 1.815,
+   "failed": [
+    "dd_15R",
+    "beats_random_95",
+    "beats_long"
+   ]
+  }
+ },
+ "2026-12-23_COINS8_TRENDH4_v1:EOS_n20_k4_sma200": {
+  "grade": "Potential",
+  "versions": 1,
+  "good": 1,
+  "profitable": 1,
+  "lead": {
+   "id": "EOS_n20_k4_sma200",
+   "pf": 1.064,
+   "n": 387,
+   "tot_r": 14.904,
+   "dd_r": 50.785,
+   "beats": 85.1,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.064,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "6/8",
+   "pf_no_swap": 1.077,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "EOS_n20_k4_sma200",
+   "pf": 1.064,
+   "n": 387,
+   "tot_r": 14.904,
+   "dd_r": 50.785,
+   "beats": 85.1,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.064,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "6/8",
+   "pf_no_swap": 1.077,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-23_COINS8_TRENDH4_v1:XRP_n20_k4_sma200": {
+  "grade": "Drop",
+  "versions": 1,
+  "good": 0,
+  "profitable": 1,
+  "lead": {
+   "id": "XRP_n20_k4_sma200",
+   "pf": 1.1319,
+   "n": 424,
+   "tot_r": 32.827,
+   "dd_r": 40.361,
+   "beats": 65.0,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.132,
+   "ok": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "potential": false,
+   "years": "6/8",
+   "pf_no_swap": 1.142,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "XRP_n20_k4_sma200",
+   "pf": 1.1319,
+   "n": 424,
+   "tot_r": 32.827,
+   "dd_r": 40.361,
+   "beats": 65.0,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.132,
+   "ok": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "potential": false,
+   "years": "6/8",
+   "pf_no_swap": 1.142,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-23_COINS8_TRENDH4_v1:TRX_n20_k4_sma200": {
+  "grade": "Potential",
+  "versions": 1,
+  "good": 1,
+  "profitable": 1,
+  "lead": {
+   "id": "TRX_n20_k4_sma200",
+   "pf": 1.2501,
+   "n": 444,
+   "tot_r": 66.687,
+   "dd_r": 28.378,
+   "beats": 95.8,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.25,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "6/8",
+   "pf_no_swap": 1.274,
+   "failed": [
+    "every_year",
+    "dd_15R"
+   ]
+  },
+  "best": {
+   "id": "TRX_n20_k4_sma200",
+   "pf": 1.2501,
+   "n": 444,
+   "tot_r": 66.687,
+   "dd_r": 28.378,
+   "beats": 95.8,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.25,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "6/8",
+   "pf_no_swap": 1.274,
+   "failed": [
+    "every_year",
+    "dd_15R"
+   ]
+  }
+ },
+ "2026-12-23_COINS8_TRENDH4_v1:ADA_n20_k4_sma200": {
+  "grade": "Potential",
+  "versions": 1,
+  "good": 1,
+  "profitable": 1,
+  "lead": {
+   "id": "ADA_n20_k4_sma200",
+   "pf": 1.5288,
+   "n": 404,
+   "tot_r": 114.564,
+   "dd_r": 15.398,
+   "beats": 99.1,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.529,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 1.544,
+   "failed": [
+    "every_year",
+    "dd_15R"
+   ]
+  },
+  "best": {
+   "id": "ADA_n20_k4_sma200",
+   "pf": 1.5288,
+   "n": 404,
+   "tot_r": 114.564,
+   "dd_r": 15.398,
+   "beats": 99.1,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.529,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 1.544,
+   "failed": [
+    "every_year",
+    "dd_15R"
+   ]
+  }
+ },
+ "2026-12-23_COINS8_TRENDH4_v1:ETC_n20_k4_sma200": {
+  "grade": "Potential",
+  "versions": 1,
+  "good": 1,
+  "profitable": 1,
+  "lead": {
+   "id": "ETC_n20_k4_sma200",
+   "pf": 1.2368,
+   "n": 443,
+   "tot_r": 62.342,
+   "dd_r": 26.491,
+   "beats": 93.2,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.237,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "3/8",
+   "pf_no_swap": 1.248,
+   "failed": [
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  },
+  "best": {
+   "id": "ETC_n20_k4_sma200",
+   "pf": 1.2368,
+   "n": 443,
+   "tot_r": 62.342,
+   "dd_r": 26.491,
+   "beats": 93.2,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.237,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "3/8",
+   "pf_no_swap": 1.248,
+   "failed": [
+    "every_year",
+    "dd_15R",
+    "beats_random_95"
+   ]
+  }
+ },
+ "2026-12-23_COINS8_TRENDH4_v1:NEO_n20_k4_sma200": {
+  "grade": "Drop",
+  "versions": 1,
+  "good": 0,
+  "profitable": 0,
+  "lead": {
+   "id": "NEO_n20_k4_sma200",
+   "pf": 0.9874,
+   "n": 447,
+   "tot_r": -3.338,
+   "dd_r": 64.879,
+   "beats": 95.0,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 0.987,
+   "ok": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "potential": false,
+   "years": "4/8",
+   "pf_no_swap": 0.997,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R"
+   ]
+  },
+  "best": {
+   "id": "NEO_n20_k4_sma200",
+   "pf": 0.9874,
+   "n": 447,
+   "tot_r": -3.338,
+   "dd_r": 64.879,
+   "beats": 95.0,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 0.987,
+   "ok": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "potential": false,
+   "years": "4/8",
+   "pf_no_swap": 0.997,
+   "failed": [
+    "pf_1.2",
+    "every_year",
+    "dd_15R"
+   ]
+  }
+ },
+ "2026-12-23_COINS8_TRENDH4_v1:BNB_n20_k4_sma200": {
+  "grade": "Potential",
+  "versions": 1,
+  "good": 1,
+  "profitable": 1,
+  "lead": {
+   "id": "BNB_n20_k4_sma200",
+   "pf": 1.4995,
+   "n": 410,
+   "tot_r": 118.791,
+   "dd_r": 24.287,
+   "beats": 91.7,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.5,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "6/8",
+   "pf_no_swap": 1.528,
+   "failed": [
+    "every_year",
+    "dd_15R",
+    "beats_random_95",
+    "beats_long"
+   ]
+  },
+  "best": {
+   "id": "BNB_n20_k4_sma200",
+   "pf": 1.4995,
+   "n": 410,
+   "tot_r": 118.791,
+   "dd_r": 24.287,
+   "beats": 91.7,
+   "near": 0,
+   "near_ok": 0,
+   "middle": 1.5,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "6/8",
+   "pf_no_swap": 1.528,
+   "failed": [
+    "every_year",
+    "dd_15R",
+    "beats_random_95",
+    "beats_long"
+   ]
+  }
+ },
+ "2026-12-23_ETH_TRENDH4_v2": {
+  "grade": "Potential",
+  "versions": 41,
+  "good": 34,
+  "profitable": 41,
+  "lead": {
+   "id": "n30_k6_touch_long_qoff_s2_btcoff",
+   "pf": 2.8627,
+   "n": 131,
+   "tot_r": 154.769,
+   "dd_r": 10.775,
+   "beats": 97.7,
+   "near": 4,
+   "near_ok": 4,
+   "middle": 2.716,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 2.972,
+   "failed": [
+    "trades_150",
+    "every_year"
+   ]
+  },
+  "best": {
+   "id": "n30_k6_touch_long_qoff_s2_btcoff",
+   "pf": 2.8627,
+   "n": 131,
+   "tot_r": 154.769,
+   "dd_r": 10.775,
+   "beats": 97.7,
+   "near": 4,
+   "near_ok": 4,
+   "middle": 2.716,
+   "ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potential": true,
+   "years": "7/8",
+   "pf_no_swap": 2.972,
+   "failed": [
+    "trades_150",
+    "every_year"
+   ]
+  }
+ }
+}

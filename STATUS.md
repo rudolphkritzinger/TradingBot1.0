@@ -19,22 +19,22 @@ Source rule: every number here links to the file it came from.
 
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
-| **BTC H4 trend breakout** (the candidate) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
-| Trend breakout, improved version (other coins first) | Stopped at 4 Research | **Failed** its one 2026 check on 2026-12-23: the picked ETH version scored PF 0.99, -1.2R over 133 trades on seven coins, needed PF 1.1 ([2026 check](results/2026-12-23_ETH_TrendH4_v2_2026_check.md)). Before that: eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)), the ETH pick was a near miss at PF 2.86 on 2018-2025 ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)), and the same 40 versions on Bitcoin failed ([BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). A last round of 15 repairs also failed; the demo bot's own rules, on Bitcoin and ETH together, held up best (PF 1.69, every year profitable) ([repairs](results/2026-12-23_Trend_Repairs_v3.md)). Tuning ends | Rudolph: does ETH join the demo test? |
-| US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
-| Qullamaggie-style stock picker (US stocks, not Exness) | Stopped at 4 Research | Test 1 **failed** 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ([result](results/2026-12-23_StockPicker_Test1.md)). Version A had to pass for the idea to continue | Nothing |
-| Adaptive idea: a defender next to the BTC trend bot, or holding Bitcoin in uptrends | Stopped at 4 Research | **Holding in uptrends failed** 2026-12-23, 5 of 6 checks: it beat buy and hold, but gave less for its risk than the demo bot alone (1.19 against 1.55) ([result](results/2026-12-23_BTC_HoldSwitch_v1.md)). **The defender failed** 2026-12-23: 0 of 24 versions passed, and the best one next to the trend bot gave less for its risk than the bot alone ([result](results/2026-12-23_BTC_Defender_v1.md)). The condition map stays useful: the bot earns most in quiet markets, almost nothing in wild ones ([map](results/2026-12-23_BTC_Condition_Map.md)) | Nothing |
+| **BTC H4 trend breakout** (on demo, grade Potential) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
+| Trend breakout, improved version (other coins first) | Stopped at 4 Research | Grade: **Drop**. **Failed** its one 2026 check on 2026-12-23: the picked ETH version scored PF 0.99, -1.2R over 133 trades on seven coins, needed PF 1.1 ([2026 check](results/2026-12-23_ETH_TrendH4_v2_2026_check.md)). Before that: eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)), the ETH pick was a near miss at PF 2.86 on 2018-2025 ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)), and the same 40 versions on Bitcoin failed ([BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). A last round of 15 repairs also failed; the demo bot's own rules, on Bitcoin and ETH together, held up best (PF 1.69, every year profitable) ([repairs](results/2026-12-23_Trend_Repairs_v3.md)). Tuning ends | Rudolph: does ETH join the demo test? |
+| US500 intraday and multi-day ideas | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: gap fade held 5 days, noise band, opening range breakout. **Drop**: the rest ([grades](results/2026-12-23_Three_Grades_regrade.md)) | Nothing |
+| Qullamaggie-style stock picker (US stocks, not Exness) | Stopped at 4 Research | Grade: **Drop**. Test 1 **failed** 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ([result](results/2026-12-23_StockPicker_Test1.md)). Version A had to pass for the idea to continue | Nothing |
+| Adaptive idea: a defender next to the BTC trend bot, or holding Bitcoin in uptrends | Stopped at 4 Research | Grades: holding in uptrends **Potential**, defender **Drop**. **Holding in uptrends failed** 2026-12-23, 5 of 6 checks: it beat buy and hold, but gave less for its risk than the demo bot alone (1.19 against 1.55) ([result](results/2026-12-23_BTC_HoldSwitch_v1.md)). **The defender failed** 2026-12-23: 0 of 24 versions passed, and the best one next to the trend bot gave less for its risk than the bot alone ([result](results/2026-12-23_BTC_Defender_v1.md)). The condition map stays useful: the bot earns most in quiet markets, almost nothing in wild ones ([map](results/2026-12-23_BTC_Condition_Map.md)) | Nothing |
 | VPIN Bitcoin breakout (one-sided trading as a filter) | Stopped at 4 Research | **Parked by Rudolph** 2026-12-23, nothing backtested. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ([report](results/2026-12-23_BTC_VPIN_feasibility.md)). A frozen four-version test stays on file ([plan](results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md)). | Nothing |
-| Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
+| Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: Bitcoin on Mondays, index dips, gold in Asia, gold at the London open, quiet-day breakout. **Drop**: gold trend, turn of the month, Bitcoin evening hours, Bitcoin weekend gap ([grades](results/2026-12-23_Three_Grades_regrade.md)) | Nothing |
 | Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
-| Stock trend (small and mid-size US stocks at new highs, not Exness) | Stopped at 4 Research | **Failed** 2026-12-23, 0 of 3 versions: the best made 87.6% in 2017-2025, less than a small-company fund (104.7%) and less than random stocks with the same stops ([result](results/2026-12-23_StockTrend_v1.md)) | Nothing |
-| 3x Nasdaq above its 200-day average (US fund, not Exness) | Stopped at 4 Research | **Failed** 2026-12-23, 5 of 8 checks: 19.9% a year against 14.7% for the plain Nasdaq, but a worst drop of 88.1%. None of 24 versions beat the same rule without leverage on return for risk ([result](results/2026-12-23_Nasdaq3x_Trend_v1.md)) | Nothing |
-| Trend following across many markets (18 to 28 markets, not only Exness) | Stopped at 4 Research | **Failed** 2026-12-23: 0 of 6 versions passed. The best made 2.3% a year at a 12% worst drop (needed 4%). It paid well from 2000 to 2011 (Sharpe 0.80) and almost nothing from 2012 to 2023 (0.14) ([result](results/2026-12-23_MultiMarketTrend_v1.md)) | Nothing |
+| Stock trend (small and mid-size US stocks at new highs, not Exness) | Stopped at 4 Research | Grade: **Drop**. **Failed** 2026-12-23, 0 of 3 versions: the best made 87.6% in 2017-2025, less than a small-company fund (104.7%) and less than random stocks with the same stops ([result](results/2026-12-23_StockTrend_v1.md)) | Nothing |
+| 3x Nasdaq above its 200-day average (US fund, not Exness) | Stopped at 4 Research | Grade: **Potential** for the same rule without leverage (12.6% a year, worst drop 39.8%). The 3x version **failed** 2026-12-23, 5 of 8 checks: 19.9% a year against 14.7% for the plain Nasdaq, but a worst drop of 88.1%. None of 24 versions beat the same rule without leverage on return for risk ([result](results/2026-12-23_Nasdaq3x_Trend_v1.md)) | Nothing |
+| Trend following across many markets (18 to 28 markets, not only Exness) | Stopped at 4 Research | Grade: **Potential**, but not worth a round. **Failed** 2026-12-23: 0 of 6 versions passed. The best made 2.3% a year at a 12% worst drop (needed 4%). It paid well from 2000 to 2011 (Sharpe 0.80) and almost nothing from 2012 to 2023 (0.14) ([result](results/2026-12-23_MultiMarketTrend_v1.md)) | Nothing |
 
 Roadmap steps: 1 ground rules · 2 idea · 3 data · 4 research · 5 strategy spec · 6 backtest · 7 stress test ·
 8 build · 9 demo forward test · 10 small live test. Each step's "done when" list is in the project doc.
 
-### The candidate: BTC trend breakout, 4-hour bars (setting `n20_k4_sma200`, frozen)
+### On demo: BTC trend breakout, 4-hour bars (setting `n20_k4_sma200`, frozen)
 
 Buy (or sell) when Bitcoin breaks its 20-bar high (or low) in the direction of the 200-bar average, first stop
 2 x ATR, trailing stop 4 x ATR. Rules: [docs/btc-trend-bot.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md).
@@ -44,6 +44,7 @@ Buy (or sell) when Bitcoin breaks its 20-bar high (or low) in the direction of t
 | Build period Feb 2018 to Dec 2025, real swap | 427 trades, PF 1.61, +149.3R, worst drop 12.2R, only 2022 lost (-2.8R) | [Niche_v1.md, v1b update](results/2026-12-15_Niche_v1.md) |
 | Strict fixed bar | Not passed (fails "every year profitable" because of 2022); 2026 check approved by Rudolph anyway | [Niche_v1.md](results/2026-12-15_Niche_v1.md), [holdout_log.json](results/holdout_log.json) |
 | 2026 hold-out, used once | PASS: 62 trades, PF 1.21, +8.2R, worst drop 9.6R, 22.6% winners | [holdout_log.json](results/holdout_log.json) |
+| Candidate grade, on years the settings were not picked on (2021-2025) | **Not reached, so Potential:** beats 77.5% of random directions (needs 95%) and made +69.8R against +72.6R for always buying. The other lines pass. The demo carries on | [grades](results/2026-12-23_Three_Grades_regrade.md) |
 | Double costs | PF 1.50 | [Niche_v1.md, v1b update](results/2026-12-15_Niche_v1.md) |
 | Step 7 walk-forward (settings picked blind on 3 older years, 2021-2025 unseen) | PASS: 4 of 5 unseen years profitable, PF 1.42, +69.8R on 283 trades; the blind pick was the frozen setting every year | [step7.md](results/2026-12-20_BTC_TrendH4_step7.md) |
 | Step 7 Monte Carlo (427 trades, 10,000 shuffles, 0.25% risk) | PASS: 95th-percentile worst drop 7.7% (shuffle), 8.7% (bootstrap), under the 12% kill switch; it fires in 0.05-0.5% of runs | [step7.md](results/2026-12-20_BTC_TrendH4_step7.md) |
@@ -84,6 +85,8 @@ Later that day, as overrides: 40 new ETH versions, the same 40 on Bitcoin, one 2
 Also 2026-12-23: Rudolph's Exness account is **swap-free**. New tests use no overnight fee as the main case and show the recorded fee second,
 because Exness can withdraw it. Older results include the fee.
 
+Also 2026-12-23: research ideas get three grades instead of pass or fail (section 4).
+
 Still open:
 1. **Parked:** post-earnings drift test. The small-cap path became the stock-picker track, which failed Test 1.
 
@@ -122,8 +125,12 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 
 ---
 
-## 4. Rules in force (2026-12-20)
+## 4. Rules in force (2026-12-23)
 
+- **Three grades for research ideas** (since 2026-12-23; the rule is in the project doc, Step 6). **Drop:** closed. **Potential:** makes money after
+  costs, beats 80% or more of random versions, at least half of its neighbours make money, 30+ trades; it gets one round of refining, with a reason
+  for each change. **Candidate:** passes the strict bar on prices it was not refined on, then demo. All past tests: 0 Candidate, 12 Potential,
+  12 Drop ([grades](results/2026-12-23_Three_Grades_regrade.md)). The demo pass bar, risk limits and live block are unchanged.
 - **Research pause:** ended 2026-12-22, when the BTC bot started on demo. Research carries on during the demo test. No test runs
   until Rudolph has seen its plan.
 - **Soft block per strategy** (section 2); each strategy has its own track. **Hard block:** nothing touches live until step 9 passes.

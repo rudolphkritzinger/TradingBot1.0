@@ -26,7 +26,7 @@ The current step, state, blocker, Rudolph's to-do list and the tries count are r
 ## Entry fields
 
 `id` (short, unique, also the page address: `#btc-rollover`), `branch`, `type` (`decision`, `result`, `doc`, `topic`), `date`,
-`title`, `text`, `src`, `rel` (ids it connects to), `tags` (extra search words). Results also need `verdict`: `pass`, `near` or `fail`.
+`title`, `text`, `src`, `rel` (ids it connects to), `tags` (extra search words). Results also need `verdict`: `pass`, `near`, `potential` or `fail` (`potential` = graded Potential in the [re-grade](../../results/2026-12-23_Three_Grades_regrade.md)).
 
 Sources: `file:results/x.md`, `pr:14`, `doc:Decision log` (project doc), `url:https://...|Label`, or `chat:` plus the last 22
 characters of the message id. A new strategy gets a branch with `"kind": "track"` and a `status_row` that matches the start of its

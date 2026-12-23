@@ -129,7 +129,7 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 
 <section id="timeline">
 <h2>Test timeline</h2>
-<p class="lead">Every test in the order we ran it, failures included. Each one was judged against a pass bar written before it ran. Click a test to see its bar, costs and what we decided.</p>
+<p class="lead">Every test in the order we ran it, failures included. Each one was judged against a pass bar written before it ran. Click a test to see its bar, costs and what we decided. The grade says what happens next: <b>Drop</b> is closed, <b>Potential</b> earns one round of refining, <b>Candidate</b> passed the strict bar on prices it was not refined on.</p>
 <ol class="tl" id="tl"></ol>
 </section>
 
@@ -137,7 +137,7 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 <h2>Compare</h2>
 <p class="lead">Running profit in R after costs, one point per week. Tick up to 6 variations in the table below, or use a quick pick. Exact numbers are in the table.</p>
 <div class="bar"><label for="pick">Quick pick</label>
-<select id="pick"><option value="">Choose…</option><option value="cand">Candidate vs best of the other tests</option><option value="best">Best of each test in the table filter</option><option value="top">Top 6 by profit factor in the table filter</option><option value="none">Clear the chart</option></select></div>
+<select id="pick"><option value="">Choose…</option><option value="cand">Demo bot vs best of the other tests</option><option value="best">Best of each test in the table filter</option><option value="top">Top 6 by profit factor in the table filter</option><option value="none">Clear the chart</option></select></div>
 <div class="legend" id="legend"></div>
 <div class="chart"><svg id="eq" height="320" role="img" aria-label="Weekly running profit of chosen variations"></svg></div>
 <h3>Drawdown: how far below its last high each line was</h3>
@@ -153,7 +153,7 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
 <div class="bar">
 <label for="fmk">Market</label><select id="fmk"></select>
 <label for="ftest">Test</label><select id="ftest"></select>
-<label for="fres">Result</label><select id="fres"><option value="all">All</option><option value="pass">Passed</option><option value="near">Failed only 1 check</option><option value="fail">Failed</option></select>
+<label for="fres">Strict bar</label><select id="fres"><option value="all">All</option><option value="pass">Passed</option><option value="near">Failed only 1 check</option><option value="fail">Failed</option></select>
 <span class="note" id="count"></span></div>
 <div class="scroll"><table id="tbl"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
 <div class="pager"><button id="prev">Previous</button><span id="pg"></span><button id="next">Next</button></div>
@@ -202,7 +202,7 @@ const yearsOf = v => Object.keys(v.years).filter(y => v.years[y].n >= 5).sort();
 const yrsProf = v => { const ys = yearsOf(v); return [ys.filter(y => v.years[y].tot_r > 0).length, ys.length]; };
 const worstYear = v => { let w = null; for (const y of yearsOf(v)) if (!w || v.years[y].tot_r < v.years[w].tot_r) w = y; return w; };
 const failed = v => Object.values(v.checks).filter(x => !x).length;
-const status = v => v.key === candKey ? ['cnd', 'Candidate'] : v.passed ? ['ok', 'PASS'] : failed(v) === 1 ? ['near', 'Failed 1 check'] : ['no', 'Fail'];
+const status = v => v.key === candKey ? ['cnd', 'On demo'] : v.passed ? ['ok', 'PASS'] : failed(v) === 1 ? ['near', 'Failed 1 check'] : ['no', 'Fail'];
 const labels = t => t.pass_bar.checks || {};
 for (const v of V) { // weekly running total -> [time, cum, drawdown]
   v.pts = [];
@@ -221,7 +221,7 @@ const candHold = C ? hu.find(u => u.test_id === C.test_id && u.kind === 'formal'
 // ---------- header ----------
 {
   const cv = byKey[candKey];
-  $('title').textContent = cv ? `1 candidate so far: ${C.title}` : passedN ? `${passedN} settings passed` : 'Nothing has passed yet';
+  $('title').textContent = cv ? `On demo: ${C.title}` : passedN ? `${passedN} settings passed` : 'Nothing has passed yet';
   $('sub').textContent = `${D.tests.length} tests and ${tries} settings tried since ${D.tests.map(t => t.run_date).sort()[0]}. ${passedN} passed the full bar in the build period.` +
     (cv && candHold ? ` The ${C.title} missed only one check (one losing year), then ${candHold.passed ? 'passed' : 'failed'} its one 2026 hold-out test.` : '');
   const formal = hu.filter(u => u.kind === 'formal').length, peeks = hu.length - formal;
@@ -320,7 +320,7 @@ function drawCand() {
   const s = v.stats, [yp, yn] = yrsProf(v), lb = labels(v.test), h = candHold, wy = worstYear(v);
   const checks = Object.entries(v.checks).map(([k, ok]) => `<li><b class="${ok ? 'ok-t' : 'no-t'}">${ok ? '✓' : '✗'}</b><span>${esc(lb[k] || k)}${!ok && k === 'every_year' && wy ? `: lost ${Math.abs(v.years[wy].tot_r).toFixed(1)}R in ${wy}` : ''}</span></li>`).join('');
   $('cand').innerHTML = `<div class="cand"><div class="candbox">
-    <span class="chip cnd">Current candidate</span> <span class="chip mk">${esc(mkName(v.test.market))}</span>
+    <span class="chip cnd">On demo</span> <span class="chip mk">${esc(mkName(v.test.market))}</span>
     <h3 style="font-size:22px;margin:10px 0 4px">${esc(C.title)}</h3>
     <p style="margin:0 0 6px">${esc(v.test.idea)} Setting: ${esc(v.label)}.</p>
     <p class="note" style="margin:0">${esc(C.status)}</p>
@@ -351,20 +351,19 @@ function drawTimeline() {
   let run = 0;
   $('tl').innerHTML = D.tests.map(t => {
     if (!t.recheck_of) run += tried(t);
-    const b = t.test_id === C?.test_id ? byKey[candKey] : bestOf(t), isCand = t === candTest, preCand = candTest?.recheck_of === t.test_id;
-    const pass = t.variations.filter(v => v.passed).length;
-    const chip = isCand ? '<span class="chip cnd">Candidate</span>' : pass ? `<span class="chip ok">${pass} passed</span>` : preCand ? '<span class="chip near">Near miss</span>' : '<span class="chip no">Fail</span>';
+    const b = t.test_id === C?.test_id ? byKey[candKey] : bestOf(t), isCand = t === candTest;
+    const chip = (isCand ? '<span class="chip cnd">On demo</span> ' : '') + (t.grade ? `<span class="chip ${{Candidate: 'ok', Potential: 'near'}[t.grade] || 'no'}" title="${esc(t.grade_note)}">${esc(t.grade)}</span>` : '<span class="chip">Not graded</span>');
     return `<li class="${isCand ? 'c' : t.recheck_of ? 'r' : ''}"><details><summary>
       <span class="d">${esc(t.run_date)}<br>Test ${t.no}</span>
       <span class="t"><span class="chip mk">${esc(mkName(t.market))}</span> <b>${esc(t.strategy)}</b><p>${esc(t.idea || t.summary)}</p></span>
       <span class="nm">${t.recheck_of ? `${t.variations.length} re-checked` : `${tried(t)} setting${tried(t) > 1 ? 's' : ''} tried`}<small>${run} tried so far</small></span>
       <span class="nm">${chip}<small>${isCand ? 'Chosen' : 'Best'}: PF ${b.stats.pf.toFixed(2)}, ${f1(b.stats.tot_r)}R</small></span></summary>
-      <div class="body"><p style="margin:4px 0 8px">${esc(t.summary)}</p>
+      <div class="body">${t.grade ? `<p style="margin:4px 0 8px"><b>${esc(t.grade)}:</b> ${esc(t.grade_note)}.</p>` : ''}<p style="margin:4px 0 8px">${esc(t.summary)}</p>
       <dl><dt>Data</dt><dd>${esc(t.symbol || t.market)}, ${esc(t.data.from || b.first || '')} to ${esc(t.data.to)} (build period only)</dd>
       <dt>Costs</dt><dd>${esc(t.costs.spread_pts ?? '')} spread, ${esc(t.costs.slippage_pts_per_side ?? '')} slippage per side${t.costs.swap ? ', swap: ' + esc(typeof t.costs.swap === 'string' ? t.costs.swap : JSON.stringify(t.costs.swap)) : ''}</dd>
       <dt>Decided</dt><dd>${esc(t.next || '')}</dd><dt>Script</dt><dd><code>${esc(t.script || '')}</code></dd></dl>
       <b>Pass bar, written before the test</b><ul>${t.pass_bar.text.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-      <div class="bar" style="margin:8px 0 0"><button data-show="${esc(t.test_id)}">Show its ${t.variations.length} setting${t.variations.length > 1 ? 's' : ''}</button><button data-best="${esc(b.key)}">Draw its ${isCand ? 'candidate' : 'best'}</button></div></div></details></li>`;
+      <div class="bar" style="margin:8px 0 0"><button data-show="${esc(t.test_id)}">Show its ${t.variations.length} setting${t.variations.length > 1 ? 's' : ''}</button><button data-best="${esc(b.key)}">Draw its ${isCand ? 'demo setting' : 'best'}</button></div></div></details></li>`;
   }).join('');
 }
 

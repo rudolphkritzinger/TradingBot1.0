@@ -48,13 +48,13 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | VPIN Bitcoin breakout | Stopped at step 4: parked 23 Dec 2026, test written but not run | Parked | None |
 | Trend breakout, improved version | Stopped at step 4: the best new version failed its 2026 check | Failed | Rudolph: does ETH join the demo test? |
 | Adaptive idea: a defender next to the BTC trend bot, or holding Bitcoin in uptrends | Stopped at step 4: none of 24 defenders passed, and holding in uptrends gave less for its risk than the bot alone | Failed | None |
-| US500 intraday and multi-day ideas | Stopped at step 4: none of the 6 tests passed | Failed | None |
+| US500 intraday and multi-day ideas | Stopped at step 4: none of the 6 tests passed the strict bar; gap fade, noise band and opening range breakout are graded Potential | Failed | None |
 | Other niche ideas | Stopped at step 4: none passed | Failed | None |
 | Qullamaggie-style stock picker | Stopped at step 4: Test 1 failed on 23 Dec 2026 | In progress | Nothing. The picker had to pass Test 1 for the idea to continue |
 | Post-earnings drift | Step 2: idea only | Parked | Needs daily data for 20 to 30 Exness stocks |
 | Stock trend | Stopped at step 4: none of 3 versions passed on 23 Dec 2026; a small-company fund made more | Failed | None |
 | Trend following across many markets | Stopped at step 4: none of 6 versions passed on 23 Dec 2026; it has paid almost nothing since 2012 | Failed | None |
-| 3x Nasdaq above its 200-day average | Stopped at step 4: passed 5 of 8 checks, worst drop 88% | Failed | None |
+| 3x Nasdaq above its 200-day average | Stopped at step 4: passed 5 of 8 checks, worst drop 88%; the same rule without leverage is graded Potential | Failed | None |
 
 Find anything, including why ideas were picked or dropped: [Project map](https://claude.ai/artifact/AsSBgVf5vT5aJky3Agf33d).
 
@@ -246,7 +246,7 @@ Each strategy’s status is in the track table under Roadmap. First US500 round:
 
 - Plan and pass bar committed before any results are seen
 - Run with full costs; results file in results/runs/; tries counted
-- Passes the fixed bar (Step 6) on the build period only
+- Graded Potential or Candidate (Step 6), using the build period only
 
 ### Strategy stress tester
 
@@ -424,7 +424,7 @@ Write the pass bar before the test. A result only counts if it clears every chec
 
 **Done when** (checked per strategy track):
 
-- Passes the fixed bar on the build period
+- Reaches the Candidate grade (below). The BTC trend bot went through before this rule, with Rudolph’s OK, and stays on demo
 - 2026 hold-out used once on frozen settings and passed
 - Hold-out use logged in results/holdout\_log.json
 
@@ -443,6 +443,24 @@ Write the pass bar before the test. A result only counts if it clears every chec
 Profit factor = money won ÷ money lost. 1.0 means break-even.
 
 **One fixed bar for every test (from 14 Dec 2026).** The bar above no longer rises with the number of ideas tried. Luck is filtered by data the idea has never seen: the one 2026 check, then the demo forward test. We still count every variation tried (48 before the first-30-min test) and report it with each result, so a pass is judged knowing how many tries it took.
+
+### Three grades for research ideas (from 23 Dec 2026)
+
+A first look now asks “is this worth a second look?” The strict bar above is kept for the last step before demo.
+
+| Grade | What it takes | What happens next |
+| --- | --- | --- |
+| **Drop** | Anything that doesn’t reach Potential, or fails a check on unseen prices | Closed |
+| **Potential** | Makes money after costs, beats 80% or more of its random versions, at least half of its neighbouring settings also make money, 30+ trades | One round of refining, with a reason for each change written before the run |
+| **Candidate** | Passes the strict bar on prices it was not refined on, and the once-only 2026 check | Demo test |
+
+- **Profitable years:** tests of up to 3 years need every year. Tests of 4 years or more need three quarters of the years, rounded up (6 of 8).
+- **Unseen prices:** dates or markets nobody used to pick or change the version. Picking the best of several versions counts as refining.
+- **After the one round:** pass is Candidate, miss is Drop. With too few unseen prices to judge, it waits as Potential.
+- **Whole-account tests** keep the bar in their own plan and don’t need 30 trades.
+- **Unchanged:** the demo pass bar, the risk limits and the block on the live account.
+
+Full definitions: [three grades plan](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_Three_Grades_plan.md). Every past test, graded: [re-grade report](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md).
 
 ### Trap check (tick before trusting a result)
 
@@ -564,6 +582,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-23 | Grade research ideas Drop, Potential or Candidate instead of pass or fail. Potential gets one round of refining; Candidate needs the strict bar on prices the version was not refined on. Tests of 4 years or more need three quarters of the years profitable. Definitions are in Step 6. | Rudolph asked if the bar was too strict for a first look and agreed to the three grades. Claude chose the numbers (80% of random, half of the neighbours, 30 trades, three quarters of the years) before opening the results files, though it already knew the headline results of several tests. |
 | 2026-12-23 | Test a 3x Nasdaq fund held only above the Nasdaq’s 200-day average: 24 versions, judged as whole accounts with their own pass bar. Tests are no longer limited to what Exness offers. | Rudolph asked for a deep dive on the first three ideas in the non-Bitcoin report and to start testing them, and said Exness is not needed forever. Plan and pass bar written first (results/plans/2026-12-23\_Nasdaq3x\_Trend\_v1\_plan.md). |
 | 2026-12-23 | Test the stock trend idea as written: small and mid-size US stocks at new highs with a wide trailing stop, 3 versions and 1 comparison, judged as whole accounts with their own pass bar. | Rudolph asked to start testing the first three ideas in the non-Bitcoin report. Plan and pass bar written first (results/plans/2026-12-23\_StockTrend\_v1\_plan.md). |
 | 2026-12-23 | Park the VPIN breakout idea. Its frozen test is not run and stays on file. | Rudolph’s choice. VPIN added almost nothing to recent price wildness and volume, so a pass was unlikely. Tries stay at 412. |
@@ -613,6 +632,7 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 
 | Date | Idea | Result | Lesson |
 | --- | --- | --- | --- |
+| 2026-12-23 | Past tests graded again as Drop, Potential or Candidate, from saved results plus two missing luck comparisons. results/2026-12-23\_Three\_Grades\_regrade.md | 0 Candidate, 12 Potential, 12 Drop. The Bitcoin demo bot is Potential: on 2021 to 2025, the years its settings were not picked on, it beat 77.5% of random directions (needs 95%) and made +69.8R against +72.6R for always buying. | The first look now lets half of the ideas through, so unseen prices do the real filtering. After the gap fade, Bitcoin’s Monday follow-through is next in line (409 trades, PF 1.29, beats 100% of random). The demo carries on unchanged. 2026 not used. Tries so far: 412 (no new settings). |
 | 2026-12-23 | Trend following across many markets: 3 published rules on 18 and 28 markets (metals, energy, indices, currencies, bonds, crops), 6 versions, daily futures prices, 2000 to 2023, after costs. results/2026-12-23\_MultiMarketTrend\_v1.md | Failed: 0 of 6 passed. Best: fast breakout on 28 markets, 2,433 trades, PF 1.26, 2.3% a year at a 12% worst drop (needed 4%). Sharpe 0.80 in 2000 to 2011, but 0.14 in 2012 to 2023 (needed 0.3). | The edge was real (it beat 98.3% of random dates) but has paid almost nothing since 2012, and overnight fees would turn that into a loss. Futures contracts are also too big for a $25,000 account at 0.25% risk. Prices after March 2024 not used. No tuning. Counted apart from the 412 tries: 6 versions. |
 | 2026-12-23 | 3x Nasdaq fund only above the Nasdaq’s 200-day average, otherwise cash: 24 versions, October 1986 to 2025. The fund’s prices before 2010 are simulated. results/2026-12-23\_Nasdaq3x\_Trend\_v1.md | Failed: 5 of 8 checks. 19.9% a year against 14.7% for the plain Nasdaq, but a worst drop of 88.1% against 82.9%. Return for risk 0.23; the same rule without leverage: 0.32. | The average helps, the leverage doesn’t pay for its risk: none of the 24 versions beat the unleveraged rule. The average reacts too late in sudden crashes and flips too often in long ones. No second round on these prices. 2026 not used. Counted apart from the 412 tries: 24 versions. |
 | 2026-12-23 | Stock trend v1: small and mid-size US stocks at 252-day highs, trailing stop of 10 daily ranges, 25 places, 2017 to 2025, 1,000 accounts per version. results/2026-12-23\_StockTrend\_v1.md | Failed: 0 of 3 passed. The best version made 87.6% against 104.7% for the small-company fund IWM, and beat only 17% of random accounts with the same stops. | A new high adds almost nothing to picking a stock, and after a crash it picks the calm stocks that rebound least. Costs were not the reason. No tuning on these prices. 2026 not used. Counted apart from the 412 tries: 4 versions. |
