@@ -346,6 +346,19 @@
     "trend-repair-go"
    ],
    "seen": "cdc4e3c033d9"
+  },
+  "2026-12-23 | Test holding Bitcoin in uptrends": {
+   "map": [
+    "adapt-hold",
+    "rule-swapfree"
+   ],
+   "seen": "fd78aaf23c80"
+  },
+  "2026-12-23 | Hold Bitcoin in uptrends, switch in downtrends": {
+   "map": [
+    "adapt-hold"
+   ],
+   "seen": "2ceac6313dc3"
   }
  },
  "elsewhere": []
