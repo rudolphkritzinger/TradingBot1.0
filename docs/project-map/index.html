@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project map</title>
+<meta name="claude:search" content="Interactive mind map of an algorithmic trading project, used as its home page. Click a track to open its current step, decisions, results, documents and explained topics, or search all of them. Green chart-desk look, with a light and a dark theme. Also called a project overview, index or knowledge map.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#14251d,#eaf5ee);--soft:light-dark(#46594f,#b4c9bd);
+--head:light-dark(#1b4332,#12382a);--mint:light-dark(#e6f4ea,#173427);--line:light-dark(#8fbf9f,#4d8a69);
+--node:light-dark(#fff,#13271e);--edge:light-dark(#bcd8c5,#2f5442);--link:light-dark(#0b6b57,#7fdcb9);
+--gold:light-dark(#f3c64a,#e6b93f);--pass:light-dark(#1f7a45,#7ddc9f);--near:light-dark(#8a5a00,#f2c35c);--fail:light-dark(#a52a37,#ff9ca4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;text-align:start}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header,main,footer{padding-inline:max(16px,calc((100vw - 1240px)/2))}
+header{background:var(--head);color:#fff;padding-block:20px 18px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+h1{margin:0;font-size:32px;line-height:1.1;font-weight:700}
+.top p{margin:0;color:#cfe6d8;font-size:15px}
+.find{display:flex;gap:8px;margin-top:14px}
+.find input{flex:1;height:48px;border:0;border-radius:10px;padding:0 14px;background:#fff;color:#14251d;font-size:17px}
+.find input::placeholder{color:#55685d}
+.find input::-webkit-search-cancel-button{display:none}
+.find button{height:48px;padding:0 16px;border:1px solid #8fbf9f;border-radius:10px;background:none;color:#fff}
+.need{background:var(--mint);border-radius:12px;padding:14px 18px;margin-top:18px}
+.need h2{margin:0 0 4px;font-size:18px}
+.need ol{margin:0;padding-inline-start:22px;columns:2 380px;column-gap:40px}
+.need li{padding:3px 0;break-inside:avoid}
+main{padding-block:0 40px;min-height:60vh}
+#map{position:relative;display:grid;grid-template-columns:150px minmax(230px,300px) minmax(0,1fr);gap:0 64px;margin-top:26px;align-items:start}
+#map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#map path{fill:none;stroke:var(--line);stroke-width:2}
+#map path.on{stroke:var(--gold);stroke-width:4}
+.root{position:relative;align-self:start;background:var(--head);color:#fff;border-radius:16px;padding:18px 14px;text-align:center;font-weight:700;font-size:19px;line-height:1.2}
+.branches{display:grid;gap:12px;position:relative}
+.branch{position:relative;display:block;width:100%;border:2px solid var(--edge);background:var(--node);border-radius:14px;padding:12px 14px}
+.branch b{display:block;font-size:18px;line-height:1.25}
+.branch span{display:block;color:var(--soft);font-size:14.5px;line-height:1.4;margin-top:2px}
+.track{border-color:var(--line);background:var(--mint)}
+.branch .step{color:var(--ink);font-weight:600}
+.branch[aria-expanded=true]{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.side{padding-block:9px}
+.branches h2{margin:8px 0 -4px;font-size:15px;font-weight:600;color:var(--soft)}
+.branches h2:first-child{margin-top:0}
+.panel{display:grid;gap:12px;position:relative}
+.group>button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;border:0;border-radius:12px;background:var(--head);color:#fff;font-weight:600;font-size:17px}
+.group>button i{margin-inline-start:auto;font-style:normal;font-weight:500;font-size:15px;color:#cfe6d8}
+.chev{width:10px;height:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);flex:none;margin-inline:2px 4px}
+[aria-expanded=true]>.chev{transform:rotate(45deg)}
+.leaves{margin:0 0 0 18px;padding:8px 0 4px 0;border-inline-start:2px solid var(--line);list-style:none}
+.leaves>li{position:relative;padding-inline-start:22px}
+.leaves>li::before{content:"";position:absolute;inset-inline-start:0;top:22px;width:18px;border-top:2px solid var(--line)}
+.leaf{display:flex;align-items:baseline;gap:10px;width:100%;min-height:44px;padding:9px 8px;border:0;background:none;border-radius:8px;font-weight:500}
+.leaf:hover{background:var(--mint)}
+.leaf time{margin-inline-start:auto;flex:none;font-size:14px;font-weight:400;color:var(--soft)}
+.v{flex:none;font-size:14px;font-weight:700}
+.pass{color:var(--pass)}.near{color:var(--near)}.fail{color:var(--fail)}
+.body{padding:0 8px 14px;max-width:68ch}
+.body p{margin:0 0 8px}
+.meta{font-size:15px;color:var(--soft)}
+.meta a{margin-inline-end:14px;display:inline-block;padding-block:3px}
+.rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center;font-size:15px;color:var(--soft)}
+.rel button{border:1.5px solid var(--line);background:var(--node);color:var(--ink);border-radius:20px;padding:7px 13px;min-height:40px;font-size:15px;line-height:1.3}
+.rel button:hover{background:var(--mint)}
+.now{border:2px solid var(--gold);border-radius:14px;padding:16px 18px;background:var(--node)}
+.now h3{margin:0 0 10px;font-size:21px;line-height:1.2}
+.now p{margin:10px 0 0;max-width:68ch}
+.road{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:0;padding:0;list-style:none}
+.road li{height:26px;border-radius:5px;background:var(--mint);color:var(--soft);font-size:14px;font-weight:600;text-align:center;line-height:26px}
+.road .done{background:light-dark(#2d6a4f,#2f7a58);color:#fff}
+.road .here{background:var(--gold);color:#1d1600}
+.hits{margin-top:22px}
+.hits h2{font-size:20px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.chips button{border:1.5px solid var(--line);background:none;border-radius:20px;padding:8px 15px;min-height:44px}
+.chips [aria-pressed=true]{background:var(--head);color:#fff;border-color:var(--head)}
+.hit{border-top:1px solid var(--edge);padding:14px 0 6px}
+.hit h3{margin:0 0 2px;font-size:18px;line-height:1.3}
+.hit .body{padding-inline:0}
+.where{color:var(--soft);font-size:15px;margin:0 0 6px}
+mark{background:var(--gold);color:#1d1600;border-radius:3px;padding-inline:1px}
+footer{padding-block:18px 32px;color:var(--soft);font-size:15px;border-top:1px solid var(--edge)}
+[hidden]{display:none!important}
+@media(max-width:899px){
+ #map{display:block;margin-top:20px}
+ .root{text-align:start;padding:12px 16px;border-radius:12px}
+ .branches{padding:14px 0 0 26px;gap:12px}
+ .panel{margin:0 0 8px -8px}
+ .now{padding:14px}
+}
+@media(max-width:480px){.leaf{flex-wrap:wrap;gap:0 10px}.leaf time{margin-inline-start:0;flex-basis:100%}.road li{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><h1>Project map</h1><p id="upd">Loading the map</p></div>
+ <form class="find" role="search">
+  <input id="q" type="search" autocomplete="off" placeholder="Search decisions, results, topics" aria-label="Search the project">
+  <button type="button" id="clear" hidden>Clear</button>
+ </form>
+</header>
+<main>
+ <section class="need" id="need" hidden><h2>Waiting on you</h2><ol id="todo"></ol></section>
+ <div id="map"></div>
+ <section class="hits" id="hits" aria-live="polite" hidden></section>
+</main>
+<footer id="foot"></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e};
+const attr=(e,o)=>{for(const k in o)e.setAttribute(k,o[k]);return e};
+const GROUPS=[['decision','Decisions'],['result','Results'],['doc','Documents and pages'],['topic','Explained']];
+const VERDICT={pass:'Passed',near:'Near miss',fail:'Failed'};
+const COMMON=new Set('a an and are about at be can could decide decided did do does for from how i in is it me my of on or our should that the this to was we were what when where which why with would you your'.split(' '));
+const wide=matchMedia('(min-width:900px)');
+let D,byId={},byBranch={},sel='btc',open=new Set(['decision']),leaf=null,filter='all';
+
+const day=(iso,year)=>{const [y,m,d]=iso.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',...(year&&{year:'numeric'})})};
+const when=i=>i.dateLabel||day(i.date);
+const safe=(label,url)=>/^https:\/\//.test(url)?el('a',{href:url,target:'_blank',rel:'noopener',textContent:label}):label;
+const rich=parts=>parts.map(([t,u])=>u?safe(t,u):t);
+const branchName=id=>D.branches.find(b=>b.id===id).name;
+
+function marked(text,words){
+  if(!words.length)return[text];
+  const re=new RegExp('('+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','ig');
+  return text.split(re).map((t,n)=>n%2?el('mark',{textContent:t}):t);
+}
+function detail(i,words=[]){
+  const src=el('div',{className:'meta'},'Source: ',...i.src.map(([l,u])=>safe(l,u)));
+  const rel=(i.rel||[]).length?el('div',{className:'rel'},'Connected to',...i.rel.map(r=>
+    el('button',{type:'button',textContent:byId[r].title,onclick:()=>go(r)}))):null;
+  return el('div',{className:'body'},el('p',{},...marked(i.text,words)),src,rel);
+}
+function nowCard(b){
+  const road=el('ol',{className:'road'},...D.steps.map((s,n)=>{
+    const k=n+1,c=k<b.step?'done':k===b.step?'here':'';
+    return attr(el('li',{className:c,textContent:k,title:s}),{'aria-label':`Step ${k}, ${s}${c==='done'?', done':c?', you are here':''}`})}));
+  return el('div',{className:'now node'},
+    el('h3',{textContent:`Step ${b.step} of 10: ${D.steps[b.step-1]}`}),road,
+    el('p',{},...rich(b.state)),el('p',{},el('b',{textContent:'Waiting for: '}),...rich(b.blocking)));
+}
+function panel(b){
+  const p=el('div',{className:'panel',id:'panel'});
+  if(b.kind==='track')p.append(nowCard(b));
+  for(const [type,name] of GROUPS){
+    const items=byBranch[b.id].filter(i=>i.type===type);
+    if(!items.length)continue;
+    const on=open.has(type);
+    const head=attr(el('button',{type:'button',className:'node',id:'g-'+type,onclick:()=>{on?open.delete(type):open.add(type);draw('g-'+type)}},
+      el('span',{className:'chev'}),name,el('i',{textContent:items.length})),{'aria-expanded':on});
+    const g=el('section',{className:'group'},head);
+    if(on)g.append(el('ul',{className:'leaves'},...items.map(i=>{
+      const is=leaf===i.id;
+      const btn=attr(el('button',{type:'button',className:'leaf',id:'i-'+i.id,onclick:()=>{leaf=is?null:i.id;setHash(leaf||sel);draw('i-'+i.id)}},
+        i.verdict?el('span',{className:'v '+i.verdict,textContent:VERDICT[i.verdict]}):null,
+        el('span',{textContent:i.title}),el('time',{textContent:when(i)})),{'aria-expanded':is});
+      return el('li',{},btn,is?detail(i):null)})));
+    p.append(g);
+  }
+  return p;
+}
+function draw(focus){
+  const map=$('map');
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-hidden','true');
+  const list=el('div',{className:'branches'});
+  const cur=D.branches.find(b=>b.id===sel);
+  let kind='';
+  for(const b of D.branches){
+    if(b.kind!==kind){kind=b.kind;list.append(el('h2',{textContent:kind==='track'?'The three tracks':'Around them'}))}
+    const on=b.id===sel;
+    list.append(attr(el('button',{type:'button',className:'branch '+(b.kind==='track'?'track':'side'),id:'b-'+b.id,
+      onclick:()=>{const shut=on&&!wide.matches;sel=shut?null:b.id;leaf=null;open=new Set([firstGroup(b.id)]);setHash(sel||'map');draw('b-'+b.id)}},
+      el('b',{textContent:b.name}),
+      b.kind==='track'?el('span',{className:'step',textContent:`Step ${b.step}: ${D.steps[b.step-1]}`}):null,
+      el('span',{textContent:b.line})),{'aria-expanded':on}));
+    if(on&&!wide.matches)list.append(panel(b));
+  }
+  const root=el('div',{className:'root node'},'Algo trading bot');
+  map.replaceChildren(svg,root,list,...(wide.matches&&cur?[panel(cur)]:[]));
+  lines();
+  if(focus)$(focus)?.focus({preventScroll:true});
+}
+function lines(){
+  const map=$('map'),svg=map.querySelector('svg');
+  if(!svg||map.hidden)return;
+  const o=map.getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{l:r.left-o.left,r:r.right-o.left,t:r.top-o.top,b:r.bottom-o.top,m:(r.top+r.bottom)/2-o.top}};
+  const root=map.querySelector('.root'),out=[];
+  const add=(d,on)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);if(on)p.setAttribute('class','on');on?out.push(p):out.unshift(p)};
+  const curve=(x1,y1,x2,y2)=>`M${x1} ${y1}C${(x1+x2)/2} ${y1} ${(x1+x2)/2} ${y2} ${x2} ${y2}`;
+  const bs=[...map.querySelectorAll('.branch')];
+  if(wide.matches){
+    root.style.marginTop='0px';
+    const mid=(box(bs[0]).t+box(bs.filter(b=>b.classList.contains('track')).pop()).b)/2,h=root.offsetHeight;
+    root.style.marginTop=Math.max(0,mid-h/2)+'px';
+    const a=box(root);
+    for(const b of bs){const c=box(b);add(curve(a.r,a.m,c.l,c.m),b.id==='b-'+sel)}
+    const s=$('b-'+sel);
+    if(s){const c=box(s);for(const n of map.querySelectorAll('.panel .node')){const k=box(n);const y=Math.min(k.m,k.t+24);add(curve(c.r,c.m,k.l,y),true)}}
+  }else{
+    root.style.marginTop='';
+    const a=box(root),x=a.l+10;
+    for(const b of bs){const c=box(b),y=c.t+24;add(`M${x} ${a.b}V${y-10}Q${x} ${y} ${x+10} ${y}H${c.l}`,b.id==='b-'+sel)}
+  }
+  svg.replaceChildren(...out);
+}
+function firstGroup(id){return GROUPS.map(g=>g[0]).find(t=>byBranch[id].some(i=>i.type===t))}
+function setHash(h){try{history.replaceState(null,'','#'+h)}catch{}}
+function go(id){
+  const i=byId[id];
+  $('q').value='';search();
+  if(i){sel=i.branch;open=new Set([i.type]);leaf=id}
+  else if(byBranch[id]){sel=id;leaf=null;open=new Set([firstGroup(id)])}
+  else return;
+  setHash(id);
+  const at=(i?'i-':'b-')+id;draw(at);
+  $(at).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+function search(){
+  const q=$('q').value.trim(),all=q.toLowerCase().split(/[\s?,]+/).filter(Boolean),on=all.length>0;
+  const key=all.filter(w=>!COMMON.has(w)),words=key.length?key:all;
+  $('clear').hidden=!on;$('map').hidden=on;$('hits').hidden=!on;$('need').hidden=on||!D.todo.length;
+  if(!on){lines();return}
+  const scored=D.items.map(i=>{
+    const t=i.title.toLowerCase(),x=(i.text+' '+(i.tags||'')).toLowerCase(),b=branchName(i.branch).toLowerCase();
+    let s=0,hit=0;for(const w of words){const n=(t.includes(w)?5:0)+(x.includes(w)?2:0)+(b.includes(w)?1:0);if(n)hit++;s+=n}
+    if((t+' '+x).includes(words.join(' ')))s+=4;
+    return{i,s,hit}});
+  const best=Math.max(...scored.map(r=>r.hit));
+  const found=scored.filter(r=>r.hit&&r.hit===best).sort((a,b)=>b.s-a.s||b.i.date.localeCompare(a.i.date)).map(r=>r.i);
+  const shown=found.filter(i=>filter==='all'||i.type===filter);
+  const chips=el('div',{className:'chips'},...[['all','All'],...GROUPS].map(([t,n])=>{
+    const c=t==='all'?found.length:found.filter(i=>i.type===t).length;
+    return attr(el('button',{type:'button',textContent:`${n} ${c}`,onclick:()=>{filter=t;search()}}),{'aria-pressed':filter===t})}));
+  $('hits').replaceChildren(el('h2',{textContent:found.length?`${found.length} found`:'Nothing found'}),
+    found.length?chips:el('p',{textContent:'Try fewer or simpler words, or ask Claude in the project chat.'}),
+    ...shown.map(i=>{
+      const name=GROUPS.find(g=>g[0]===i.type)[1].replace(/s( and pages)?$/,'');
+      return el('article',{className:'hit'},
+        el('h3',{},...marked(i.title,words)),
+        el('p',{className:'where'},i.verdict?el('span',{className:'v '+i.verdict,textContent:VERDICT[i.verdict]}):name,` · ${branchName(i.branch)} · ${when(i)} `),
+        detail(i,words),
+        el('div',{className:'rel'},el('button',{type:'button',textContent:'Show on the map',onclick:()=>go(i.id)})))}));
+}
+function start(){
+  for(const b of D.branches)byBranch[b.id]=[];
+  for(const i of D.items){byId[i.id]=i;byBranch[i.branch].push(i)}
+  for(const k in byBranch)byBranch[k].sort((a,b)=>b.date.localeCompare(a.date));
+  $('upd').textContent=`Updated ${day(D.updated,true)}`;
+  $('todo').replaceChildren(...D.todo.map(t=>el('li',{},...rich(t))));
+  $('foot').textContent=`${D.tries} settings tried so far. Current steps and your to-do list come from STATUS.md; every entry links to where it came from.`;
+  const h=location.hash.slice(1);
+  if(byId[h]||byBranch[h]){$('need').hidden=!D.todo.length;go(h)}else{if(!wide.matches)sel=null;search();draw()}
+  new ResizeObserver(()=>lines()).observe($('map'));
+  wide.addEventListener('change',()=>{if(wide.matches&&!sel)sel='btc';draw()});
+  document.fonts?.ready.then(lines);
+  addEventListener('hashchange',()=>go(location.hash.slice(1)));
+}
+$('q').addEventListener('input',()=>{if(D){filter='all';search()}});
+$('clear').onclick=()=>{$('q').value='';search();$('q').focus()};
+document.querySelector('.find').addEventListener('submit',e=>{e.preventDefault();$('q').blur()});
+const boot=async saved=>{
+  try{const r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0;D=await r.json()}
+  catch{$('upd').textContent='The map could not load. Refresh the page to try again.';return}
+  start();
+  if(saved?.q){$('q').value=saved.q;search()}
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({q:$('q').value}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
