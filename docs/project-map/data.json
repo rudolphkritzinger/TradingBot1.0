@@ -523,6 +523,29 @@
    "tags": "setup install"
   },
   {
+   "id": "trend-spikes",
+   "branch": "trend",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Why BTC and ETH spiked at different times",
+   "text": "Each spike is one trade: ETH from 21 July 2020 (+33.8R) and BTC from 9 January 2023 (+31.7R). A quiet market gave a tight stop, then price ran without a deep dip. Last month's better coin was better again in only 55% of months, so switching between them is close to a coin flip.",
+   "src": [
+    [
+     "2026-12-23_BTC_ETH_spikes.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_ETH_spikes.md"
+    ],
+    [
+     "Your question",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M379NcE7BhrwaR4V4mNi8dm2"
+    ]
+   ],
+   "rel": [
+    "trend-stage1",
+    "trend-stop"
+   ],
+   "tags": "Ethereum switch combine one bot 2020 2023 DeFi FTX"
+  },
+  {
    "id": "trend-stage1",
    "branch": "trend",
    "type": "result",
