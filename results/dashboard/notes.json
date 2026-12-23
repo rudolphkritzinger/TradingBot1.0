@@ -90,6 +90,11 @@
    "order": 20,
    "idea": "The Bitcoin bot's exact rules, unchanged, on eight other coins, to see if the edge is real outside Bitcoin. The first row combines all eight.",
    "combined": 1
+  },
+  "2026-12-23_ETH_TRENDH4_v2": {
+   "order": 21,
+   "idea": "40 changes to the trend breakout on ETH: breakout length, trailing stop, entry, longs only, quiet markets, first stop and Bitcoin's trend. The first row is the current rules.",
+   "combined": 1
   }
  }
 }

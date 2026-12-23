@@ -37,12 +37,13 @@ Each strategy has its own track through these steps, so one strategy’s open st
 - [ ] Rudolph: Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
 - [ ] Rudolph: Glance at the Experts tab daily; report any ERROR, FAIL or KILL line.
 - [ ] Rudolph: Send the MT5 trades log for the Monday check-in.
+- [ ] Rudolph: Decide whether the picked ETH trend version gets one locked 2026 check, or ETH tuning ends.
 
 ### Other strategies
 
 | Strategy | Where it is | Status | Next |
 | --- | --- | --- | --- |
-| Trend breakout, improved version | Stopped at step 4: stage 1 failed on eight other coins | Failed | None. The BTC demo decides |
+| Trend breakout, improved version | Step 4: eight coins failed, then an ETH version came close | Near miss | Rudolph: one locked 2026 check, or stop |
 | US500 intraday and multi-day ideas | Stopped at step 4: none of the 6 tests passed | Failed | None |
 | Other niche ideas | Stopped at step 4: none passed | Failed | None |
 | Qullamaggie-style stock picker | Stopped at step 4: Test 1 failed on 23 Dec 2026 | In progress | Nothing. The picker had to pass Test 1 for the idea to continue |
@@ -556,6 +557,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-23 | Deep dive on the ETH trend breakout and 40 new versions. Override: the coins plan said tuning stops after stage 1 failed. Still open for ETH: the missed data check, Exness’s real costs, and three lines of the fixed bar. | Rudolph asked for it, to see if the profit factor of 1.79 can go higher. Plan and pass bar written first (results/plans/2026-12-23\_ETH\_TrendH4\_v2\_plan.md). |
 | 2026-12-23 | One home per fact: this doc holds the rules, specs and logs; STATUS.md holds the current step and to-do list; results files hold the numbers. The project map and dashboard are built from those, and a sync check flags anything that doesn’t match. | Rudolph: the project doc and the map must not drift apart. How it works: STATUS.md, section 4c. |
 | 2026-12-23 | Stock picker Test 1 moved to Alpaca’s free data (2016 to 2025). It failed, so the stock picker track stops. | QuantConnect asked for a payment card. Rudolph opened the Alpaca account for version 2 of the plan, which says the picker must pass for the idea to continue. |
 | 2026-12-23 | Stock picker Test 1 approved: Qullamaggie-style picks against random stocks, on QuantConnect’s free plan, starting with a trial run (step 0). | Rudolph approved the plan (results/plans/2026-12-23\_StockPicker\_Test1\_plan.md). If the picks can’t beat random stocks, no entry rule will save the strategy. |
@@ -595,6 +597,7 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 
 | Date | Idea | Result | Lesson |
 | --- | --- | --- | --- |
+| 2026-12-23 | ETH trend breakout: 40 new versions of the BTC rules, 2018 to 2025, Binance prices, assumed costs. Pick: 30-bar breakout, 6 ATR trailing stop, longs only. results/2026-12-23\_ETH\_TrendH4\_v2.md | Failed the bar, near miss: PF 2.86 against 1.79, better on unseen years (2.03 against 1.38) and on 8 of 8 other markets, but 131 trades (needs 150) and 2018 lost 3.3R. | Longs only and a wider trailing stop helped most. It makes less in total (+154.8R against +176.8R) with a smaller worst drop (10.8R against 19.6R). Current rules stay. 2026 not used. Tries so far: 333. |
 | 2026-12-23 | Stock picker Test 1: the 20 strongest US stocks each month against 1,000 random portfolios, July 2016 to 2025, Alpaca data including failed stocks, after costs. 3 versions. results/2026-12-23\_StockPicker\_Test1.md | Failed: the strongest stocks lost 90% and beat 0% of random portfolios. With a quiet pause: -1.3%, beat 55%. With a clean chart too: -9.9%, beat 14%. | Buying the biggest risers and holding a month often buys the top of a spike. Entries and stops were not tested. Tries so far: 293, with these 3 versions counted apart. |
 | 2026-12-23 | BTC trend breakout rules, unchanged, on eight other coins (ETH, EOS, XRP, TRX, ADA, ETC, NEO, BNB), 2018 to 2025, Binance prices, assumed costs. Fixed bar plus 5 of 8 coins at PF 1.2. results/2026-12-23\_Coins\_TrendH4\_stage1.md | Failed: PF 1.30, +72.9R, beat 99.6% of random and 5 of 8 coins reached PF 1.2, but 2023 lost 5.5R and the worst drop was 16.3R (limit 15R). | The pattern is not only Bitcoin, but it faded: PF 1.66 in 2018 to 2021, 1.04 in 2022 to 2025. The 23 planned rule changes are cancelled; the BTC demo decides. 2026 not used. Tries so far: 293. |
 | 2026-12-22 | BTC H4 trend bot, step 8 checks on the Exness demo: compile, TB\_SelfTest, brake drills (plumbing, leverage guard, news pause, daily cap, kill switch). results/2026-12-22\_BTC\_TrendH4\_demo\_start.md, PR 16 | Passed: 0 compile errors, self-test 44 passed, 0 failed; every brake blocked or closed a demo trade as designed. Drills cost 0.24% of the account. Real strategy started 22 Dec 14:07 UTC. | The bot only trades with its own Allow Algo Trading box ticked, at 1:100 leverage and outside news pauses. Step 9 (demo forward test) starts now. Not a new try (285). |

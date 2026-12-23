@@ -134,10 +134,10 @@ def h4_bars(m: L.M1):
     return dict(O=O, H=H, L=Lo, C=C, T=T, i1=starts)
 
 
-def trend_sim(m, B, j, side, fill, atr, k, weekend_flat):
+def trend_sim(m, B, j, side, fill, atr, k, weekend_flat, first=2):
     """Walk one trend trade from H4 bar j. Returns trade dict."""
     O, H, Lo, C, T = B["O"], B["H"], B["L"], B["C"], B["T"]
-    stop = fill - side * 2 * atr[j]
+    stop = fill - side * first * atr[j]
     risk = abs(fill - stop)
     ext = H[j] if side > 0 else Lo[j]
     n = len(O)
