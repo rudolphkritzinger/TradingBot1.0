@@ -1907,7 +1907,7 @@
    "type": "topic",
    "date": "2026-12-15",
    "title": "Close call: Bitcoin on Mondays",
-   "text": "Following Bitcoin's weekend move for 8 hours made money in all 8 years, but its profit factor of 1.19 just missed the 1.2 bar and it nearly vanishes at double costs.",
+   "text": "Following Bitcoin's weekend move for 8 hours made money in all 8 years, but its profit factor of 1.19 just missed the 1.2 bar and it nearly vanishes at double costs. Graded Potential on 23 December, led by the 24-hour version: profit factor 1.29.",
    "src": [
     [
      "2026-12-15_Niche_v1.md",
@@ -2116,9 +2116,8 @@
   {
    "id": "grades-result",
    "branch": "rules",
-   "type": "result",
+   "type": "topic",
    "date": "2026-12-23",
-   "verdict": "pass",
    "title": "Past tests graded again: 12 Potential, 12 Drop",
    "text": "No idea is a Candidate yet. The Bitcoin demo bot is Potential: on 2021 to 2025 it beat only 77.5% of random directions and made slightly less than always buying. Its demo carries on unchanged. After the bot and the US500 gap fade, Bitcoin's Monday follow-through is next in line: profit factor 1.29, better than 100% of random runs.",
    "src": [

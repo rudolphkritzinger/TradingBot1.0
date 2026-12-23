@@ -424,7 +424,7 @@ Write the pass bar before the test. A result only counts if it clears every chec
 
 **Done when** (checked per strategy track):
 
-- Reaches the Candidate grade (below)
+- Reaches the Candidate grade (below). The BTC trend bot went through before this rule, with Rudolph’s OK, and stays on demo
 - 2026 hold-out used once on frozen settings and passed
 - Hold-out use logged in results/holdout\_log.json
 
