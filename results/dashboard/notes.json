@@ -1,11 +1,11 @@
 {
- "about": "Plain-English notes the dashboard shows beside the raw results. Edit freely; results/runs/*.json stay untouched. order = timeline order. recheck_of = same settings re-run (not new tries).",
+ "about": "Plain-English notes the dashboard shows beside the raw results. Edit freely; results/runs/*.json stay untouched. order = timeline order. recheck_of = same settings re-run (not new tries). combined = number of rows that only add up other rows of the same test (not tries).",
  "candidate": {
   "test_id": "2026-12-15_BTC_TRENDH4_v1b",
   "variation_id": "n20_k4_sma200",
   "title": "BTC trend breakout (4-hour)",
   "status": "Current candidate. In the build period (2018 to 2025) it passed every check except one: it lost money in 2022. Rudolph approved one formal 2026 hold-out test on frozen settings, and it passed. Step 7 stress tests passed 2026-12-20: walk-forward 4 of 5 unseen years profitable (PF 1.42), Monte Carlo 95th-percentile worst drop 7.7-8.7% at 0.25% risk.",
-  "next": "Step 8: build it as a demo-only MQL5 strategy on the skeleton bot, then step 9: demo forward test. Live trading only after the demo matches the backtest."
+  "next": "Step 9: demo forward test, running since 2026-12-22. Live trading only after the demo matches the backtest."
  },
  "tests": {
   "2026-12-14_US500_ORB_v1": {
@@ -85,6 +85,11 @@
    "order": 19,
    "idea": "Step 7 stress test: the Bitcoin trend breakout's settings picked blind on 3 older years, then traded on the next unseen year (walk-forward). Picks from the same 18 settings, so not new tries.",
    "recheck_of": "2026-12-15_BTC_TRENDH4_v1b"
+  },
+  "2026-12-23_COINS8_TRENDH4_v1": {
+   "order": 20,
+   "idea": "The Bitcoin bot's exact rules, unchanged, on eight other coins, to see if the edge is real outside Bitcoin. The first row combines all eight.",
+   "combined": 1
   }
  }
 }
