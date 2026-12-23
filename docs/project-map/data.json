@@ -32,11 +32,6 @@
    [
     "Decide whether ETH joins the demo test with the Bitcoin bot's rules."
    ]
-  ],
-  [
-   [
-    "Decide whether the VPIN breakout test runs once or gets parked."
-   ]
   ]
  ],
  "tries": 412,
@@ -233,29 +228,29 @@
    "tiny": "VPIN",
    "line": "Only trade Bitcoin breakouts when buying or selling is unusually one-sided.",
    "step": 4,
-   "stopped": false,
+   "stopped": true,
    "state": [
     [
-     "Research done, test plan frozen, nothing backtested. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ("
+     "Parked by Rudolph 2026-12-23, nothing backtested. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ("
     ],
     [
      "report",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_VPIN_feasibility.md"
     ],
     [
-     "). Four versions are ready to run ("
+     "). A frozen four-version test stays on file ("
     ],
     [
      "plan",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md"
     ],
     [
-     "). Claude advises parking it"
+     ")."
     ]
    ],
    "blocking": [
     [
-     "Rudolph: run the test once, or park it"
+     "Nothing"
     ]
    ]
   },
@@ -2287,6 +2282,29 @@
    "tags": "order flow toxicity informed trading jumps binance"
   },
   {
+   "id": "vpin-park",
+   "branch": "vpin",
+   "type": "decision",
+   "date": "2026-12-23",
+   "title": "VPIN breakout is parked",
+   "text": "You chose to park it instead of running the frozen test. VPIN added almost nothing to recent wildness and volume, so a pass was unlikely. The plan stays on file. New evidence that VPIN predicts direction would be a reason to reopen it.",
+   "src": [
+    [
+     "Your choice",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3Y225Fujj4EpPb1bUeD33nV"
+    ],
+    [
+     "2026-12-23_BTC_VPIN_feasibility.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_VPIN_feasibility.md"
+    ]
+   ],
+   "rel": [
+    "vpin-study",
+    "vpin-plan"
+   ],
+   "tags": "parked stopped order flow"
+  },
+  {
    "id": "vpin-study",
    "branch": "vpin",
    "type": "topic",
@@ -2316,7 +2334,7 @@
    "type": "doc",
    "date": "2026-12-23",
    "title": "The frozen VPIN test plan",
-   "text": "One candidate and three comparison versions: another way to measure VPIN, no filter, and a plain wildness filter. VPIN only passes if it beats the last two. Not run. Running it would add 4 tries.",
+   "text": "One candidate and three comparison versions: another way to measure VPIN, no filter, and a plain wildness filter. VPIN only passes if it beats the last two. Not run: the idea is parked. Running it would add 4 tries.",
    "src": [
     [
      "2026-12-23_BTC_VPIN_Breakout_v1_plan.md",

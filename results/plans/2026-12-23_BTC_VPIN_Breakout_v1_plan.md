@@ -1,6 +1,6 @@
 # VPIN-filtered Bitcoin breakout v1: frozen spec and test plan (written before any run)
 
-Written 2026-12-23. **Nothing has been run. It runs only if Rudolph says so** (STATUS.md, section 4). Rudolph's idea and brief.
+Written 2026-12-23. **Parked by Rudolph the same day, never run. It runs only if Rudolph reopens it** (STATUS.md, section 4). Rudolph's idea and brief.
 Research behind it: [feasibility report](../2026-12-23_BTC_VPIN_feasibility.md). It advises against running this.
 
 **In plain words:** when Bitcoin breaks out of its last day's range *and* trading was already unusually one-sided, go with the break, with a hard stop,
