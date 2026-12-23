@@ -1,6 +1,6 @@
 # Stock trend v1: new highs with a wide trailing stop, small and mid-size US stocks
 
-**Status: draft, written before any run. Nothing has been tested. Waiting for Rudolph's yes.**
+**Status: approved by Rudolph on 2026-12-23 (17:28 UTC). Rules and pass bar were written before any run.**
 Background and sources: [High-return strategies outside Bitcoin](https://claude.ai/artifact/JdP55qHV79Aq2na5N3SXZ3).
 Costs and signal counts: [cost check](../2026-12-23_SmallMid_cost_check.md).
 
@@ -33,6 +33,21 @@ Separate track. The BTC demo bot, its settings and its account are not touched. 
 **Costs, per round trip:** 1.0% for $2-5M traded a day, 0.7% for $5-20M, 0.5% for $20-100M, 0.3% above that, plus $0.35 an order on a $25,000 account.
 Each is the measured mean spread at 10:30 plus about 0.2% for slippage. Double-cost run: all of it times two.
 Weak spot: we buy at the open, where spreads are wider than at 10:30. The double-cost line covers that.
+
+### Details filled in before the run (they change no rule or pass line above)
+
+- Order within a day: sales at the open, then buys at the open, then broker stops during the day. A freed place can be refilled at the same open.
+- Position size is 4% of the account's value at the previous close. If winners have grown and less cash is left, it buys with what is left,
+  and skips the buy when that is under half the normal size.
+- A stock already held is not bought twice. A signal that finds no free place is gone; it is not kept for later.
+- The stock must trade on the next market day, or the signal is dropped. Costs use the 42-day money traded on the signal day, half on the buy, half on the sale.
+- Accounts start at $25,000 and are valued at each close, dividends included. Trades still open at the end count at the last close.
+- **Random portfolios:** on each day with signals, as many stocks are drawn from that day's list as there were signals, and the same 25-place rules fill
+  the account. For B the days are the same as B's; for C the list also leaves out the jumpiest fifth.
+- **"The middle one":** each pass line uses the median across the 1,000 draws (median return, median profit factor, median worst drop, median number of
+  profitable years, median share of the best year).
+- "Worst drop" is measured on daily closes, for the portfolios and for IWM.
+- Shell companies waiting for a merger (SPACs) stay on the list, because the rules above don't exclude them. Their share of signals is reported.
 
 ## Versions (3 candidates and 1 comparison, all 4 counted as tries)
 
