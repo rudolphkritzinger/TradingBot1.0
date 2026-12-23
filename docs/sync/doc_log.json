@@ -377,6 +377,18 @@
     "vpin-park"
    ],
    "seen": "adb25bdb8ada"
+  },
+  "2026-12-23 | Test a 3x Nasdaq fund held only above": {
+   "map": [
+    "nasdaq3x"
+   ],
+   "seen": "ba1ff1426e86"
+  },
+  "2026-12-23 | 3x Nasdaq fund only above": {
+   "map": [
+    "nasdaq3x"
+   ],
+   "seen": "d8d9c38b02b4"
   }
  },
  "elsewhere": []
