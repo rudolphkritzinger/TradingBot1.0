@@ -389,6 +389,12 @@
     "nasdaq3x"
    ],
    "seen": "d8d9c38b02b4"
+  },
+  "2026-12-23 | Trend following across many markets": {
+   "map": [
+    "multitrend"
+   ],
+   "seen": "ec19bf2d2a10"
   }
  },
  "elsewhere": []
