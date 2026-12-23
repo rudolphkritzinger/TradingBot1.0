@@ -26,6 +26,7 @@ Source rule: every number here links to the file it came from.
 | Adaptive idea: a defender next to the BTC trend bot, or holding Bitcoin in uptrends | Stopped at 4 Research | **Holding in uptrends failed** 2026-12-23, 5 of 6 checks: it beat buy and hold, but gave less for its risk than the demo bot alone (1.19 against 1.55) ([result](results/2026-12-23_BTC_HoldSwitch_v1.md)). **The defender failed** 2026-12-23: 0 of 24 versions passed, and the best one next to the trend bot gave less for its risk than the bot alone ([result](results/2026-12-23_BTC_Defender_v1.md)). The condition map stays useful: the bot earns most in quiet markets, almost nothing in wild ones ([map](results/2026-12-23_BTC_Condition_Map.md)) | Nothing |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
 | Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
+| Stock trend (small and mid-size US stocks at new highs, not Exness) | 2 Idea | Test plan drafted 2026-12-23, **nothing run** ([plan](results/plans/2026-12-23_StockTrend_v1_plan.md)). Real trading costs measured first ([cost check](results/2026-12-23_SmallMid_cost_check.md)) | Rudolph: approve the test plan or not |
 
 Roadmap steps: 1 ground rules · 2 idea · 3 data · 4 research · 5 strategy spec · 6 backtest · 7 stress test ·
 8 build · 9 demo forward test · 10 small live test. Each step's "done when" list is in the project doc.
@@ -144,6 +145,7 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 | [Niche ideas report](https://claude.ai/artifact/YGq5d7V54SyYUFAY2dcHN4) | The ranked list of less common strategy ideas and how the 11 tested ones did |
 | [Trend breakout test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) | Same rules on eight other coins first, then 23 rule changes only if that passes |
 | [Qullamaggie stock picking](https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix) | How he picks stocks, how the bot can copy it, and the Test 1 plan |
+| [High-return strategies outside Bitcoin](https://claude.ai/artifact/JdP55qHV79Aq2na5N3SXZ3) | Which non-Bitcoin ideas hold up after costs, ranked, and the stock trend test plan |
 | [Small-cap deep dive](https://claude.ai/artifact/XsQ3bGxwZrQC24CYN92Do5) | Small-cap momentum breakouts: how they work, why Exness can't trade them, platform options |
 
 ## 4c. One home per fact

@@ -187,6 +187,40 @@
    ]
   },
   {
+   "id": "stocktrend",
+   "kind": "track",
+   "name": "Stock trend",
+   "short": "Stock trend",
+   "tiny": "Stocks",
+   "line": "Buy small and mid-size US stocks at new highs and trail a wide stop. Not tested yet.",
+   "step": 2,
+   "stopped": false,
+   "state": [
+    [
+     "Test plan drafted 2026-12-23, nothing run ("
+    ],
+    [
+     "plan",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_StockTrend_v1_plan.md"
+    ],
+    [
+     "). Real trading costs measured first ("
+    ],
+    [
+     "cost check",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_SmallMid_cost_check.md"
+    ],
+    [
+     ")"
+    ]
+   ],
+   "blocking": [
+    [
+     "Rudolph: approve the test plan or not"
+    ]
+   ]
+  },
+  {
    "id": "failed",
    "kind": "side",
    "name": "Ideas that failed",
@@ -1366,6 +1400,82 @@
     "qulla-picks"
    ],
    "tags": "research"
+  },
+  {
+   "id": "stocktrend-report",
+   "branch": "stocktrend",
+   "type": "doc",
+   "date": "2026-12-23",
+   "title": "High-return strategies outside Bitcoin",
+   "text": "A ranked look at ways to make high returns without Bitcoin. Nothing found gives very high returns reliably: the honest candidates made about 13% to 16% a year with drops of 30% or more. New highs with a trailing stop is the one to test first.",
+   "src": [
+    [
+     "Report",
+     "https://claude.ai/artifact/JdP55qHV79Aq2na5N3SXZ3"
+    ]
+   ],
+   "rel": [
+    "qulla-result",
+    "stocktrend-plan",
+    "pead"
+   ],
+   "tags": "small cap mid cap insider momentum value leveraged"
+  },
+  {
+   "id": "stocktrend-plan",
+   "branch": "stocktrend",
+   "type": "doc",
+   "date": "2026-12-23",
+   "title": "Stock trend test plan, waiting for your yes",
+   "text": "Three versions and one comparison, with the pass bar fixed in advance. It buys US stocks at a one-year high, holds up to 25 of them and lets a wide trailing stop decide the exit. Nothing has been run.",
+   "src": [
+    [
+     "2026-12-23_StockTrend_v1_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_StockTrend_v1_plan.md"
+    ]
+   ],
+   "rel": [
+    "stocktrend-report",
+    "stocktrend-costs"
+   ],
+   "tags": "new highs trailing stop IWM"
+  },
+  {
+   "id": "stocktrend-costs",
+   "branch": "stocktrend",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "What small stocks cost to trade",
+   "text": "Measured on 780 recorded quotes from 2025. The typical gap between buy and sell price is 0.31% for stocks trading $5-20 million a day. For the opening range breakout on busy stocks it eats over half the stop distance, so that idea is dropped.",
+   "src": [
+    [
+     "2026-12-23_SmallMid_cost_check.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_SmallMid_cost_check.md"
+    ]
+   ],
+   "rel": [
+    "stocktrend-plan",
+    "orb"
+   ],
+   "tags": "spread slippage stocks in play"
+  },
+  {
+   "id": "stocktrend-insiders",
+   "branch": "failed",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Copying insider purchases: why not",
+   "text": "Not tested by us. Studies show the gain comes before the public can see the filing. Bought afterwards, one large study found it trailed the market once trading was realistic.",
+   "src": [
+    [
+     "Report",
+     "https://claude.ai/artifact/JdP55qHV79Aq2na5N3SXZ3"
+    ]
+   ],
+   "rel": [
+    "stocktrend-report"
+   ],
+   "tags": "Form 4 cluster buying directors"
   },
   {
    "id": "orb",
