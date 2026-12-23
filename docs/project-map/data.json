@@ -27,9 +27,14 @@
    [
     "Send the MT5 trades log for the Monday check-in."
    ]
+  ],
+  [
+   [
+    "Decide whether the picked ETH trend version gets one locked 2026 check, or ETH tuning ends."
+   ]
   ]
  ],
- "tries": 293,
+ "tries": 333,
  "branches": [
   {
    "id": "btc",
@@ -66,29 +71,29 @@
    "tiny": "Trend",
    "line": "Do the same rules work on other coins? Only then try changing them.",
    "step": 4,
-   "stopped": true,
+   "stopped": false,
    "state": [
     [
-     "Stage 1 failed on 2026-12-23: eight coins together PF 1.30, but 2023 lost and the worst drop was 16.3R against 15R. Rule changes cancelled as planned ("
+     "Eight coins failed ("
     ],
     [
      "stage 1",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Coins_TrendH4_stage1.md"
     ],
     [
-     ", "
+     "). Then 40 new ETH versions, an override Rudolph asked for: the pick scored PF 2.86 against 1.79 and passed the unseen-year and other-market checks, but missed the fixed bar (131 trades against 150, 2018 lost 3.3R) ("
     ],
     [
-     "plan",
-     "https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah"
+     "ETH v2",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_ETH_TrendH4_v2.md"
     ],
     [
-     ")"
+     "). Current rules stay"
     ]
    ],
    "blocking": [
     [
-     "Nothing. The BTC demo decides"
+     "Rudolph: one locked 2026 check, or stop"
     ]
    ]
   },
@@ -521,6 +526,51 @@
    ],
    "rel": [],
    "tags": "setup install"
+  },
+  {
+   "id": "trend-eth-go",
+   "branch": "trend",
+   "type": "decision",
+   "date": "2026-12-23",
+   "title": "Deep dive on ETH, and push its profit factor",
+   "text": "You asked for more ETH tests after the eight-coin test failed. That overrides the plan's rule to stop tuning, so it is logged. The pass bar was written before the tests.",
+   "src": [
+    [
+     "Your message",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3BSHNzb6nis3C1SpoBBTJzb"
+    ],
+    [
+     "2026-12-23_ETH_TrendH4_v2_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_ETH_TrendH4_v2_plan.md"
+    ]
+   ],
+   "rel": [
+    "trend-eth",
+    "trend-stage1"
+   ],
+   "tags": "override Ethereum 1.79"
+  },
+  {
+   "id": "trend-eth",
+   "branch": "trend",
+   "type": "result",
+   "date": "2026-12-23",
+   "verdict": "near",
+   "title": "40 ETH versions: a near miss",
+   "text": "The pick (30-bar breakout, wider 6 ATR trailing stop, longs only) raised the profit factor from 1.79 to 2.86, held up on years it wasn't picked on and helped 8 of 8 other markets. It missed the bar with 131 trades instead of 150 and a small loss in 2018. It also makes less in total.",
+   "src": [
+    [
+     "2026-12-23_ETH_TrendH4_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_ETH_TrendH4_v2.md"
+    ]
+   ],
+   "rel": [
+    "trend-eth-go",
+    "trend-stop",
+    "trend-spikes",
+    "tries"
+   ],
+   "tags": "Ethereum longs only trailing stop quiet market profit factor 1.79 2.86"
   },
   {
    "id": "trend-spikes",
@@ -1335,7 +1385,7 @@
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
-   "text": "293 across 18 tests, and none passed the strict bar. Older notes say 286, which was an adding-up mistake.",
+   "text": "333 across 19 tests. Only 3 cleared the strict bar in full: ETH trend versions that weren't the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
    "src": [
     [
      "STATUS.md",

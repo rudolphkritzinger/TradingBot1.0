@@ -286,6 +286,18 @@
     "qulla-result"
    ],
    "seen": "cf05ceea2f44"
+  },
+  "2026-12-23 | ETH trend breakout: 40 new versions": {
+   "map": [
+    "trend-eth"
+   ],
+   "seen": "7419581a808e"
+  },
+  "2026-12-23 | Deep dive on the ETH trend": {
+   "map": [
+    "trend-eth-go"
+   ],
+   "seen": "2cf212c75585"
   }
  },
  "elsewhere": []
