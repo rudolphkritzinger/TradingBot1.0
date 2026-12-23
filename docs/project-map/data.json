@@ -34,7 +34,7 @@
    ]
   ]
  ],
- "tries": 412,
+ "tries": 424,
  "branches": [
   {
    "id": "btc",
@@ -1737,9 +1737,9 @@
    "branch": "failed",
    "type": "result",
    "date": "2026-12-15",
-   "verdict": "potential",
+   "verdict": "fail",
    "title": "The same US500 ideas, held for days",
-   "text": "0 of 32 passed and 23 lost money. Longer holds alone don't create an edge. Graded Potential, led by the gap fade held 5 days: profit factor 1.42 and better than 90% of random, on 101 trades.",
+   "text": "0 of 32 passed and 23 lost money. Longer holds alone don't create an edge. The best one, the gap fade held 5 days (profit factor 1.42 on 101 trades), was refined on 23 December and failed on unseen years.",
    "src": [
     [
      "2026-12-15_US500_MultiDayHolds_v1.md",
@@ -1755,6 +1755,27 @@
     "gap-lead"
    ],
    "tags": "multi-day longer holds"
+  },
+  {
+   "id": "gapfade-v2",
+   "branch": "failed",
+   "type": "result",
+   "date": "2026-12-23",
+   "verdict": "fail",
+   "title": "US500 gap fade held for days, refined",
+   "text": "12 versions on 2005 to 2015, one picked: buy only. On unseen 2016 to 2023 it made 12.6R at profit factor 1.11 (needed 1.2), but buying on random days did better in 57% of runs. Dropped, no second round. The free minute prices it used go back to 2005.",
+   "src": [
+    [
+     "2026-12-23_US500_GapFade_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_US500_GapFade_v2.md"
+    ]
+   ],
+   "rel": [
+    "multiday",
+    "gap-lead",
+    "grades-result"
+   ],
+   "tags": "S&P 500 gap Oanda SPY older data"
   },
   {
    "id": "niche-round",
@@ -1808,7 +1829,7 @@
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
-   "text": "412 across 22 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
+   "text": "424 across 23 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
    "src": [
     [
      "STATUS.md",
@@ -1887,12 +1908,16 @@
    "branch": "parked",
    "type": "topic",
    "date": "2026-12-15",
-   "title": "Weak lead: gap fade held 5 days",
-   "text": "Profit factor 1.42, but on only 101 trades after 152 tries, which is what luck looks like. A fair check needs US500 one-minute data from before December 2023.",
+   "title": "Gap fade held 5 days: checked and dropped",
+   "text": "Profit factor 1.42, but on only 101 trades after 152 tries, which is what luck looks like. Checked on older prices on 23 December: on 2016 to 2023 the same rules lost money (profit factor 0.95).",
    "src": [
     [
      "2026-12-15_US500_MultiDayHolds_v1.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_US500_MultiDayHolds_v1.md"
+    ],
+    [
+     "2026-12-23_US500_GapFade_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_US500_GapFade_v2.md"
     ]
    ],
    "rel": [
@@ -2118,8 +2143,8 @@
    "branch": "rules",
    "type": "topic",
    "date": "2026-12-23",
-   "title": "Past tests graded again: 12 Potential, 12 Drop",
-   "text": "No idea is a Candidate yet. The Bitcoin demo bot is Potential: on 2021 to 2025 it beat only 77.5% of random directions and made slightly less than always buying. Its demo carries on unchanged. After the bot and the US500 gap fade, Bitcoin's Monday follow-through is next in line: profit factor 1.29, better than 100% of random runs.",
+   "title": "Past tests graded again: 11 Potential, 13 Drop",
+   "text": "No idea is a Candidate yet. The Bitcoin demo bot is Potential: on 2021 to 2025 it beat only 77.5% of random directions and made slightly less than always buying. Its demo carries on unchanged. The US500 gap fade was refined the same day and dropped. Bitcoin's Monday follow-through is next in line: profit factor 1.29, better than 100% of random runs.",
    "src": [
     [
      "2026-12-23_Three_Grades_regrade.md",

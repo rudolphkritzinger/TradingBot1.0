@@ -419,6 +419,18 @@
     "stocktrend-result"
    ],
    "seen": "c3b86658eae1"
+  },
+  "2026-12-23 | Refine the US500 gap fade held for days": {
+   "map": [
+    "gapfade-v2"
+   ],
+   "seen": "92796aafbee6"
+  },
+  "2026-12-23 | US500 gap fade v2, held up to 5 days": {
+   "map": [
+    "gapfade-v2"
+   ],
+   "seen": "5a18e324c18c"
   }
  },
  "elsewhere": []
