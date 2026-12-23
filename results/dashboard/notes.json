@@ -105,6 +105,10 @@
    "order": 23,
    "idea": "15 repairs for the high scorers that failed: Bitcoin and ETH together, an answer to falling years, and taking half the profit early. The first row is the current rules on both coins.",
    "combined": 1
+  },
+  "2026-12-23_BTC_DEFENDER_v1": {
+   "order": 24,
+   "idea": "A defender for the Bitcoin trend bot: bet that failed breakouts and stretched prices come back, always or only in sideways or wild markets."
   }
  }
 }
