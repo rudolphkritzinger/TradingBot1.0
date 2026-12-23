@@ -28,6 +28,7 @@ Source rule: every number here links to the file it came from.
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
 | Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
 | Stock trend (small and mid-size US stocks at new highs, not Exness) | 2 Idea | Test plan drafted 2026-12-23, **nothing run** ([plan](results/plans/2026-12-23_StockTrend_v1_plan.md)). Real trading costs measured first ([cost check](results/2026-12-23_SmallMid_cost_check.md)) | Rudolph: approve the test plan or not |
+| 3x Nasdaq above its 200-day average (US fund, not Exness) | Stopped at 4 Research | **Failed** 2026-12-23, 5 of 8 checks: 19.9% a year against 14.7% for the plain Nasdaq, but a worst drop of 88.1%. None of 24 versions beat the same rule without leverage on return for risk ([result](results/2026-12-23_Nasdaq3x_Trend_v1.md)) | Nothing |
 
 Roadmap steps: 1 ground rules · 2 idea · 3 data · 4 research · 5 strategy spec · 6 backtest · 7 stress test ·
 8 build · 9 demo forward test · 10 small live test. Each step's "done when" list is in the project doc.
@@ -191,8 +192,9 @@ settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`]
 | Defender for the Bitcoin trend bot | 24 | [2026-12-23_BTC_DEFENDER_v1.json](results/runs/2026-12-23_BTC_DEFENDER_v1.json) |
 | **Total** | **412** | |
 
-**Counted apart:** 3 stock-picker versions (Test 1, 2026-12-23) and 18 hold-Bitcoin-in-uptrends versions
-([2026-12-23](results/2026-12-23_BTC_HoldSwitch_v1.md)), 0 passed. They compare whole accounts, not trades, so they are not in `results/runs/`.
+**Counted apart:** 3 stock-picker versions (Test 1, 2026-12-23), 18 hold-Bitcoin-in-uptrends versions
+([2026-12-23](results/2026-12-23_BTC_HoldSwitch_v1.md)) and 24 versions of 3x Nasdaq above its average
+([2026-12-23](results/2026-12-23_Nasdaq3x_Trend_v1.md)), 0 passed. They compare whole accounts, not trades, so they are not in `results/runs/`.
 
 **VPIN study (2026-12-23):** 0 tries. It measured the size of moves, not trades ([report](results/2026-12-23_BTC_VPIN_feasibility.md)). Running its plan would add 4.
 
