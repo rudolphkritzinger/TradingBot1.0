@@ -22,7 +22,7 @@ Source rule: every number here links to the file it came from.
 | **BTC H4 trend breakout** (the candidate) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
 | Trend breakout, improved version (other coins first) | Stopped at 4 Research | Stage 1 failed on 2026-12-23: eight coins together PF 1.30, but 2023 lost and the worst drop was 16.3R against 15R. Rule changes cancelled as planned ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md), [plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah)) | Nothing. The BTC demo decides |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
-| Qullamaggie-style stock picker (US stocks, not Exness) | 3 Data | Test 1 plan approved 2026-12-23 ([plan](results/plans/2026-12-23_StockPicker_Test1_plan.md)); step 0 code is loaded in Rudolph's QuantConnect account but not run. Free WIKI archive checked: no failed stocks before April 2014, so not enough for Test 1 ([check](docs/free-stock-data-check.md)) | Rudolph: OK on the [updated plan](results/plans/2026-12-23_StockPicker_Test1_v2_plan.md) using Alpaca's free data (QuantConnect needs a payment card) |
+| Qullamaggie-style stock picker (US stocks, not Exness) | Stopped at 4 Research | Test 1 **failed** 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ([result](results/2026-12-23_StockPicker_Test1.md)). Version A had to pass for the idea to continue | Nothing |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
 | Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
 
@@ -73,10 +73,10 @@ Decided 2026-12-20 (logged in the doc's decision log):
 - **Live gate:** stays step 9 Part A passed + Part B green (not 100 demo trades).
 - **PR 9:** approved and merged.
 
-Decided 2026-12-23: both test plans approved (trend breakout: other coins first; Qullamaggie Test 1 on QuantConnect's free plan, step 0 first).
+Decided 2026-12-23: both test plans approved (trend breakout: other coins first; Qullamaggie Test 1, later moved from QuantConnect to Alpaca's free data; it failed the same day).
 
 Still open:
-1. **Parked:** post-earnings drift test. Small-cap path replaced by the stock-picker track (QuantConnect free plan, step 0 first).
+1. **Parked:** post-earnings drift test. The small-cap path became the stock-picker track, which failed Test 1.
 
 ---
 
@@ -178,6 +178,9 @@ settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`]
 | Trend breakout on eight other coins | 8 | [2026-12-23_COINS8_TRENDH4_v1.json](results/runs/2026-12-23_COINS8_TRENDH4_v1.json) (its ninth row only adds up the other eight) |
 | **Total** | **293** | |
 
+**Counted apart:** 3 stock-picker versions (Test 1, 2026-12-23), 0 passed. They compare monthly portfolios, not trades, so they are not in
+`results/runs/`.
+
 **285 vs 286 (count up to 2026-12-15):** the niche report said 134 settings and 286 tries, but its own table adds up to 133, and so do the
 results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is corrected in this PR.
 
@@ -186,10 +189,9 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 ## 6. What waits on whom
 
 **Rudolph**
-1. Approve or change the stock picker's [updated Test 1 plan](results/plans/2026-12-23_StockPicker_Test1_v2_plan.md), which uses Alpaca's free data instead of QuantConnect.
-2. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
-3. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
-4. Send the MT5 trades log for the Monday check-in.
+1. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
+2. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
+3. Send the MT5 trades log for the Monday check-in.
 
 **Claude**
 1. Fix compile errors Rudolph sends.

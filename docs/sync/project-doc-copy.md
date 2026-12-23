@@ -34,7 +34,6 @@ Each strategy has its own track through these steps, so one strategy’s open st
 - [x] Decided 20 Dec: BTC trades stay open through the daily rollover
 - [x] Decided 20 Dec: live gate stays Part A + Part B green
 - [x] Claude: run walk-forward and Monte Carlo for step 7 (done 20 Dec: both passed, PR 14)
-- [ ] Rudolph: Approve or change the stock picker’s updated Test 1 plan, which uses Alpaca’s free data instead of QuantConnect.
 - [ ] Rudolph: Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
 - [ ] Rudolph: Glance at the Experts tab daily; report any ERROR, FAIL or KILL line.
 - [ ] Rudolph: Send the MT5 trades log for the Monday check-in.
@@ -46,7 +45,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Trend breakout, improved version | Stopped at step 4: stage 1 failed on eight other coins | Failed | None. The BTC demo decides |
 | US500 intraday and multi-day ideas | Stopped at step 4: none of the 6 tests passed | Failed | None |
 | Other niche ideas | Stopped at step 4: none passed | Failed | None |
-| Qullamaggie-style stock picker | Step 3: Test 1 plan approved 23 Dec 2026, trial run (step 0) ready | In progress | Rudolph’s OK on the updated plan: QuantConnect needs a payment card, so version 2 uses Alpaca’s free data |
+| Qullamaggie-style stock picker | Stopped at step 4: Test 1 failed on 23 Dec 2026 | In progress | Nothing. The picker had to pass Test 1 for the idea to continue |
 | Post-earnings drift | Step 2: idea only | Parked | Needs daily data for 20 to 30 Exness stocks |
 
 Find anything, including why ideas were picked or dropped: [Project map](https://claude.ai/artifact/AsSBgVf5vT5aJky3Agf33d).
@@ -558,6 +557,7 @@ Newest first.
 | Date | Decision | Why |
 | --- | --- | --- |
 | 2026-12-23 | One home per fact: this doc holds the rules, specs and logs; STATUS.md holds the current step and to-do list; results files hold the numbers. The project map and dashboard are built from those, and a sync check flags anything that doesn’t match. | Rudolph: the project doc and the map must not drift apart. How it works: STATUS.md, section 4c. |
+| 2026-12-23 | Stock picker Test 1 moved to Alpaca’s free data (2016 to 2025). It failed, so the stock picker track stops. | QuantConnect asked for a payment card. Rudolph opened the Alpaca account for version 2 of the plan, which says the picker must pass for the idea to continue. |
 | 2026-12-23 | Stock picker Test 1 approved: Qullamaggie-style picks against random stocks, on QuantConnect’s free plan, starting with a trial run (step 0). | Rudolph approved the plan (results/plans/2026-12-23\_StockPicker\_Test1\_plan.md). If the picks can’t beat random stocks, no entry rule will save the strategy. |
 | 2026-12-23 | Next focus is two tracks: improve the trend breakout with its trailing stop, and copy Qullamaggie’s strategy and stock picking. The BTC bot on demo stays unchanged. | Rudolph’s choice. |
 | 2026-12-23 | Test the trend breakout on eight other coins before changing any rule. Override: carry on with Binance data although the data check missed its gate (87.4% matching trades, bar 90%). | Rudolph, choosing “Continue on Binance data”. The mismatch is mostly 2018 to 2020; since 2021, 94% of trades match (results/2026-12-23\_Coins\_data\_check.md). |
@@ -595,6 +595,7 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 
 | Date | Idea | Result | Lesson |
 | --- | --- | --- | --- |
+| 2026-12-23 | Stock picker Test 1: the 20 strongest US stocks each month against 1,000 random portfolios, July 2016 to 2025, Alpaca data including failed stocks, after costs. 3 versions. results/2026-12-23\_StockPicker\_Test1.md | Failed: the strongest stocks lost 90% and beat 0% of random portfolios. With a quiet pause: -1.3%, beat 55%. With a clean chart too: -9.9%, beat 14%. | Buying the biggest risers and holding a month often buys the top of a spike. Entries and stops were not tested. Tries so far: 293, with these 3 versions counted apart. |
 | 2026-12-23 | BTC trend breakout rules, unchanged, on eight other coins (ETH, EOS, XRP, TRX, ADA, ETC, NEO, BNB), 2018 to 2025, Binance prices, assumed costs. Fixed bar plus 5 of 8 coins at PF 1.2. results/2026-12-23\_Coins\_TrendH4\_stage1.md | Failed: PF 1.30, +72.9R, beat 99.6% of random and 5 of 8 coins reached PF 1.2, but 2023 lost 5.5R and the worst drop was 16.3R (limit 15R). | The pattern is not only Bitcoin, but it faded: PF 1.66 in 2018 to 2021, 1.04 in 2022 to 2025. The 23 planned rule changes are cancelled; the BTC demo decides. 2026 not used. Tries so far: 293. |
 | 2026-12-22 | BTC H4 trend bot, step 8 checks on the Exness demo: compile, TB\_SelfTest, brake drills (plumbing, leverage guard, news pause, daily cap, kill switch). results/2026-12-22\_BTC\_TrendH4\_demo\_start.md, PR 16 | Passed: 0 compile errors, self-test 44 passed, 0 failed; every brake blocked or closed a demo trade as designed. Drills cost 0.24% of the account. Real strategy started 22 Dec 14:07 UTC. | The bot only trades with its own Allow Algo Trading box ticked, at 1:100 leverage and outside news pauses. Step 9 (demo forward test) starts now. Not a new try (285). |
 | 2026-12-20 | Step 7 for the BTC H4 trend bot: walk-forward (rolling 3-year pick from the same 18 settings, 2021-2025 unseen) and Monte Carlo (427 trades, 10,000 shuffles and resamples, 0.25% risk). PR 14 | Passed both. Walk-forward: 4 of 5 unseen years profitable, PF 1.42, +69.8R. Monte Carlo: 95th-percentile worst drop 7.7% to 8.7%, under the 12% kill switch. | The setting is not a lucky pick: chosen blind, the same one won every window. If the edge shrinks to 2026’s level, the kill switch could fire (13% to 24% of runs), so the demo test still decides. Re-check, not new tries (285). |

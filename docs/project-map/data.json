@@ -15,18 +15,6 @@
  "todo": [
   [
    [
-    "Approve or change the stock picker's "
-   ],
-   [
-    "updated Test 1 plan",
-    "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_StockPicker_Test1_v2_plan.md"
-   ],
-   [
-    ", which uses Alpaca's free data instead of QuantConnect."
-   ]
-  ],
-  [
-   [
     "Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop."
    ]
   ],
@@ -111,37 +99,23 @@
    "short": "Qullamaggie",
    "tiny": "Qulla",
    "line": "Copy how he picks the strongest US stocks. Needs its own bot and broker.",
-   "step": 3,
-   "stopped": false,
+   "step": 4,
+   "stopped": true,
    "state": [
     [
-     "Test 1 plan approved 2026-12-23 ("
+     "Test 1 failed 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ("
     ],
     [
-     "plan",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_StockPicker_Test1_plan.md"
+     "result",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_StockPicker_Test1.md"
     ],
     [
-     "); step 0 code is loaded in your QuantConnect account but not run. Free WIKI archive checked: no failed stocks before April 2014, so not enough for Test 1 ("
-    ],
-    [
-     "check",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/free-stock-data-check.md"
-    ],
-    [
-     ")"
+     "). Version A had to pass for the idea to continue"
     ]
    ],
    "blocking": [
     [
-     "Rudolph: OK on the "
-    ],
-    [
-     "updated plan",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_StockPicker_Test1_v2_plan.md"
-    ],
-    [
-     " using Alpaca's free data (QuantConnect needs a payment card)"
+     "Nothing"
     ]
    ]
   },
@@ -868,7 +842,7 @@
    "type": "doc",
    "date": "2026-12-23",
    "title": "Step 0 script for QuantConnect",
-   "text": "Loaded in your QuantConnect account, but not run yet: QuantConnect wants a payment card on file before any backtest, even on the free plan. Their page says it is verified, not charged. The script places no trades.",
+   "text": "Never run, and no longer needed: Test 1 used Alpaca's free data instead. QuantConnect wants a payment card on file before any backtest, even on the free plan. Their page says it is verified, not charged. The script places no trades.",
    "src": [
     [
      "picker_step0.py",
@@ -890,7 +864,7 @@
    "type": "topic",
    "date": "2026-12-23",
    "title": "Test 1 plan: his picks against random stocks",
-   "text": "Each month the bot's 20 picks go up against 1,000 random handfuls from the same list, 2005 to 2025. They must beat 95% of them, win by more than luck, beat the whole list in 14 of 21 years, and have a worst drop no more than 1.5 times the list's. If the picks can't win, no entry rule will save the strategy.",
+   "text": "Failed, see the result. Each month the bot's 20 picks go up against 1,000 random handfuls from the same list, planned for 2005 to 2025 and run on 2016 to 2025. They must beat 95% of them, win by more than luck, beat the whole list in two thirds of the years, and have a worst drop no more than 1.5 times the list's. If the picks can't win, no entry rule will save the strategy.",
    "src": [
     [
      "Stock-picking doc",
@@ -912,8 +886,8 @@
    "branch": "qulla",
    "type": "topic",
    "date": "2026-12-23",
-   "title": "Free data: QuantConnect instead of Norgate",
-   "text": "A fair test must include companies that later failed. QuantConnect's free plan does, and Norgate costs $346.50 for 6 months. You paste the code into their website, and a one-year trial run shows whether the free plan copes. If not, Norgate is the fallback.",
+   "title": "First data plan: QuantConnect instead of Norgate",
+   "text": "Replaced by Alpaca's free data. A fair test must include companies that later failed. QuantConnect's free plan does, and Norgate costs $346.50 for 6 months. You paste the code into their website, and a one-year trial run shows whether the free plan copes. If not, Norgate is the fallback.",
    "src": [
     [
      "Chat, 23 Dec",
@@ -939,8 +913,8 @@
    "branch": "qulla",
    "type": "topic",
    "date": "2026-12-23",
-   "title": "Free stock data: WIKI and Stooq fall short, Alpaca is next",
-   "text": "WIKI has clean prices but no stock leaves it before April 2014, so only about four years are fair. Stooq had none of five departed stocks looked up, such as Twitter and Silicon Valley Bank. Alpaca's free plan starts in 2016 and is reported to include them. That still has to be checked.",
+   "title": "Free stock data: Alpaca passed the check",
+   "text": "WIKI has clean prices but no stock leaves it before April 2014, so only about four years are fair. Stooq had none of five departed stocks looked up, such as Twitter and Silicon Valley Bank. Alpaca's free plan starts in 2016 and does include them. It passed the check and was used for Test 1.",
    "src": [
     [
      "free-stock-data-check.md",
@@ -953,9 +927,35 @@
    ],
    "rel": [
     "qulla-data",
-    "qulla-test1"
+    "qulla-test1",
+    "qulla-result"
    ],
    "tags": "Quandl Kaggle Stooq free data survivorship delisted"
+  },
+  {
+   "id": "qulla-result",
+   "branch": "qulla",
+   "type": "result",
+   "date": "2026-12-23",
+   "verdict": "fail",
+   "title": "Stock picker failed against random stocks",
+   "text": "Buying the 20 strongest stocks each month lost 90% from July 2016 to 2025 and beat none of 1,000 random handfuls. The versions with a quiet pause or a clean chart failed too. Entries and stops were not tested. The track is stopped.",
+   "src": [
+    [
+     "2026-12-23_StockPicker_Test1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_StockPicker_Test1.md"
+    ],
+    [
+     "Chat, 23 Dec",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3LDDX4kPmVtDnwgq64kiTJa"
+    ]
+   ],
+   "rel": [
+    "qulla-test1",
+    "qulla-wiki",
+    "rule-bar"
+   ],
+   "tags": "momentum Alpaca top gainers"
   },
   {
    "id": "qulla-exness",

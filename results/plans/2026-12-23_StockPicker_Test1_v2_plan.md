@@ -39,3 +39,18 @@ Tradable list, monthly timing, random baseline, costs and the rules of A, B and 
 - Known gap: a stock that collapses after leaving the exchange may lose more than its last listed price shows.
 - WIKI (April 2014 to mid 2016) is run as an extra look only. It does not count toward the bar.
 - Tries: 3 (A, B, C) instead of 4.
+
+## Approved, and details fixed before the run (2026-12-23)
+
+Rudolph went ahead with this plan by opening the Alpaca account and saving its key. Data gate: **passed**
+([check_alpaca.py](../../research/stock_picker/check_alpaca.py)). Fixed in the code before any picker result was seen:
+
+- 114 holding months, first bought 1 July 2016, last sold at the close of 31 Dec 2025.
+- Ranking: number of windows (21/63/126 days) in the top 2% of all US stocks, ties broken by average rank. Top 20, 5% of the
+  money each; empty places stay in cash.
+- Costs: 0.3% round trip at $50M+ a day rising to 0.5% at $5M, plus $0.005 a share each way. Everyone pays a full round trip
+  every month, the list and the random portfolios too.
+- Clean score: eight features at 12.5 points; a feature with several parts gives an equal share per part met. The "pause" is the
+  last 20 days. Rudolph's blind check of the score on 200 charts has **not** been done, so C tests the rule, not his eye.
+- Worst drop is measured on month-end values.
+- A stock that stops trading counts at its last price. This flatters real collapses (Silicon Valley Bank last traded at $106).
