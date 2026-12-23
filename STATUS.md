@@ -19,7 +19,7 @@ Source rule: every number here links to the file it came from.
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
 | **BTC H4 trend breakout** (the candidate) | **9 Demo forward test** | Running on demo 492047911 since 2026-12-22 14:07 UTC; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
-| Trend breakout, improved version (other coins first) | 2 Idea | [Test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) written, pass bars set, nothing run | Rudolph's OK on the plan; then step 3 (coin data download and check) |
+| Trend breakout, improved version (other coins first) | 3 Data | [Plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah) approved 2026-12-23. Coin data downloaded; the Bitcoin match check missed its 90% gate at 87.4% ([data check](results/2026-12-23_Coins_data_check.md)). No coin tested. | Rudolph: accept the gate miss, or use Exness exports |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | All tested ideas failed. Track closed unless a new idea comes in. | Nothing |
 | Small-cap momentum breakout | 2 Idea | Research only | Platform choice (research pause ended 2026-12-22) |
 | Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | All failed | Nothing |
@@ -160,7 +160,7 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 1. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
 2. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
 3. Send the MT5 trades log for the Monday check-in.
-4. Approve or change the [trend breakout test plan](https://claude.ai/artifact/TdirehRGWPZ9DLu86CW7Ah).
+4. Decide on the missed coin data gate ([data check](results/2026-12-23_Coins_data_check.md)).
 
 **Claude**
 1. Fix compile errors Rudolph sends.

@@ -32,6 +32,8 @@ COSTS = {
     # Real BTCUSDm spec (Rudolph's MT5 screenshot, 2026-12-15): swap long -1047.3 points (= -10.473 USD per BTC
     # per night, Mon-Thu x1, Fri x3), swap short 0. As % of price at the time (BTC ~45,500): 0.0230% per night.
     "BTC_REAL": dict(swap_long_pct=10.473 / 45500 * 100, swap_short_pct=0.0, swap_long_usd=10.473),
+    # Other coins (Binance prices, 2026-12-23 plan): assumed 0.10% spread, 0.02% slippage per side, BTC's real swap.
+    "COIN": dict(spread_pct=0.10, slip_pct=0.02),
     "XAU": dict(point=0.001, pre2021_spread_abs=0.30, slip_abs=0.05, swap_pct=0.02, swap_days="wed3"),
     "IDX": dict(spread_pct=0.02, slip_pct=0.005, swap_pct=0.02),
 }
@@ -100,7 +102,7 @@ def rollovers(name, t0, t1):
         return 0
     if name == "BTC" and BTC_SWAP_MODE == "estimate":
         return n
-    if name == "BTC":           # real Exness spec: Mon-Thu x1, Fri x3, Sat/Sun none
+    if name in ("BTC", "COIN"):   # real Exness spec: Mon-Thu x1, Fri x3, Sat/Sun none
         tot = 0
         for d in range(d0 + 1, d1 + 1):
             wd = pd.Timestamp(d * 1440 * 60_000_000_000).weekday()
@@ -120,9 +122,9 @@ def m1_cost(m: M1, i0, i1, side=1):
     spread = (m.spr[i0] + m.spr[i1]) / 2
     slip = slip_of(m, i0) * 2
     nights = rollovers(m.name, m.t[i0], m.t[i1])
-    if m.name == "BTC" and BTC_SWAP_MODE != "estimate":
+    if m.name == "COIN" or (m.name == "BTC" and BTC_SWAP_MODE != "estimate"):
         rb = COSTS["BTC_REAL"]
-        if BTC_SWAP_MODE == "real_usd":
+        if m.name == "BTC" and BTC_SWAP_MODE == "real_usd":
             per = rb["swap_long_usd"] if side > 0 else 0.0
         else:
             per = m.c[i0] * (rb["swap_long_pct"] if side > 0 else rb["swap_short_pct"]) / 100
