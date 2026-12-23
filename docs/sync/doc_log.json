@@ -298,6 +298,18 @@
     "trend-eth-go"
    ],
    "seen": "2cf212c75585"
+  },
+  "2026-12-23 | Bitcoin trend breakout: the same 40 versions": {
+   "map": [
+    "trend-btc"
+   ],
+   "seen": "4bed32ed40ff"
+  },
+  "2026-12-23 | Repeat the 40 ETH versions on Bitcoin": {
+   "map": [
+    "trend-btc-go"
+   ],
+   "seen": "d99193e3dd26"
   }
  },
  "elsewhere": []
