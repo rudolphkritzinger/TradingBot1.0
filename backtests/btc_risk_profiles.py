@@ -1,4 +1,4 @@
-"""Risk profiles (Safe, Balanced, Bold) for the BTC trend bot: account simulation with the bot's own brakes.
+"""Risk profiles (Safe, Balanced, Bold, Extra Bold) for the BTC trend bot: account simulation with the bot's own brakes.
 
 Plan (committed before the run): results/plans/2026-12-24_BTC_risk_profiles_plan.md
 
@@ -30,9 +30,11 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/2026-12-24_BTC_risk_profiles.json"
 SIMS, SEED, BLOCK, YEARS = 10_000, 7, 8, 3
 DAY, WEEK, YEAR = 1440, 10080, 525_960
-RISKS = {"Safe": 0.25, "Balanced": 0.5, "Bold": 1.0, "Too far": 2.0}
+RISKS = {"Safe": 0.25, "Balanced": 0.5, "Bold": 1.0, "Extra Bold": 2.0}
 DAILY_R, WEEKLY_R = (2, 3, 4), (4, 6, 8, 12)
 KILLS = (12, 15, 20, 25, 30, 35, 40)
+EXTRA_KILLS = (45, 50, 55, 60, 65)                # added for Extra Bold only
+MAX_EXPOSURE = 3.0                                # the bot refuses a trade bigger than 3x the account
 EDGE_UNSEEN, EDGE_WEAK = 69.8 / 283, 8.2 / 62      # step7.md; holdout_log.json
 OFF = 1e9
 
@@ -80,7 +82,7 @@ def shrink_winners(pr, start, target):
 
 # ---------------------------------------------------------------- the account
 @njit(cache=True)
-def account(order, pt, pr, start, mod, gap, horizon, risk, day_cap, week_cap, kill, streak_max, max_new):
+def account(order, pt, pr, start, mod, gap, size_x, horizon, risk, day_cap, week_cap, kill, streak_max, max_new):
     """One account. order: trade numbers; each keeps the wait that came before it in real life. Returns (final equity, worst drop,
     minute the kill switch fired or -1, trades taken, skipped, cut short by a cap, longest losing streak)."""
     bal, peak, worst = 1.0, 1.0, 0.0
@@ -103,7 +105,7 @@ def account(order, pt, pr, start, mod, gap, horizon, risk, day_cap, week_cap, ki
         if day != new_day:
             new_day, new_n = day, 0
         bet = bal * risk
-        if (pause_day == day or new_n >= max_new
+        if (pause_day == day or new_n >= max_new or risk * size_x[i] > MAX_EXPOSURE
                 or (max(day_bal - bal, 0.0) + bet) / day_bal > day_cap + 1e-9
                 or (max(week_bal - bal, 0.0) + bet) / week_bal > week_cap + 1e-9):
             skipped += 1
@@ -146,7 +148,7 @@ def account(order, pt, pr, start, mod, gap, horizon, risk, day_cap, week_cap, ki
 
 
 @njit(cache=True, parallel=True)
-def many(sims, seed, block, pt, pr, start, mod, gap, horizon, risk, day_cap, week_cap, kill, streak_max, max_new):
+def many(sims, seed, block, pt, pr, start, mod, gap, size_x, horizon, risk, day_cap, week_cap, kill, streak_max, max_new):
     n = len(start) - 1
     out = np.empty((sims, 7))
     size = 3000 if horizon > 4 * YEAR else 700
@@ -158,7 +160,7 @@ def many(sims, seed, block, pt, pr, start, mod, gap, horizon, risk, day_cap, wee
             for q in range(min(block, size - j)):
                 order[j + q] = (i + q) % n
         out[s, 0], out[s, 1], out[s, 2], out[s, 3], out[s, 4], out[s, 5], out[s, 6] = account(
-            order, pt, pr, start, mod, gap, horizon, risk, day_cap, week_cap, kill, streak_max, max_new)
+            order, pt, pr, start, mod, gap, size_x, horizon, risk, day_cap, week_cap, kill, streak_max, max_new)
     return out
 
 
@@ -215,7 +217,8 @@ def main():
     doc["winner_scale"] = {k: round(float(v), 3) for k, v in factor.items()}
 
     def sim(name, risk, day=OFF, week=OFF, kill=OFF, years=YEARS, block=BLOCK, streak=4, path=None):
-        o = many(SIMS, SEED, block, pt, edges[name] if path is None else path, start, mod, gap, int(years * YEAR), risk / 100,
+        o = many(SIMS, SEED, block, pt, edges[name] if path is None else path, start, mod, gap, 100 / stop_pct,
+                 int(years * YEAR), risk / 100,
                  day / 100, week / 100, min(kill / 100, 1.0), streak, 3)
         return stats(o, years)
 
@@ -235,7 +238,7 @@ def main():
 
     # 3. choose the brakes by the plan's rules
     doc["chosen"], doc["cap_search"], doc["kill_search"] = {"Safe": dict(risk=.25, day=1.0, week=3.0, kill=12.0)}, {}, {}
-    for p in ("Balanced", "Bold"):
+    for p in ("Balanced", "Bold", "Extra Bold"):
         r = RISKS[p]
         base = sim("backtest", r)["growth_median"]
         rows = [dict(week_r=w, day_r=d, growth=(g := sim("backtest", r, d * r, w * r))["growth_median"],
@@ -245,7 +248,7 @@ def main():
         best = next(x for x in rows if x["cost_pct"] <= 5)
         dc, wc = best["day_r"] * r, best["week_r"] * r
         ks = [dict(kill=k, **{e: {q: v[q] for q in ("kill_pct", "growth_median", "drop_p95", "kill_month_median", "end_10k_median")}
-                              for e in edges for v in [sim(e, r, dc, wc, k)]}) for k in KILLS]
+                              for e in edges for v in [sim(e, r, dc, wc, k)]}) for k in KILLS + (EXTRA_KILLS if p == "Extra Bold" else ())]
         doc["kill_search"][p] = ks
         ok = [x["kill"] for x in ks if x["weak"]["kill_pct"] <= 10 and x["backtest"]["kill_pct"] <= 1]
         doc["chosen"][p] = dict(risk=r, day=dc, week=wc, kill=float(ok[0]) if ok else None)
@@ -253,7 +256,7 @@ def main():
     # 4. final table, and checks on the choices
     doc["final"], doc["checks"] = {}, {}
     for p, c in doc["chosen"].items():
-        k = c["kill"] or 40
+        k = c["kill"]
         run = lambda e, **kw: sim(e, c["risk"], c["day"], c["week"], k, **kw)  # noqa: E731
         doc["final"][p] = {e: run(e) for e in edges}
         fee_path = pr - ps
@@ -266,9 +269,10 @@ def main():
             old_limits_weak=sim("weak", c["risk"], 1.0, 3.0, 12.0),
             min_equity_usd=round(0.01 * doc["stop_usd_2025"]["median"] / (c["risk"] / 100)),
             max_exposure_x=round(c["risk"] / doc["smallest_stop_pct"], 2),
+            trades_over_3x=int((c["risk"] / stop_pct > MAX_EXPOSURE).sum()),
             real_order=dict(zip(("end_10k", "worst_drop_pct", "killed_at", "taken", "skipped", "cut", "longest_streak"),
                                 [round(float(x), 2) for x in (lambda z: (z[0] * 1e4, z[1] * 100) + z[2:])(account(
-                                    np.arange(n), pt, pr, start, mod, gap, 10 ** 9, c["risk"] / 100,
+                                    np.arange(n), pt, pr, start, mod, gap, 100 / stop_pct, 10 ** 9, c["risk"] / 100,
                                     c["day"] / 100, c["week"] / 100, k / 100, 4, 3))])))
     OUT.write_text(json.dumps(doc, indent=1) + "\n")
     for k in ("gap", "no_brakes", "cap_search", "kill_search", "chosen", "final", "checks", "winner_scale"):

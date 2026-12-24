@@ -7,9 +7,10 @@ strategy settings, so the tries count does not change.
 **In plain words:** same bot, same trades, bigger or smaller bets. Double the bet and you get about double the growth and double the
 falls. The brakes must be set for each size, because today's 12% kill switch would stop the Bold profile in about 9 of 10 runs.
 
-**Status: a proposal.** Balanced and Bold need Rudolph's OK. The demo bot keeps running on Safe. Nothing here is for the live account.
+**Status:** Rudolph approved Balanced and Bold on 2026-12-24 and asked for Extra Bold, which is a proposal ([section 6](#6-extra-bold-proposal)). The demo bot keeps
+running on Safe. Nothing here is for the live account.
 
-## 1. The proposed profiles
+## 1. The three approved profiles
 
 | | Safe (today, unchanged) | Balanced | Bold |
 |---|---|---|---|
@@ -39,8 +40,8 @@ this bot needs.
 | Bold | Unseen years 2021-2025 | +12.3% | -1.0% | 6.5% | 15.8% | 25.8% | 1.5% |
 | Bold | Weak, like 2026 | +6.0% | -5.8% | 20.0% | 17.2% | 29.0% | 3.9% |
 | Bold | No edge at all | -0.9% | -10.1% | 55.7% | 20.7% | 30.0% | 13.2% |
-| 2% risk, no brakes (not offered) | Backtest 2018-2025 | +37.8% | +6.3% | 1.9% | 27.9% | 42.1% | - |
-| 2% risk, no brakes (not offered) | Weak, like 2026 | +10.0% | -11.5% | 23.8% | 31.9% | 50.6% | - |
+| 2% risk, no brakes (see section 6) | Backtest 2018-2025 | +38.2% | +6.7% | 1.8% | 27.7% | 41.9% | - |
+| 2% risk, no brakes (see section 6) | Weak, like 2026 | +10.3% | -11.3% | 23.2% | 31.7% | 50.3% | - |
 
 **Read the weak rows first.** The backtest rows come from the best of 18 settings, so they flatter the bot.
 
@@ -102,12 +103,42 @@ Balanced missed 15% narrowly (1.4% against 1%), so the rule gives 20%. 15% is a 
 | Real order 2018 to 2025: worst drop | 3.5% | 6.7% | 12.8% |
 | Largest trade size against the account (limit 3x) | 0.39x | 0.78x | 1.56x |
 
+## 6. Extra Bold (proposal)
+
+**In plain words:** twice Bold's bet. It makes the most money when the edge is real, and it can halve the account even then. Only for money you can lose.
+
+Risk per trade 2%, daily cap 4%, weekly cap 8%, kill switch 50%, picked by the same rules (plan addition written before the run).
+
+| If the edge is like | Yearly growth, middle run | Unlucky run (1 in 20) | Runs that lose money | Worst drop, middle run | Bad-luck drop (1 in 20) | Kill switch fires |
+|---|---|---|---|---|---|---|
+| Backtest 2018-2025 | +37.3% | +6.5% | 2.0% | 27.2% | 41.1% | 0.7% |
+| Unseen years 2021-2025 | +23.1% | -2.9% | 7.4% | 28.5% | 44.4% | 1.5% |
+| Weak, like 2026 | +10.6% | -11.5% | 22.2% | 30.8% | 49.0% | 4.1% |
+| No edge at all | -2.4% | -18.7% | 58.0% | 36.4% | 50.0% | 13.5% |
+
+| Kill switch | Fires, backtest edge | Fires, weak edge | Yearly growth, weak edge |
+|---|---|---|---|
+| 30% | 33.8% | 53.7% | +5.9% |
+| 35% | 15.3% | 33.4% | +8.9% |
+| 40% | 6.2% | 18.7% | +10.2% |
+| 45% | 2.2% | 9.3% | +10.5% |
+| 50% | 0.7% | 4.1% | +10.6% |
+| 55% | 0.1% | 1.4% | +10.6% |
+
+- **40% is a fair stricter choice.** It costs little growth, but stops the bot in more runs, and a stopped bot needs a decision from Rudolph.
+- **After a full loss, the bot stops for the day,** because a second loss could pass the 4% cap.
+- **Bigger bets pay less and less.** From Bold to Extra Bold on the weak edge, growth goes from 6.0% to 10.6% a year, and the bad-luck drop from 29.0% to 49.0%.
+- With every trade mixed on its own, the weak-edge kill switch fires in 10.0% of runs, right at the 10% line.
+- 1 of the 427 past trades would have been bigger than 3x the account, so the bot would refuse it.
+- Smallest account for the median 2025 stop: $1,088. In the first year on the weak edge, 33.7% of runs lose money.
+- A losing streak of 10 in a row happened in the backtest. At this size it costs about 18% of the account.
+
 ## Limits
 
-- No profile makes a weak bot good. With no edge the middle run loses money at every size, and Bold loses most.
+- No profile makes a weak bot good. With no edge the middle run loses money at every size, and bigger bets lose more.
 - Mixing single trades on the weak edge, Bold's kill switch fires in 7.9% of runs, still under the 10% line but twice as often.
-- Not simulated: news pause, spread filter, lot rounding, and stops filled far past their price in a crash. A stop filled three times too far costs 3%
-  of the account on Bold and 0.75% on Safe.
+- Not simulated: news pause, spread filter, lot rounding, and stops filled far past their price in a crash. A stop filled three times too far costs 6%
+  of the account on Extra Bold, 3% on Bold and 0.75% on Safe.
 - The worst trade in the data lost 1.12R. A worse one can happen.
 - One Bitcoin bot alone on the account. A second coin on the same account needs the caps worked out again.
 - **If this ran 10 to 100 times bigger:** bigger bets hit slippage first, because breakout orders sit where everyone else's do. Bold gets there at a
