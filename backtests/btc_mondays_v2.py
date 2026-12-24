@@ -226,7 +226,10 @@ def refine(d, csv, save):
             verdict="fail", summary=SUMMARY, next=NEXT, variations=out))
 
 
-SUMMARY, NEXT = "", ""
+SUMMARY = ("12 versions on Bitcoin, 10 of them new. Picked: any weekend move, only on the side of the 200-day average, stop 2 ATR (226 trades, "
+           "PF 1.57). The check on 16 other coins failed: PF 1.08, beats 93.8% of random directions and 72.7% of other nights, 5 of 8 years "
+           "profitable.")
+NEXT = "Dropped, no second round. 2026 not used."
 
 
 def check(d, version):
