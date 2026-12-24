@@ -107,8 +107,8 @@
   "2026-12-15_US500_NOISE_v1": {
    "order": 17,
    "idea": "Trade US500 only when it moves outside its usual intraday noise band.",
-   "grade": "Potential",
-   "grade_note": "All profit came from 2024"
+   "grade": "Drop",
+   "grade_note": "Its refined version failed on 2016 to 2023"
   },
   "2026-12-15_BTC_TRENDH4_v1b": {
    "order": 18,
@@ -164,8 +164,14 @@
    "grade": "Drop",
    "grade_note": "The pick failed on unseen 2016 to 2023: buying on random days did better"
   },
-  "2026-12-24_BTC_MONDAYS_v2": {
+  "2026-12-24_US500_NoiseBand_v2": {
    "order": 26,
+   "idea": "The US500 noise band with three repairs (hold to the close or a tighter exit, only lively markets, only even bigger moves), on 2005 to 2015. The one pick was then checked once on 2016 to 2023.",
+   "grade": "Drop",
+   "grade_note": "The pick only broke even on unseen 2016 to 2023: profit factor 0.99"
+  },
+  "2026-12-24_BTC_MONDAYS_v2": {
+   "order": 27,
    "idea": "Follow Bitcoin's weekend move for 24 hours, with three repairs (skip small moves, only with the 200-day average, tighter stop). The first two rows were already run in the first version. The one pick was then checked once on 16 other coins.",
    "combined": 2,
    "grade": "Drop",

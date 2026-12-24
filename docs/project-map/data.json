@@ -29,7 +29,7 @@
    ]
   ]
  ],
- "tries": 434,
+ "tries": 446,
  "branches": [
   {
    "id": "btc",
@@ -1773,6 +1773,28 @@
    "tags": "S&P 500 gap Oanda SPY older data"
   },
   {
+   "id": "noiseband-v2",
+   "branch": "failed",
+   "type": "result",
+   "date": "2026-12-24",
+   "verdict": "fail",
+   "title": "US500 big moves (noise band), refined",
+   "text": "Follow the US500 only when it moves much further than usual that day. All 12 versions made money on 2005 to 2015, but the one picked only broke even on 2016 to 2023: profit factor 0.99 (needed 1.2). Dropped, no second round. The original rules did better on those years (1.25), but missed the bar by one year.",
+   "src": [
+    [
+     "2026-12-24_US500_NoiseBand_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_US500_NoiseBand_v2.md"
+    ]
+   ],
+   "rel": [
+    "niche-round",
+    "grades-result",
+    "gapfade-v2",
+    "plan-ab"
+   ],
+   "tags": "S&P 500 noise area intraday momentum big moves Oanda SPY"
+  },
+  {
    "id": "mondays-v2",
    "branch": "failed",
    "type": "result",
@@ -1801,7 +1823,7 @@
    "date": "2026-12-15",
    "verdict": "fail",
    "title": "11 niche ideas on BTC, gold and indices",
-   "text": "0 of 133 settings passed. Gold trend, gold sessions, index dip-buying, turn of the month, quiet-day breakouts, Bitcoin evening hours and Bitcoin gap fills all failed. The BTC trend breakout was the near miss that became the bot. Graded again on 23 December: the US500 noise band, index dips, gold in Asia, gold at the London open and quiet-day breakouts are Potential. Bitcoin on Mondays was too, until its refined version failed on 24 December. The rest stay dropped.",
+   "text": "0 of 133 settings passed. Gold trend, gold sessions, index dip-buying, turn of the month, quiet-day breakouts, Bitcoin evening hours and Bitcoin gap fills all failed. The BTC trend breakout was the near miss that became the bot. Graded again on 23 December: index dips, gold in Asia, gold at the London open and quiet-day breakouts are Potential. The US500 noise band and Bitcoin on Mondays were too, until their refined versions failed on 24 December. The rest stay dropped.",
    "src": [
     [
      "2026-12-15_Niche_v1.md",
@@ -1846,7 +1868,7 @@
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
-   "text": "434 across 24 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
+   "text": "446 across 25 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
    "src": [
     [
      "STATUS.md",
@@ -2166,8 +2188,8 @@
    "branch": "rules",
    "type": "topic",
    "date": "2026-12-23",
-   "title": "Past tests graded again: 10 Potential, 14 Drop",
-   "text": "No idea is a Candidate yet. The Bitcoin demo bot is Potential: on 2021 to 2025 it beat only 77.5% of random directions and made slightly less than always buying. Its demo carries on unchanged. The US500 gap fade was refined the same day and dropped, and so was Bitcoin on Mondays on 24 December.",
+   "title": "Past tests graded again: 9 Potential, 15 Drop",
+   "text": "No idea is a Candidate yet. The Bitcoin demo bot is Potential: on 2021 to 2025 it beat only 77.5% of random directions and made slightly less than always buying. Its demo carries on unchanged. The US500 gap fade, the US500 noise band and Bitcoin on Mondays were refined on 23 and 24 December, and all three were dropped.",
    "src": [
     [
      "2026-12-23_Three_Grades_regrade.md",
