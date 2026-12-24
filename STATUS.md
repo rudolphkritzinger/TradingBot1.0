@@ -99,6 +99,7 @@ The demo pass bar, the live gate (first 50 live trades at 0.125% risk) and the r
 
 Still open:
 1. **Parked:** post-earnings drift test. The small-cap path became the stock-picker track, which failed Test 1.
+2. **Pattern ideas (24 Dec):** which of the 17 to test first, and whether the sliding scale is used ([list](results/2026-12-24_Pattern_ideas.md)). Approving an oil idea also unparks USOIL for research.
 
 ---
 
@@ -167,6 +168,7 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 | [VPIN breakout: research and test plan](https://claude.ai/artifact/QRsXpN5KKGrrvEmEVzkjkp) | What the VPIN paper shows, whether we can use it, and the frozen test |
 | [Qullamaggie stock picking](https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix) | How he picks stocks, how the bot can copy it, and the Test 1 plan |
 | [High-return strategies outside Bitcoin](https://claude.ai/artifact/JdP55qHV79Aq2na5N3SXZ3) | Which non-Bitcoin ideas hold up after costs, ranked, and how the stock trend test went |
+| [Repeatable market patterns](https://claude.ai/artifact/Mpj1fkVw7Tc7UaRckfUd6E) | 17 ideas scored and ranked, including oil on Thursdays, plus a proposed sliding scale. Waiting for Rudolph's approval, nothing tested ([summary](results/2026-12-24_Pattern_ideas.md)) |
 | [Small-cap deep dive](https://claude.ai/artifact/XsQ3bGxwZrQC24CYN92Do5) | Small-cap momentum breakouts: how they work, why Exness can't trade them, platform options |
 
 ## 4c. One home per fact
