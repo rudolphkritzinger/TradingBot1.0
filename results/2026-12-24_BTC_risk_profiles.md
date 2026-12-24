@@ -7,7 +7,7 @@ strategy settings, so the tries count does not change.
 **In plain words:** same bot, same trades, bigger or smaller bets. Double the bet and you get about double the growth and double the
 falls. The brakes must be set for each size, because today's 12% kill switch would stop the Bold profile in about 9 of 10 runs.
 
-**Status:** Rudolph approved Balanced and Bold on 2026-12-24 and asked for Extra Bold, which is a proposal ([section 6](#6-extra-bold-proposal)). The demo bot keeps
+**Status:** Rudolph approved Balanced and Bold on 2026-12-24 and Extra Bold with a 50% kill switch the same day ([section 6](#6-extra-bold)). The demo bot keeps
 running on Safe. Nothing here is for the live account.
 
 ## 1. The three approved profiles
@@ -103,7 +103,7 @@ Balanced missed 15% narrowly (1.4% against 1%), so the rule gives 20%. 15% is a 
 | Real order 2018 to 2025: worst drop | 3.5% | 6.7% | 12.8% |
 | Largest trade size against the account (limit 3x) | 0.39x | 0.78x | 1.56x |
 
-## 6. Extra Bold (proposal)
+## 6. Extra Bold
 
 **In plain words:** twice Bold's bet. It makes the most money when the edge is real, and it can halve the account even then. Only for money you can lose.
 
