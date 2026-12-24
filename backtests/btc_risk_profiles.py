@@ -1,4 +1,4 @@
-"""Risk profiles (Safe, Balanced, Bold, Extra Bold) for the BTC trend bot: account simulation with the bot's own brakes.
+"""Risk profiles (Safe, Balanced, Bold, Extra Bold, Extreme) for the BTC trend bot: account simulation with the bot's own brakes.
 
 Plan (committed before the run): results/plans/2026-12-24_BTC_risk_profiles_plan.md
 
@@ -30,10 +30,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/2026-12-24_BTC_risk_profiles.json"
 SIMS, SEED, BLOCK, YEARS = 10_000, 7, 8, 3
 DAY, WEEK, YEAR = 1440, 10080, 525_960
-RISKS = {"Safe": 0.25, "Balanced": 0.5, "Bold": 1.0, "Extra Bold": 2.0}
+RISKS = {"Safe": 0.25, "Balanced": 0.5, "Bold": 1.0, "Extra Bold": 2.0, "Extreme": 4.0}
 DAILY_R, WEEKLY_R = (2, 3, 4), (4, 6, 8, 12)
 KILLS = (12, 15, 20, 25, 30, 35, 40)
-EXTRA_KILLS = (45, 50, 55, 60, 65)                # added for Extra Bold only
+MORE_KILLS = {"Extra Bold": (45, 50, 55, 60, 65), "Extreme": (45, 50, 55, 60, 65, 70, 75, 80, 85, 90)}
 MAX_EXPOSURE = 3.0                                # the bot refuses a trade bigger than 3x the account
 EDGE_UNSEEN, EDGE_WEAK = 69.8 / 283, 8.2 / 62      # step7.md; holdout_log.json
 OFF = 1e9
@@ -170,7 +170,7 @@ def stats(o, years):
     r = lambda x, d=1: round(float(x), d)  # noqa: E731
     return dict(growth_median=r(np.median(yr)), growth_p5=r(np.percentile(yr, 5)), growth_p95=r(np.percentile(yr, 95)),
                 lose_pct=r((eq < 1).mean() * 100), drop_median=r(np.median(dd)), drop_p95=r(np.percentile(dd, 95)),
-                drop_p99=r(np.percentile(dd, 99)), kill_pct=r(killed.mean() * 100, 2),
+                drop_p99=r(np.percentile(dd, 99)), half_lost_pct=r((dd >= 50).mean() * 100), kill_pct=r(killed.mean() * 100, 2),
                 kill_month_median=r(np.median(o[killed, 2]) / YEAR * 12) if killed.any() else None,
                 trades_per_year=r(o[:, 3].mean() / years), skipped_per_year=r(o[:, 4].mean() / years, 2),
                 cut_per_year=r(o[:, 5].mean() / years, 2), end_10k_median=r(np.median(eq) * 10_000, 0),
@@ -238,7 +238,7 @@ def main():
 
     # 3. choose the brakes by the plan's rules
     doc["chosen"], doc["cap_search"], doc["kill_search"] = {"Safe": dict(risk=.25, day=1.0, week=3.0, kill=12.0)}, {}, {}
-    for p in ("Balanced", "Bold", "Extra Bold"):
+    for p in ("Balanced", "Bold", "Extra Bold", "Extreme"):
         r = RISKS[p]
         base = sim("backtest", r)["growth_median"]
         rows = [dict(week_r=w, day_r=d, growth=(g := sim("backtest", r, d * r, w * r))["growth_median"],
@@ -248,7 +248,7 @@ def main():
         best = next(x for x in rows if x["cost_pct"] <= 5)
         dc, wc = best["day_r"] * r, best["week_r"] * r
         ks = [dict(kill=k, **{e: {q: v[q] for q in ("kill_pct", "growth_median", "drop_p95", "kill_month_median", "end_10k_median")}
-                              for e in edges for v in [sim(e, r, dc, wc, k)]}) for k in KILLS + (EXTRA_KILLS if p == "Extra Bold" else ())]
+                              for e in edges for v in [sim(e, r, dc, wc, k)]}) for k in KILLS + MORE_KILLS.get(p, ())]
         doc["kill_search"][p] = ks
         ok = [x["kill"] for x in ks if x["weak"]["kill_pct"] <= 10 and x["backtest"]["kill_pct"] <= 1]
         doc["chosen"][p] = dict(risk=r, day=dc, week=wc, kill=float(ok[0]) if ok else None)

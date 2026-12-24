@@ -56,3 +56,13 @@ Rudolph approved Balanced and Bold and asked for an **Extra Bold** profile. It g
 - Trades bigger than 3x the account are refused by the bot, so the run now skips them for every profile.
 - Safe, Balanced and Bold keep their approved limits.
 - Known before the run: at 2% with a weak edge and no brakes, 1 run in 20 fell more than half.
+
+## Second addition, 2026-12-24 (written before the Extreme run)
+Rudolph asked for an **Extreme** profile, "with maybe double the risk and gains of the extra bold". It gets **4%** a trade.
+- Same data, runs, seed and rules for choosing its caps and kill switch. Its kill switch list is extended to 70, 75, 80, 85 and 90%.
+- The four approved profiles keep their limits, and their numbers must come out unchanged.
+- The bar for offering it is the one Bold had: the median run on the weak edge still makes money with all brakes on. If no kill switch meets
+  the rule, it gets none by rule, and the report says so.
+- Two extra numbers for every profile: how often the account falls by half or more, and the growth each profile adds for each extra point of bad-luck drop.
+- Expected before the run: less than double the growth of Extra Bold, because after a deep fall the bets are smaller and the way back is longer.
+  Trades the bot refuses for being bigger than 3x the account will also cost growth.
