@@ -1,6 +1,6 @@
 # Repeatable market patterns: 17 ideas ranked (2026-12-24)
 
-**Status: proposal, waiting for Rudolph's approval. Research only: nothing was backtested, 0 tries, 2026 prices not used by us.**
+**Status: Rudolph chose ideas 1, 2, 3, 5, 8 and 14 for the first round (24 Dec). Research only so far: nothing was backtested, 0 tries, 2026 prices not used by us.**
 Readable list with every source: [Repeatable market patterns: ranked ideas](https://claude.ai/artifact/Mpj1fkVw7Tc7UaRckfUd6E).
 
 **In plain words:** the best repeatable patterns have a cause, somebody who must trade at a known time. Oil on Thursdays is a clue

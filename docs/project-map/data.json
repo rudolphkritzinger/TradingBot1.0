@@ -2418,7 +2418,7 @@
    "type": "decision",
    "date": "2026-12-14",
    "title": "USOIL is parked",
-   "text": "You chose to prove the whole workflow on US500 first. Bitcoin came back when its trend idea passed. Oil hasn't been tested, and we have no oil data yet.",
+   "text": "You chose to prove the whole workflow on US500 first. Bitcoin came back when its trend idea passed. On 24 December 2026 you unparked it for research only.",
    "src": [
     [
      "Chat, 14 Dec",
@@ -3303,7 +3303,7 @@
    "type": "doc",
    "date": "2026-12-24",
    "title": "Repeatable patterns: 17 ideas ranked",
-   "text": "You asked for a deep dive after the oil-by-weekday chart. Month-end rebalancing scores highest (83 of 100); oil on Thursdays scores 58, a clue rather than proof. Your idea of a profile per weekday is on the list. It also proposes a sliding scale for test results. Nothing is tested until you approve.",
+   "text": "You asked for a deep dive after the oil-by-weekday chart. Month-end rebalancing scores highest (83 of 100); oil on Thursdays scores 58, a clue rather than proof. Your idea of a profile per weekday is on the list. It also proposes a sliding scale for test results. You chose the first round the same day.",
    "src": [
     [
      "Repeatable market patterns",
@@ -3318,6 +3318,37 @@
     "oil"
    ],
    "tags": "oil thursday weekday calendar seasonality month end gotobi sliding scale score"
+  },
+  {
+   "id": "pattern-first",
+   "branch": "ideas",
+   "type": "decision",
+   "date": "2026-12-24",
+   "title": "First round: month end, Tokyo payday dollars and oil",
+   "text": "You chose six of the 17 pattern ideas: month-end rebalancing, US bonds at month end, Tokyo payday dollars, oil big days, oil on Thursdays and a profile per weekday. Oil is unparked for research only. You see each test plan before it runs.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "2026-12-24_MonthEnd_v1_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-24_MonthEnd_v1_plan.md"
+    ],
+    [
+     "2026-12-24_TokyoFix_v1_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-24_TokyoFix_v1_plan.md"
+    ],
+    [
+     "2026-12-24_Oil_Weekdays_v1_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-24_Oil_Weekdays_v1_plan.md"
+    ]
+   ],
+   "rel": [
+    "pattern-ideas",
+    "oil"
+   ],
+   "tags": "thursday weekday gotobi rebalancing test plan"
   }
  ]
 }
