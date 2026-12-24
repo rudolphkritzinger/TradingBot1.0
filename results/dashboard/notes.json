@@ -71,8 +71,8 @@
   "2026-12-15_BTC_BTCMONDAY_v1": {
    "order": 11,
    "idea": "Follow (or fade) Bitcoin's weekend move when Asia opens on Monday.",
-   "grade": "Potential",
-   "grade_note": "Tiny gain per trade; lost in 2021 and 2025"
+   "grade": "Drop",
+   "grade_note": "Its lead, held 24 hours, failed on 16 other coins"
   },
   "2026-12-15_MULTI6_TOM_v1": {
    "order": 12,
@@ -169,6 +169,13 @@
    "idea": "The US500 noise band with three repairs (hold to the close or a tighter exit, only lively markets, only even bigger moves), on 2005 to 2015. The one pick was then checked once on 2016 to 2023.",
    "grade": "Drop",
    "grade_note": "The pick only broke even on unseen 2016 to 2023: profit factor 0.99"
+  },
+  "2026-12-24_BTC_MONDAYS_v2": {
+   "order": 27,
+   "idea": "Follow Bitcoin's weekend move for 24 hours, with three repairs (skip small moves, only with the 200-day average, tighter stop). The first two rows were already run in the first version. The one pick was then checked once on 16 other coins.",
+   "combined": 2,
+   "grade": "Drop",
+   "grade_note": "The pick failed on 16 other coins: profit factor 1.08"
   }
  }
 }
