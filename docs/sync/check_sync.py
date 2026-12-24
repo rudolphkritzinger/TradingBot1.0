@@ -38,7 +38,7 @@ RISK = {
     "Rollover": [(r"(\d+) min before", "InpFlatBeforeRolloverMin")],
     "News pause": [(r"(\d+) min before", "InpUSNewsPauseMin")],
 }
-# frozen BTC rules in the doc's Step 5 table -> settings in BTC_trend.set
+# frozen BTC rules in the doc's Step 5 table -> settings in BTC_trend.set and ETH_trend.set
 SPEC = {
     "Direction": [(r"(\d+)-bar average", "InpTrendSMABars")],
     "Entry": [(r"previous (\d+) bars", "InpTrendLookbackBars")],
@@ -131,6 +131,18 @@ def steps(doc, status):
     for name in sorted(set(now) | set(in_doc)):
         if now.get(name) != in_doc.get(name):
             bad(f"strategy '{name}': (step, stopped) is {now.get(name)} in STATUS.md and {in_doc.get(name)} in the doc")
+
+
+def grades(status):
+    """The number of ideas per grade: STATUS.md section 1b (plus the bot on demo) against the sentence in section 4."""
+    got = [r[2] for r in table(section(status, "1b. ", "STATUS.md"))]
+    bot = re.search(r"on demo, grade (\w+)", status)
+    if bot:
+        got.append(bot.group(1))
+    m = re.search(r"All past tests: (\d+) Candidate, (\d+) Potential,\s+(\d+) Drop", status)
+    count = tuple(str(got.count(g)) for g in ("Candidate", "Potential", "Drop"))
+    if not m or m.groups() != count:
+        bad(f"grades: STATUS.md section 1b and the bot give {count} (Candidate, Potential, Drop), section 4 says {m and m.groups()}")
 
 
 def todo(doc, status):
@@ -236,13 +248,14 @@ def main():
             sys.exit("That file doesn't look like the project doc (no decision or results log). Nothing changed.")
         COPY.write_text(BANNER + text.rstrip("\n") + "\n", encoding="utf-8")
     doc, status = COPY.read_text(encoding="utf-8"), (ROOT / "STATUS.md").read_text(encoding="utf-8")
-    sets = [ROOT / "config/profiles/BTC_trend.set", ROOT / "config/profiles/US500_risk.set"]
+    sets = [ROOT / "config/profiles" / f for f in ("BTC_trend.set", "ETH_trend.set", "US500_risk.set")]
     steps(plain_lines(doc), status)
+    grades(status)
     todo(doc, status)
     pass_bar(doc, status)
     tries(plain_lines(doc), status)
     compare_rules(table(section(doc, "Risk limits", "doc")), RISK, sets, "risk limits")
-    compare_rules(table(section(doc, "BTC 4-hour trend breakout", "doc")), SPEC, sets[:1], "BTC rules")
+    compare_rules(table(section(doc, "BTC 4-hour trend breakout", "doc")), SPEC, sets[:2], "BTC rules (ETH uses the same)")
     profiles()
     logs(doc, args.reviewed)
     built_pages(args)

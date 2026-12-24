@@ -9,6 +9,7 @@ different numbers per market.
 | `BTC_trend.set` | Bitcoin (Exness BTCUSDm), BTC trend breakout H4 bot | Confirmed risk values; strategy settings frozen from v1b. Demo only. |
 | `BTC_trend_balanced.set` | Bitcoin, same bot | Balanced: 0.5% a trade. Demo only. [How to switch](../docs/btc-risk-profiles.md) |
 | `BTC_trend_bold.set` | Bitcoin, same bot | Bold: 1% a trade. Demo only. Needs bot version 0.2.1 |
+| `ETH_trend.set` | Ethereum (Exness ETHUSDm), ETH trend breakout H4 bot | Same rules and risk values as Bitcoin, on its own demo account. Demo only. |
 | USOIL | | Parked |
 
 Lines starting with `;` are comments; MT5 ignores them.

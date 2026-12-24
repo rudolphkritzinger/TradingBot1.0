@@ -1,6 +1,12 @@
 {
  "about": "Links every row of the project doc's decision log and results log to the map entries that tell it. 'rows': start of the row -> map ids, plus a fingerprint of the row when it was last checked against them. 'elsewhere': map decisions or results that need no row in the doc's logs.",
  "rows": {
+  "2026-12-24 | First round of the 17 pattern ideas": {
+   "map": [
+    "pattern-first"
+   ],
+   "seen": "004ff3ea87e0"
+  },
   "2026-12-23 | Grade research ideas Drop, Potential or Candidate": {
    "map": [
     "grades-ok"
@@ -442,13 +448,38 @@
    "map": [
     "noiseband-v2"
    ],
-   "seen": "ea8e68dcc296"
+   "seen": "18a494f52db1"
   },
   "2026-12-24 | Bitcoin Mondays v2": {
    "map": [
     "mondays-v2"
    ],
    "seen": "bf9daa6390b5"
+  },
+  "2026-12-24 | Merge the ETH demo bot (PR 43)": {
+   "map": [
+    "eth-ok",
+    "eth-demo"
+   ],
+   "seen": "cb03487334a6"
+  },
+  "2026-12-24 | Month end v1, US stocks and bonds": {
+   "map": [
+    "pattern-monthend"
+   ],
+   "seen": "e156e1f2c99e"
+  },
+  "2026-12-24 | Tokyo payday dollars v1": {
+   "map": [
+    "pattern-tokyo"
+   ],
+   "seen": "dcca9d25975b"
+  },
+  "2026-12-24 | Oil weekdays v1": {
+   "map": [
+    "pattern-oil"
+   ],
+   "seen": "5451da0ad67a"
   }
  },
  "elsewhere": []
