@@ -3365,14 +3365,22 @@
   {
    "id": "risk-profiles",
    "branch": "rules",
-   "type": "topic",
+   "type": "decision",
    "date": "2026-12-24",
-   "title": "Safe, Balanced and Bold risk profiles (proposal)",
-   "text": "Same bot, bigger bets: 0.25%, 0.5% or 1% per trade, each with its own daily cap, weekly cap and kill switch. In simulated three-year runs with an edge as weak as 2026, they grew about 1.7%, 3.3% and 6.0% a year, and an unlucky run (1 in 20) fell 8%, 16% and 29%. Balanced and Bold wait for your OK. The demo bot stays on Safe.",
+   "title": "Risk profiles: Safe, Balanced, Bold",
+   "text": "Same bot, bigger bets: 0.25%, 0.5% or 1% per trade, each with its own daily cap, weekly cap and kill switch. In simulated three-year runs with an edge as weak as 2026, they grew about 1.7%, 3.3% and 6.0% a year, and an unlucky run (1 in 20) fell 8%, 16% and 29%. You approved Balanced and Bold and asked for an Extra Bold at 2%, whose limits wait for your OK. The demo bot stays on Safe.",
    "src": [
+    [
+     "Your choice",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3Awieprq6s7mxy7jTZo273d"
+    ],
     [
      "2026-12-24_BTC_risk_profiles.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_BTC_risk_profiles.md"
+    ],
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
     ]
    ],
    "rel": [
@@ -3524,6 +3532,30 @@
     "tries"
    ],
    "tags": "thursday weekday profile crude score"
+  },
+  {
+   "id": "cent-account",
+   "branch": "rules",
+   "type": "topic",
+   "date": "2026-12-24",
+   "title": "Starting live with a small account",
+   "text": "More leverage lowers the deposit for a trade, not the loss when the stop is hit. An Exness Standard Cent account makes trades about 100 times smaller, so a small account can follow the risk rules. It is real money only, so it waits until the demo test passes. The contract details still need checking.",
+   "src": [
+    [
+     "The answer",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M32Grs4Xbqwe4GDQZY1XUNtk"
+    ],
+    [
+     "Exness help page",
+     "https://get.exness.help/hc/en-us/articles/17537782786588-Standard-Cent-account"
+    ]
+   ],
+   "rel": [
+    "risk-profiles",
+    "btc-small-account",
+    "leverage"
+   ],
+   "tags": "cent account small balance leverage minimum lot BTCUSDc"
   }
  ]
 }

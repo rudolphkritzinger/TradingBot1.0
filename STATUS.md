@@ -137,7 +137,8 @@ Also 2026-12-23: research ideas get three grades instead of pass or fail (sectio
    PR 43 (the bot code) approved and merged the same day. That overrides ETH's open earlier steps, listed in the
    [demo preparation](results/2026-12-24_ETH_TrendH4_demo_prep.md).
 3. Claude drafts bolder risk profiles. None is in use until Rudolph has seen and approved it.
-   Proposed 2026-12-24: Balanced (0.5%) and Bold (1%), each with its own brakes ([report](results/2026-12-24_BTC_risk_profiles.md)). Waiting for Rudolph's OK.
+   **Balanced (0.5%) and Bold (1%) approved 2026-12-24,** each with its own brakes ([report](results/2026-12-24_BTC_risk_profiles.md)). The demo stays on Safe (0.25%).
+   Rudolph also asked for Extra Bold (2%): proposed, waiting for the OK on its limits.
 4. Two ideas each get their one round of refining: Bitcoin on Mondays, and the US500 noise band. Both rounds are done and both ideas are dropped ([Mondays](results/2026-12-24_BTC_Mondays_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md)).
 
 The demo pass bar, the live gate (first 50 live trades at 0.125% risk) and the risk limits in force don't change.
