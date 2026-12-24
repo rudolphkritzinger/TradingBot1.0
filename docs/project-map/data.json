@@ -2174,7 +2174,7 @@
    "date": "2026-12-24",
    "verdict": "fail",
    "title": "US500 big moves (noise band), refined",
-   "text": "Follow the US500 only when it moves much further than usual that day. All 12 versions made money on 2005 to 2015, but the one picked only broke even on 2016 to 2023: profit factor 0.99 (needed 1.2). Dropped, no second round. The original rules did better on those years (1.25), but missed the bar by one year.",
+   "text": "Follow the US500 only when it moves much further than usual that day. All 12 versions made money on 2005 to 2015, but the one picked only broke even on 2016 to 2023: profit factor 0.99 (needed 1.2). Dropped, no second round. The original rules did better on those years (1.25), but missed the bar by one year. You chose to keep it dropped, without a 2026 check.",
    "src": [
     [
      "2026-12-24_US500_NoiseBand_v2.md",
