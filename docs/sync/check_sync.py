@@ -54,13 +54,13 @@ def bad(text):
 
 
 def profiles():
-    """Balanced, Bold and Extra Bold may differ from BTC_trend.set only in the 4 risk numbers, and those must match the report."""
+    """Balanced, Bold, Extra Bold and Extreme may differ from BTC_trend.set only in the 4 risk numbers, and those must match the report."""
     read = lambda f: dict(re.findall(r"^(Inp\w+)=(.*)$", (ROOT / "config/profiles" / f).read_text(encoding="utf-8"), re.M))
     chosen = json.loads((ROOT / "results/2026-12-24_BTC_risk_profiles.json").read_text(encoding="utf-8"))["chosen"]
     names = dict(risk="InpRiskPerTradePct", day="InpDailyLossCapPct", week="InpWeeklyLossCapPct", kill="InpKillSwitchDDPct")
     safe = read("BTC_trend.set")
     for who, file in (("Safe", "BTC_trend.set"), ("Balanced", "BTC_trend_balanced.set"), ("Bold", "BTC_trend_bold.set"),
-                      ("Extra Bold", "BTC_trend_extra_bold.set")):
+                      ("Extra Bold", "BTC_trend_extra_bold.set"), ("Extreme", "BTC_trend_extreme.set")):
         got = read(file)
         for key, name in names.items():
             if float(got.get(name, "nan")) != chosen[who][key]:

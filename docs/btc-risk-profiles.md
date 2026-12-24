@@ -4,13 +4,13 @@
 
 > **DEMO ONLY.** The demo test stays on Safe. A bigger profile doesn't make a weak bot good, it only makes wins and losses bigger.
 
-| | Safe | Balanced | Bold | Extra Bold |
-|---|---|---|---|---|
-| File in `config/profiles/` | `BTC_trend.set` | `BTC_trend_balanced.set` | `BTC_trend_bold.set` | `BTC_trend_extra_bold.set` |
-| Risk per trade | 0.25% | 0.5% | 1% | 2% |
-| Daily loss cap | 1% | 1.5% | 3% | 4% |
-| Weekly loss cap | 3% | 2% | 4% | 8% |
-| Kill switch (drop from the account's peak) | 12% | 20% | 30% | 50% |
+| | Safe | Balanced | Bold | Extra Bold | Extreme (not advised) |
+|---|---|---|---|---|---|
+| File in `config/profiles/` | `BTC_trend.set` | `BTC_trend_balanced.set` | `BTC_trend_bold.set` | `BTC_trend_extra_bold.set` | `BTC_trend_extreme.set` |
+| Risk per trade | 0.25% | 0.5% | 1% | 2% | 4% |
+| Daily loss cap | 1% | 1.5% | 3% | 4% | 12% |
+| Weekly loss cap | 3% | 2% | 4% | 8% | 16% |
+| Kill switch (drop from the account's peak) | 12% | 20% | 30% | 50% | 80% |
 
 Where the numbers come from, and how far each can fall: [the report](../results/2026-12-24_BTC_risk_profiles.md).
 
@@ -24,10 +24,10 @@ Where the numbers come from, and how far each can fall: [the report](../results/
 
 The bot remembers the account's peak and the kill switch when you switch. Loading a new file does not clear a kill switch that has fired.
 
-## Bold and Extra Bold need the newer bot
+## Bold, Extra Bold and Extreme need the newer bot
 
-Version 0.2.0 refuses anything above 0.5% a trade. Version 0.2.2 accepts up to 2% on Bitcoin and still 0.5% on every other market.
-Balanced works on every version. To install 0.2.2, copy the `mql5/` folders across and press **F7** in MetaEditor, then run `TB_SelfTest`
+Version 0.2.0 refuses anything above 0.5% a trade. Version 0.2.3 accepts up to 4% on Bitcoin and still 0.5% on every other market.
+Balanced works on every version. To install 0.2.3, copy the `mql5/` folders across and press **F7** in MetaEditor, then run `TB_SelfTest`
 ([steps](btc-trend-bot.md)). Recompiling restarts the running bot, so do it when no trade is open.
 
 ## Live account

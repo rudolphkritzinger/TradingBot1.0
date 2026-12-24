@@ -1,0 +1,65 @@
+; ============================================================
+; BTC trend breakout H4 (v1b, n20_k4_sma200)  -  DEMO ONLY until roadmap step 9 passes
+; For mql5/Experts/TradingBot/BTC_TrendH4.mq5 on a BTCUSDm chart.
+; EXTREME risk profile: only the 4 risk numbers differ from BTC_trend.set (the Safe profile).
+; Why these numbers: results/2026-12-24_BTC_risk_profiles.md. How to switch: docs/btc-risk-profiles.md
+; Switch only when no trade is open.
+; Needs bot version 0.2.3 or newer. In at least half of the simulated runs the account halved at some point: only for money you can lose completely.
+; Load in MT5: bot Inputs tab > Load, or copy to MQL5/Profiles/Tester/
+; ============================================================
+;
+; 0 = BTC trend breakout H4, 1 = plumbing drill
+InpStrategy=0
+;
+; --- Per trade (risk measured on the initial 2 ATR stop) ---
+InpRiskPerTradePct=4.0
+;
+; --- Loss brakes (account-wide, all markets together) ---
+InpDailyLossCapPct=12.0
+InpWeeklyLossCapPct=16.0
+InpKillSwitchDDPct=80.0
+InpMaxLossStreak=4
+;
+; --- Position limits ---
+InpMaxTradesTotal=2
+InpMaxTradesPerSymbol=1
+InpMaxNewTradesPerDay=3
+InpMaxExposureX=3.0
+InpMaxLeverage=100
+; BTC and US500 count as ONE open trade
+InpCorrelatedSymbols=US500m,US500,BTCUSDm,BTCUSD
+;
+; --- Filters ---
+InpMaxSpreadMult=1.5
+; No NEW trades 30 min either side of rollover (21:00 UTC US summer, 22:00 winter)
+InpFlatBeforeRolloverMin=30
+; DECIDED by Rudolph 2026-12-20: hold open BTC trades through rollover, like the backtest
+; (swap is in the backtest's costs). New trades are still blocked 30 min either side.
+InpRolloverFlatten=false
+InpEIANewsPauseMin=0
+InpUSNewsPauseMin=15
+; US-open skip is a US500 rule
+InpSkipUSOpenMin=0
+; BTC is held over weekends (no weekend-flat rule for BTC)
+InpFlatByFriday=false
+InpFridayFlatHourUTC=19
+InpBlockIfNoNewsData=true
+InpSpreadLookbackDays=20
+;
+; --- Strategy: frozen v1b settings. Changing any of these is a NEW test (back to step 6). ---
+InpTrendLookbackBars=20
+InpTrendSMABars=200
+InpTrendATRBars=20
+InpTrendInitStopATR=2.0
+InpTrendTrailATR=4.0
+InpTrendNoEntryHourUTC=20
+;
+; --- Drill (plumbing test only) ---
+InpDrillStopPoints=300.0
+InpDrillHoldMin=10
+;
+; --- Technical ---
+InpMagic=2612100
+InpServerUTCOffsetHours=0
+InpMaxSlippagePoints=2000
+InpHeartbeatMin=60

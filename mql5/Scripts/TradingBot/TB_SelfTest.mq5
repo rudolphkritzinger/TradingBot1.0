@@ -127,11 +127,11 @@ void OnStart()
    Check("daily cap: open risk counts too", TB_CapWouldBreak(0.50, 0.30, 0.25, 1.0));
    Check("weekly cap: 2.75% + 0.25% allowed", !TB_CapWouldBreak(2.75, 0.0, 0.25, 3.0));
 
-   //--- risk profiles: Bitcoin up to 2%, every other market up to 0.5%
-   Check("BTC: 0.25%, 0.5%, 1% and 2% risk are accepted",
+   //--- risk profiles: Bitcoin up to 4%, every other market up to 0.5%
+   Check("BTC: 0.25%, 0.5%, 1%, 2% and 4% risk are accepted",
          TB_RiskPctAllowed("BTC", 0.25) && TB_RiskPctAllowed("BTC", 0.5) &&
-         TB_RiskPctAllowed("BTC", 1.0) && TB_RiskPctAllowed("BTC", 2.0));
-   Check("BTC: 2.01% and 0% risk are refused", !TB_RiskPctAllowed("BTC", 2.01) && !TB_RiskPctAllowed("BTC", 0.0));
+         TB_RiskPctAllowed("BTC", 1.0) && TB_RiskPctAllowed("BTC", 2.0) && TB_RiskPctAllowed("BTC", 4.0));
+   Check("BTC: 4.01% and 0% risk are refused", !TB_RiskPctAllowed("BTC", 4.01) && !TB_RiskPctAllowed("BTC", 0.0));
    Check("US500: 0.5% is accepted, 1% is refused", TB_RiskPctAllowed("US500", 0.5) && !TB_RiskPctAllowed("US500", 1.0));
    Check("Bold: 2% lost today + 1% new is allowed (3% cap)", !TB_CapWouldBreak(2.0, 0.0, 1.0, 3.0));
    Check("Bold: 2.1% lost today + 1% new is refused (3% cap)", TB_CapWouldBreak(2.1, 0.0, 1.0, 3.0));
@@ -141,6 +141,10 @@ void OnStart()
          !TB_CapWouldBreak(0.0, 0.0, 2.0, 4.0) && TB_CapWouldBreak(2.1, 0.0, 2.0, 4.0));
    Check("Extra Bold: kill switch fires at 50.1% down, not at 49.9%",
          TB_KillTriggered(10000.0, 4990.0, 50.0) && !TB_KillTriggered(10000.0, 5010.0, 50.0));
+   Check("Extreme: a third 4% trade is allowed after 8% lost, a fourth after 12.1% is refused (12% cap)",
+         !TB_CapWouldBreak(8.0, 0.0, 4.0, 12.0) && TB_CapWouldBreak(12.1, 0.0, 4.0, 12.0));
+   Check("Extreme: kill switch fires at 80.1% down, not at 79.9%",
+         TB_KillTriggered(10000.0, 1990.0, 80.0) && !TB_KillTriggered(10000.0, 2010.0, 80.0));
 
    //--- account check (information only)
    bool demo = ((ENUM_ACCOUNT_TRADE_MODE)AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_DEMO);
