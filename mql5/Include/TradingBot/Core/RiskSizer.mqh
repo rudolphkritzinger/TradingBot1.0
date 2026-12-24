@@ -10,10 +10,10 @@
 #include "Common.mqh"
 
 // Highest risk per trade the bot accepts, whatever the settings file says.
-// Bitcoin: 1% (the Bold profile, results/2026-12-24_BTC_risk_profiles.md). Every other market: 0.5%.
+// Bitcoin: 2% (the Extra Bold profile, results/2026-12-24_BTC_risk_profiles.md). Every other market: 0.5%.
 double TB_MaxRiskPct(const string market)
   {
-   return((market == "BTC") ? 1.0 : 0.5);
+   return((market == "BTC") ? 2.0 : 0.5);
   }
 
 bool TB_RiskPctAllowed(const string market, const double riskPct)
