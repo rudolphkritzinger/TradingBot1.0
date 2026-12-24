@@ -4,10 +4,11 @@ Run 2026-12-24. Plan written first: [plan](plans/2026-12-24_BTC_risk_profiles_pl
 Every number below is in [the results file](2026-12-24_BTC_risk_profiles.json) unless another source is linked. 2026 prices not used. No new
 strategy settings, so the tries count does not change.
 
-**In plain words:** same bot, same trades, bigger or smaller bets. Double the bet and you get about double the growth and double the
-falls. The brakes must be set for each size, because today's 12% kill switch would stop the Bold profile in about 9 of 10 runs.
+**In plain words:** same bot, same trades, bigger or smaller bets. Up to 2% a trade, double the bet gives about double the growth and
+nearly double the falls. Beyond about 2.5% the falls keep growing and the growth doesn't. The brakes must be set for each size, because today's 12% kill switch would stop the Bold profile in about 9 of 10 runs.
 
-**Status:** Rudolph approved Balanced and Bold on 2026-12-24 and Extra Bold with a 50% kill switch the same day ([section 6](#6-extra-bold)). The demo bot keeps
+**Status:** Rudolph approved Balanced and Bold on 2026-12-24 and Extra Bold with a 50% kill switch the same day ([section 6](#6-extra-bold)). Extreme (4%) is a
+proposal and Claude advises against it ([section 7](#7-extreme-proposal-not-approved)). The demo bot keeps
 running on Safe. Nothing here is for the live account.
 
 ## 1. The three approved profiles
@@ -135,6 +136,49 @@ Risk per trade 2%, daily cap 4%, weekly cap 8%, kill switch 50%, picked by the s
 
 **Against holding Bitcoin** (real trade order, February 2018 to 2025, $10,000 start): Bold $40,536 with a worst drop of 12.8%, Extra Bold $129,109 with 25.5%, holding $106,049
 with 77.6% ([numbers](2026-12-24_BTC_profiles_vs_hold.json), `research/btc_profiles_vs_hold.py`). This is the backtest edge, so it flatters the bot.
+
+## 7. Extreme (proposal, not approved)
+
+**In plain words:** four times Bold's bet, twice Extra Bold's. It does not double the gains. On the backtest edge it earns a little more, on the two weaker
+edges it earns less, and in most runs the account falls by half at some point. **Advice: don't use it. Extra Bold is the sensible ceiling.**
+
+Risk per trade 4%, daily cap 12%, weekly cap 16%, kill switch 80%, picked by the same rules (second plan addition, written before the run).
+
+| If the edge is like | Yearly growth, middle run: Extra Bold | Extreme | Bad-luck drop (1 in 20): Extra Bold | Extreme | Falls by half or more: Extra Bold | Extreme |
+|---|---|---|---|---|---|---|
+| Backtest 2018-2025 | +37.3% | +43.7% | 41.1% | 70.8% | 0.7% | 50.0% |
+| Unseen years 2021-2025 | +23.1% | +19.7% | 44.4% | 74.9% | 1.5% | 59.7% |
+| Weak, like 2026 | +10.6% | +0.1% | 49.0% | 80.0% | 4.1% | 71.2% |
+| No edge at all | -2.4% | -19.0% | 50.0% | 80.0% | 13.5% | 86.3% |
+
+- **It only just meets the plan's bar** (the middle run on the weak edge makes money): +0.1% a year. With every trade mixed on its own it is -0.6%, and over
+  eight years -0.7%, so in practice it is zero.
+- **Runs that lose money, weak edge:** 49.8%, against 22.2% on Extra Bold.
+- **An 80% kill switch hardly protects anything.** Lower ones fire too often to pass the rule: 50% fires in half of the runs even on the backtest edge.
+- **Real trade order, 2018 to 2025, $10,000 start:** $169,101 with a worst drop of 63.7%. Extra Bold: $129,109 with 25.5%.
+- Smallest account for the median 2025 stop: $544.
+
+**Why it falls short:**
+1. **The bot refuses trades bigger than 3x the account.** At 4% that blocks 20 of the 427 past trades, and they were good ones (+48R together,
+   [other run](2026-12-24_BTC_extreme_risk.json), `research/btc_extreme_risk.py`).
+2. **Deep falls are hard to climb out of.** After an 80% drop the account must grow five times over to get back. Even without the 3x limit, the weak edge gives
+   +11.0% a year at 4% ([numbers](2026-12-24_BTC_extreme_risk_no_size_limit.json)), against +10.6% for Extra Bold with the limit.
+
+**How growth changes with the bet size** (no caps and no kill switch, 3x limit on; added after seeing the Extreme result):
+
+| Risk per trade | Yearly growth, backtest | Yearly growth, weak | Bad-luck drop, weak | Falls by half or more, weak |
+|---|---|---|---|---|
+| 1% | +19.3% | +5.9% | 29.2% | 0.0% |
+| 2% | +38.2% | +10.3% | 50.3% | 5.3% |
+| 2.5% | +47.5% | +12.1% | 58.6% | 16.0% |
+| 3% | +41.6% | +5.0% | 67.4% | 36.5% |
+| 4% | +43.7% | -0.1% | 80.1% | 71.6% |
+| 5% | +26.9% | -12.7% | 89.0% | 92.0% |
+
+Growth peaks around 2.5% and then falls, because the 3x limit starts to block trades. 2.5% was spotted after the fact, so treat it as a hint, not a tested pick.
+
+**Two Extreme runs exist.** The chart against holding Bitcoin used a daily cap of 8% and ends at $145,143. This report uses 12%, because 8% costs 8.2% of the
+yearly growth and the plan allows 5%. Both say the same thing.
 
 ## Limits
 
