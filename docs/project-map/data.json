@@ -3397,7 +3397,7 @@
    "type": "decision",
    "date": "2026-12-24",
    "title": "Risk profiles: Safe, Balanced, Bold, Extra Bold",
-   "text": "Same bot, bigger bets: 0.25%, 0.5%, 1% or 2% per trade, each with its own daily cap, weekly cap and kill switch. In simulated three-year runs with an edge as weak as 2026, they grew about 1.7%, 3.3%, 6.0% and 10.6% a year, and an unlucky run (1 in 20) fell 8%, 16%, 29% and 49%. You approved all of them, with Extra Bold stopping at a 50% drop. Claude's advice is Bold as the top setting. The demo bot stays on Safe.",
+   "text": "Same bot, bigger bets: 0.25%, 0.5%, 1% or 2% per trade, each with its own daily cap, weekly cap and kill switch. In simulated three-year runs with an edge as weak as 2026, they grew about 1.7%, 3.3%, 6.0% and 10.6% a year, and an unlucky run (1 in 20) fell 8%, 16%, 29% and 49%. You approved all of them, with Extra Bold stopping at a 50% drop. Claude's advice is Bold as the top setting. An Extreme at 4% is drafted and waits for your choice: with the weak edge it earned about nothing and 71% of runs fell by half, so Claude advises against it. The demo bot stays on Safe.",
    "src": [
     [
      "Your choice",
