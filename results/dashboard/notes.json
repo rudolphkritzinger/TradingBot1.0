@@ -194,6 +194,13 @@
    "idea": "Oil by weekday: buy every Thursday, follow a big day, or give each weekday its own usual direction.",
    "grade": "Drop",
    "grade_note": "All three score 0. The big days won on 2005-2012, then lost on 2013-2025"
+  },
+  "2026-12-24_USDJPY_TOKYOFIX_v2": {
+   "order": 31,
+   "idea": "Tokyo payday dollars with two repairs: skip paydays after a weekend, wider stop. The first row is the original. These rows are 2005 to 2021; the one pick was then checked once on Exness prices of 2022 to 2025.",
+   "combined": 1,
+   "grade": "Drop",
+   "grade_note": "The pick narrowly missed on Exness prices 2022-2025: profit factor 1.19, 2 of 4 years profitable"
   }
  }
 }

@@ -133,6 +133,9 @@ Risk per trade 2%, daily cap 4%, weekly cap 8%, kill switch 50%, picked by the s
 - Smallest account for the median 2025 stop: $1,088. In the first year on the weak edge, 33.7% of runs lose money.
 - A losing streak of 10 in a row happened in the backtest. At this size it costs about 18% of the account.
 
+**Against holding Bitcoin** (real trade order, February 2018 to 2025, $10,000 start): Bold $40,536 with a worst drop of 12.8%, Extra Bold $129,109 with 25.5%, holding $106,049
+with 77.6% ([numbers](2026-12-24_BTC_profiles_vs_hold.json), `research/btc_profiles_vs_hold.py`). This is the backtest edge, so it flatters the bot.
+
 ## Limits
 
 - No profile makes a weak bot good. With no edge the middle run loses money at every size, and bigger bets lose more.
