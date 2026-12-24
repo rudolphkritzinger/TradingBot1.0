@@ -462,6 +462,24 @@
     "eth-demo"
    ],
    "seen": "cb03487334a6"
+  },
+  "2026-12-24 | Month end v1, US stocks and bonds": {
+   "map": [
+    "pattern-monthend"
+   ],
+   "seen": "e156e1f2c99e"
+  },
+  "2026-12-24 | Tokyo payday dollars v1": {
+   "map": [
+    "pattern-tokyo"
+   ],
+   "seen": "dcca9d25975b"
+  },
+  "2026-12-24 | Oil weekdays v1": {
+   "map": [
+    "pattern-oil"
+   ],
+   "seen": "5451da0ad67a"
   }
  },
  "elsewhere": []

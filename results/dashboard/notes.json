@@ -176,6 +176,24 @@
    "combined": 2,
    "grade": "Drop",
    "grade_note": "The pick failed on 16 other coins: profit factor 1.08"
+  },
+  "2026-12-24_US500BOND_MONTHEND_v1": {
+   "order": 28,
+   "idea": "At month end, buy whichever of US stocks and bonds did worse, or simply hold bonds for the last days. These rows are 1998 to 2015; the two picks were then checked once on 2016 to 2025.",
+   "grade": "Potential",
+   "grade_note": "Checked on 2016-2025: bonds score 97, laggard 60 (81 trades). Holds weekends and needs a bond market"
+  },
+  "2026-12-24_USDJPY_TOKYOFIX_v1": {
+   "order": 29,
+   "idea": "Buy dollars 9 hours before Tokyo sets its payday rate, sell at that moment. These rows are 2005 to 2017; 2022 to 2025 was checked too.",
+   "grade": "Potential",
+   "grade_note": "Score 94 on 2022-2025. Thin: the real Exness spread decides"
+  },
+  "2026-12-24_USOIL_WEEKDAYS_v1": {
+   "order": 30,
+   "idea": "Oil by weekday: buy every Thursday, follow a big day, or give each weekday its own usual direction.",
+   "grade": "Drop",
+   "grade_note": "All three score 0. The big days won on 2005-2012, then lost on 2013-2025"
   }
  }
 }

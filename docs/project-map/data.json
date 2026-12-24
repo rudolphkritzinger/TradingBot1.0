@@ -34,7 +34,7 @@
    ]
   ]
  ],
- "tries": 446,
+ "tries": 461,
  "branches": [
   {
    "id": "btc",
@@ -130,6 +130,48 @@
   }
  ],
  "ideas": [
+  {
+   "id": "us-bonds-at-month-end",
+   "name": "US bonds at month end",
+   "market": "Bonds",
+   "grade": "potential",
+   "step": 4,
+   "text": "Last 3 days of the month: profit factor 1.79 on 2016-2025, 9 of 10 years profitable. Needs a bond market, not confirmed at Exness.",
+   "src": [
+    [
+     "2026-12-24_Pattern_round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
+    ]
+   ]
+  },
+  {
+   "id": "tokyo-payday-dollars",
+   "name": "Tokyo payday dollars",
+   "market": "Currencies",
+   "grade": "potential",
+   "step": 4,
+   "text": "Profit factor 1.61 on 2005-2017 and 1.43 on 2022-2025. The gain per trade is small, so the real spread decides.",
+   "src": [
+    [
+     "2026-12-24_Pattern_round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
+    ]
+   ]
+  },
+  {
+   "id": "month-end-laggard-stocks-or-bonds",
+   "name": "Month-end laggard, stocks or bonds",
+   "market": "Many markets",
+   "grade": "potential",
+   "step": 4,
+   "text": "Profit factor 2.32 on 2016-2025, but only 81 trades.",
+   "src": [
+    [
+     "2026-12-24_Pattern_round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
+    ]
+   ]
+  },
   {
    "id": "nasdaq-above-its-200-day-average",
    "name": "Nasdaq above its 200-day average",
@@ -449,6 +491,48 @@
     [
      "2026-12-23_Three_Grades_regrade.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "oil-on-thursdays",
+   "name": "Oil on Thursdays",
+   "market": "Oil",
+   "grade": "drop",
+   "step": 4,
+   "text": "Over 1,089 Thursdays since 2005 it loses after costs: profit factor 0.96.",
+   "src": [
+    [
+     "2026-12-24_Pattern_round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
+    ]
+   ]
+  },
+  {
+   "id": "oil-big-days",
+   "name": "Oil big days",
+   "market": "Oil",
+   "grade": "drop",
+   "step": 4,
+   "text": "Good on 2005-2012, then lost on 2013-2025: profit factor 0.85.",
+   "src": [
+    [
+     "2026-12-24_Pattern_round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
+    ]
+   ]
+  },
+  {
+   "id": "oil-weekday-profile",
+   "name": "Oil weekday profile",
+   "market": "Oil",
+   "grade": "drop",
+   "step": 4,
+   "text": "Lost in all 16 years: profit factor 0.78. The weekday added nothing.",
+   "src": [
+    [
+     "2026-12-24_Pattern_round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
     ]
    ]
   },
@@ -2279,7 +2363,7 @@
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
-   "text": "446 across 25 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
+   "text": "461 across 28 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
    "src": [
     [
      "STATUS.md",
@@ -2418,7 +2502,7 @@
    "type": "decision",
    "date": "2026-12-14",
    "title": "USOIL is parked",
-   "text": "You chose to prove the whole workflow on US500 first. Bitcoin came back when its trend idea passed. On 24 December 2026 you unparked it for research only.",
+   "text": "You chose to prove the whole workflow on US500 first. Bitcoin came back when its trend idea passed. On 24 December 2026 you unparked it for research only. All three oil ideas then failed the same day.",
    "src": [
     [
      "Chat, 14 Dec",
@@ -2430,7 +2514,8 @@
     ]
    ],
    "rel": [
-    "brent"
+    "brent",
+    "pattern-oil"
    ],
    "tags": "crude EIA"
   },
@@ -3325,7 +3410,7 @@
    "type": "decision",
    "date": "2026-12-24",
    "title": "First round: month end, Tokyo payday dollars and oil",
-   "text": "You chose six of the 17 pattern ideas: month-end rebalancing, US bonds at month end, Tokyo payday dollars, oil big days, oil on Thursdays and a profile per weekday. Oil is unparked for research only. You see each test plan before it runs.",
+   "text": "You chose six of the 17 pattern ideas: month-end rebalancing, US bonds at month end, Tokyo payday dollars, oil big days, oil on Thursdays and a profile per weekday. Oil is unparked for research only. You see each test plan before it runs. You saw and approved the plans, and they ran the same day.",
    "src": [
     [
      "Project doc, Decision log",
@@ -3346,9 +3431,99 @@
    ],
    "rel": [
     "pattern-ideas",
-    "oil"
+    "oil",
+    "pattern-monthend",
+    "pattern-tokyo",
+    "pattern-oil"
    ],
    "tags": "thursday weekday gotobi rebalancing test plan"
+  },
+  {
+   "id": "pattern-monthend",
+   "branch": "ideas",
+   "idea": [
+    "us-bonds-at-month-end",
+    "month-end-laggard-stocks-or-bonds"
+   ],
+   "type": "result",
+   "date": "2026-12-24",
+   "verdict": "potential",
+   "title": "Month end: bonds and the laggard",
+   "text": "Holding US bonds for the last three days of the month scored 97 of 100 on 2016 to 2025: profit factor 1.79, 9 of 10 years profitable. Buying whichever of stocks and bonds lagged scored 60, held down because it has only 81 trades. They are one bet, not two. It holds weekends and needs a bond market, which is not confirmed at Exness.",
+   "src": [
+    [
+     "2026-12-24_Pattern_round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "pattern-first",
+    "pattern-tokyo",
+    "tries"
+   ],
+   "tags": "rebalancing TLT SPY pension funds month end score"
+  },
+  {
+   "id": "pattern-tokyo",
+   "branch": "ideas",
+   "idea": [
+    "tokyo-payday-dollars"
+   ],
+   "type": "result",
+   "date": "2026-12-24",
+   "verdict": "potential",
+   "title": "Tokyo payday dollars",
+   "text": "Buying dollars nine hours before Tokyo sets its payday rate scored 94 of 100. Profit factor 1.61 on 2005 to 2017 and 1.43 on 2022 to 2025, better than all random nights. The gain per trade is small (0.048%), so the real Exness spread decides whether it works.",
+   "src": [
+    [
+     "2026-12-24_Pattern_round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "pattern-first",
+    "pattern-monthend",
+    "tries"
+   ],
+   "tags": "gotobi yen USDJPY fix 5th 10th 02:55 score"
+  },
+  {
+   "id": "pattern-oil",
+   "branch": "ideas",
+   "idea": [
+    "oil-on-thursdays",
+    "oil-big-days",
+    "oil-weekday-profile"
+   ],
+   "type": "result",
+   "date": "2026-12-24",
+   "verdict": "fail",
+   "title": "Oil: Thursdays, big days and weekday profiles",
+   "text": "All three scored 0. Over 1,089 Thursdays since 2005, Thursday was oil's best day by a hair, but it lost after costs. Following big days worked until 2012 and lost after that. A usual direction per weekday lost in all 16 years. The strong Thursdays in the chart were a short streak.",
+   "src": [
+    [
+     "2026-12-24_Pattern_round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "pattern-first",
+    "oil",
+    "tries"
+   ],
+   "tags": "thursday weekday profile crude score"
   }
  ]
 }
