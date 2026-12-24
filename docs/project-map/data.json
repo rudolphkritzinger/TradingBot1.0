@@ -34,7 +34,7 @@
    ]
   ]
  ],
- "tries": 461,
+ "tries": 464,
  "branches": [
   {
    "id": "btc",
@@ -137,20 +137,6 @@
    "grade": "potential",
    "step": 4,
    "text": "Last 3 days of the month: profit factor 1.79 on 2016-2025, 9 of 10 years profitable. Needs a bond market, not confirmed at Exness.",
-   "src": [
-    [
-     "2026-12-24_Pattern_round1.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
-    ]
-   ]
-  },
-  {
-   "id": "tokyo-payday-dollars",
-   "name": "Tokyo payday dollars",
-   "market": "Currencies",
-   "grade": "potential",
-   "step": 4,
-   "text": "Profit factor 1.61 on 2005-2017 and 1.43 on 2022-2025. It survives the real Exness spread (1.39). Next: its one refining round.",
    "src": [
     [
      "2026-12-24_Pattern_round1.md",
@@ -281,6 +267,20 @@
     [
      "2026-12-23_Three_Grades_regrade.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "tokyo-payday-dollars",
+   "name": "Tokyo payday dollars",
+   "market": "Currencies",
+   "grade": "drop",
+   "step": 4,
+   "text": "Refined once, then narrowly missed on Exness prices: profit factor 1.19, and 1.2 was needed; 2 of 4 years profitable.",
+   "src": [
+    [
+     "2026-12-24_TokyoFix_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_TokyoFix_v2.md"
     ]
    ]
   },
@@ -2363,7 +2363,7 @@
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
-   "text": "461 across 28 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
+   "text": "464 across 29 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
    "src": [
     [
      "STATUS.md",
@@ -3483,9 +3483,9 @@
    ],
    "type": "result",
    "date": "2026-12-24",
-   "verdict": "potential",
+   "verdict": "fail",
    "title": "Tokyo payday dollars",
-   "text": "Buying dollars nine hours before Tokyo sets its payday rate scored 94 of 100. Profit factor 1.61 on 2005 to 2017 and 1.43 on 2022 to 2025, better than all random nights. The gain per trade is small (0.048%), but it survives the real Exness spread.",
+   "text": "Buying dollars nine hours before Tokyo sets its payday rate scored 94 of 100. Profit factor 1.61 on 2005 to 2017 and 1.43 on 2022 to 2025, better than all random nights. The gain per trade is small (0.048%), and its one refining round narrowly missed, so it is dropped.",
    "src": [
     [
      "2026-12-24_Pattern_round1.md",
@@ -3499,6 +3499,7 @@
    "rel": [
     "pattern-first",
     "pattern-monthend",
+    "tokyo-v2",
     "tries"
    ],
    "tags": "gotobi yen USDJPY fix 5th 10th 02:55 score"
@@ -3554,6 +3555,34 @@
     "tokyo-first"
    ],
    "tags": "spread pips USDJPYm Monday weekend rollover tick history"
+  },
+  {
+   "id": "tokyo-v2",
+   "branch": "ideas",
+   "idea": [
+    "tokyo-payday-dollars"
+   ],
+   "type": "result",
+   "date": "2026-12-24",
+   "verdict": "fail",
+   "title": "Tokyo payday dollars refined: dropped",
+   "text": "You approved the plan. Skipping paydays after a weekend and a wider stop looked best on 2005 to 2021. On Exness prices of 2022 to 2025 it made profit factor 1.19 (needed 1.2), with 2 of 4 years profitable (needed 3). It beat ordinary nights, but too thinly. Dropped, no second round, 2026 not used.",
+   "src": [
+    [
+     "2026-12-24_TokyoFix_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_TokyoFix_v2.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "pattern-tokyo",
+    "tokyo-costs",
+    "tries"
+   ],
+   "tags": "gotobi yen USDJPY v2 02:55"
   },
   {
    "id": "pattern-oil",
