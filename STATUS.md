@@ -5,11 +5,12 @@ Update it at the end of every chat, then **update the [project map](https://clau
 ([how](docs/project-map/README.md)) and **run the [sync check](docs/sync/README.md)**. The [project doc](https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB) holds the
 rules, specs and logs; if the two disagree, the doc wins and this file gets fixed.
 
-Last updated: **2026-12-23**.
+Last updated: **2026-12-24**.
 
 **In plain words:** the Bitcoin trend bot is now running on the practice (demo) account, after every safety
 brake was tested once. It needs about a month to prove the machinery works and about 30 trades to prove the
-results look like the backtest. Research on new ideas can start again in the meantime.
+results look like the backtest. Meanwhile ETH joins the demo on its own account, bolder risk profiles get drafted,
+and two older ideas get one round of refining.
 
 Source rule: every number here links to the file it came from.
 
@@ -20,12 +21,12 @@ Source rule: every number here links to the file it came from.
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
 | **BTC H4 trend breakout** (on demo, grade Potential) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
-| Trend breakout, improved version (other coins first) | Stopped at 4 Research | Grade: **Drop**. **Failed** its one 2026 check on 2026-12-23: the picked ETH version scored PF 0.99, -1.2R over 133 trades on seven coins, needed PF 1.1 ([2026 check](results/2026-12-23_ETH_TrendH4_v2_2026_check.md)). Before that: eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)), the ETH pick was a near miss at PF 2.86 on 2018-2025 ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)), and the same 40 versions on Bitcoin failed ([BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). A last round of 15 repairs also failed; the demo bot's own rules, on Bitcoin and ETH together, held up best (PF 1.69, every year profitable) ([repairs](results/2026-12-23_Trend_Repairs_v3.md)). Tuning ends | Rudolph: does ETH join the demo test? |
-| US500 intraday and multi-day ideas | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: noise band, opening range breakout. **Drop**: the rest ([grades](results/2026-12-23_Three_Grades_regrade.md)). The gap fade held 5 days had its one refining round on 2026-12-23 and **failed** on unseen years, 2016 to 2023: PF 1.11 (needed 1.2), and buying on random days did better ([result](results/2026-12-23_US500_GapFade_v2.md)) | Nothing |
+| Trend breakout, improved version (other coins first) | Stopped at 4 Research | Grade: **Drop**. **Failed** its one 2026 check on 2026-12-23: the picked ETH version scored PF 0.99, -1.2R over 133 trades on seven coins, needed PF 1.1 ([2026 check](results/2026-12-23_ETH_TrendH4_v2_2026_check.md)). Before that: eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)), the ETH pick was a near miss at PF 2.86 on 2018-2025 ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)), and the same 40 versions on Bitcoin failed ([BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). A last round of 15 repairs also failed; the demo bot's own rules, on Bitcoin and ETH together, held up best (PF 1.69, every year profitable) ([repairs](results/2026-12-23_Trend_Repairs_v3.md)). Tuning ends | Nothing. ETH joins the demo test on its own demo account (decided 24 Dec) |
+| US500 intraday and multi-day ideas | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: noise band, opening range breakout. **Drop**: the rest ([grades](results/2026-12-23_Three_Grades_regrade.md)). The gap fade held 5 days had its one refining round on 2026-12-23 and **failed** on unseen years, 2016 to 2023: PF 1.11 (needed 1.2), and buying on random days did better ([result](results/2026-12-23_US500_GapFade_v2.md)) | Nothing. The noise band gets its one refining round (decided 24 Dec) |
 | Qullamaggie-style stock picker (US stocks, not Exness) | Stopped at 4 Research | Grade: **Drop**. Test 1 **failed** 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ([result](results/2026-12-23_StockPicker_Test1.md)). Version A had to pass for the idea to continue | Nothing |
 | Adaptive idea: a defender next to the BTC trend bot, or holding Bitcoin in uptrends | Stopped at 4 Research | Grades: holding in uptrends **Potential**, defender **Drop**. **Holding in uptrends failed** 2026-12-23, 5 of 6 checks: it beat buy and hold, but gave less for its risk than the demo bot alone (1.19 against 1.55) ([result](results/2026-12-23_BTC_HoldSwitch_v1.md)). **The defender failed** 2026-12-23: 0 of 24 versions passed, and the best one next to the trend bot gave less for its risk than the bot alone ([result](results/2026-12-23_BTC_Defender_v1.md)). The condition map stays useful: the bot earns most in quiet markets, almost nothing in wild ones ([map](results/2026-12-23_BTC_Condition_Map.md)) | Nothing |
 | VPIN Bitcoin breakout (one-sided trading as a filter) | Stopped at 4 Research | **Parked by Rudolph** 2026-12-23, nothing backtested. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ([report](results/2026-12-23_BTC_VPIN_feasibility.md)). A frozen four-version test stays on file ([plan](results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md)). | Nothing |
-| Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: Bitcoin on Mondays, index dips, gold in Asia, gold at the London open, quiet-day breakout. **Drop**: gold trend, turn of the month, Bitcoin evening hours, Bitcoin weekend gap ([grades](results/2026-12-23_Three_Grades_regrade.md)) | Nothing |
+| Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: Bitcoin on Mondays, index dips, gold in Asia, gold at the London open, quiet-day breakout. **Drop**: gold trend, turn of the month, Bitcoin evening hours, Bitcoin weekend gap ([grades](results/2026-12-23_Three_Grades_regrade.md)) | Nothing. Bitcoin on Mondays gets its one refining round (decided 24 Dec) |
 | Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
 | Stock trend (small and mid-size US stocks at new highs, not Exness) | Stopped at 4 Research | Grade: **Drop**. **Failed** 2026-12-23, 0 of 3 versions: the best made 87.6% in 2017-2025, less than a small-company fund (104.7%) and less than random stocks with the same stops ([result](results/2026-12-23_StockTrend_v1.md)) | Nothing |
 | 3x Nasdaq above its 200-day average (US fund, not Exness) | Stopped at 4 Research | Grade: **Potential** for the same rule without leverage (12.6% a year, worst drop 39.8%). The 3x version **failed** 2026-12-23, 5 of 8 checks: 19.9% a year against 14.7% for the plain Nasdaq, but a worst drop of 88.1%. None of 24 versions beat the same rule without leverage on return for risk ([result](results/2026-12-23_Nasdaq3x_Trend_v1.md)) | Nothing |
@@ -87,6 +88,14 @@ because Exness can withdraw it. Older results include the fee.
 
 Also 2026-12-23: research ideas get three grades instead of pass or fail (section 4).
 
+**Decided 2026-12-24, the combined plan** (Rudolph: "You can combine plan A and B please"; logged in the doc's decision log):
+1. The Bitcoin demo bot runs unchanged at 0.25% risk per trade.
+2. ETH joins the demo now, on its own demo account, with the Bitcoin bot's rules.
+3. Claude drafts bolder risk profiles. None is in use until Rudolph has seen and approved it.
+4. Two ideas each get their one round of refining: Bitcoin on Mondays, and the US500 noise band. Rudolph sees each plan before it runs.
+
+The demo pass bar, the live gate (first 50 live trades at 0.125% risk) and the risk limits in force don't change.
+
 Still open:
 1. **Parked:** post-earnings drift test. The small-cap path became the stock-picker track, which failed Test 1.
 
@@ -125,12 +134,12 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 
 ---
 
-## 4. Rules in force (2026-12-23)
+## 4. Rules in force (2026-12-24)
 
 - **Three grades for research ideas** (since 2026-12-23; the rule is in the project doc, Step 6). **Drop:** closed. **Potential:** makes money after
   costs, beats 80% or more of random versions, at least half of its neighbours make money, 30+ trades; it gets one round of refining, with a reason
-  for each change. **Candidate:** passes the strict bar on prices it was not refined on, then demo. All past tests: 0 Candidate, 12 Potential,
-  12 Drop ([grades](results/2026-12-23_Three_Grades_regrade.md)). The demo pass bar, risk limits and live block are unchanged.
+  for each change. **Candidate:** passes the strict bar on prices it was not refined on, then demo. All past tests: 0 Candidate, 11 Potential,
+  13 Drop ([grades](results/2026-12-23_Three_Grades_regrade.md), updated after the [gap fade check](results/2026-12-23_US500_GapFade_v2.md)). The demo pass bar, risk limits and live block are unchanged.
 - **Research pause:** ended 2026-12-22, when the BTC bot started on demo. Research carries on during the demo test. No test runs
   until Rudolph has seen its plan.
 - **Soft block per strategy** (section 2); each strategy has its own track. **Hard block:** nothing touches live until step 9 passes.
@@ -220,7 +229,6 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 1. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
 2. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
 3. Send the MT5 trades log for the Monday check-in.
-4. Decide whether ETH joins the demo test with the Bitcoin bot's rules.
 
 **Claude**
 1. Fix compile errors Rudolph sends.
