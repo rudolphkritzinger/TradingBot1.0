@@ -48,3 +48,11 @@ Balanced and Bold only. Safe keeps its confirmed limits.
 - No profile creates an edge. With no edge, all of them lose, and Bold loses fastest.
 - Skipped trades are simply lost here; the real bot might enter later in the same trend.
 - Not simulated: news pause, spread filter, lot rounding, stops filled far past their price in a crash.
+
+## Addition, 2026-12-24 (written before the Extra Bold run)
+Rudolph approved Balanced and Bold and asked for an **Extra Bold** profile. It gets **2%** a trade, the size reported above only as a warning.
+- Same data, runs and rules for choosing its caps and kill switch. The kill switch list is extended for this profile to 45, 50, 55, 60 and 65%, because
+  the no-brakes run already showed drops past 40%.
+- Trades bigger than 3x the account are refused by the bot, so the run now skips them for every profile.
+- Safe, Balanced and Bold keep their approved limits.
+- Known before the run: at 2% with a weak edge and no brakes, 1 run in 20 fell more than half.
