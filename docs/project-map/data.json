@@ -59,204 +59,12 @@
    ]
   },
   {
-   "id": "trend",
-   "kind": "track",
-   "name": "Trend breakout, improved",
-   "short": "Trend breakout",
-   "tiny": "Trend",
-   "line": "Do the same rules work on other coins? Only then try changing them.",
-   "step": 4,
-   "stopped": true,
-   "state": [
-    [
-     "Grade: Drop. Failed its one 2026 check on 2026-12-23: the picked ETH version scored PF 0.99, -1.2R over 133 trades on seven coins, needed PF 1.1 ("
-    ],
-    [
-     "2026 check",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_ETH_TrendH4_v2_2026_check.md"
-    ],
-    [
-     "). Before that: eight coins failed ("
-    ],
-    [
-     "stage 1",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Coins_TrendH4_stage1.md"
-    ],
-    [
-     "), the ETH pick was a near miss at PF 2.86 on 2018-2025 ("
-    ],
-    [
-     "ETH v2",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_ETH_TrendH4_v2.md"
-    ],
-    [
-     "), and the same 40 versions on Bitcoin failed ("
-    ],
-    [
-     "BTC v2",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_TrendH4_v2.md"
-    ],
-    [
-     "). A last round of 15 repairs also failed; the demo bot's own rules, on Bitcoin and ETH together, held up best (PF 1.69, every year profitable) ("
-    ],
-    [
-     "repairs",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Trend_Repairs_v3.md"
-    ],
-    [
-     "). Tuning ends"
-    ]
-   ],
-   "blocking": [
-    [
-     "Nothing. ETH joins the demo test on its own demo account (decided 24 Dec)"
-    ]
-   ]
-  },
-  {
-   "id": "qulla",
-   "kind": "track",
-   "name": "Qullamaggie",
-   "short": "Qullamaggie",
-   "tiny": "Qulla",
-   "line": "Copy how he picks the strongest US stocks. Needs its own bot and broker.",
-   "step": 4,
-   "stopped": true,
-   "state": [
-    [
-     "Grade: Drop. Test 1 failed 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ("
-    ],
-    [
-     "result",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_StockPicker_Test1.md"
-    ],
-    [
-     "). Version A had to pass for the idea to continue"
-    ]
-   ],
-   "blocking": [
-    [
-     "Nothing"
-    ]
-   ]
-  },
-  {
-   "id": "adapt",
-   "kind": "track",
-   "name": "Adaptive strategy",
-   "short": "Adaptive",
-   "tiny": "Adapt",
-   "line": "Pair the trend bot with a strategy that earns when it struggles.",
-   "step": 4,
-   "stopped": true,
-   "state": [
-    [
-     "Grades: holding in uptrends Potential, defender Drop. Holding in uptrends failed 2026-12-23, 5 of 6 checks: it beat buy and hold, but gave less for its risk than the demo bot alone (1.19 against 1.55) ("
-    ],
-    [
-     "result",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_HoldSwitch_v1.md"
-    ],
-    [
-     "). The defender failed 2026-12-23: 0 of 24 versions passed, and the best one next to the trend bot gave less for its risk than the bot alone ("
-    ],
-    [
-     "result",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_Defender_v1.md"
-    ],
-    [
-     "). The condition map stays useful: the bot earns most in quiet markets, almost nothing in wild ones ("
-    ],
-    [
-     "map",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_Condition_Map.md"
-    ],
-    [
-     ")"
-    ]
-   ],
-   "blocking": [
-    [
-     "Nothing"
-    ]
-   ]
-  },
-  {
-   "id": "stocktrend",
-   "kind": "track",
-   "name": "Stock trend",
-   "short": "Stock trend",
-   "tiny": "Stocks",
-   "line": "Buy small and mid-size US stocks at new highs and trail a wide stop. Tested once, failed.",
-   "step": 4,
-   "stopped": true,
-   "state": [
-    [
-     "Grade: Drop. Failed 2026-12-23, 0 of 3 versions: the best made 87.6% in 2017-2025, less than a small-company fund (104.7%) and less than random stocks with the same stops ("
-    ],
-    [
-     "result",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_StockTrend_v1.md"
-    ],
-    [
-     ")"
-    ]
-   ],
-   "blocking": [
-    [
-     "Nothing"
-    ]
-   ]
-  },
-  {
-   "id": "vpin",
-   "kind": "track",
-   "name": "VPIN Bitcoin breakout",
-   "short": "VPIN breakout",
-   "tiny": "VPIN",
-   "line": "Only trade Bitcoin breakouts when buying or selling is unusually one-sided.",
-   "step": 4,
-   "stopped": true,
-   "state": [
-    [
-     "Parked by Rudolph 2026-12-23, nothing backtested. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ("
-    ],
-    [
-     "report",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_VPIN_feasibility.md"
-    ],
-    [
-     "). A frozen four-version test stays on file ("
-    ],
-    [
-     "plan",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md"
-    ],
-    [
-     ")."
-    ]
-   ],
-   "blocking": [
-    [
-     "Nothing"
-    ]
-   ]
-  },
-  {
-   "id": "failed",
-   "kind": "side",
-   "name": "Other tested ideas",
-   "short": "Tested ideas",
-   "tiny": "Tested",
-   "line": "Potential ones may get one round of refining. The rest are kept so we don't test them twice."
-  },
-  {
-   "id": "parked",
-   "kind": "side",
-   "name": "Parked ideas",
-   "short": "Parked",
-   "tiny": "Parked",
-   "line": "Discussed, not tested."
+   "id": "ideas",
+   "kind": "ideas",
+   "name": "Ideas we tested",
+   "short": "Ideas",
+   "tiny": "Ideas",
+   "line": "Sorted by grade. Tap a group, then an idea. Dropped ones stay here so we never test them twice."
   },
   {
    "id": "rules",
@@ -273,6 +81,358 @@
    "short": "How we work",
    "tiny": "How",
    "line": "Pages, tools, merging and check-ins."
+  }
+ ],
+ "ideas": [
+  {
+   "id": "nasdaq-above-its-200-day-average",
+   "name": "Nasdaq above its 200-day average",
+   "market": "US indices",
+   "grade": "potential",
+   "step": 4,
+   "text": "Without leverage it made 12.6% a year. It grows slower than just holding (14.7%), and its worst drop was 39.8%.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "buy-index-dips",
+   "name": "Buy index dips",
+   "market": "US indices",
+   "grade": "potential",
+   "step": 4,
+   "text": "Profit factor 1.19 over 473 trades. It lost in 2022 and 2025.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "us500-opening-range-breakout",
+   "name": "US500 opening range breakout",
+   "market": "US indices",
+   "grade": "potential",
+   "step": 4,
+   "text": "Profit factor 1.16. 2025 made almost nothing, and it only breaks even at double costs.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "hold-bitcoin-in-uptrends",
+   "name": "Hold Bitcoin in uptrends",
+   "market": "Bitcoin and coins",
+   "grade": "potential",
+   "step": 4,
+   "text": "It beat buy and hold, but gave less for its risk than the demo bot (1.19 against 1.55).",
+   "src": [
+    [
+     "2026-12-23_BTC_HoldSwitch_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_HoldSwitch_v1.md"
+    ]
+   ]
+  },
+  {
+   "id": "gold-in-the-asia-session",
+   "name": "Gold in the Asia session",
+   "market": "Gold",
+   "grade": "potential",
+   "step": 4,
+   "text": "Profit factor 1.15, but only 1 of 18 versions qualifies.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "trend-following-across-many-markets",
+   "name": "Trend following across many markets",
+   "market": "Many markets",
+   "grade": "potential",
+   "step": 4,
+   "text": "Profit factor 1.26, but it has paid almost nothing since 2012.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "breakout-after-a-quiet-day",
+   "name": "Breakout after a quiet day",
+   "market": "Many markets",
+   "grade": "potential",
+   "step": 4,
+   "text": "Profit factor 1.06. It loses money at double costs.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "gold-at-the-london-open",
+   "name": "Gold at the London open",
+   "market": "Gold",
+   "grade": "potential",
+   "step": 4,
+   "text": "Profit factor 1.05. It loses money at double costs.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "bitcoin-on-mondays",
+   "name": "Bitcoin on Mondays",
+   "market": "Bitcoin and coins",
+   "grade": "drop",
+   "step": 4,
+   "text": "Refined once, then failed on 16 other coins: profit factor 1.08, and 1.2 was needed.",
+   "src": [
+    [
+     "2026-12-24_BTC_Mondays_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_BTC_Mondays_v2.md"
+    ]
+   ]
+  },
+  {
+   "id": "us500-noise-band",
+   "name": "US500 noise band",
+   "market": "US indices",
+   "grade": "drop",
+   "step": 4,
+   "text": "Refined once, then failed on unseen years: profit factor 0.99, and 1.2 was needed.",
+   "src": [
+    [
+     "2026-12-24_US500_NoiseBand_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_US500_NoiseBand_v2.md"
+    ]
+   ]
+  },
+  {
+   "id": "us500-gap-fade",
+   "name": "US500 gap fade",
+   "market": "US indices",
+   "grade": "drop",
+   "step": 4,
+   "text": "Refined once, then failed on unseen years: profit factor 1.11, and 1.2 was needed.",
+   "src": [
+    [
+     "2026-12-23_US500_GapFade_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_US500_GapFade_v2.md"
+    ]
+   ]
+  },
+  {
+   "id": "trend-breakout-eth-version",
+   "name": "Trend breakout, ETH version",
+   "market": "Bitcoin and coins",
+   "grade": "drop",
+   "step": 4,
+   "text": "Failed its one check on 2026 prices: profit factor 0.99, and 1.1 was needed.",
+   "src": [
+    [
+     "2026-12-23_ETH_TrendH4_v2_2026_check.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_ETH_TrendH4_v2_2026_check.md"
+    ]
+   ]
+  },
+  {
+   "id": "trend-breakout-on-eight-coins",
+   "name": "Trend breakout on eight coins",
+   "market": "Bitcoin and coins",
+   "grade": "drop",
+   "step": 4,
+   "text": "2023 lost 5.5R, and the worst drop was 16.3R against a limit of 15R.",
+   "src": [
+    [
+     "2026-12-23_Coins_TrendH4_stage1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Coins_TrendH4_stage1.md"
+    ]
+   ]
+  },
+  {
+   "id": "defender-for-the-bitcoin-bot",
+   "name": "Defender for the Bitcoin bot",
+   "market": "Bitcoin and coins",
+   "grade": "drop",
+   "step": 4,
+   "text": "23 of 24 versions lose money.",
+   "src": [
+    [
+     "2026-12-23_BTC_Defender_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_Defender_v1.md"
+    ]
+   ]
+  },
+  {
+   "id": "qullamaggie-stock-picker",
+   "name": "Qullamaggie stock picker",
+   "market": "Stocks",
+   "grade": "drop",
+   "step": 4,
+   "text": "The strongest stocks lost 90% and beat none of the random portfolios.",
+   "src": [
+    [
+     "2026-12-23_StockPicker_Test1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_StockPicker_Test1.md"
+    ]
+   ]
+  },
+  {
+   "id": "stocks-at-new-highs",
+   "name": "Stocks at new highs",
+   "market": "Stocks",
+   "grade": "drop",
+   "step": 4,
+   "text": "The best version made 87.6%, less than a small-company fund (104.7%).",
+   "src": [
+    [
+     "2026-12-23_StockTrend_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_StockTrend_v1.md"
+    ]
+   ]
+  },
+  {
+   "id": "trend-breakout-on-gold",
+   "name": "Trend breakout on gold",
+   "market": "Gold",
+   "grade": "drop",
+   "step": 4,
+   "text": "Profit factor 1.07, but only 1 of 3 neighbouring settings makes money. Borderline.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "turn-of-the-month",
+   "name": "Turn of the month",
+   "market": "Many markets",
+   "grade": "drop",
+   "step": 4,
+   "text": "Profit factor 1.21, but it beats 77.5% of random tries and needs 80%. Close.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "bitcoin-evening-hours",
+   "name": "Bitcoin evening hours",
+   "market": "Bitcoin and coins",
+   "grade": "drop",
+   "step": 4,
+   "text": "Loses money in all 8 years.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "bitcoin-weekend-futures-gap",
+   "name": "Bitcoin weekend futures gap",
+   "market": "Bitcoin and coins",
+   "grade": "drop",
+   "step": 4,
+   "text": "All 6 versions lose money.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "first-30-minutes-predicts-the-last-30",
+   "name": "First 30 minutes predicts the last 30",
+   "market": "US indices",
+   "grade": "drop",
+   "step": 4,
+   "text": "Only 1 of 5 neighbouring settings makes money.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "us500-opening-drive-pullback",
+   "name": "US500 opening drive pullback",
+   "market": "US indices",
+   "grade": "drop",
+   "step": 4,
+   "text": "The best version only breaks even.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "us500-overnight-range",
+   "name": "US500 overnight range",
+   "market": "US indices",
+   "grade": "drop",
+   "step": 4,
+   "text": "The best version beats 56% of random tries.",
+   "src": [
+    [
+     "2026-12-23_Three_Grades_regrade.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+    ]
+   ]
+  },
+  {
+   "id": "vpin-bitcoin-breakout",
+   "name": "VPIN Bitcoin breakout",
+   "market": "Bitcoin and coins",
+   "grade": "parked",
+   "step": 4,
+   "text": "Parked by you before any backtest. A frozen test plan stays on file.",
+   "src": [
+    [
+     "2026-12-23_BTC_VPIN_feasibility.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_VPIN_feasibility.md"
+    ]
+   ]
+  },
+  {
+   "id": "post-earnings-drift",
+   "name": "Post-earnings drift",
+   "market": "Stocks",
+   "grade": "parked",
+   "step": 2,
+   "text": "Waiting for daily data on 20 to 30 Exness stocks.",
+   "src": [
+    [
+     "STATUS.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/STATUS.md"
+    ]
+   ]
   }
  ],
  "items": [
@@ -647,7 +807,7 @@
   },
   {
    "id": "trend-repair-go",
-   "branch": "trend",
+   "branch": "btc",
    "type": "decision",
    "date": "2026-12-23",
    "title": "Repair the high scorers",
@@ -671,7 +831,7 @@
   },
   {
    "id": "trend-repair",
-   "branch": "trend",
+   "branch": "btc",
    "type": "result",
    "date": "2026-12-23",
    "verdict": "fail",
@@ -693,7 +853,10 @@
   },
   {
    "id": "trend-2026-go",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-eth-version"
+   ],
    "type": "decision",
    "date": "2026-12-23",
    "title": "One 2026 check for the ETH version",
@@ -712,7 +875,10 @@
   },
   {
    "id": "trend-2026",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-eth-version"
+   ],
    "type": "result",
    "date": "2026-12-23",
    "verdict": "fail",
@@ -738,7 +904,7 @@
   },
   {
    "id": "trend-btc-go",
-   "branch": "trend",
+   "branch": "btc",
    "type": "decision",
    "date": "2026-12-23",
    "title": "Try the same 40 versions on Bitcoin",
@@ -761,7 +927,7 @@
   },
   {
    "id": "trend-btc",
-   "branch": "trend",
+   "branch": "btc",
    "type": "result",
    "date": "2026-12-23",
    "verdict": "fail",
@@ -782,7 +948,10 @@
   },
   {
    "id": "trend-eth-go",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-eth-version"
+   ],
    "type": "decision",
    "date": "2026-12-23",
    "title": "Deep dive on ETH, and push its profit factor",
@@ -805,7 +974,10 @@
   },
   {
    "id": "trend-eth",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-eth-version"
+   ],
    "type": "result",
    "date": "2026-12-23",
    "verdict": "near",
@@ -827,7 +999,11 @@
   },
   {
    "id": "trend-spikes",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-eth-version",
+    "trend-breakout-on-eight-coins"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "Why BTC and ETH spiked at different times",
@@ -850,7 +1026,10 @@
   },
   {
    "id": "trend-stage1",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-on-eight-coins"
+   ],
    "type": "result",
    "date": "2026-12-23",
    "verdict": "fail",
@@ -872,7 +1051,7 @@
   },
   {
    "id": "trend-focus",
-   "branch": "trend",
+   "branch": "ideas",
    "type": "decision",
    "date": "2026-12-23",
    "title": "Focus on two tracks next",
@@ -891,7 +1070,10 @@
   },
   {
    "id": "trend-ok",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-on-eight-coins"
+   ],
    "type": "decision",
    "date": "2026-12-23",
    "title": "Plan approved: other coins first",
@@ -914,7 +1096,10 @@
   },
   {
    "id": "trend-plan",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-on-eight-coins"
+   ],
    "type": "doc",
    "date": "2026-12-23",
    "title": "Test plan: other coins first",
@@ -937,7 +1122,10 @@
   },
   {
    "id": "trend-bar",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-on-eight-coins"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "The pass bar for stage 1",
@@ -956,7 +1144,10 @@
   },
   {
    "id": "trend-why-coins",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-on-eight-coins"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "Why not just tune it on Bitcoin?",
@@ -979,7 +1170,10 @@
   },
   {
    "id": "trend-data-check",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-on-eight-coins"
+   ],
    "type": "result",
    "date": "2026-12-23",
    "verdict": "fail",
@@ -1004,7 +1198,7 @@
   },
   {
    "id": "trend-stop",
-   "branch": "trend",
+   "branch": "btc",
    "type": "topic",
    "date": "2026-12-23",
    "title": "A wider trailing stop, not a tighter one",
@@ -1026,7 +1220,10 @@
   },
   {
    "id": "trend-stocks",
-   "branch": "trend",
+   "branch": "ideas",
+   "idea": [
+    "trend-breakout-on-gold"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "Could it work on stocks or gold?",
@@ -1049,7 +1246,10 @@
   },
   {
    "id": "qulla-who",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "topic",
    "date": "2026-12-20",
    "title": "Who is Qullamaggie?",
@@ -1071,7 +1271,10 @@
   },
   {
    "id": "qulla-picks",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "doc",
    "date": "2026-12-23",
    "title": "How he picks stocks, and how the bot can copy it",
@@ -1091,7 +1294,10 @@
   },
   {
    "id": "qulla-clean",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "Teaching the bot to see a clean chart",
@@ -1114,7 +1320,10 @@
   },
   {
    "id": "qulla-story",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "Tracking the story the market is chasing",
@@ -1136,7 +1345,10 @@
   },
   {
    "id": "qulla-ok",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "decision",
    "date": "2026-12-23",
    "title": "Test 1 approved, on QuantConnect's free plan",
@@ -1164,7 +1376,10 @@
   },
   {
    "id": "qulla-step0",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "doc",
    "date": "2026-12-23",
    "title": "Step 0 script for QuantConnect",
@@ -1186,7 +1401,10 @@
   },
   {
    "id": "qulla-test1",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "Test 1 plan: his picks against random stocks",
@@ -1209,7 +1427,10 @@
   },
   {
    "id": "qulla-data",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "First data plan: QuantConnect instead of Norgate",
@@ -1236,7 +1457,10 @@
   },
   {
    "id": "qulla-wiki",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "Free stock data: Alpaca passed the check",
@@ -1260,7 +1484,10 @@
   },
   {
    "id": "qulla-result",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "result",
    "date": "2026-12-23",
    "verdict": "fail",
@@ -1285,7 +1512,10 @@
   },
   {
    "id": "qulla-exness",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "Why it can't run on Exness",
@@ -1308,7 +1538,10 @@
   },
   {
    "id": "qulla-switch",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "decision",
    "date": "2026-12-20",
    "title": "Open to changing platform",
@@ -1326,7 +1559,10 @@
   },
   {
    "id": "qulla-smallcaps",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "He mostly trades mid and large caps",
@@ -1348,7 +1584,10 @@
   },
   {
    "id": "qulla-screens",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "topic",
    "date": "2026-12-20",
    "title": "The Reddit screenshots prove nothing",
@@ -1370,7 +1609,10 @@
   },
   {
    "id": "qulla-cousin",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "How it relates to the BTC bot",
@@ -1389,7 +1631,10 @@
   },
   {
    "id": "qulla-one-project",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "Should this be its own project?",
@@ -1407,7 +1652,10 @@
   },
   {
    "id": "qulla-deepdive",
-   "branch": "qulla",
+   "branch": "ideas",
+   "idea": [
+    "qullamaggie-stock-picker"
+   ],
    "type": "doc",
    "date": "2026-12-20",
    "title": "Small-cap breakout: deep dive",
@@ -1425,7 +1673,7 @@
   },
   {
    "id": "stocktrend-report",
-   "branch": "stocktrend",
+   "branch": "ideas",
    "type": "doc",
    "date": "2026-12-23",
    "title": "High-return strategies outside Bitcoin",
@@ -1445,7 +1693,10 @@
   },
   {
    "id": "stocktrend-plan",
-   "branch": "stocktrend",
+   "branch": "ideas",
+   "idea": [
+    "stocks-at-new-highs"
+   ],
    "type": "doc",
    "date": "2026-12-23",
    "title": "Stock trend test plan",
@@ -1469,7 +1720,10 @@
   },
   {
    "id": "stocktrend-costs",
-   "branch": "stocktrend",
+   "branch": "ideas",
+   "idea": [
+    "stocks-at-new-highs"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "What small stocks cost to trade",
@@ -1488,7 +1742,10 @@
   },
   {
    "id": "stocktrend-result",
-   "branch": "stocktrend",
+   "branch": "ideas",
+   "idea": [
+    "stocks-at-new-highs"
+   ],
    "type": "result",
    "date": "2026-12-23",
    "verdict": "fail",
@@ -1510,7 +1767,10 @@
   },
   {
    "id": "nasdaq3x",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "nasdaq-above-its-200-day-average"
+   ],
    "type": "result",
    "date": "2026-12-23",
    "verdict": "potential",
@@ -1539,7 +1799,10 @@
   },
   {
    "id": "multitrend",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "trend-following-across-many-markets"
+   ],
    "type": "result",
    "date": "2026-12-23",
    "verdict": "potential",
@@ -1569,7 +1832,7 @@
   },
   {
    "id": "stocktrend-insiders",
-   "branch": "failed",
+   "branch": "ideas",
    "type": "topic",
    "date": "2026-12-23",
    "title": "Copying insider purchases: why not",
@@ -1587,7 +1850,10 @@
   },
   {
    "id": "orb",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "us500-opening-range-breakout"
+   ],
    "type": "result",
    "date": "2026-12-14",
    "verdict": "potential",
@@ -1612,7 +1878,10 @@
   },
   {
    "id": "gapfade",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "us500-gap-fade"
+   ],
    "type": "result",
    "date": "2026-12-14",
    "verdict": "fail",
@@ -1636,7 +1905,10 @@
   },
   {
    "id": "lasthalf",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "first-30-minutes-predicts-the-last-30"
+   ],
    "type": "result",
    "date": "2026-12-14",
    "verdict": "fail",
@@ -1659,7 +1931,10 @@
   },
   {
    "id": "pullback",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "us500-opening-drive-pullback"
+   ],
    "type": "result",
    "date": "2026-12-14",
    "verdict": "fail",
@@ -1682,7 +1957,10 @@
   },
   {
    "id": "overnight",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "us500-overnight-range"
+   ],
    "type": "result",
    "date": "2026-12-14",
    "verdict": "fail",
@@ -1705,7 +1983,14 @@
   },
   {
    "id": "why-us500",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "us500-opening-range-breakout",
+    "us500-gap-fade",
+    "first-30-minutes-predicts-the-last-30",
+    "us500-opening-drive-pullback",
+    "us500-overnight-range"
+   ],
    "type": "topic",
    "date": "2026-12-14",
    "title": "Why the five US500 ideas failed",
@@ -1729,7 +2014,13 @@
   },
   {
    "id": "multiday",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "us500-gap-fade",
+    "us500-opening-range-breakout",
+    "first-30-minutes-predicts-the-last-30",
+    "us500-opening-drive-pullback"
+   ],
    "type": "result",
    "date": "2026-12-15",
    "verdict": "fail",
@@ -1753,7 +2044,10 @@
   },
   {
    "id": "gapfade-v2",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "us500-gap-fade"
+   ],
    "type": "result",
    "date": "2026-12-23",
    "verdict": "fail",
@@ -1774,7 +2068,10 @@
   },
   {
    "id": "noiseband-v2",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "us500-noise-band"
+   ],
    "type": "result",
    "date": "2026-12-24",
    "verdict": "fail",
@@ -1796,7 +2093,10 @@
   },
   {
    "id": "mondays-v2",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "bitcoin-on-mondays"
+   ],
    "type": "result",
    "date": "2026-12-24",
    "verdict": "fail",
@@ -1818,7 +2118,19 @@
   },
   {
    "id": "niche-round",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [
+    "buy-index-dips",
+    "gold-in-the-asia-session",
+    "gold-at-the-london-open",
+    "breakout-after-a-quiet-day",
+    "trend-breakout-on-gold",
+    "turn-of-the-month",
+    "bitcoin-evening-hours",
+    "bitcoin-weekend-futures-gap",
+    "bitcoin-on-mondays",
+    "us500-noise-band"
+   ],
    "type": "result",
    "date": "2026-12-15",
    "verdict": "fail",
@@ -1844,7 +2156,8 @@
   },
   {
    "id": "brent",
-   "branch": "failed",
+   "branch": "ideas",
+   "idea": [],
    "type": "result",
    "date": "2026-12-14",
    "dateLabel": "Before Dec 2026",
@@ -1864,7 +2177,7 @@
   },
   {
    "id": "tries",
-   "branch": "failed",
+   "branch": "ideas",
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
@@ -1883,7 +2196,10 @@
   },
   {
    "id": "pead",
-   "branch": "parked",
+   "branch": "ideas",
+   "idea": [
+    "post-earnings-drift"
+   ],
    "type": "topic",
    "date": "2026-12-20",
    "title": "Trading around earnings",
@@ -1906,7 +2222,10 @@
   },
   {
    "id": "event-lists",
-   "branch": "parked",
+   "branch": "ideas",
+   "idea": [
+    "post-earnings-drift"
+   ],
    "type": "topic",
    "date": "2026-12-20",
    "title": "Where to find stocks with events coming up",
@@ -1928,7 +2247,7 @@
   },
   {
    "id": "wheel",
-   "branch": "parked",
+   "branch": "ideas",
    "type": "topic",
    "date": "2026-12-20",
    "title": "Covered calls and the Wheel",
@@ -1944,7 +2263,10 @@
   },
   {
    "id": "gap-lead",
-   "branch": "parked",
+   "branch": "ideas",
+   "idea": [
+    "us500-gap-fade"
+   ],
    "type": "topic",
    "date": "2026-12-15",
    "title": "Gap fade held 5 days: checked and dropped",
@@ -1967,7 +2289,10 @@
   },
   {
    "id": "monday-btc",
-   "branch": "parked",
+   "branch": "ideas",
+   "idea": [
+    "bitcoin-on-mondays"
+   ],
    "type": "topic",
    "date": "2026-12-15",
    "title": "Bitcoin on Mondays: checked and dropped",
@@ -1991,7 +2316,7 @@
   },
   {
    "id": "oil",
-   "branch": "parked",
+   "branch": "ideas",
    "type": "decision",
    "date": "2026-12-14",
    "title": "USOIL is parked",
@@ -2013,7 +2338,7 @@
   },
   {
    "id": "less-traded",
-   "branch": "parked",
+   "branch": "ideas",
    "type": "topic",
    "date": "2026-12-15",
    "title": "Would a less popular market be easier?",
@@ -2032,7 +2357,7 @@
   },
   {
    "id": "niche-list",
-   "branch": "parked",
+   "branch": "ideas",
    "type": "doc",
    "date": "2026-12-15",
    "title": "The 14 niche ideas list",
@@ -2376,7 +2701,10 @@
   },
   {
    "id": "adapt-go",
-   "branch": "adapt",
+   "branch": "ideas",
+   "idea": [
+    "defender-for-the-bitcoin-bot"
+   ],
    "type": "decision",
    "date": "2026-12-23",
    "title": "Look for a defender before any switching",
@@ -2399,7 +2727,11 @@
   },
   {
    "id": "adapt-map",
-   "branch": "adapt",
+   "branch": "ideas",
+   "idea": [
+    "defender-for-the-bitcoin-bot",
+    "hold-bitcoin-in-uptrends"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "When the trend bot wins and loses",
@@ -2418,7 +2750,10 @@
   },
   {
    "id": "adapt-result",
-   "branch": "adapt",
+   "branch": "ideas",
+   "idea": [
+    "defender-for-the-bitcoin-bot"
+   ],
    "type": "result",
    "date": "2026-12-23",
    "verdict": "fail",
@@ -2438,7 +2773,10 @@
   },
   {
    "id": "adapt-hold",
-   "branch": "adapt",
+   "branch": "ideas",
+   "idea": [
+    "hold-bitcoin-in-uptrends"
+   ],
    "type": "result",
    "date": "2026-12-23",
    "verdict": "potential",
@@ -2464,7 +2802,10 @@
   },
   {
    "id": "vpin-go",
-   "branch": "vpin",
+   "branch": "ideas",
+   "idea": [
+    "vpin-bitcoin-breakout"
+   ],
    "type": "decision",
    "date": "2026-12-23",
    "title": "Research VPIN breakouts as their own track",
@@ -2487,7 +2828,10 @@
   },
   {
    "id": "vpin-park",
-   "branch": "vpin",
+   "branch": "ideas",
+   "idea": [
+    "vpin-bitcoin-breakout"
+   ],
    "type": "decision",
    "date": "2026-12-23",
    "title": "VPIN breakout is parked",
@@ -2510,7 +2854,10 @@
   },
   {
    "id": "vpin-study",
-   "branch": "vpin",
+   "branch": "ideas",
+   "idea": [
+    "vpin-bitcoin-breakout"
+   ],
    "type": "topic",
    "date": "2026-12-23",
    "title": "VPIN mostly repeats what the chart shows",
@@ -2534,7 +2881,10 @@
   },
   {
    "id": "vpin-plan",
-   "branch": "vpin",
+   "branch": "ideas",
+   "idea": [
+    "vpin-bitcoin-breakout"
+   ],
    "type": "doc",
    "date": "2026-12-23",
    "title": "The frozen VPIN test plan",
@@ -2851,7 +3201,7 @@
   },
   {
    "id": "pattern-ideas",
-   "branch": "parked",
+   "branch": "ideas",
    "type": "doc",
    "date": "2026-12-24",
    "title": "Repeatable patterns: 17 ideas ranked",

@@ -56,6 +56,41 @@ Buy (or sell) when Bitcoin breaks its 20-bar high (or low) in the direction of t
 
 ---
 
+## 1b. Every idea and its grade
+
+The home of each idea's grade. The project map's **Ideas** bubble is built from this table, so a new idea is one new row here.
+Grades: `Testing`, `Potential`, `Drop` or `Parked` (what they mean: section 4). The bot on demo is not in this table.
+
+| Idea | Market | Grade | Step reached | In one line | Source |
+|---|---|---|---|---|---|
+| Nasdaq above its 200-day average | US indices | Potential | 4 | Without leverage it made 12.6% a year. It grows slower than just holding (14.7%), and its worst drop was 39.8%. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Buy index dips | US indices | Potential | 4 | Profit factor 1.19 over 473 trades. It lost in 2022 and 2025. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| US500 opening range breakout | US indices | Potential | 4 | Profit factor 1.16. 2025 made almost nothing, and it only breaks even at double costs. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Hold Bitcoin in uptrends | Bitcoin and coins | Potential | 4 | It beat buy and hold, but gave less for its risk than the demo bot (1.19 against 1.55). | [2026-12-23_BTC_HoldSwitch_v1.md](results/2026-12-23_BTC_HoldSwitch_v1.md) |
+| Gold in the Asia session | Gold | Potential | 4 | Profit factor 1.15, but only 1 of 18 versions qualifies. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Trend following across many markets | Many markets | Potential | 4 | Profit factor 1.26, but it has paid almost nothing since 2012. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Breakout after a quiet day | Many markets | Potential | 4 | Profit factor 1.06. It loses money at double costs. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Gold at the London open | Gold | Potential | 4 | Profit factor 1.05. It loses money at double costs. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Bitcoin on Mondays | Bitcoin and coins | Drop | 4 | Refined once, then failed on 16 other coins: profit factor 1.08, and 1.2 was needed. | [2026-12-24_BTC_Mondays_v2.md](results/2026-12-24_BTC_Mondays_v2.md) |
+| US500 noise band | US indices | Drop | 4 | Refined once, then failed on unseen years: profit factor 0.99, and 1.2 was needed. | [2026-12-24_US500_NoiseBand_v2.md](results/2026-12-24_US500_NoiseBand_v2.md) |
+| US500 gap fade | US indices | Drop | 4 | Refined once, then failed on unseen years: profit factor 1.11, and 1.2 was needed. | [2026-12-23_US500_GapFade_v2.md](results/2026-12-23_US500_GapFade_v2.md) |
+| Trend breakout, ETH version | Bitcoin and coins | Drop | 4 | Failed its one check on 2026 prices: profit factor 0.99, and 1.1 was needed. | [2026-12-23_ETH_TrendH4_v2_2026_check.md](results/2026-12-23_ETH_TrendH4_v2_2026_check.md) |
+| Trend breakout on eight coins | Bitcoin and coins | Drop | 4 | 2023 lost 5.5R, and the worst drop was 16.3R against a limit of 15R. | [2026-12-23_Coins_TrendH4_stage1.md](results/2026-12-23_Coins_TrendH4_stage1.md) |
+| Defender for the Bitcoin bot | Bitcoin and coins | Drop | 4 | 23 of 24 versions lose money. | [2026-12-23_BTC_Defender_v1.md](results/2026-12-23_BTC_Defender_v1.md) |
+| Qullamaggie stock picker | Stocks | Drop | 4 | The strongest stocks lost 90% and beat none of the random portfolios. | [2026-12-23_StockPicker_Test1.md](results/2026-12-23_StockPicker_Test1.md) |
+| Stocks at new highs | Stocks | Drop | 4 | The best version made 87.6%, less than a small-company fund (104.7%). | [2026-12-23_StockTrend_v1.md](results/2026-12-23_StockTrend_v1.md) |
+| Trend breakout on gold | Gold | Drop | 4 | Profit factor 1.07, but only 1 of 3 neighbouring settings makes money. Borderline. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Turn of the month | Many markets | Drop | 4 | Profit factor 1.21, but it beats 77.5% of random tries and needs 80%. Close. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Bitcoin evening hours | Bitcoin and coins | Drop | 4 | Loses money in all 8 years. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Bitcoin weekend futures gap | Bitcoin and coins | Drop | 4 | All 6 versions lose money. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| First 30 minutes predicts the last 30 | US indices | Drop | 4 | Only 1 of 5 neighbouring settings makes money. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| US500 opening drive pullback | US indices | Drop | 4 | The best version only breaks even. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| US500 overnight range | US indices | Drop | 4 | The best version beats 56% of random tries. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| VPIN Bitcoin breakout | Bitcoin and coins | Parked | 4 | Parked by Rudolph before any backtest. A frozen test plan stays on file. | [2026-12-23_BTC_VPIN_feasibility.md](results/2026-12-23_BTC_VPIN_feasibility.md) |
+| Post-earnings drift | Stocks | Parked | 2 | Waiting for daily data on 20 to 30 Exness stocks. | [STATUS.md](STATUS.md) |
+
+---
+
 ## 2. Soft-block list: what is still open before the BTC bot's next step
 
 Before a later step starts, these get listed and Rudolph confirms. Going ahead anyway is allowed, but the
@@ -182,6 +217,7 @@ that no longer matches. If two places disagree, the home wins.
 | Decisions and lessons | Project doc, decision log and results log | Map | Every row must be linked to a map entry; a new or edited row is flagged |
 | Current step, blockers, to-do list | STATUS.md | Project doc (roadmap, to do now), map | Map copies it when built; check compares the doc |
 | Test numbers | `results/runs/`, `results/*.md`, `results/holdout_log.json` | Dashboard, STATUS.md, doc, map | Dashboard is built from them; check recounts the tries; every results report must be on the map |
+| Grade of each idea | STATUS.md section 1b | Map | Map copies it when built; check compares the number of Potential and Drop ideas with section 4 |
 | Demo pass bar | Project doc, Step 9 | STATUS.md section 3b | Check compares the grades |
 | Explanations (why, what if) | Map (`docs/project-map/map.json`) | Nobody | Every entry must link to its source |
 
