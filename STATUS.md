@@ -22,11 +22,11 @@ Source rule: every number here links to the file it came from.
 |---|---|---|---|
 | **BTC H4 trend breakout** (on demo, grade Potential) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
 | Trend breakout, improved version (other coins first) | Stopped at 4 Research | Grade: **Drop**. **Failed** its one 2026 check on 2026-12-23: the picked ETH version scored PF 0.99, -1.2R over 133 trades on seven coins, needed PF 1.1 ([2026 check](results/2026-12-23_ETH_TrendH4_v2_2026_check.md)). Before that: eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)), the ETH pick was a near miss at PF 2.86 on 2018-2025 ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)), and the same 40 versions on Bitcoin failed ([BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). A last round of 15 repairs also failed; the demo bot's own rules, on Bitcoin and ETH together, held up best (PF 1.69, every year profitable) ([repairs](results/2026-12-23_Trend_Repairs_v3.md)). Tuning ends | Nothing. ETH joins the demo test on its own demo account (decided 24 Dec) |
-| US500 intraday and multi-day ideas | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: noise band, opening range breakout. **Drop**: the rest ([grades](results/2026-12-23_Three_Grades_regrade.md)). The gap fade held 5 days had its one refining round on 2026-12-23 and **failed** on unseen years, 2016 to 2023: PF 1.11 (needed 1.2), and buying on random days did better ([result](results/2026-12-23_US500_GapFade_v2.md)) | Nothing. The noise band gets its one refining round (decided 24 Dec) |
+| US500 intraday and multi-day ideas | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: opening range breakout. **Drop**: the rest ([grades](results/2026-12-23_Three_Grades_regrade.md)). The gap fade held 5 days had its one refining round on 2026-12-23 and **failed** on unseen years, 2016 to 2023: PF 1.11 (needed 1.2), and buying on random days did better ([result](results/2026-12-23_US500_GapFade_v2.md)). The noise band had its round on 2026-12-24 and **failed** on the same years: PF 0.99. Its original rules did better there (PF 1.25) but missed the bar by one year ([result](results/2026-12-24_US500_NoiseBand_v2.md)) | Nothing |
 | Qullamaggie-style stock picker (US stocks, not Exness) | Stopped at 4 Research | Grade: **Drop**. Test 1 **failed** 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ([result](results/2026-12-23_StockPicker_Test1.md)). Version A had to pass for the idea to continue | Nothing |
 | Adaptive idea: a defender next to the BTC trend bot, or holding Bitcoin in uptrends | Stopped at 4 Research | Grades: holding in uptrends **Potential**, defender **Drop**. **Holding in uptrends failed** 2026-12-23, 5 of 6 checks: it beat buy and hold, but gave less for its risk than the demo bot alone (1.19 against 1.55) ([result](results/2026-12-23_BTC_HoldSwitch_v1.md)). **The defender failed** 2026-12-23: 0 of 24 versions passed, and the best one next to the trend bot gave less for its risk than the bot alone ([result](results/2026-12-23_BTC_Defender_v1.md)). The condition map stays useful: the bot earns most in quiet markets, almost nothing in wild ones ([map](results/2026-12-23_BTC_Condition_Map.md)) | Nothing |
 | VPIN Bitcoin breakout (one-sided trading as a filter) | Stopped at 4 Research | **Parked by Rudolph** 2026-12-23, nothing backtested. The data works and moves are 30 to 70 times the cost, but VPIN adds almost nothing to recent price wildness and volume ([report](results/2026-12-23_BTC_VPIN_feasibility.md)). A frozen four-version test stays on file ([plan](results/plans/2026-12-23_BTC_VPIN_Breakout_v1_plan.md)). | Nothing |
-| Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: Bitcoin on Mondays, index dips, gold in Asia, gold at the London open, quiet-day breakout. **Drop**: gold trend, turn of the month, Bitcoin evening hours, Bitcoin weekend gap ([grades](results/2026-12-23_Three_Grades_regrade.md)) | Nothing. Bitcoin on Mondays gets its one refining round (decided 24 Dec) |
+| Other niche ideas (gold, index dip-buy, turn of month, ...) | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: index dips, gold in Asia, gold at the London open, quiet-day breakout. **Drop**: gold trend, turn of the month, Bitcoin evening hours, Bitcoin weekend gap ([grades](results/2026-12-23_Three_Grades_regrade.md)). Bitcoin on Mondays had its one refining round on 2026-12-24 and **failed** on 16 other coins: PF 1.08 (needed 1.2), and other nights did nearly as well ([result](results/2026-12-24_BTC_Mondays_v2.md)) | Nothing |
 | Post-earnings drift | 2 Idea | Parked: needs daily data for 20 to 30 Exness stocks | Nothing |
 | Stock trend (small and mid-size US stocks at new highs, not Exness) | Stopped at 4 Research | Grade: **Drop**. **Failed** 2026-12-23, 0 of 3 versions: the best made 87.6% in 2017-2025, less than a small-company fund (104.7%) and less than random stocks with the same stops ([result](results/2026-12-23_StockTrend_v1.md)) | Nothing |
 | 3x Nasdaq above its 200-day average (US fund, not Exness) | Stopped at 4 Research | Grade: **Potential** for the same rule without leverage (12.6% a year, worst drop 39.8%). The 3x version **failed** 2026-12-23, 5 of 8 checks: 19.9% a year against 14.7% for the plain Nasdaq, but a worst drop of 88.1%. None of 24 versions beat the same rule without leverage on return for risk ([result](results/2026-12-23_Nasdaq3x_Trend_v1.md)) | Nothing |
@@ -53,6 +53,41 @@ Buy (or sell) when Bitcoin breaks its 20-bar high (or low) in the direction of t
 | MQL5 rules vs backtest | Same 427 of 427 trades with the backtest's entry-bar shortcut; 404 without it | [BTC_TrendH4_mql5_check.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-15_BTC_TrendH4_mql5_check.md) |
 | Trades per year to expect | About 50 to 60 | [btc-trend-bot.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md) |
 | Demo equity needed for the smallest lot at 0.25% risk | About $8,000 at today's volatility | [btc-trend-bot.md](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/btc-trend-bot.md) |
+
+---
+
+## 1b. Every idea and its grade
+
+The home of each idea's grade. The project map's **Ideas** bubble is built from this table, so a new idea is one new row here.
+Grades: `Testing`, `Potential`, `Drop` or `Parked` (what they mean: section 4). The bot on demo is not in this table.
+
+| Idea | Market | Grade | Step reached | In one line | Source |
+|---|---|---|---|---|---|
+| Nasdaq above its 200-day average | US indices | Potential | 4 | Without leverage it made 12.6% a year. It grows slower than just holding (14.7%), and its worst drop was 39.8%. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Buy index dips | US indices | Potential | 4 | Profit factor 1.19 over 473 trades. It lost in 2022 and 2025. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| US500 opening range breakout | US indices | Potential | 4 | Profit factor 1.16. 2025 made almost nothing, and it only breaks even at double costs. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Hold Bitcoin in uptrends | Bitcoin and coins | Potential | 4 | It beat buy and hold, but gave less for its risk than the demo bot (1.19 against 1.55). | [2026-12-23_BTC_HoldSwitch_v1.md](results/2026-12-23_BTC_HoldSwitch_v1.md) |
+| Gold in the Asia session | Gold | Potential | 4 | Profit factor 1.15, but only 1 of 18 versions qualifies. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Trend following across many markets | Many markets | Potential | 4 | Profit factor 1.26, but it has paid almost nothing since 2012. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Breakout after a quiet day | Many markets | Potential | 4 | Profit factor 1.06. It loses money at double costs. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Gold at the London open | Gold | Potential | 4 | Profit factor 1.05. It loses money at double costs. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Bitcoin on Mondays | Bitcoin and coins | Drop | 4 | Refined once, then failed on 16 other coins: profit factor 1.08, and 1.2 was needed. | [2026-12-24_BTC_Mondays_v2.md](results/2026-12-24_BTC_Mondays_v2.md) |
+| US500 noise band | US indices | Drop | 4 | Refined once, then failed on unseen years: profit factor 0.99, and 1.2 was needed. | [2026-12-24_US500_NoiseBand_v2.md](results/2026-12-24_US500_NoiseBand_v2.md) |
+| US500 gap fade | US indices | Drop | 4 | Refined once, then failed on unseen years: profit factor 1.11, and 1.2 was needed. | [2026-12-23_US500_GapFade_v2.md](results/2026-12-23_US500_GapFade_v2.md) |
+| Trend breakout, ETH version | Bitcoin and coins | Drop | 4 | Failed its one check on 2026 prices: profit factor 0.99, and 1.1 was needed. | [2026-12-23_ETH_TrendH4_v2_2026_check.md](results/2026-12-23_ETH_TrendH4_v2_2026_check.md) |
+| Trend breakout on eight coins | Bitcoin and coins | Drop | 4 | 2023 lost 5.5R, and the worst drop was 16.3R against a limit of 15R. | [2026-12-23_Coins_TrendH4_stage1.md](results/2026-12-23_Coins_TrendH4_stage1.md) |
+| Defender for the Bitcoin bot | Bitcoin and coins | Drop | 4 | 23 of 24 versions lose money. | [2026-12-23_BTC_Defender_v1.md](results/2026-12-23_BTC_Defender_v1.md) |
+| Qullamaggie stock picker | Stocks | Drop | 4 | The strongest stocks lost 90% and beat none of the random portfolios. | [2026-12-23_StockPicker_Test1.md](results/2026-12-23_StockPicker_Test1.md) |
+| Stocks at new highs | Stocks | Drop | 4 | The best version made 87.6%, less than a small-company fund (104.7%). | [2026-12-23_StockTrend_v1.md](results/2026-12-23_StockTrend_v1.md) |
+| Trend breakout on gold | Gold | Drop | 4 | Profit factor 1.07, but only 1 of 3 neighbouring settings makes money. Borderline. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Turn of the month | Many markets | Drop | 4 | Profit factor 1.21, but it beats 77.5% of random tries and needs 80%. Close. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Bitcoin evening hours | Bitcoin and coins | Drop | 4 | Loses money in all 8 years. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| Bitcoin weekend futures gap | Bitcoin and coins | Drop | 4 | All 6 versions lose money. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| First 30 minutes predicts the last 30 | US indices | Drop | 4 | Only 1 of 5 neighbouring settings makes money. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| US500 opening drive pullback | US indices | Drop | 4 | The best version only breaks even. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| US500 overnight range | US indices | Drop | 4 | The best version beats 56% of random tries. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
+| VPIN Bitcoin breakout | Bitcoin and coins | Parked | 4 | Parked by Rudolph before any backtest. A frozen test plan stays on file. | [2026-12-23_BTC_VPIN_feasibility.md](results/2026-12-23_BTC_VPIN_feasibility.md) |
+| Post-earnings drift | Stocks | Parked | 2 | Waiting for daily data on 20 to 30 Exness stocks. | [STATUS.md](STATUS.md) |
 
 ---
 
@@ -92,12 +127,14 @@ Also 2026-12-23: research ideas get three grades instead of pass or fail (sectio
 1. The Bitcoin demo bot runs unchanged at 0.25% risk per trade.
 2. ETH joins the demo now, on its own demo account, with the Bitcoin bot's rules.
 3. Claude drafts bolder risk profiles. None is in use until Rudolph has seen and approved it.
-4. Two ideas each get their one round of refining: Bitcoin on Mondays, and the US500 noise band. Rudolph sees each plan before it runs.
+   Proposed 2026-12-24: Balanced (0.5%) and Bold (1%), each with its own brakes ([report](results/2026-12-24_BTC_risk_profiles.md)). Waiting for Rudolph's OK.
+4. Two ideas each get their one round of refining: Bitcoin on Mondays, and the US500 noise band. Both rounds are done and both ideas are dropped ([Mondays](results/2026-12-24_BTC_Mondays_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md)).
 
 The demo pass bar, the live gate (first 50 live trades at 0.125% risk) and the risk limits in force don't change.
 
 Still open:
 1. **Parked:** post-earnings drift test. The small-cap path became the stock-picker track, which failed Test 1.
+2. **Pattern ideas (24 Dec):** which of the 17 to test first, and whether the sliding scale is used ([list](results/2026-12-24_Pattern_ideas.md)). Approving an oil idea also unparks USOIL for research.
 
 ---
 
@@ -138,8 +175,8 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 
 - **Three grades for research ideas** (since 2026-12-23; the rule is in the project doc, Step 6). **Drop:** closed. **Potential:** makes money after
   costs, beats 80% or more of random versions, at least half of its neighbours make money, 30+ trades; it gets one round of refining, with a reason
-  for each change. **Candidate:** passes the strict bar on prices it was not refined on, then demo. All past tests: 0 Candidate, 11 Potential,
-  13 Drop ([grades](results/2026-12-23_Three_Grades_regrade.md), updated after the [gap fade check](results/2026-12-23_US500_GapFade_v2.md)). The demo pass bar, risk limits and live block are unchanged.
+  for each change. **Candidate:** passes the strict bar on prices it was not refined on, then demo. All past tests: 0 Candidate, 9 Potential,
+  15 Drop ([grades](results/2026-12-23_Three_Grades_regrade.md), updated after the [gap fade](results/2026-12-23_US500_GapFade_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md) and [Bitcoin Mondays](results/2026-12-24_BTC_Mondays_v2.md) checks). The demo pass bar, risk limits and live block are unchanged.
 - **Research pause:** ended 2026-12-22, when the BTC bot started on demo. Research carries on during the demo test. No test runs
   until Rudolph has seen its plan.
 - **Soft block per strategy** (section 2); each strategy has its own track. **Hard block:** nothing touches live until step 9 passes.
@@ -166,6 +203,7 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 | [VPIN breakout: research and test plan](https://claude.ai/artifact/QRsXpN5KKGrrvEmEVzkjkp) | What the VPIN paper shows, whether we can use it, and the frozen test |
 | [Qullamaggie stock picking](https://claude.ai/artifact/2kxf2X9ekTfTchY2rDWjix) | How he picks stocks, how the bot can copy it, and the Test 1 plan |
 | [High-return strategies outside Bitcoin](https://claude.ai/artifact/JdP55qHV79Aq2na5N3SXZ3) | Which non-Bitcoin ideas hold up after costs, ranked, and how the stock trend test went |
+| [Repeatable market patterns](https://claude.ai/artifact/Mpj1fkVw7Tc7UaRckfUd6E) | 17 ideas scored and ranked, including oil on Thursdays, plus a proposed sliding scale. Waiting for Rudolph's approval, nothing tested ([summary](results/2026-12-24_Pattern_ideas.md)) |
 | [Small-cap deep dive](https://claude.ai/artifact/XsQ3bGxwZrQC24CYN92Do5) | Small-cap momentum breakouts: how they work, why Exness can't trade them, platform options |
 
 ## 4c. One home per fact
@@ -179,6 +217,7 @@ that no longer matches. If two places disagree, the home wins.
 | Decisions and lessons | Project doc, decision log and results log | Map | Every row must be linked to a map entry; a new or edited row is flagged |
 | Current step, blockers, to-do list | STATUS.md | Project doc (roadmap, to do now), map | Map copies it when built; check compares the doc |
 | Test numbers | `results/runs/`, `results/*.md`, `results/holdout_log.json` | Dashboard, STATUS.md, doc, map | Dashboard is built from them; check recounts the tries; every results report must be on the map |
+| Grade of each idea | STATUS.md section 1b | Map | Map copies it when built; check compares the number of Potential and Drop ideas with section 4 |
 | Demo pass bar | Project doc, Step 9 | STATUS.md section 3b | Check compares the grades |
 | Explanations (why, what if) | Map (`docs/project-map/map.json`) | Nobody | Every entry must link to its source |
 
@@ -193,7 +232,7 @@ update and at the Monday check-in.
 
 ## 5. Tries count
 
-**424 settings tried** across 23 tests, 4 passed the strict bar (3 ETH and 1 Bitcoin trend versions, none of them the one picked: [ETH v2](results/2026-12-23_ETH_TrendH4_v2.md), [BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). Counted from the standard results files in
+**446 settings tried** across 25 tests, 4 passed the strict bar (3 ETH and 1 Bitcoin trend versions, none of them the one picked: [ETH v2](results/2026-12-23_ETH_TrendH4_v2.md), [BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). Counted from the standard results files in
 [`results/runs/`](results/runs/) (one entry per setting), leaving out the BTC trend v1b re-run (18 settings, same
 settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`](results/dashboard/notes.json)).
 
@@ -208,7 +247,9 @@ settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`]
 | Trend repairs, Bitcoin + ETH | 15 | [2026-12-23_BTCETH_TRENDH4_v3.json](results/runs/2026-12-23_BTCETH_TRENDH4_v3.json) (its first row is the current rules on both coins, the yardstick) |
 | Defender for the Bitcoin trend bot | 24 | [2026-12-23_BTC_DEFENDER_v1.json](results/runs/2026-12-23_BTC_DEFENDER_v1.json) |
 | US500 gap fade held for days, refined | 12 | [2026-12-23_US500_GapFade_v2.json](results/runs/2026-12-23_US500_GapFade_v2.json) (its first row is the original on older years) |
-| **Total** | **424** | |
+| US500 noise band, refined | 12 | [2026-12-24_US500_NoiseBand_v2.json](results/runs/2026-12-24_US500_NoiseBand_v2.json) (one of its rows is the original on older years) |
+| Bitcoin Mondays, refined | 10 | [2026-12-24_BTC_MONDAYS_v2.json](results/runs/2026-12-24_BTC_MONDAYS_v2.json) (its first two rows were already run in the niche tests) |
+| **Total** | **446** | |
 
 **Counted apart:** 3 stock-picker versions (Test 1, 2026-12-23), 18 hold-Bitcoin-in-uptrends versions
 ([2026-12-23](results/2026-12-23_BTC_HoldSwitch_v1.md)), 24 versions of 3x Nasdaq above its average

@@ -1,0 +1,114 @@
+# BTC trend bot: Safe, Balanced and Bold risk profiles
+
+Run 2026-12-24. Plan written first: [plan](plans/2026-12-24_BTC_risk_profiles_plan.md). Script: `backtests/btc_risk_profiles.py`.
+Every number below is in [the results file](2026-12-24_BTC_risk_profiles.json) unless another source is linked. 2026 prices not used. No new
+strategy settings, so the tries count does not change.
+
+**In plain words:** same bot, same trades, bigger or smaller bets. Double the bet and you get about double the growth and double the
+falls. The brakes must be set for each size, because today's 12% kill switch would stop the Bold profile in about 9 of 10 runs.
+
+**Status: a proposal.** Balanced and Bold need Rudolph's OK. The demo bot keeps running on Safe. Nothing here is for the live account.
+
+## 1. The proposed profiles
+
+| | Safe (today, unchanged) | Balanced | Bold |
+|---|---|---|---|
+| Risk per trade | 0.25% | 0.5% | 1% |
+| Daily loss cap | 1% | 1.5% | 3% |
+| Weekly loss cap | 3% | 2% | 4% |
+| Kill switch, below the account's peak | 12% | 20% | 30% |
+| Smallest account that can trade the median 2025 stop | $8,708 | $4,354 | $2,177 |
+
+Everything else stays as in `BTC_trend.set`: 4-loss pause, 3 new trades a day, 3x exposure, news and rollover rules.
+Balanced has a lower weekly cap than Safe because the plan's rule takes the tightest cap that costs no growth. Safe's caps are older and looser than
+this bot needs.
+
+## 2. What each profile did in 10,000 random three-year runs, brakes on
+
+| Profile | If the edge is like | Yearly growth, middle run | Unlucky run (1 in 20) | Runs that lose money | Worst drop, middle run | Bad-luck drop (1 in 20) | Kill switch fires |
+|---|---|---|---|---|---|---|---|
+| Safe | Backtest 2018-2025 | +4.8% | +1.2% | 1.0% | 4.0% | 6.5% | 0.0% |
+| Safe | Unseen years 2021-2025 | +3.2% | 0.0% | 5.2% | 4.2% | 7.2% | 0.0% |
+| Safe | Weak, like 2026 | +1.7% | -1.2% | 17.4% | 4.6% | 8.1% | 0.2% |
+| Safe | No edge at all | -0.1% | -2.6% | 51.9% | 5.6% | 10.0% | 1.0% |
+| Balanced | Backtest 2018-2025 | +9.7% | +2.3% | 1.1% | 7.9% | 12.6% | 0.1% |
+| Balanced | Unseen years 2021-2025 | +6.3% | -0.2% | 5.5% | 8.2% | 13.7% | 0.2% |
+| Balanced | Weak, like 2026 | +3.3% | -2.5% | 18.1% | 9.0% | 15.6% | 0.7% |
+| Balanced | No edge at all | -0.2% | -5.2% | 52.9% | 10.8% | 19.0% | 3.3% |
+| Bold | Backtest 2018-2025 | +19.2% | +3.9% | 1.6% | 15.1% | 23.6% | 0.7% |
+| Bold | Unseen years 2021-2025 | +12.3% | -1.0% | 6.5% | 15.8% | 25.8% | 1.5% |
+| Bold | Weak, like 2026 | +6.0% | -5.8% | 20.0% | 17.2% | 29.0% | 3.9% |
+| Bold | No edge at all | -0.9% | -10.1% | 55.7% | 20.7% | 30.0% | 13.2% |
+| 2% risk, no brakes (not offered) | Backtest 2018-2025 | +37.8% | +6.3% | 1.9% | 27.9% | 42.1% | - |
+| 2% risk, no brakes (not offered) | Weak, like 2026 | +10.0% | -11.5% | 23.8% | 31.9% | 50.6% | - |
+
+**Read the weak rows first.** The backtest rows come from the best of 18 settings, so they flatter the bot.
+
+**Why Bold needs its own brakes:** at 1% risk with today's limits (1% day, 3% week, 12% kill switch), the kill switch fired in 87% of
+runs on the backtest edge and 93% on the weak edge, usually after about a year.
+
+**What the kill switch can't do:** spot a bot with no edge in time. With no edge at all, Bold's fired in only 13% of three-year runs. The demo pass bar
+([STATUS.md](../STATUS.md), section 3b) is the earlier warning: a 14.4R drop is red, which is about 14% of the account on Bold and under 4% on Safe.
+
+## 3. Was the quick table in chat too rosy?
+
+Slightly: its bad-luck drops were up to 2 points too low (Bold 27% then, 29% now). Its growth numbers hold up. Both earlier estimates were correct sums; they answered different questions.
+At 0.5% risk, closed trades only, old overnight fee, one change at a time:
+
+| Step | Bad-luck drop (1 in 20) | Runs with a drop of 12% or more |
+|---|---|---|
+| Step 7: backtest edge, 427 trades, single trades | 16.8% | 25.9% |
+| 165 trades instead of 427 | 13.4% | 8.7% |
+| 165 trades, blocks of 8 | 11.2% | 3.3% |
+| weak edge by shrinking winners (the chat table) | 14.5% | 12.6% |
+| weak edge by cutting every trade (step 7's way) | 19.2% | 36.3% |
+| weak edge, single trades | 16.8% | 22.2% |
+| weak edge, 427 trades, single trades | 23.4% | 58.9% |
+
+- **Length explains most of it.** Step 7 ([report](2026-12-20_BTC_TrendH4_step7.md)) ran 427 trades, about eight years. The chat table ran three. More time means more chances of a deep drop.
+- **Order explains the rest.** Keeping trades in blocks of 8 gives smaller drops than mixing every trade on its own.
+- **Both left out falls while a trade is open.** Adding them raises the weak-edge bad-luck drop from 14.5% to 15.7% at 0.5%.
+- **With everything included,** 0.5% risk with the old 1/3/12 limits trips the 12% kill switch in 6% of three-year runs on the backtest edge and 18% on
+  the weak edge. Use these numbers, not the chat table's.
+
+## 4. How the brakes were chosen
+
+By the plan's rules, fixed before the run.
+
+- **Caps:** 3 full losses a day and 4 a week cost no measurable growth. A daily cap of 2 losses cost about 5%, just over the limit.
+- **Kill switch:** the lowest that fires in at most 1% of runs on the backtest edge and 10% on the weak edge.
+
+| Kill switch | Balanced: backtest | Balanced: weak | Bold: backtest | Bold: weak |
+|---|---|---|---|---|
+| 12% | 6.7% | 19.4% | 84.2% | 90.2% |
+| 15% | 1.4% | 6.3% | 50.5% | 67.3% |
+| 20% | 0.1% | 0.7% | 14.6% | 32.2% |
+| 25% | 0.0% | 0.0% | 3.3% | 12.2% |
+| 30% | 0.0% | 0.0% | 0.7% | 3.9% |
+| 35% | 0.0% | 0.0% | 0.1% | 0.9% |
+| 40% | 0.0% | 0.0% | 0.0% | 0.2% |
+
+Balanced missed 15% narrowly (1.4% against 1%), so the rule gives 20%. 15% is a fair stricter choice.
+
+## 5. Checks on the choice
+
+| Check | Safe | Balanced | Bold |
+|---|---|---|---|
+| One year, weak edge: runs that lose money | 30.3% | 30.7% | 32.0% |
+| One year, weak edge: bad-luck drop | 5.4% | 10.6% | 20.0% |
+| Eight years, weak edge: kill switch fires | 2.5% | 5.5% | 18.6% |
+| Every trade mixed on its own, weak edge: kill switch fires | 0.6% | 1.8% | 7.9% |
+| Overnight fee charged again, backtest edge: yearly growth | +4.6% | +9.2% | +18.2% |
+| Real order 2018 to 2025: worst drop | 3.5% | 6.7% | 12.8% |
+| Largest trade size against the account (limit 3x) | 0.39x | 0.78x | 1.56x |
+
+## Limits
+
+- No profile makes a weak bot good. With no edge the middle run loses money at every size, and Bold loses most.
+- Mixing single trades on the weak edge, Bold's kill switch fires in 7.9% of runs, still under the 10% line but twice as often.
+- Not simulated: news pause, spread filter, lot rounding, and stops filled far past their price in a crash. A stop filled three times too far costs 3%
+  of the account on Bold and 0.75% on Safe.
+- The worst trade in the data lost 1.12R. A worse one can happen.
+- One Bitcoin bot alone on the account. A second coin on the same account needs the caps worked out again.
+- **If this ran 10 to 100 times bigger:** bigger bets hit slippage first, because breakout orders sit where everyone else's do. Bold gets there at a
+  quarter of Safe's account size.

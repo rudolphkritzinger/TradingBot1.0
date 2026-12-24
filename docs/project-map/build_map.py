@@ -19,6 +19,7 @@ PULL = "https://github.com/rudolphkritzinger/tradingbot1.0/pull/"
 DOC = "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
 CHAT = "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3"
 TYPES = {"decision", "result", "doc", "topic"}
+GRADES = {"testing", "potential", "drop", "parked"}
 VERDICTS = {"pass", "near", "potential", "fail"}
 STEPS = ["Ground rules", "Idea", "Data", "Research", "Strategy spec", "Backtest", "Stress test", "Build",
          "Demo test", "Small live test"]
@@ -64,6 +65,32 @@ def read_status(text):
     return rows, updated.group(1), todo, int(tries.group(1))
 
 
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def read_ideas(text, problems):
+    """Every idea and its grade, from the table in STATUS.md section 1b."""
+    ideas = []
+    for line in section(text, "1b. ").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not line.startswith("|") or cells[0] == "Idea" or set(line) <= set("|-: "):
+            continue
+        if len(cells) != 6 or cells[2].lower() not in GRADES or not re.fullmatch(r"10|[1-9]", cells[3]):
+            problems.append(f"STATUS.md section 1b: needs 6 columns, a grade from {sorted(GRADES)} and a step number: {line[:80]}")
+            continue
+        links = [p for p in rich(cells[5]) if len(p) == 2]
+        if not links:
+            problems.append(f"STATUS.md section 1b: no source link for {cells[0]} (source rule)")
+        for _, url in links:
+            if url.startswith(BLOB) and not (ROOT / url[len(BLOB):]).exists():
+                problems.append(f"STATUS.md section 1b: file not found for {cells[0]}: {url[len(BLOB):]}")
+        text_ = "".join(p[0] for p in rich(cells[4])).replace("by Rudolph", "by you")
+        ideas.append({"id": slug(cells[0]), "name": cells[0], "market": cells[1], "grade": cells[2].lower(),
+                      "step": int(cells[3]), "text": text_, "src": links})
+    return ideas
+
+
 def source(ref, date, problems, where):
     kind, _, rest = ref.partition(":")
     rest, _, label = rest.partition("|")
@@ -92,8 +119,11 @@ def main():
     rows, updated, todo, tries = read_status(status)
     problems, items = [], []
     branch_ids = {b["id"] for b in data["branches"]}
+    ideas = read_ideas(status, problems)
+    idea_ids = [i["id"] for i in ideas]
     ids = [i["id"] for i in data["items"]]
-    for i in {x for x in ids + list(branch_ids) if (ids + list(branch_ids)).count(x) > 1}:
+    every = ids + list(branch_ids) + idea_ids
+    for i in {x for x in every if every.count(x) > 1}:
         problems.append(f"id used twice: {i}")
 
     branches = []
@@ -109,6 +139,10 @@ def main():
             b.update(step=int(re.search(r"\d+", step).group()), stopped="stopped" in step.lower(),
                      state=rich(state), blocking=rich(blocking))
         branches.append(b)
+    tracks = [b["status_row"] for b in data["branches"] if b["kind"] == "track"]
+    for name, (_, step, *_) in rows.items():
+        if "stopped" not in step.lower() and int(re.search(r"\d+", step).group()) >= 5 and not name.startswith(tuple(tracks)):
+            problems.append(f"'{name}' is past step 4, so it needs its own bubble: add a track to map.json (README.md)")
 
     for i in data["items"]:
         where = f"item {i.get('id')}"
@@ -116,7 +150,12 @@ def main():
             if not i.get(key):
                 problems.append(f"{where}: no {key}")
         if i.get("branch") not in branch_ids:
-            problems.append(f"{where}: unknown branch")
+            problems.append(f"{where}: unknown branch. Tested and parked ideas go in branch 'ideas' (README.md)")
+        for x in i.get("idea", []):
+            if x not in idea_ids:
+                problems.append(f"{where}: no idea '{x}' in STATUS.md section 1b")
+        if i.get("branch") == "ideas" and i.get("type") == "result" and "idea" not in i:
+            problems.append(f"{where}: a result needs \"idea\": the idea it belongs to")
         if i.get("type") not in TYPES:
             problems.append(f"{where}: type must be one of {sorted(TYPES)}")
         if i.get("type") == "result" and i.get("verdict") not in VERDICTS:
@@ -136,10 +175,11 @@ def main():
     if problems:
         sys.exit("Project map NOT built:\n- " + "\n- ".join(problems))
     newest = max([updated] + [i["date"] for i in data["items"]])
-    out = {"updated": newest, "steps": STEPS, "todo": todo, "tries": tries, "branches": branches, "items": items}
+    out = {"updated": newest, "steps": STEPS, "todo": todo, "tries": tries, "branches": branches,
+           "ideas": ideas, "items": items}
     if "--check" not in sys.argv:
         (HERE / "data.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"OK: {len(branches)} branches, {len(items)} entries, updated {newest}")
+    print(f"OK: {len(branches)} branches, {len(ideas)} ideas, {len(items)} entries, updated {newest}")
 
 
 if __name__ == "__main__":

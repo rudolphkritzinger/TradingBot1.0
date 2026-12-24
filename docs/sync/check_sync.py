@@ -117,6 +117,18 @@ def steps(doc, status):
             bad(f"strategy '{name}': (step, stopped) is {now.get(name)} in STATUS.md and {in_doc.get(name)} in the doc")
 
 
+def grades(status):
+    """The number of ideas per grade: STATUS.md section 1b (plus the bot on demo) against the sentence in section 4."""
+    got = [r[2] for r in table(section(status, "1b. ", "STATUS.md"))]
+    bot = re.search(r"on demo, grade (\w+)", status)
+    if bot:
+        got.append(bot.group(1))
+    m = re.search(r"All past tests: (\d+) Candidate, (\d+) Potential,\s+(\d+) Drop", status)
+    count = tuple(str(got.count(g)) for g in ("Candidate", "Potential", "Drop"))
+    if not m or m.groups() != count:
+        bad(f"grades: STATUS.md section 1b and the bot give {count} (Candidate, Potential, Drop), section 4 says {m and m.groups()}")
+
+
 def todo(doc, status):
     mine = re.search(r"\*\*Rudolph\*\*\n(.*?)(?=\n\n|\Z)", section(status, "6. ", "STATUS.md"), re.S)
     a = {plain(x).rstrip(".").lower() for x in re.findall(r"^\d+\. (.*(?:\n {2,}.*)*)", mine.group(1) if mine else "", re.M)}
@@ -222,6 +234,7 @@ def main():
     doc, status = COPY.read_text(encoding="utf-8"), (ROOT / "STATUS.md").read_text(encoding="utf-8")
     sets = [ROOT / "config/profiles" / f for f in ("BTC_trend.set", "ETH_trend.set", "US500_risk.set")]
     steps(plain_lines(doc), status)
+    grades(status)
     todo(doc, status)
     pass_bar(doc, status)
     tries(plain_lines(doc), status)

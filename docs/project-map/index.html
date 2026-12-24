@@ -4,19 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project map</title>
-<meta name="claude:search" content="Interactive mind map of an algorithmic trading project, used as its home page. Tap a bubble to open a track's current step, decisions, results, documents and explained topics, or search all of them. Green header with one colour per section, in a light and a dark theme. Also called a project overview, index or knowledge map.">
+<meta name="claude:search" content="Interactive mind map of an algorithmic trading project, used as its home page. Tap a bubble to open the bot's current step, every tested idea by grade, decisions, results, documents and explained topics, or search all of them. Green header with one colour per section, in a light and a dark theme. Also called a project overview, index or knowledge map.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#14251d,#eef6f1);--soft:light-dark(#4a5a52,#b7c8be);--card:light-dark(#fff,#14261e);--rule:light-dark(#d5e2da,#2c4438);--head:light-dark(#1b4332,#12382a);--gold:#f0c24a;--c:light-dark(#4c5b69,#5f7083);--t:light-dark(#eaeef2,#222c35)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* one colour per section: --c strong, --t tint */
 .btc{--c:light-dark(#23734f,#2f8560);--t:light-dark(#e5f4ec,#173528)}
-.trend{--c:light-dark(#17688a,#2b7a9e);--t:light-dark(#e2f1f7,#143241)}
-.qulla{--c:light-dark(#6a4aa5,#8161c0);--t:light-dark(#efe9f9,#2a2142)}
-.adapt{--c:light-dark(#0f766e,#2a8d84);--t:light-dark(#dff3f1,#123634)}
-.vpin{--c:light-dark(#8a5a12,#a8772a);--t:light-dark(#f8eedb,#37290f)}
-.failed{--c:light-dark(#b0414c,#c5545f);--t:light-dark(#fbe9ea,#3b1f23)}
-.parked{--c:light-dark(#8a6410,#a07720);--t:light-dark(#faf1da,#352a12)}
+.ideas{--c:light-dark(#6a4aa5,#8161c0);--t:light-dark(#efe9f9,#2a2142)}
+.testing{--c:light-dark(#17688a,#2b7a9e)}.potential{--c:light-dark(#0f766e,#2a8d84)}.drop{--c:light-dark(#b0414c,#c5545f)}.parked{--c:light-dark(#8a6410,#a07720)}
 .rules{--c:light-dark(#4c5b69,#6d7d8e);--t:light-dark(#eaeef2,#222c35)}
 .how{--c:light-dark(#a84f1f,#bd6430);--t:light-dark(#fbebe1,#3a2417)}
 *{box-sizing:border-box;min-width:0}
@@ -71,7 +67,7 @@ footer{padding-block:18px 32px;color:var(--soft);font-size:15px;border-top:1px s
 .tag{white-space:nowrap;background:var(--bg);color:var(--ink);border:2px solid var(--c);border-radius:16px;font-size:14px;font-weight:600;line-height:1.15;padding:4px 10px}
 .tag.you{background:var(--gold);color:#1d1600;border-color:var(--gold)}
 .bub .tag{position:absolute;left:50%;bottom:-13px;translate:-50% 0}
-.full{height:604px;max-width:620px;margin:0 auto 8px}
+.full{max-width:620px;margin:0 auto 8px}
 .full>.hub,.full>.bub,.mini>.hub,.mini>.dot{position:absolute;translate:-50% -50%}
 .hub{left:50%;top:50%}
 .withmini{display:grid;gap:34px;max-width:620px;margin:auto}
@@ -91,12 +87,21 @@ footer{padding-block:18px 32px;color:var(--soft);font-size:15px;border-top:1px s
 .now strong{font-size:18px}.now p{margin:10px 0 0}
 .g{background:var(--card);border-radius:16px;margin-top:12px;border:1px solid var(--rule);overflow:hidden}
 .g>button{display:flex;width:100%;min-height:54px;align-items:center;padding:0 16px;font-weight:600;font-size:17px}
-.g>button span{margin-inline-start:auto;background:var(--t);border-radius:20px;padding:2px 12px;font-size:15px}
+.g>button .n{margin-inline-start:auto;background:var(--t);border-radius:20px;padding:2px 12px;font-size:15px}
 .g ul{list-style:none;margin:0;padding:0 16px 8px}
 .g li{border-top:1px solid var(--rule)}
 .leaf{display:block;width:100%;padding:12px 0;font-weight:500;line-height:1.35}
 .leaf small{display:block;color:var(--soft);font-size:14px;font-weight:400}
 .leaf[aria-expanded=true]{font-weight:700}
+.leaf.idea{display:flex;gap:10px;align-items:flex-start}.idea>span:last-child{flex:1}
+.gd{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;flex:none}
+.gd svg.i{width:13px;height:13px;stroke-width:3.4}
+.g>button .gd{margin:0 10px 0 0;padding:0;background:var(--c);border-radius:50%}
+.g ul.in{padding:0 0 0 14px;margin:0 0 14px;border-inline-start:3px solid var(--c)}
+.in li:first-child{border-top:0}
+/* share of ideas per grade */
+.mix{display:flex;gap:2px;width:78px;height:9px;margin-top:4px}
+.mix i{border-radius:4px;background:#fff}.mix .drop{opacity:.5}.mix .parked{background:var(--gold)}
 .body{padding-bottom:14px}
 .body p{margin:0 0 10px;max-width:68ch}
 .body .src{font-size:15px;color:var(--soft)}
@@ -112,11 +117,12 @@ footer{padding-block:18px 32px;color:var(--soft);font-size:15px;border-top:1px s
 .where{color:var(--soft);font-size:15px;margin:2px 0 8px}
 .hit .show{background:var(--c);color:#fff;border-color:var(--c);font-weight:600}
 mark{background:var(--gold);color:#1d1600;border-radius:3px;padding-inline:1px}
-@media(max-width:560px){   /* phones: smaller bubbles, so nine or ten sections fit */
- .full>.bub{width:98px;height:98px;font-size:13px;gap:2px;box-shadow:0 0 0 4px var(--t)}
- .full>.bub>svg{display:none}.full>.bub small{font-size:12.5px}.full>.bub .bar{width:62px}
- .full>.bub.sm{width:70px;height:70px;font-size:13px;box-shadow:inset 0 0 0 3px var(--c)}
- .full>.hub{width:84px;height:84px;font-size:14px}
+.full{height:500px}
+@media(max-width:560px){
+ .full{height:448px}
+ .full>.bub{width:124px;height:124px;font-size:15.5px}
+ .full>.bub.sm{width:86px;height:86px}
+ .full>.hub{width:96px;height:96px;font-size:16px}
 }
 @media(min-width:900px){
  .lay{grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
@@ -141,15 +147,16 @@ mark{background:var(--gold);color:#1d1600;border-radius:3px;padding-inline:1px}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const GRADES={testing:['Being tested','M7 4l12 8-12 8z'],potential:['Worth another try','M12 19V5M5 12l7-7 7 7'],drop:['Dropped','M5 5l14 14M19 5L5 19'],parked:['Parked','M8 5v14M16 5v14']};
 const GROUPS=[['decision','Decisions'],['result','Results'],['doc','Documents and pages'],['topic','Explained']];
-const ONE={decision:'Decision',result:'Result',doc:'Document',topic:'Explained'};
+const ONE={decision:'Decision',result:'Result',doc:'Document',topic:'Explained',idea:'Idea'};
 const VERDICT={pass:'Passed',near:'Near miss',potential:'Potential',fail:'Failed'};
 const COMMON=new Set('a an and are about at be can could decide decided did do does for from how i in is it me my of on or our should that the this to was we were what when where which why with would you your'.split(' '));
-const ICON={vpin:'M12 4v16M6 20h12M4 8h16M4 8l-2 6h5zM20 8l-2 6h5z',adapt:'M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4',btc:'M3 17l6-6 4 4 8-9M15 6h6v6',trend:'M6 21V9a4 4 0 0 1 4-4h9M15 1l4 4-4 4M6 15h9M12 12l3 3-3 3',qulla:'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21',failed:'M5 5l14 14M19 5L5 19',parked:'M8 5v14M16 5v14',rules:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',how:'M4 6h16M4 12h16M4 18h10'};
+const ICON={btc:'M3 17l6-6 4 4 8-9M15 6h6v6',ideas:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z',rules:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',how:'M4 6h16M4 12h16M4 18h10'};
 /* where each bubble sits, in % of the map: [full map, small map] */
-const PLACE={btc:[[50,13],[50,10]],trend:[[19,34],[16,24]],qulla:[[81,34],[84,24]],failed:[[15,65],[10,66]],parked:[[85,65],[90,66]],rules:[[32,89],[31,83]],how:[[68,89],[69,83]]};
+const PLACE={btc:[[27,21],[22,22]],ideas:[[74,25],[78,22]],rules:[[24,79],[22,76]],how:[[76,79],[78,76]]};
 const wide=matchMedia('(min-width:900px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-let D,byId={},byBranch={},sel=null,grp=null,leaf=null,ovOpen=null,filter='all',edges=[];
+let D,byId={},byBranch={},sel=null,grp=null,idea=null,leaf=null,ovOpen=null,filter='all',edges=[];
 
 const day=(iso,year)=>new Date(iso+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',...(year&&{year:'numeric'})});
 const when=i=>i.dateLabel||day(i.date);
@@ -161,7 +168,7 @@ const place=(b,small=false)=>{
   const a=2*Math.PI*D.branches.indexOf(b)/D.branches.length;   // a section was added: spread them all evenly
   return[50+33*Math.sin(a),50-39*Math.cos(a)]};
 const at=(b,small=false)=>{const [x,y]=place(b,small);return`left:${x}%;top:${y}%`};
-const icon=id=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[id]||'M5 12h14M12 5v14'}"/></svg>`;
+const icon=id=>drawing(ICON[id]||'M5 12h14M12 5v14');
 const step=b=>`${b.stopped?'Stopped at step':'Step'} ${b.step}: ${D.steps[b.step-1]}`;
 const bar=b=>`<span class="bar" aria-hidden="true">${D.steps.map((_,k)=>`<i class="${k+1<b.step?'d':k+1===b.step?'h':''}"></i>`).join('')}</span>`;
 const tag=b=>{
@@ -182,12 +189,23 @@ const detail=(i,words=[])=>`<div class="body"><p>${marked(i.text,words)}</p><p c
 const groups=b=>GROUPS.map(([type,name])=>{
   const items=byBranch[b.id].filter(i=>i.type===type),on=grp===type;
   if(!items.length)return'';
-  return`<section class="g"><button id="g-${type}" data-grp="${type}" aria-expanded="${on}">${name}<span>${items.length}</span></button>${on?`<ul>${items.map(i=>
+  return`<section class="g"><button id="g-${type}" data-grp="${type}" aria-expanded="${on}">${name}<span class="n">${items.length}</span></button>${on?`<ul>${items.map(i=>
     `<li><button class="leaf" id="i-${i.id}" data-leaf="${i.id}" aria-expanded="${leaf===i.id}">${esc(i.title)}<small>${i.verdict?VERDICT[i.verdict]+' · ':''}${when(i)}</small></button>${leaf===i.id?detail(i):''}</li>`).join('')}</ul>`:''}</section>`}).join('');
+const drawing=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const gd=g=>`<span class="gd ${g}">${drawing(GRADES[g][1])}</span>`;
+const mix=()=>`<span class="mix" aria-hidden="true">${Object.keys(GRADES).map(g=>{const n=D.ideas.filter(x=>x.grade===g).length;return n?`<i class="${g}" style="flex:${n}"></i>`:''}).join('')}</span>`;
+const about=x=>byBranch.ideas.filter(i=>i.idea?.includes(x.id));
+const entries=l=>l.map(i=>`<li><button class="leaf" id="i-${i.id}" data-leaf="${i.id}" aria-expanded="${leaf===i.id}">${esc(i.title)}<small>${i.verdict?VERDICT[i.verdict]:ONE[i.type]} · ${when(i)}</small></button>${leaf===i.id?detail(i):''}</li>`).join('');
+/* inside the Ideas bubble: a group per grade, then the idea, then everything we have on it */
+const ideaRow=x=>`<li><button class="leaf idea" id="x-${x.id}" data-idea="${x.id}" aria-expanded="${idea===x.id}">${gd(x.grade)}<span>${esc(x.name)}<small>${esc(x.market)}</small></span></button>${idea===x.id?`<div class="body"><p>${esc(x.text)}</p><p class="src">${
+  x.grade==='testing'?'Now at':'Stopped at'} step ${x.step}: ${D.steps[x.step-1]}. Source: ${x.src.map(link).join(', ')}</p></div>${about(x).length?`<ul class="in ${x.grade}">${entries(about(x))}</ul>`:''}`:''}</li>`;
+const group=(id,name,n,rows)=>n?`<section class="g"><button id="g-${id}" data-grp="${id}" aria-expanded="${grp===id}">${name}<span class="n">${n}</span></button>${grp===id?`<ul>${rows()}</ul>`:''}</section>`:'';
+const ideaGroups=()=>Object.entries(GRADES).map(([g,[name]])=>{const l=D.ideas.filter(x=>x.grade===g);return group(g,gd(g)+name,l.length,()=>l.map(ideaRow).join(''))}).join('')+
+  (l=>group('about','Lists and notes',l.length,()=>entries(l)))(byBranch.ideas.filter(i=>!i.idea?.length));
 const card=b=>`<div class="card ${b.id}" data-k="${b.id}"><button ${toggle(b)}><span class="ic">${icon(b.id)}</span>${esc(b.name)}<span class="x">Close</span></button><p class="ln">${esc(b.line)}</p>${tag(b)}${
-  b.kind==='track'?`<div class="now"><strong>${step(b)}</strong>${bar(b)}<p>${rich(b.state)}</p><p><b>Waiting for:</b> ${rich(b.blocking)}</p></div>`:''}${groups(b)}</div>`;
-const bubble=b=>`<button class="bub ${b.id} ${b.kind==='track'?'':'sm'}" data-k="${b.id}" ${toggle(b)} style="${at(b)}">${icon(b.id)}${esc(b.short||b.name)}${
-  b.kind==='track'?`<small>Step ${b.step}</small>${bar(b)}${tag(b)}`:''}</button>`;
+  b.kind==='track'?`<div class="now"><strong>${step(b)}</strong>${bar(b)}<p>${rich(b.state)}</p><p><b>Waiting for:</b> ${rich(b.blocking)}</p></div>`:''}${b.kind==='ideas'?ideaGroups():groups(b)}</div>`;
+const bubble=b=>`<button class="bub ${b.id} ${b.kind==='side'?'sm':''}" data-k="${b.id}" ${toggle(b)} style="${at(b)}">${icon(b.id)}${esc(b.short||b.name)}${
+  b.kind==='track'?`<small>Step ${b.step}</small>${bar(b)}${tag(b)}`:b.kind==='ideas'?`<small>${D.ideas.length} ideas</small>${mix()}`:''}</button>`;
 const dot=b=>{const on=b.id===sel;   // the open section's small bubble closes it; its card carries the main button
   return`<div class="dot ${on?'on':''}" style="${at(b,true)}"><button class="bub xs ${b.id}" data-k="${on?'open':b.id}" ${on?`data-sel="${b.id}"`:toggle(b)} aria-label="${on?'Close ':''}${esc(b.name)}">${icon(b.id)}</button><em aria-hidden="true">${esc(b.tiny||b.short||b.name)}</em></div>`};
 function stage(){
@@ -251,20 +269,22 @@ function draw(focus,move){
 }
 const setHash=h=>{try{history.replaceState(null,'','#'+h)}catch{}};
 function go(id){
-  const i=byId[id];
-  if(!i&&!byBranch[id])return;
+  const i=byId[id],x=D.ideas.find(x=>x.id===id||(i?.idea?.includes(x.id)&&(x.id===idea||!i.idea.includes(idea))));
+  if(!i&&!x&&!byBranch[id])return;
   if($('q').value){$('q').value='';search()}
-  sel=i?i.branch:id;grp=i?i.type:null;leaf=i?id:null;
+  sel=i?i.branch:x?'ideas':id;idea=x?x.id:null;leaf=i?id:null;
+  grp=x?x.grade:!i?null:i.branch==='ideas'?'about':i.type;
   if(!wide.matches)ovOpen=false;
   setHash(id);
-  i?draw('i-'+id,'i-'+id):draw('b-'+id,'map');
+  const at=i?'i-'+id:x&&'x-'+id;
+  at?draw(at,at):draw('b-'+id,'map');
 }
 function search(){
   const all=$('q').value.toLowerCase().split(/[\s?,]+/).filter(Boolean),on=all.length>0;
   const key=all.filter(w=>!COMMON.has(w)),words=key.length?key:all;
   $('clear').hidden=!on;$('view').hidden=on;$('hits').hidden=!on;
   if(!on){lines();return}
-  const scored=D.items.map(i=>{
+  const scored=[...D.ideas.map(x=>({...x,title:x.name,type:'idea',branch:'ideas',date:D.updated,tags:x.market+' '+GRADES[x.grade][0]})),...D.items].map(i=>{
     const t=i.title.toLowerCase(),x=(i.text+' '+(i.tags||'')).toLowerCase(),b=branch(i.branch).name.toLowerCase();
     let s=0,hit=0;for(const w of words){const n=(t.includes(w)?5:0)+(x.includes(w)?2:0)+(b.includes(w)?1:0);if(n)hit++;s+=n}
     if((t+' '+x).includes(words.join(' ')))s+=4;
@@ -272,20 +292,21 @@ function search(){
   const best=Math.max(...scored.map(r=>r.hit));
   const found=scored.filter(r=>r.hit&&r.hit===best).sort((a,b)=>b.s-a.s||b.i.date.localeCompare(a.i.date)).map(r=>r.i);
   $('hits').innerHTML=`<h2>${found.length?found.length+' found':'Nothing found'}</h2>`+(found.length?
-    `<div class="chips">${[['all','All'],...GROUPS].map(([t,n])=>`<button data-filter="${t}" aria-pressed="${filter===t}">${n} ${t==='all'?found.length:found.filter(i=>i.type===t).length}</button>`).join('')}</div>`:
+    `<div class="chips">${[['all','All'],['idea','Ideas'],...GROUPS].map(([t,n])=>`<button data-filter="${t}" aria-pressed="${filter===t}">${n} ${t==='all'?found.length:found.filter(i=>i.type===t).length}</button>`).join('')}</div>`:
     '<p>Try fewer or simpler words, or ask Claude in the project chat.</p>')+
     found.filter(i=>filter==='all'||i.type===filter).map(i=>`<article class="hit ${i.branch}"><h3>${marked(i.title,words)}</h3><p class="where">${
-      i.verdict?VERDICT[i.verdict]:ONE[i.type]} · ${esc(branch(i.branch).name)} · ${when(i)}</p>${detail(i,words)}<div class="rel body"><button class="show" data-go="${i.id}">Show on the map</button></div></article>`).join('');
+      i.type==='idea'?`Idea · ${GRADES[i.grade][0]} · ${esc(i.market)}`:`${i.verdict?VERDICT[i.verdict]:ONE[i.type]} · ${esc(branch(i.branch).name)} · ${when(i)}`}</p>${detail(i,words)}<div class="rel body"><button class="show" data-go="${i.id}">Show on the map</button></div></article>`).join('');
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-sel],[data-grp],[data-leaf],[data-go],[data-filter]');
+  const b=e.target.closest('[data-sel],[data-grp],[data-idea],[data-leaf],[data-go],[data-filter]');
   if(!b||!D)return;
   const d=b.dataset;
   if(d.go)go(d.go);
   else if(d.filter){filter=d.filter;search()}
-  else if(d.sel){sel=sel===d.sel?null:d.sel;grp=leaf=null;setHash(sel||'map');draw('b-'+d.sel,'map')}
-  else if(d.grp){grp=grp===d.grp?null:d.grp;leaf=null;draw(b.id)}
-  else{leaf=leaf===d.leaf?null:d.leaf;setHash(leaf||sel);draw(b.id)}
+  else if(d.sel){sel=sel===d.sel?null:d.sel;grp=idea=leaf=null;setHash(sel||'map');draw('b-'+d.sel,'map')}
+  else if(d.grp){grp=grp===d.grp?null:d.grp;idea=leaf=null;draw(b.id)}
+  else if(d.idea){idea=idea===d.idea?null:d.idea;leaf=null;setHash(idea||sel);draw(b.id)}
+  else{leaf=leaf===d.leaf?null:d.leaf;setHash(leaf||idea||sel);draw(b.id)}
 });
 $('q').addEventListener('input',()=>{if(D){filter='all';search();if($('q').value)scrollTo(0,0)}});
 $('clear').onclick=()=>{$('q').value='';search();$('q').focus()};
@@ -299,7 +320,7 @@ function start(){
   $('foot').textContent=`${D.tries} settings tried so far. Current steps and your to-do list come from STATUS.md; every entry links to where it came from.`;
   draw();
   const h=location.hash.slice(1);
-  if(byId[h]||byBranch[h])go(h);
+  go(h);
   wide.addEventListener('change',()=>{ovOpen=null;draw()});
   document.fonts?.ready.then(lines);
   addEventListener('hashchange',()=>go(location.hash.slice(1)));
