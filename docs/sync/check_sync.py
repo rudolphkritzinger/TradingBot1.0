@@ -38,7 +38,7 @@ RISK = {
     "Rollover": [(r"(\d+) min before", "InpFlatBeforeRolloverMin")],
     "News pause": [(r"(\d+) min before", "InpUSNewsPauseMin")],
 }
-# frozen BTC rules in the doc's Step 5 table -> settings in BTC_trend.set
+# frozen BTC rules in the doc's Step 5 table -> settings in BTC_trend.set and ETH_trend.set
 SPEC = {
     "Direction": [(r"(\d+)-bar average", "InpTrendSMABars")],
     "Entry": [(r"previous (\d+) bars", "InpTrendLookbackBars")],
@@ -232,14 +232,14 @@ def main():
             sys.exit("That file doesn't look like the project doc (no decision or results log). Nothing changed.")
         COPY.write_text(BANNER + text.rstrip("\n") + "\n", encoding="utf-8")
     doc, status = COPY.read_text(encoding="utf-8"), (ROOT / "STATUS.md").read_text(encoding="utf-8")
-    sets = [ROOT / "config/profiles/BTC_trend.set", ROOT / "config/profiles/US500_risk.set"]
+    sets = [ROOT / "config/profiles" / f for f in ("BTC_trend.set", "ETH_trend.set", "US500_risk.set")]
     steps(plain_lines(doc), status)
     grades(status)
     todo(doc, status)
     pass_bar(doc, status)
     tries(plain_lines(doc), status)
     compare_rules(table(section(doc, "Risk limits", "doc")), RISK, sets, "risk limits")
-    compare_rules(table(section(doc, "BTC 4-hour trend breakout", "doc")), SPEC, sets[:1], "BTC rules")
+    compare_rules(table(section(doc, "BTC 4-hour trend breakout", "doc")), SPEC, sets[:2], "BTC rules (ETH uses the same)")
     logs(doc, args.reviewed)
     built_pages(args)
     if problems:
