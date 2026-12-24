@@ -38,7 +38,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 - [ ] Rudolph: Glance at the Experts tab daily; report any ERROR, FAIL or KILL line.
 - [ ] Rudolph: Send the MT5 trades log for the Monday check-in.
 - [x] Rudolph: Decide whether the picked ETH trend version gets one locked 2026 check. Done 23 Dec: approved, and it failed
-- [ ] Rudolph: Decide whether ETH joins the demo test with the Bitcoin bot’s rules.
+- [x] Rudolph: Decide whether ETH joins the demo test with the Bitcoin bot’s rules. Done 24 Dec: yes, now, on its own demo account
 - [x] Rudolph: Decide whether the VPIN breakout test runs once or gets parked. Done 23 Dec: parked
 
 ### Other strategies
@@ -46,10 +46,10 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Strategy | Where it is | Status | Next |
 | --- | --- | --- | --- |
 | VPIN Bitcoin breakout | Stopped at step 4: parked 23 Dec 2026, test written but not run | Parked | None |
-| Trend breakout, improved version | Stopped at step 4: the best new version failed its 2026 check | Failed | Rudolph: does ETH join the demo test? |
+| Trend breakout, improved version | Stopped at step 4: the best new version failed its 2026 check | Failed | ETH joins the demo test on its own demo account, with the Bitcoin bot’s rules (decided 24 Dec) |
 | Adaptive idea: a defender next to the BTC trend bot, or holding Bitcoin in uptrends | Stopped at step 4: none of 24 defenders passed, and holding in uptrends gave less for its risk than the bot alone | Failed | None |
-| US500 intraday and multi-day ideas | Stopped at step 4: none of the 6 tests passed the strict bar; noise band and opening range breakout are graded Potential; the gap fade was refined once and dropped | Failed | None |
-| Other niche ideas | Stopped at step 4: none passed | Failed | None |
+| US500 intraday and multi-day ideas | Stopped at step 4: none of the 6 tests passed the strict bar; noise band and opening range breakout are graded Potential; the gap fade was refined once and dropped | Failed | Noise band: one round of refining (decided 24 Dec) |
+| Other niche ideas | Stopped at step 4: none passed | Failed | Bitcoin on Mondays: one round of refining (decided 24 Dec) |
 | Qullamaggie-style stock picker | Stopped at step 4: Test 1 failed on 23 Dec 2026 | In progress | Nothing. The picker had to pass Test 1 for the idea to continue |
 | Post-earnings drift | Step 2: idea only | Parked | Needs daily data for 20 to 30 Exness stocks |
 | Stock trend | Stopped at step 4: none of 3 versions passed on 23 Dec 2026; a small-company fund made more | Failed | None |
@@ -582,6 +582,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | Combined plan for the months ahead: the Bitcoin demo bot runs unchanged at 0.25% risk; ETH joins the demo now, on its own demo account; Claude drafts bolder risk profiles; Bitcoin on Mondays and the US500 noise band each get their one round of refining. The demo pass bar, the live gate and the risk limits in force don’t change. | Rudolph: “You can combine plan A and B please.” Plan A was to prove the bot first and prepare the risk profiles; Plan B was to add ETH and test more ideas straight away. Known downside of B: bugs are harder to trace, and more winners will be luck. |
 | 2026-12-23 | Refine the US500 gap fade held for days, the first idea to get its one refining round: 12 versions on 2005 to 2015, then one check of the pick on 2016 to 2023. | Rudolph agreed to start with this idea. Claude chose the versions, dates and random comparisons, and wrote them down before any run (results/plans/2026-12-23\_US500\_GapFade\_v2\_plan.md). Prices come from Oanda and the SPY fund, because Exness minute data starts in December 2023. |
 | 2026-12-23 | Grade research ideas Drop, Potential or Candidate instead of pass or fail. Potential gets one round of refining; Candidate needs the strict bar on prices the version was not refined on. Tests of 4 years or more need three quarters of the years profitable. Definitions are in Step 6. | Rudolph asked if the bar was too strict for a first look and agreed to the three grades. Claude chose the numbers (80% of random, half of the neighbours, 30 trades, three quarters of the years) before opening the results files, though it already knew the headline results of several tests. |
 | 2026-12-23 | Test a 3x Nasdaq fund held only above the Nasdaq’s 200-day average: 24 versions, judged as whole accounts with their own pass bar. Tests are no longer limited to what Exness offers. | Rudolph asked for a deep dive on the first three ideas in the non-Bitcoin report and to start testing them, and said Exness is not needed forever. Plan and pass bar written first (results/plans/2026-12-23\_Nasdaq3x\_Trend\_v1\_plan.md). |
