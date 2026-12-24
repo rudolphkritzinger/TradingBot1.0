@@ -201,6 +201,39 @@
    "combined": 1,
    "grade": "Drop",
    "grade_note": "The pick narrowly missed on Exness prices 2022-2025: profit factor 1.19, 2 of 4 years profitable"
+  },
+  "2026-12-24_XAU_TRENDH4_v2": {
+   "order": 32,
+   "idea": "Gold trend breakout with two repairs: hold through the weekend, buy only. These rows are 2017 to 2025, no overnight fee; the one pick was then checked once on 2006 to 2016.",
+   "combined": 1,
+   "grade": "Drop",
+   "grade_note": "The pick lost on unseen 2006-2016: profit factor 0.97"
+  },
+  "2026-12-24_XAU_GOLDASIA_v2": {
+   "order": 33,
+   "idea": "Buy gold in Asia hours, with a wider stop as the repair. These rows are 2017 to 2025; the one pick was then checked once on 2006 to 2016.",
+   "combined": 2,
+   "grade": "Drop",
+   "grade_note": "The pick lost on unseen 2006-2016: profit factor 0.89"
+  },
+  "2026-12-24_XAU_GOLDLDN_v2": {
+   "order": 34,
+   "idea": "Follow gold's break of its night range, with two repairs: no target, only with the 50-day average. These rows are 2017 to 2025; the one pick was then checked once on 2006 to 2016.",
+   "combined": 1,
+   "grade": "Drop",
+   "grade_note": "The pick made too little on unseen 2006-2016: profit factor 1.06"
+  },
+  "2026-12-24_XAU_WEEKEND_v1": {
+   "order": 35,
+   "idea": "Buy gold on Thursday evening, sell on Friday evening. These rows are 2017 to 2025; 2006 to 2016 was scored too.",
+   "grade": "Potential",
+   "grade_note": "Score 67 on 2006-2016 and 78 on 2017-2025. Part of it is simply gold rising"
+  },
+  "2026-12-24_XAU_WESTERN_v1": {
+   "order": 36,
+   "idea": "Sell gold in the London morning, buy back at the 15:00 price-setting. These rows are 2017 to 2025; 2006 to 2016 was scored too.",
+   "grade": "Drop",
+   "grade_note": "Lost in 8 of 9 years since 2017"
   }
  }
 }
