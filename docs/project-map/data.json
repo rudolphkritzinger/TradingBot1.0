@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "steps": [
   "Ground rules",
   "Idea",
@@ -26,11 +26,6 @@
   [
    [
     "Send the MT5 trades log for the Monday check-in."
-   ]
-  ],
-  [
-   [
-    "Decide whether ETH joins the demo test with the Bitcoin bot's rules."
    ]
   ]
  ],
@@ -114,7 +109,7 @@
    ],
    "blocking": [
     [
-     "Rudolph: does ETH join the demo test?"
+     "Nothing. ETH joins the demo test on its own demo account (decided 24 Dec)"
     ]
    ]
   },
@@ -1932,7 +1927,7 @@
    "type": "topic",
    "date": "2026-12-15",
    "title": "Close call: Bitcoin on Mondays",
-   "text": "Following Bitcoin's weekend move for 8 hours made money in all 8 years, but its profit factor of 1.19 just missed the 1.2 bar and it nearly vanishes at double costs. Graded Potential on 23 December, led by the 24-hour version: profit factor 1.29.",
+   "text": "Following Bitcoin's weekend move for 8 hours made money in all 8 years, but its profit factor of 1.19 just missed the 1.2 bar and it nearly vanishes at double costs. Graded Potential on 23 December, led by the 24-hour version: profit factor 1.29. Its one round of refining was approved on 24 December.",
    "src": [
     [
      "2026-12-15_Niche_v1.md",
@@ -1940,7 +1935,8 @@
     ]
    ],
    "rel": [
-    "niche-round"
+    "niche-round",
+    "plan-ab"
    ],
    "tags": "weekend momentum asia"
   },
@@ -2754,6 +2750,35 @@
     "btc-build-ok"
    ],
    "tags": "skeleton engine clone markets"
+  },
+  {
+   "id": "plan-ab",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-24",
+   "title": "The plan: prove the bot, and go wider",
+   "text": "You asked what a project manager would do next, and chose to combine both plans. The Bitcoin demo bot runs on unchanged, ETH joins the demo on its own account, bolder risk profiles get drafted, and Bitcoin on Mondays and the US500 noise band each get one round of refining. The live gate and the risk limits in force don't change.",
+   "src": [
+    [
+     "Your choice",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3SKJTWj8WxXiBuLfoEwfmoA"
+    ],
+    [
+     "The two plans",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3MVKKFXgA9zxjYC39kD1xqM"
+    ],
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "btc-leave",
+    "monday-btc",
+    "grades-result",
+    "luck"
+   ],
+   "tags": "project manager roadmap plan A plan B combined ETH demo account risk profiles safe balanced bold noise band what next"
   }
  ]
 }
