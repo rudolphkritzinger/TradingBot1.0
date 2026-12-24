@@ -77,3 +77,10 @@ The new script has to reproduce v1's 409 trades and its PF of 1.342 without the 
 - **Tries:** 10 new versions. Picking the best of 12 flatters step 1; only step 2 counts.
 - **Coins that survived:** the list holds coins that were big enough to have long histories. A rule that also sells is less exposed to that.
 - **What would hurt first at 10 to 100 times the size:** Sunday night is the thinnest time of the week, so spread and slippage on the small coins.
+
+## Added after step 1, before the check on other coins
+- **Data check:** 408 of v1's 409 trades came back, with identical results. The missing one is 5 March 2018, one day short of the 200 days the new average needs.
+  PF without the fee is 1.340 against 1.342. Accepted as passed.
+- **Picked: `m0_trend_s2`** (any weekend move, only with the 200-day average, stop 2.0 ATR). It tied exactly with the same rule at stop 1.0
+  (both score 1.539), and the plan had no tie rule. I kept the one that changes less from the original.
+- The versions that skip small moves scored higher but trade only 4 to 16 times a year, under the 20 the plan asks for.
