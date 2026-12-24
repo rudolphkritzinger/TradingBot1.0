@@ -92,6 +92,7 @@ Also 2026-12-23: research ideas get three grades instead of pass or fail (sectio
 1. The Bitcoin demo bot runs unchanged at 0.25% risk per trade.
 2. ETH joins the demo now, on its own demo account, with the Bitcoin bot's rules.
 3. Claude drafts bolder risk profiles. None is in use until Rudolph has seen and approved it.
+   Proposed 2026-12-24: Balanced (0.5%) and Bold (1%), each with its own brakes ([report](results/2026-12-24_BTC_risk_profiles.md)). Waiting for Rudolph's OK.
 4. Two ideas each get their one round of refining: Bitcoin on Mondays, and the US500 noise band. Both rounds are done and both ideas are dropped ([Mondays](results/2026-12-24_BTC_Mondays_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md)).
 
 The demo pass bar, the live gate (first 50 live trades at 0.125% risk) and the risk limits in force don't change.
