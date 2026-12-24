@@ -150,7 +150,7 @@
    "market": "Currencies",
    "grade": "potential",
    "step": 4,
-   "text": "Profit factor 1.61 on 2005-2017 and 1.43 on 2022-2025. The gain per trade is small, so the real spread decides.",
+   "text": "Profit factor 1.61 on 2005-2017 and 1.43 on 2022-2025. It survives the real Exness spread (1.39). Next: its one refining round.",
    "src": [
     [
      "2026-12-24_Pattern_round1.md",
@@ -3485,7 +3485,7 @@
    "date": "2026-12-24",
    "verdict": "potential",
    "title": "Tokyo payday dollars",
-   "text": "Buying dollars nine hours before Tokyo sets its payday rate scored 94 of 100. Profit factor 1.61 on 2005 to 2017 and 1.43 on 2022 to 2025, better than all random nights. The gain per trade is small (0.048%), so the real Exness spread decides whether it works.",
+   "text": "Buying dollars nine hours before Tokyo sets its payday rate scored 94 of 100. Profit factor 1.61 on 2005 to 2017 and 1.43 on 2022 to 2025, better than all random nights. The gain per trade is small (0.048%), but it survives the real Exness spread.",
    "src": [
     [
      "2026-12-24_Pattern_round1.md",
@@ -3502,6 +3502,58 @@
     "tries"
    ],
    "tags": "gotobi yen USDJPY fix 5th 10th 02:55 score"
+  },
+  {
+   "id": "tokyo-first",
+   "branch": "ideas",
+   "idea": [
+    "tokyo-payday-dollars"
+   ],
+   "type": "decision",
+   "date": "2026-12-24",
+   "title": "Dig into Tokyo payday dollars first",
+   "text": "You picked it over bonds at month end. Claude measures the real Exness spread and writes a plan for its one refining round. You see the plan before it runs, and 2026 stays locked.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "2026-12-24_TokyoFix_v2_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-24_TokyoFix_v2_plan.md"
+    ]
+   ],
+   "rel": [
+    "pattern-tokyo",
+    "tokyo-costs"
+   ],
+   "tags": "gotobi yen plan v2"
+  },
+  {
+   "id": "tokyo-costs",
+   "branch": "ideas",
+   "idea": [
+    "tokyo-payday-dollars"
+   ],
+   "type": "topic",
+   "date": "2026-12-24",
+   "title": "What dollar-yen really costs at Exness",
+   "text": "About 1 pip on a normal night, less than assumed, so the pattern keeps a profit factor of 1.39 on 2022 to 2025. Just after a weekend it costs about 13 pips, which eats the whole average gain. Overnight the spread can jump to 35 pips for a moment.",
+   "src": [
+    [
+     "2026-12-24_Tokyo_real_costs.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Tokyo_real_costs.md"
+    ],
+    [
+     "Exness tick history",
+     "https://www.exness.com/tick-history/"
+    ]
+   ],
+   "rel": [
+    "pattern-tokyo",
+    "tokyo-first"
+   ],
+   "tags": "spread pips USDJPYm Monday weekend rollover tick history"
   },
   {
    "id": "pattern-oil",
