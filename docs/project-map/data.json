@@ -646,6 +646,30 @@
    "tags": "setup install"
   },
   {
+   "id": "eth-demo",
+   "branch": "trend",
+   "type": "doc",
+   "date": "2026-12-24",
+   "title": "ETH on demo: what to expect, and its pass bar",
+   "text": "ETH gets the Bitcoin bot's exact rules on its own demo account. The bot's rules match all 406 backtest trades. After 30 trades, green is +1.7R or better with a drop of 8.9R or less, and red is worse than -8.6R or a drop above 13.3R. ETH was the best of eight coins, so expect less than its backtest shows.",
+   "src": [
+    [
+     "2026-12-24_ETH_TrendH4_demo_prep.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_ETH_TrendH4_demo_prep.md"
+    ],
+    [
+     "Setup guide",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/eth-trend-bot.md"
+    ]
+   ],
+   "rel": [
+    "plan-ab",
+    "trend-repair",
+    "btc-leave"
+   ],
+   "tags": "Ethereum second demo account second MT5 setup guide green amber red ETH_trend.set"
+  },
+  {
    "id": "trend-repair-go",
    "branch": "trend",
    "type": "decision",

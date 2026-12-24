@@ -3,7 +3,7 @@
 //| Fixed facts per market. The numbers you may want to change       |
 //| (risk %, caps, filters) live in the .set file in                 |
 //| config/profiles/ instead.                                        |
-//| Active: US500 (skeleton) and BTC (trend breakout). USOIL parked. |
+//| Active: US500 (skeleton), BTC and ETH (trend). USOIL parked.     |
 //+------------------------------------------------------------------+
 #ifndef TB_MARKETPROFILE_MQH
 #define TB_MARKETPROFILE_MQH
@@ -41,6 +41,18 @@ bool TB_LoadProfile(const string symbol, TBMarketProfile &p)
       p.name = "BTC";
       p.symbols = "BTCUSDm,BTCUSD,BTCUSD.,BTCUSDc";
       p.newsCurrency = "USD";        // CPI, Fed and other high-impact USD news
+      p.sessionOpenNYMin = 0;
+      p.sessionCloseNYMin = 1440;
+      p.flatForWeekend = false;
+      p.eiaRelevant = false;
+      return(true);
+     }
+   // --- Ethereum CFD (Exness symbol ETHUSDm). Trades 24/7; held over weekends. ---
+   if(TB_InList(symbol, "ETHUSDm,ETHUSD,ETHUSD.,ETHUSDc"))
+     {
+      p.name = "ETH";
+      p.symbols = "ETHUSDm,ETHUSD,ETHUSD.,ETHUSDc";
+      p.newsCurrency = "USD";
       p.sessionOpenNYMin = 0;
       p.sessionCloseNYMin = 1440;
       p.flatForWeekend = false;

@@ -85,6 +85,7 @@ void OnStart()
    TBMarketProfile prof;
    Check("US500m has a profile that goes flat for the weekend", TB_LoadProfile("US500m", prof) && prof.flatForWeekend);
    Check("BTCUSDm has a profile that holds over the weekend", TB_LoadProfile("BTCUSDm", prof) && !prof.flatForWeekend);
+   Check("ETHUSDm has a profile that holds over the weekend", TB_LoadProfile("ETHUSDm", prof) && !prof.flatForWeekend && prof.name == "ETH");
    Check("USOILm has no profile yet (parked)", !TB_LoadProfile("USOILm", prof));
 
    //--- H4 bar start (BTC strategy): bars open at 00/04/08/12/16/20 UTC
@@ -96,6 +97,12 @@ void OnStart()
              TB_LotsFromRisk(25.0, 2500.0, 0.01, 0.01, 0.01, 0.01, 100.0, why), 0.01);
    CheckNear("BTC: risk $12.50 (5,000 account), stop 2,500 -> refused",
              TB_LotsFromRisk(12.5, 2500.0, 0.01, 0.01, 0.01, 0.01, 100.0, why), 0.0);
+
+   //--- ETH sizing: 1 lot = 1 ETH, tick 0.01 worth 0.01 USD. Equity 25,000 -> risk 62.50 USD.
+   CheckNear("ETH: risk $62.50, stop 60 USD -> 1.04 lots",
+             TB_LotsFromRisk(62.5, 60.0, 0.01, 0.01, 0.01, 0.01, 100.0, why), 1.04);
+   CheckNear("ETH: the same with a smallest lot of 0.1 -> 1.0 lot",
+             TB_LotsFromRisk(62.5, 60.0, 0.01, 0.01, 0.1, 0.1, 100.0, why), 1.0);
 
    //--- lot sizing (US500-like: tick 0.01 worth 0.01 USD per lot, step 0.01)
    CheckNear("risk $25, stop 15 pts -> 1.66 lots (rounded down)",

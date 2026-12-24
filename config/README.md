@@ -7,6 +7,7 @@ different numbers per market.
 |---|---|---|
 | `US500_risk.set` | S&P 500 (Exness US500) | Risk values confirmed 2026-12-14. Demo only. |
 | `BTC_trend.set` | Bitcoin (Exness BTCUSDm), BTC trend breakout H4 bot | Confirmed risk values; strategy settings frozen from v1b. Demo only. |
+| `ETH_trend.set` | Ethereum (Exness ETHUSDm), ETH trend breakout H4 bot | Same rules and risk values as Bitcoin, on its own demo account. Demo only. |
 | USOIL | | Parked |
 
 Lines starting with `;` are comments; MT5 ignores them.
