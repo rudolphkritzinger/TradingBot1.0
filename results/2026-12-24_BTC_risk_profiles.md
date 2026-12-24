@@ -175,6 +175,7 @@ Risk per trade 4%, daily cap 12%, weekly cap 16%, kill switch 80%, picked by the
 | 4% | +43.7% | -0.1% | 80.1% | 71.6% |
 | 5% | +26.9% | -12.7% | 89.0% | 92.0% |
 
+A wider sweep followed: [how far the risk can be pushed](2026-12-24_BTC_risk_limits_sweep.md).
 Growth peaks around 2.5% and then falls, because the 3x limit starts to block trades. 2.5% was spotted after the fact, so treat it as a hint, not a tested pick.
 
 **Two Extreme runs exist.** The chart against holding Bitcoin used a daily cap of 8% and ends at $145,143. This report uses 12%, because 8% costs 8.2% of the

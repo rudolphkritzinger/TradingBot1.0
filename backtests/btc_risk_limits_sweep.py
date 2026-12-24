@@ -6,6 +6,7 @@ Plain English: same trades and same random three-year runs as btc_risk_profiles.
 account breaks. 2026 prices are never used.
 
 Run:    python backtests/btc_risk_limits_sweep.py --data /folder/with/BTCUSDm_M1_csv --png out.png
+        leave out --data to redraw the chart from the saved numbers
 Writes: results/2026-12-24_BTC_risk_limits_sweep.json and the chart
 """
 from __future__ import annotations
@@ -48,9 +49,11 @@ def summary(o):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", required=True)
+    ap.add_argument("--data")
     ap.add_argument("--png", required=True)
     a = ap.parse_args()
+    if not a.data:
+        return chart(json.loads(OUT.read_text())["rows"], a.png)
     m = P.L.load_m1("BTC", Path(a.data) / P.N.FILES["BTC"])
     pt, pr, _, start, info = P.build_paths(m)
     entry, exit_ = np.array([x["entry"] for x in info]), np.array([x["exit"] for x in info])
@@ -120,19 +123,25 @@ def chart(rows, png):
     names = {"3x": "3x (today)", "5x": "5x", "off": "no limit"}
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11})
     fig, axes = plt.subplots(2, 1, figsize=(8, 9), dpi=200, sharex=True)
-    fig.subplots_adjust(left=.1, right=.86, top=.84, bottom=.1, hspace=.28)
+    fig.subplots_adjust(left=.09, right=.96, top=.84, bottom=.1, hspace=.2)
     for ax, key, title in ((axes[0], "growth", "Yearly growth, middle run (%)"), (axes[1], "half_pct", "Runs that fall by half at some point (%)")):
         for lim, col in colors.items():
-            xs = [x for x in rows if x["limit"] == lim]
+            xs = [x for x in rows if x["limit"] == lim and x["risk"] <= 8]
             ax.plot([x["risk"] for x in xs], [x["weak"][key] for x in xs], "-o", ms=5, lw=2, color=col, label=names[lim])
         ax.set_title(title, loc="left", fontsize=11.5, color=ink, weight="bold")
         ax.grid(axis="y", color=grid, lw=.8)
         ax.set_axisbelow(True)
         ax.tick_params(length=0, colors=ink2)
+        ax.axvspan(2.5, 8.25, color="#f5f5f5", lw=0, zorder=0)
+        ax.axvline(2.5, color=ink2, lw=1, ls=(0, (4, 3)))
+        ax.set_xlim(.75, 8.25)
         for s in ax.spines.values():
             s.set_visible(False)
     axes[0].axhline(0, color=ink2, lw=1)
-    axes[1].set_xticks([1, 2, 3, 4, 5, 6, 7, 8, 10, 12], [f"{x}%" for x in (1, 2, 3, 4, 5, 6, 7, 8, 10, 12)])
+    axes[0].set_ylim(-30, 22)
+    axes[0].annotate("2.5%: the highest that passed.\nPast it, growth stalls while the drops keep getting worse.", (2.5, 21), xytext=(8, 0),
+                     textcoords="offset points", va="top", fontsize=9.5, color=ink)
+    axes[1].set_xticks(range(1, 9), [f"{x}%" for x in range(1, 9)])
     axes[1].set_xlabel("Risk per trade", color=ink2)
     fig.text(.03, .955, "How far can the Bitcoin bot's risk be pushed?", fontsize=15, weight="bold", color=ink)
     fig.text(.03, .925, "Weak edge like 2026, 10,000 random three-year runs. Lines: biggest trade allowed against the account.", fontsize=9.5, color=ink2)
