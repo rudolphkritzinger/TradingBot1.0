@@ -174,7 +174,7 @@ const bar=b=>`<span class="bar" aria-hidden="true">${D.steps.map((_,k)=>`<i clas
 const tag=b=>{
   if(b.kind!=='track')return'';
   const you=!b.stopped&&/^(Rudolph|You)\b/.test(b.blocking.map(p=>p[0]).join(''));
-  return`<span class="tag ${you?'you':''}">${b.stopped?'Stopped':you?'Needs you':'Running'}</span>`};
+  return`<span class="tag ${you?'you':''}">${b.stopped?'Stopped':you?'Needs you':b.step<9?'Being built':'Running'}</span>`};
 const hub=()=>sel?`<button class="hub" data-k="hub" data-sel="${sel}" aria-label="Algo trading bot, back to the whole map">Algo<br>trading bot</button>`   // closes the open section
   :`<div class="hub" data-k="hub">Algo<br>trading bot</div>`;
 const toggle=b=>`data-sel="${b.id}" id="b-${b.id}" aria-expanded="${sel===b.id}"`;

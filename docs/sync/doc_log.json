@@ -449,6 +449,13 @@
     "mondays-v2"
    ],
    "seen": "bf9daa6390b5"
+  },
+  "2026-12-24 | Merge the ETH demo bot (PR 43)": {
+   "map": [
+    "eth-ok",
+    "eth-demo"
+   ],
+   "seen": "cb03487334a6"
   }
  },
  "elsewhere": []
