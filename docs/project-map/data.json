@@ -2801,6 +2801,26 @@
     "luck"
    ],
    "tags": "project manager roadmap plan A plan B combined ETH demo account risk profiles safe balanced bold noise band what next"
+  },
+  {
+   "id": "risk-profiles",
+   "branch": "rules",
+   "type": "topic",
+   "date": "2026-12-24",
+   "title": "Safe, Balanced and Bold risk profiles (proposal)",
+   "text": "Same bot, bigger bets: 0.25%, 0.5% or 1% per trade, each with its own daily cap, weekly cap and kill switch. In simulated three-year runs with an edge as weak as 2026, they grew about 1.7%, 3.3% and 6.0% a year, and an unlucky run (1 in 20) fell 8%, 16% and 29%. Balanced and Bold wait for your OK. The demo bot stays on Safe.",
+   "src": [
+    [
+     "2026-12-24_BTC_risk_profiles.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_BTC_risk_profiles.md"
+    ]
+   ],
+   "rel": [
+    "plan-ab",
+    "rule-risk",
+    "btc-stress"
+   ],
+   "tags": "risk dial adjustable higher returns settings kill switch drawdown bold balanced safe"
   }
  ]
 }
