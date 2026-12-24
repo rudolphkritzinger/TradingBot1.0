@@ -27,6 +27,11 @@
    [
     "Send the MT5 trades log for the Monday check-in."
    ]
+  ],
+  [
+   [
+    "Open a second Exness demo account for the ETH bot and install a second MT5 in its own folder."
+   ]
   ]
  ],
  "tries": 446,
@@ -55,6 +60,47 @@
    "blocking": [
     [
      "Time: Part A about 4 weeks, Part B 30 trades"
+    ]
+   ]
+  },
+  {
+   "id": "eth",
+   "kind": "track",
+   "name": "ETH trend bot",
+   "short": "ETH trend bot",
+   "tiny": "ETH",
+   "line": "The Bitcoin bot's twin, on its own demo account.",
+   "step": 8,
+   "stopped": false,
+   "state": [
+    [
+     "Code merged 2026-12-24 ("
+    ],
+    [
+     "PR 43",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/43"
+    ],
+    [
+     "), not compiled yet. The rules match 406 of 406 backtest trades. It has its own demo pass bar ("
+    ],
+    [
+     "demo preparation",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_ETH_TrendH4_demo_prep.md"
+    ],
+    [
+     ")"
+    ]
+   ],
+   "blocking": [
+    [
+     "Second demo account and MT5, compile, self-test, brake drills ("
+    ],
+    [
+     "guide",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/eth-trend-bot.md"
+    ],
+    [
+     ")"
     ]
    ]
   },
@@ -852,11 +898,35 @@
    "tags": "Bitcoin ETH together two coins shorts take profit 200-day average LTC XLM LINK"
   },
   {
-   "id": "eth-demo",
-   "branch": "ideas",
-   "idea": [
-    "trend-breakout-eth-version"
+   "id": "eth-ok",
+   "branch": "eth",
+   "type": "decision",
+   "date": "2026-12-24",
+   "title": "ETH bot code approved, open steps accepted",
+   "text": "You approved the ETH bot (PR 43) after seeing what was still open: not compiled, no brake drills yet, ETH's real costs unknown, it missed three lines of the fixed bar on its own, and the Bitcoin bot is still in its first month. It is demo only, at 0.25% risk a trade.",
+   "src": [
+    [
+     "PR 43",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/43"
+    ],
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "2026-12-24_ETH_TrendH4_demo_prep.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_ETH_TrendH4_demo_prep.md"
+    ]
    ],
+   "rel": [
+    "eth-demo",
+    "plan-ab"
+   ],
+   "tags": "Ethereum override merge second demo account"
+  },
+  {
+   "id": "eth-demo",
+   "branch": "eth",
    "type": "doc",
    "date": "2026-12-24",
    "title": "ETH on demo: what to expect, and its pass bar",
@@ -872,6 +942,7 @@
     ]
    ],
    "rel": [
+    "eth-ok",
     "plan-ab",
     "trend-repair",
     "btc-leave"

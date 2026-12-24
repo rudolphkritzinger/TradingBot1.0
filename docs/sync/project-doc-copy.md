@@ -40,11 +40,13 @@ Each strategy has its own track through these steps, so one strategy’s open st
 - [x] Rudolph: Decide whether the picked ETH trend version gets one locked 2026 check. Done 23 Dec: approved, and it failed
 - [x] Rudolph: Decide whether ETH joins the demo test with the Bitcoin bot’s rules. Done 24 Dec: yes, now, on its own demo account
 - [x] Rudolph: Decide whether the VPIN breakout test runs once or gets parked. Done 23 Dec: parked
+- [ ] Rudolph: Open a second Exness demo account for the ETH bot and install a second MT5 in its own folder.
 
 ### Other strategies
 
 | Strategy | Where it is | Status | Next |
 | --- | --- | --- | --- |
+| ETH H4 trend bot | Step 8: code merged 24 Dec 2026, not compiled yet | In progress | Second demo account and MT5, compile, self-test, brake drills |
 | VPIN Bitcoin breakout | Stopped at step 4: parked 23 Dec 2026, test written but not run | Parked | None |
 | Trend breakout, improved version | Stopped at step 4: the best new version failed its 2026 check | Failed | ETH joins the demo test on its own demo account, with the Bitcoin bot’s rules (decided 24 Dec) |
 | Adaptive idea: a defender next to the BTC trend bot, or holding Bitcoin in uptrends | Stopped at step 4: none of 24 defenders passed, and holding in uptrends gave less for its risk than the bot alone | Failed | None |
@@ -582,6 +584,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | Merge the ETH demo bot (PR 43) and accept its open earlier steps. It runs the Bitcoin bot’s exact rules and risk limits on its own demo account. ETH has its own demo pass bar, written before the first trade (results/2026-12-24\_ETH\_TrendH4\_demo\_prep.md). | Override by Rudolph, who tapped “Yes, merge PR 43” after seeing the list. Open: the code is not compiled and the brake drills not run; the price check missed its bar (87.4% against 90%) and Exness’s real ETH costs are unknown; ETH alone missed three lines of the fixed bar; no year-by-year check for ETH; the Bitcoin bot’s Part A is not finished. Reason: it is demo only, at 0.25% risk, and only new demo trades can show if the edge is real. |
 | 2026-12-24 | Combined plan for the months ahead: the Bitcoin demo bot runs unchanged at 0.25% risk; ETH joins the demo now, on its own demo account; Claude drafts bolder risk profiles; Bitcoin on Mondays and the US500 noise band each get their one round of refining. The demo pass bar, the live gate and the risk limits in force don’t change. | Rudolph: “You can combine plan A and B please.” Plan A was to prove the bot first and prepare the risk profiles; Plan B was to add ETH and test more ideas straight away. Known downside of B: bugs are harder to trace, and more winners will be luck. |
 | 2026-12-23 | Refine the US500 gap fade held for days, the first idea to get its one refining round: 12 versions on 2005 to 2015, then one check of the pick on 2016 to 2023. | Rudolph agreed to start with this idea. Claude chose the versions, dates and random comparisons, and wrote them down before any run (results/plans/2026-12-23\_US500\_GapFade\_v2\_plan.md). Prices come from Oanda and the SPY fund, because Exness minute data starts in December 2023. |
 | 2026-12-23 | Grade research ideas Drop, Potential or Candidate instead of pass or fail. Potential gets one round of refining; Candidate needs the strict bar on prices the version was not refined on. Tests of 4 years or more need three quarters of the years profitable. Definitions are in Step 6. | Rudolph asked if the bar was too strict for a first look and agreed to the three grades. Claude chose the numbers (80% of random, half of the neighbours, 30 trades, three quarters of the years) before opening the results files, though it already knew the headline results of several tests. |

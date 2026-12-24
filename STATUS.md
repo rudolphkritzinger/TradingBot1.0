@@ -21,6 +21,7 @@ Source rule: every number here links to the file it came from.
 | Strategy | Step now | State | Blocking it |
 |---|---|---|---|
 | **BTC H4 trend breakout** (on demo, grade Potential) | **9 Demo forward test** | Running on demo 492047911 since 22 Dec 2026, 16:07 SA time; all brake drills passed ([demo_start.md](results/2026-12-22_BTC_TrendH4_demo_start.md)) | Time: Part A about 4 weeks, Part B 30 trades |
+| **ETH H4 trend bot** (the Bitcoin bot's rules, own demo account) | **8 Build** | Code merged 2026-12-24 ([PR 43](https://github.com/rudolphkritzinger/tradingbot1.0/pull/43)), not compiled yet. The rules match 406 of 406 backtest trades. It has its own demo pass bar ([demo preparation](results/2026-12-24_ETH_TrendH4_demo_prep.md)) | Second demo account and MT5, compile, self-test, brake drills ([guide](docs/eth-trend-bot.md)) |
 | Trend breakout, improved version (other coins first) | Stopped at 4 Research | Grade: **Drop**. **Failed** its one 2026 check on 2026-12-23: the picked ETH version scored PF 0.99, -1.2R over 133 trades on seven coins, needed PF 1.1 ([2026 check](results/2026-12-23_ETH_TrendH4_v2_2026_check.md)). Before that: eight coins failed ([stage 1](results/2026-12-23_Coins_TrendH4_stage1.md)), the ETH pick was a near miss at PF 2.86 on 2018-2025 ([ETH v2](results/2026-12-23_ETH_TrendH4_v2.md)), and the same 40 versions on Bitcoin failed ([BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). A last round of 15 repairs also failed; the demo bot's own rules, on Bitcoin and ETH together, held up best (PF 1.69, every year profitable) ([repairs](results/2026-12-23_Trend_Repairs_v3.md)). Tuning ends | Nothing. ETH joins the demo test on its own demo account (decided 24 Dec) |
 | US500 intraday and multi-day ideas | Stopped at 4 Research | None passed the strict bar. Grade **Potential**: opening range breakout. **Drop**: the rest ([grades](results/2026-12-23_Three_Grades_regrade.md)). The gap fade held 5 days had its one refining round on 2026-12-23 and **failed** on unseen years, 2016 to 2023: PF 1.11 (needed 1.2), and buying on random days did better ([result](results/2026-12-23_US500_GapFade_v2.md)). The noise band had its round on 2026-12-24 and **failed** on the same years: PF 0.99. Its original rules did better there (PF 1.25) but missed the bar by one year ([result](results/2026-12-24_US500_NoiseBand_v2.md)) | Nothing |
 | Qullamaggie-style stock picker (US stocks, not Exness) | Stopped at 4 Research | Grade: **Drop**. Test 1 **failed** 2026-12-23: the strongest stocks lost 90% and beat 0% of random portfolios ([result](results/2026-12-23_StockPicker_Test1.md)). Version A had to pass for the idea to continue | Nothing |
@@ -126,6 +127,8 @@ Also 2026-12-23: research ideas get three grades instead of pass or fail (sectio
 **Decided 2026-12-24, the combined plan** (Rudolph: "You can combine plan A and B please"; logged in the doc's decision log):
 1. The Bitcoin demo bot runs unchanged at 0.25% risk per trade.
 2. ETH joins the demo now, on its own demo account, with the Bitcoin bot's rules.
+   PR 43 (the bot code) approved and merged the same day. That overrides ETH's open earlier steps, listed in the
+   [demo preparation](results/2026-12-24_ETH_TrendH4_demo_prep.md).
 3. Claude drafts bolder risk profiles. None is in use until Rudolph has seen and approved it.
    Proposed 2026-12-24: Balanced (0.5%) and Bold (1%), each with its own brakes ([report](results/2026-12-24_BTC_risk_profiles.md)). Waiting for Rudolph's OK.
 4. Two ideas each get their one round of refining: Bitcoin on Mondays, and the US500 noise band. Both rounds are done and both ideas are dropped ([Mondays](results/2026-12-24_BTC_Mondays_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md)).
@@ -270,6 +273,7 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 1. Keep MT5 running and the PC awake (sleep set to Never), so the bot can manage its trailing stop.
 2. Glance at the Experts tab daily; report any `ERROR`, `FAIL` or `KILL` line.
 3. Send the MT5 trades log for the Monday check-in.
+4. Open a second Exness demo account for the ETH bot and install a second MT5 in its own folder.
 
 **Claude**
 1. Fix compile errors Rudolph sends.
