@@ -505,6 +505,12 @@
     "gold-dropped"
    ],
    "seen": "c2d281b87778"
+  },
+  "2026-12-24 | Leave gold here for now": {
+   "map": [
+    "gold-shelf"
+   ],
+   "seen": "4b709b0d7548"
   }
  },
  "elsewhere": []
