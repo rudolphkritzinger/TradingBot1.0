@@ -3677,7 +3677,7 @@
    "date": "2026-12-24",
    "verdict": "potential",
    "title": "Gold into the weekend",
-   "text": "Buying gold on Thursday evening and selling on Friday evening scored 67 of 100: profit factor 1.24 on 2006 to 2016 and 1.32 on 2017 to 2025. Part of it is simply gold rising, because since 2017 the other days made almost as much. Its once-only 2026 check is open, and so is whether swap-free covers gold.",
+   "text": "Buying gold on Thursday evening and selling on Friday evening scored 67 of 100: profit factor 1.24 on 2006 to 2016 and 1.32 on 2017 to 2025. Part of it is simply gold rising, because since 2017 the other days made almost as much. It is on the shelf, its 2026 check was not run, and whether swap-free covers gold is unknown.",
    "src": [
     [
      "2026-12-24_Gold_round1.md",
@@ -3693,6 +3693,31 @@
     "tries"
    ],
    "tags": "XAU XAUUSD Friday Thursday weekend score"
+  },
+  {
+   "id": "gold-shelf",
+   "branch": "ideas",
+   "idea": [
+    "gold-into-the-weekend"
+   ],
+   "type": "decision",
+   "date": "2026-12-24",
+   "title": "Leave gold here for now",
+   "text": "You chose not to use gold's once-only 2026 check on the weekend idea. It stays on the shelf as Potential, and gold's 2026 prices stay locked for a better idea.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "2026-12-24_Gold_round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Gold_round1.md"
+    ]
+   ],
+   "rel": [
+    "gold-round"
+   ],
+   "tags": "XAU XAUUSD holdout 2026 shelf"
   },
   {
    "id": "gold-dropped",
