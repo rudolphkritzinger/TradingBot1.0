@@ -5,7 +5,7 @@
 #ifndef TB_COMMON_MQH
 #define TB_COMMON_MQH
 
-#define TB_VERSION      "0.2.0"
+#define TB_VERSION      "0.2.1"
 
 // Every TradingBot bot uses a magic number (its ID on each order) in this range.
 // The portfolio guard treats any position in this range as "one of ours".

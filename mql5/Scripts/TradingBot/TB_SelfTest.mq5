@@ -127,6 +127,16 @@ void OnStart()
    Check("daily cap: open risk counts too", TB_CapWouldBreak(0.50, 0.30, 0.25, 1.0));
    Check("weekly cap: 2.75% + 0.25% allowed", !TB_CapWouldBreak(2.75, 0.0, 0.25, 3.0));
 
+   //--- risk profiles: Bitcoin up to 1%, every other market up to 0.5%
+   Check("BTC: 0.25%, 0.5% and 1% risk are accepted",
+         TB_RiskPctAllowed("BTC", 0.25) && TB_RiskPctAllowed("BTC", 0.5) && TB_RiskPctAllowed("BTC", 1.0));
+   Check("BTC: 1.01% and 0% risk are refused", !TB_RiskPctAllowed("BTC", 1.01) && !TB_RiskPctAllowed("BTC", 0.0));
+   Check("US500: 0.5% is accepted, 1% is refused", TB_RiskPctAllowed("US500", 0.5) && !TB_RiskPctAllowed("US500", 1.0));
+   Check("Bold: 2% lost today + 1% new is allowed (3% cap)", !TB_CapWouldBreak(2.0, 0.0, 1.0, 3.0));
+   Check("Bold: 2.1% lost today + 1% new is refused (3% cap)", TB_CapWouldBreak(2.1, 0.0, 1.0, 3.0));
+   Check("Bold: kill switch fires at 30.1% down, not at 29.9%",
+         TB_KillTriggered(10000.0, 6990.0, 30.0) && !TB_KillTriggered(10000.0, 7010.0, 30.0));
+
    //--- account check (information only)
    bool demo = ((ENUM_ACCOUNT_TRADE_MODE)AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_DEMO);
    PrintFormat("INFO  account is %s, leverage 1:%d, server clock UTC%+d",

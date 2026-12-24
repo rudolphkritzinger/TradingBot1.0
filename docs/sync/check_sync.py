@@ -53,6 +53,22 @@ def bad(text):
     problems.append(text)
 
 
+def profiles():
+    """Balanced and Bold may differ from BTC_trend.set only in the 4 risk numbers, and those must match the report."""
+    read = lambda f: dict(re.findall(r"^(Inp\w+)=(.*)$", (ROOT / "config/profiles" / f).read_text(encoding="utf-8"), re.M))
+    chosen = json.loads((ROOT / "results/2026-12-24_BTC_risk_profiles.json").read_text(encoding="utf-8"))["chosen"]
+    names = dict(risk="InpRiskPerTradePct", day="InpDailyLossCapPct", week="InpWeeklyLossCapPct", kill="InpKillSwitchDDPct")
+    safe = read("BTC_trend.set")
+    for who, file in (("Safe", "BTC_trend.set"), ("Balanced", "BTC_trend_balanced.set"), ("Bold", "BTC_trend_bold.set")):
+        got = read(file)
+        for key, name in names.items():
+            if float(got.get(name, "nan")) != chosen[who][key]:
+                bad(f"{file}: {name} is {got.get(name)}, the risk profile report says {chosen[who][key]}")
+        for name in sorted(set(safe) | set(got)):
+            if name not in names.values() and safe.get(name) != got.get(name):
+                bad(f"{file}: {name} is {got.get(name)}, BTC_trend.set says {safe.get(name)}")
+
+
 def plain(text):
     """Markdown to bare words, so formatting never counts as a difference."""
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
@@ -240,6 +256,7 @@ def main():
     tries(plain_lines(doc), status)
     compare_rules(table(section(doc, "Risk limits", "doc")), RISK, sets, "risk limits")
     compare_rules(table(section(doc, "BTC 4-hour trend breakout", "doc")), SPEC, sets[:2], "BTC rules (ETH uses the same)")
+    profiles()
     logs(doc, args.reviewed)
     built_pages(args)
     if problems:

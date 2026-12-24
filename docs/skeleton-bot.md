@@ -73,7 +73,7 @@ the terminal.
    - **Inputs** tab: click **Load**, pick `US500_risk.set` (copy it from `config/profiles/`
      to `MQL5/Profiles/Tester/` first, or browse to the repo folder).
    - Click OK. Turn on the **Algo Trading** button in the MT5 toolbar.
-8. The **Experts** tab should show `START INFO TradingBot 0.2.0 on US500m [US500] (DEMO account)`
+8. The **Experts** tab should show `START INFO TradingBot 0.2.1 on US500m [US500] (DEMO account)`
    and a guard status line. If you see `NOT A DEMO ACCOUNT`, it refused to run: good, that's the lock.
 9. Leave MT5 running. The ORB placeholder can only trade between 10:00 and 11:30 New York
    (17:00 to 18:30 SA time in winter, 16:00 to 17:30 in summer).
