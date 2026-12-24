@@ -2848,6 +2848,28 @@
     "btc-stress"
    ],
    "tags": "risk dial adjustable higher returns settings kill switch drawdown bold balanced safe"
+  },
+  {
+   "id": "pattern-ideas",
+   "branch": "parked",
+   "type": "doc",
+   "date": "2026-12-24",
+   "title": "Repeatable patterns: 17 ideas ranked",
+   "text": "You asked for a deep dive after the oil-by-weekday chart. Month-end rebalancing scores highest (83 of 100); oil on Thursdays scores 58, a clue rather than proof. Your idea of a profile per weekday is on the list. It also proposes a sliding scale for test results. Nothing is tested until you approve.",
+   "src": [
+    [
+     "Repeatable market patterns",
+     "https://claude.ai/artifact/Mpj1fkVw7Tc7UaRckfUd6E"
+    ],
+    [
+     "2026-12-24_Pattern_ideas.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_ideas.md"
+    ]
+   ],
+   "rel": [
+    "oil"
+   ],
+   "tags": "oil thursday weekday calendar seasonality month end gotobi sliding scale score"
   }
  ]
 }
