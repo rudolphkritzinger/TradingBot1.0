@@ -34,10 +34,10 @@ The last two lines are new (`grade_extra_checks.py --btc`); step 7 did not measu
 | Buy index dips | 473 | 1.19 | 85% | Lost in 2022 and 2025 | Indices not in the test |
 | US500 opening range breakout, 30-minute box | 401 | 1.16 | 97.5% | 2025 made only 1.0R; breaks even at double costs | US500 before Dec 2023 |
 | Hold Bitcoin in uptrends | 53 holds | +129.0% | 98.2% | The demo bot gives more for the risk (1.55 against 1.19) | Other coins |
-| Gold in the Asia session | 1,031 | 1.15 | 84.5% | Only 1 of 18 versions qualifies | None at hand |
+| Gold in the Asia session | 1,031 | 1.15 | 84.5% | Only 1 of 18 versions qualifies | **Refined on 2026-12-24 and dropped:** PF 0.89 on unseen 2006 to 2016 ([result](2026-12-24_Gold_round1.md)) |
 | Trend following across many markets | 2,433 | 1.26 | 98.3% | Paid almost nothing since 2012; needs a far larger account | April 2024 onwards |
 | Breakout after a quiet day | 1,907 | 1.06 | 100% | Worst drop 39.9R; loses at double costs | None at hand |
-| Gold at the London open | 1,762 | 1.05 | 99.5% | Worst drop 51.5R; loses at double costs | None at hand |
+| Gold at the London open | 1,762 | 1.05 | 99.5% | Worst drop 51.5R; loses at double costs | **Refined on 2026-12-24 and dropped:** PF 1.06 on unseen 2006 to 2016 ([result](2026-12-24_Gold_round1.md)) |
 
 The last three or four are Potential by the numbers, but I would not spend time on them. The 3x Nasdaq also clears the first look (beats 97.7%),
 but the same rule without leverage gives more for its risk, so the plain version leads that idea.
@@ -49,7 +49,7 @@ The Nasdaq's 99.8% is new (`grade_extra_checks.py --nasdaq`): it had been a yard
 | First 30 minutes predicts the last 30 (US500) | Beats 80% at best, but only 1 of 5 neighbours makes money; held for days, 78% |
 | Opening drive pullback (US500) | Best version breaks even, beats 46% |
 | Overnight range (US500) | Best version beats 56% |
-| Trend breakout on gold | 1.07, but only 1 of 3 neighbours makes money. **Borderline, see below** |
+| Trend breakout on gold | 1.07, but only 1 of 3 neighbours makes money. **Borderline, see below.** Refined without the fee on 2026-12-24: still dropped ([result](2026-12-24_Gold_round1.md)) |
 | Turn of the month | 1.21, but beats 77.5% (needs 80%). **Close** |
 | Bitcoin evening hours | Loses money in all 8 years |
 | Bitcoin weekend futures gap | All 6 versions lose money |
