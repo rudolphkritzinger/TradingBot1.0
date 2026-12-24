@@ -94,9 +94,9 @@ public:
          return(INIT_FAILED);
         }
       //--- 3. basic input checks
-      if(r.riskPct <= 0.0 || r.riskPct > 0.5)
+      if(!TB_RiskPctAllowed(m_profile.name, r.riskPct))
         {
-         m_log.Event("START", "FAIL", "bad input: risk per trade must be above 0 and at most 0.5% (confirmed value 0.25%)");
+         m_log.Event("START", "FAIL", StringFormat("bad input: risk per trade must be above 0 and at most %.1f%% on %s", TB_MaxRiskPct(m_profile.name), m_profile.name));
          return(INIT_PARAMETERS_INCORRECT);
         }
       if(r.dailyCapPct <= 0.0 || r.weeklyCapPct <= 0.0 || r.killPct <= 0.0 || r.maxTotal < 1 || r.maxPerSymbol < 1 || r.maxNewPerDay < 1)
