@@ -142,7 +142,7 @@ Also 2026-12-23: research ideas get three grades instead of pass or fail (sectio
 3. Claude drafts bolder risk profiles. None is in use until Rudolph has seen and approved it.
    **Balanced (0.5%) and Bold (1%) approved 2026-12-24,** each with its own brakes ([report](results/2026-12-24_BTC_risk_profiles.md)). The demo stays on Safe (0.25%).
    Extra Bold (2%, kill switch 50%) also approved and merged on 2026-12-24 (PR 55).
-   Rudolph also asked for Extreme (4%): drafted, waiting for a decision. Claude advises against it (report, section 7).
+   Rudolph also asked for Extreme. 4% and 3% break in a sweep of 1% to 12% risk; 2.5% is the highest that passes ([report](results/2026-12-24_BTC_risk_limits_sweep.md)). Waiting for Rudolph's choice.
 4. Two ideas each get their one round of refining: Bitcoin on Mondays, and the US500 noise band. Both rounds are done and both ideas are dropped ([Mondays](results/2026-12-24_BTC_Mondays_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md)).
 
 The demo pass bar, the live gate (first 50 live trades at 0.125% risk) and the risk limits in force don't change.
