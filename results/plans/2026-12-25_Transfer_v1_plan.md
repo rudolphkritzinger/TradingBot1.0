@@ -83,3 +83,8 @@ and that gap beats 90% of random splits that keep whole groups together.
 ## Counting and what happens next
 Tries: 21 (one per group), plus 7 for each group through the gate. Nothing goes on the demo from this test, and the Bitcoin bot doesn't change.
 A Candidate would get its one 2026 check only after Rudolph says yes.
+
+## Change before any run (2026-12-25, 14:20 UTC)
+**Stocks: the 15 most traded members of each sector instead of all 504,** ranked by dollars traded from January to June 2016, still on the July 2016 list. Telecom has only 5, so that makes 140 stocks.
+Reason: the free price source allows about 200 requests a minute and one stock needs about 100, so all 504 would take over 4 hours. Nothing had been run through the rules yet, apart from the
+Bitcoin check (427 of 427 trades the same). Everything else stays. Total: about 206 markets instead of 570.
