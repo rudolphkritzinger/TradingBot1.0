@@ -14,7 +14,7 @@ used it for trend ideas.** From 1 January 2027 every new week is fresh.
 | Market | Used | Sealed | Notes |
 |---|---|---|---|
 | Bitcoin | 2018 to 2025 | 2026, but not for trend ideas | 2026 used once by the demo bot's rules ([log](../results/holdout_log.json)) |
-| Bitcoin before our Exness prices (Bitstamp) | 2013 to March 2018, for trend ideas and choosers | 2013 to March 2018, for other kinds of ideas | Opened once on 2026-12-25 for the bot, hold or cash learner, with the demo bot's rules as the yardstick ([result](../results/2026-12-25_BTC_Chooser_v1.md)) |
+| Bitcoin before our Exness prices (Bitstamp) | 2013 to March 2018, for trend ideas, choosers and network records | 2013 to March 2018, for other kinds of ideas | Opened once on 2026-12-25 for the bot, hold or cash learner, with the demo bot's rules as the yardstick ([result](../results/2026-12-25_BTC_Chooser_v1.md)) |
 | ETH, XRP, TRX, ADA, ETC, NEO, BNB | 2018 to 2025 | 2026, but not for trend or calm-market ideas | 2026 used twice ([log](../results/holdout_log.json)) |
 | LTC, QTUM, IOTA, XLM, ICX, ONT, VET, LINK | 2018 to 2025 | 2026, but not for trend or calm-market ideas | 2026 used once, for calm markets with the trend rules ([log](../results/holdout_log.json)) |
 | EOS | 2018 to 2025 | 2026 | In [stage 1](../results/2026-12-23_Coins_TrendH4_stage1.md) and [Mondays](../results/2026-12-24_BTC_Mondays_v2.md), in no 2026 check |
@@ -43,6 +43,7 @@ used it for trend ideas.** From 1 January 2027 every new week is fresh.
 | The 500 most traded US stocks, bought and sold short against each other | 2017 to 2020 | 2021 to 2025 for this kind (strong stocks and trends were scored there in other tests), and 2026 | Nothing locked, so nothing opened ([round 11](../results/2026-12-25_Search_Round11.md)) |
 | US companies around news: bosses buying shares, results days | July 2016 to 2020 | 2021 to 2025 for this kind (strong stocks and trends were scored there in other tests), and 2026 | Nothing locked, so nothing opened ([round 18](../results/2026-12-25_Search_Round18.md)) |
 | Bitcoin and ETH futures that end on a fixed date, sold against the coin | 2020 to 2025 | September 2017 to 2019, and 2026 | The same kind of income as the funding fees, so the older years are the unseen ones. Nothing locked, so nothing opened ([round 19](../results/2026-12-25_Search_Round19.md)) |
+| Bitcoin, going by the public records of its network (users, miners, wallets, age of the coins) | 2013 to 2025 | 2026 | Opened once on 2026-12-25 for two teams ([round 29](../results/2026-12-25_Search_Round29.md)) |
 | 48 futures markets, each on its own merits: paid for waiting, own everything, cheap for years, danger pays | 1990 to March 2024 | From April 2024, and 2026 | Opened once on 2026-12-25 for three teams ([round 28](../results/2026-12-25_Search_Round28.md)) |
 | 17 pairs of linked raw materials, one against the other | 1990 to 2009 | 2010 to March 2024 for this kind (trends in some of these markets were scored there), and 2026 | Nothing locked, so nothing opened ([round 27](../results/2026-12-25_Search_Round27.md)) |
 | 21 raw materials, one delivery month against another | 1990 to 2009 | 2010 to March 2024 for this kind (trends in some of these markets were scored there), and 2026 | Nothing locked, so nothing opened ([round 26](../results/2026-12-25_Search_Round26.md)) |
