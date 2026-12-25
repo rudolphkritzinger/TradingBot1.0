@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "us-stocks-against-each-other",
+   "name": "US stocks against each other",
+   "market": "Stocks",
+   "grade": "drop",
+   "step": 4,
+   "text": "Best team on 2017-2020: 3.4% a year above cash, against 18.2% for holding the Nasdaq fund at the same drop.",
+   "src": [
+    [
+     "2026-12-25_Search_Round11.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round11.md"
+    ]
+   ]
+  },
+  {
    "id": "strongest-funds-each-month",
    "name": "Strongest funds each month",
    "market": "Many markets",
@@ -4569,6 +4583,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round11",
+   "branch": "ideas",
+   "idea": [
+    "us-stocks-against-each-other"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 11: US stocks against each other",
+   "text": "We bought some big US stocks and bet against others for the same amount, so the market's direction hardly mattered. None of the eight ideas was strong enough on 2017 to 2020. The best team grew 3.4% a year above cash at a 20% worst drop, against 18.2% for holding the Nasdaq fund. 2021 to 2025 stays unopened.",
+   "src": [
+    [
+     "2026-12-25_Search_Round11.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round11.md"
+    ],
+    [
+     "2026-12-25_Search_Round11_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round11_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round10",
+    "search-workflow"
+   ],
+   "tags": "market neutral long short stocks reversal earnings news low volatility momentum Interactive Brokers"
+  },
+  {
    "id": "search-round10",
    "branch": "ideas",
    "idea": [
@@ -5013,7 +5058,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Ten rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Eleven rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",

@@ -39,6 +39,7 @@ used it for trend ideas.** From 1 January 2027 every new week is fresh.
 | US company groups (growth, price, profit, strength), 49 industries and Fed decision days, daily | 1970 to August 2025 | From September 2025 | One team opened 2013 to August 2025 on 2026-12-25; all groups were looked at there as plain holding ([round 8](../results/2026-12-25_Search_Round8.md)) |
 | SPY options, daily closing quotes | 2010 to 2019 | 2020 to 2025, and 2026 | Nothing locked, so nothing opened ([round 9](../results/2026-12-25_Search_Round9.md)) |
 | The 100 most traded US funds of each month, switching to the strongest | April 2006 to 2015 | 2016 to 2025 for this rule (many of the funds were scored there in rounds 4 to 7 for other rules), and 2026 | Nothing locked, so nothing opened ([round 10](../results/2026-12-25_Search_Round10.md)) |
+| The 500 most traded US stocks, bought and sold short against each other | 2017 to 2020 | 2021 to 2025 for this kind (strong stocks and trends were scored there in other tests), and 2026 | Nothing locked, so nothing opened ([round 11](../results/2026-12-25_Search_Round11.md)) |
 
 ## Rules
 1. An idea opens a sealed set once, with its settings locked. No second look, whatever the result.
