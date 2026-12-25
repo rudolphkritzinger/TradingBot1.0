@@ -290,7 +290,7 @@ def persistence(disc, chk):
         return dict(markets=len(q), improvers=int(q.imp.sum()), improvers_avg=round(float(q.now[q.imp].mean()), 4), rest_avg=round(float(q.now[~q.imp].mean()), 4),
                     improvers_profitable=round(float((q.now[q.imp] > 0).mean() * 100), 1), rest_profitable=round(float((q.now[~q.imp] > 0).mean() * 100), 1),
                     gap=round(float(real), 4), beats=round(float((np.array(sims) < real).mean() * 100), 1),
-                    rank_corr_late_vs_now=round(float(q.late.corr(q.now, method="spearman")), 3), rank_corr_gain_vs_now=round(float(q.gain.corr(q.now, method="spearman")), 3))
+                    rank_corr_late_vs_now=round(float(q.late.rank().corr(q.now.rank())), 3), rank_corr_gain_vs_now=round(float(q.gain.rank().corr(q.now.rank())), 3))
     st = d.g.str.startswith("Stocks")
     return dict(all=split(d), stocks=split(d[st]), other_markets=split(d[~st]))
 
@@ -322,7 +322,7 @@ def check(folder):
         out[g] = r
     out["improvers"] = persistence(disc, chk)
     print(json.dumps(out["improvers"], indent=1))
-    OUT.write_text(json.dumps(out, indent=1))
+    OUT.write_text(json.dumps(out, indent=1, default=lambda z: z.item()))
 
 
 CHECKS = dict(pf_12="PF 1.2 or more", trades_150="150+ trades", drop_15="Worst drop 15R or less", random_95="Beats 95% of random",
@@ -378,6 +378,11 @@ def gate(csv):
     a, b = np.array([t["r"] + t["c_r"] + t["s_r"] for t in old]), new.g.to_numpy()
     print(len(a), "old trades,", len(b), "new;", "same results before costs:", len(a) == len(b) and bool(np.allclose(a, b, atol=1e-6)))
     print("PF without fee, this script's costs:", round(L.pf_of(new.r), 3))
+    out = {}
+    for name, x, y in (("early", "2018-01-01", "2020-01-01"), ("late", "2020-01-01", "2023-01-01"), ("check", "2023-01-01", "2026-01-01")):
+        r = new.r[(new.t >= L.to_min(x)) & (new.t < L.to_min(y))]
+        out[name] = dict(n=len(r), pf=round(L.pf_of(r), 3), total_r=round(float(r.sum()), 1))
+    (RESULTS / "2026-12-25_Transfer_v1_bitcoin.json").write_text(json.dumps(out, indent=1))
 
 
 def quality(folder):
