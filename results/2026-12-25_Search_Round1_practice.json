@@ -1,0 +1,1114 @@
+{
+ "plan": "results/plans/2026-12-25_Search_Round1_plan.md",
+ "practice": "up to 2022",
+ "ideas": {
+  "A": {
+   "name": "Buy an index that closes near its low",
+   "versions": [
+    {
+     "version": "lowest 10%, out after 1 day",
+     "n": 3210,
+     "pf": 0.977,
+     "pf2": 0.9,
+     "late": 0.911,
+     "mean": -0.003,
+     "per_year": 178.347,
+     "total_r": -11.073,
+     "drop_r": 29.774,
+     "years": {
+      "2005": 6.3,
+      "2006": 4.6,
+      "2007": 2.7,
+      "2008": -6.6,
+      "2009": 4.4,
+      "2010": -2.3,
+      "2011": -2.9,
+      "2012": 4.4,
+      "2013": 0.9,
+      "2014": -3.4,
+      "2015": -11.7,
+      "2016": -7.6,
+      "2017": 5.8,
+      "2018": 4.0,
+      "2019": 3.6,
+      "2020": -5.2,
+      "2021": 2.5,
+      "2022": -10.5
+     },
+     "beats": {
+      "other dates or hours": 83.7
+     },
+     "middle_pf": 0.977,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": true,
+      "neighbours": true,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "lowest 10%, out at first close in the top half",
+     "n": 2482,
+     "pf": 1.067,
+     "pf2": 0.999,
+     "late": 0.949,
+     "mean": 0.012,
+     "per_year": 137.899,
+     "total_r": 29.55,
+     "drop_r": 20.893,
+     "years": {
+      "2005": 15.8,
+      "2006": 9.6,
+      "2007": 3.8,
+      "2008": 2.7,
+      "2009": 6.0,
+      "2010": 0.7,
+      "2011": -9.0,
+      "2012": 8.1,
+      "2013": 4.0,
+      "2014": -5.2,
+      "2015": -8.8,
+      "2016": -4.5,
+      "2017": 10.0,
+      "2018": 3.1,
+      "2019": 7.0,
+      "2020": -6.4,
+      "2021": 6.2,
+      "2022": -13.6
+     },
+     "beats": {
+      "other dates or hours": 99.0
+     },
+     "middle_pf": 1.023,
+     "checks": {
+      "profitable": true,
+      "double_costs": false,
+      "beats_80": true,
+      "neighbours": true,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "lowest 20%, out after 1 day",
+     "n": 4979,
+     "pf": 0.96,
+     "pf2": 0.881,
+     "late": 0.922,
+     "mean": -0.006,
+     "per_year": 276.632,
+     "total_r": -29.184,
+     "drop_r": 39.651,
+     "years": {
+      "2005": 0.7,
+      "2006": 5.1,
+      "2007": -1.2,
+      "2008": -8.7,
+      "2009": 13.6,
+      "2010": -3.8,
+      "2011": -8.2,
+      "2012": 3.9,
+      "2013": -0.6,
+      "2014": -5.8,
+      "2015": -13.2,
+      "2016": -2.4,
+      "2017": 3.3,
+      "2018": -5.6,
+      "2019": 12.9,
+      "2020": -8.5,
+      "2021": 0.6,
+      "2022": -11.3
+     },
+     "beats": {
+      "other dates or hours": 79.7
+     },
+     "middle_pf": 0.977,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": true,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "lowest 20%, out at first close in the top half",
+     "n": 3314,
+     "pf": 1.023,
+     "pf2": 0.955,
+     "late": 0.961,
+     "mean": 0.004,
+     "per_year": 184.125,
+     "total_r": 13.215,
+     "drop_r": 26.017,
+     "years": {
+      "2005": 5.3,
+      "2006": 10.1,
+      "2007": 1.8,
+      "2008": -3.0,
+      "2009": 12.9,
+      "2010": 0.7,
+      "2011": -10.0,
+      "2012": 7.5,
+      "2013": -0.1,
+      "2014": -10.4,
+      "2015": -8.1,
+      "2016": 3.7,
+      "2017": 10.4,
+      "2018": -1.0,
+      "2019": 11.1,
+      "2020": -9.7,
+      "2021": 5.8,
+      "2022": -14.0
+     },
+     "beats": {
+      "other dates or hours": 94.7
+     },
+     "middle_pf": 1.023,
+     "checks": {
+      "profitable": true,
+      "double_costs": false,
+      "beats_80": true,
+      "neighbours": true,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    }
+   ]
+  },
+  "B": {
+   "name": "Currencies in their own working hours",
+   "versions": [
+    {
+     "version": "own hours",
+     "n": 4656,
+     "pf": 0.964,
+     "pf2": 0.831,
+     "late": 0.95,
+     "mean": -0.004,
+     "per_year": 258.686,
+     "total_r": -19.164,
+     "drop_r": 29.919,
+     "years": {
+      "2005": 8.1,
+      "2006": -3.0,
+      "2007": -6.9,
+      "2008": 4.2,
+      "2009": 0.9,
+      "2010": 0.3,
+      "2011": -3.4,
+      "2012": -6.3,
+      "2013": -0.0,
+      "2014": 6.3,
+      "2015": 4.9,
+      "2016": 0.6,
+      "2017": -6.9,
+      "2018": -0.2,
+      "2019": -4.8,
+      "2020": -6.3,
+      "2021": -5.9,
+      "2022": -0.8
+     },
+     "beats": {
+      "other dates or hours": 87.0,
+      "coin flip": 100.0
+     },
+     "middle_pf": 0.938,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": true,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "US hours",
+     "n": 4645,
+     "pf": 0.919,
+     "pf2": 0.752,
+     "late": 0.827,
+     "mean": -0.007,
+     "per_year": 258.075,
+     "total_r": -31.607,
+     "drop_r": 41.49,
+     "years": {
+      "2005": 0.6,
+      "2006": 7.3,
+      "2007": -3.6,
+      "2008": -1.0,
+      "2009": 1.9,
+      "2010": -2.0,
+      "2011": -0.6,
+      "2012": -0.5,
+      "2013": 1.2,
+      "2014": -8.5,
+      "2015": 3.2,
+      "2016": 2.6,
+      "2017": -0.9,
+      "2018": -9.1,
+      "2019": -5.3,
+      "2020": -8.3,
+      "2021": -2.6,
+      "2022": -6.0
+     },
+     "beats": {
+      "other dates or hours": 95.7,
+      "coin flip": 100.0
+     },
+     "middle_pf": 0.916,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": true,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "both",
+     "n": 4657,
+     "pf": 0.913,
+     "pf2": 0.718,
+     "late": 0.844,
+     "mean": -0.006,
+     "per_year": 258.742,
+     "total_r": -28.643,
+     "drop_r": 36.616,
+     "years": {
+      "2005": 3.7,
+      "2006": 2.5,
+      "2007": -5.2,
+      "2008": 1.2,
+      "2009": 0.9,
+      "2010": -0.8,
+      "2011": -1.9,
+      "2012": -3.6,
+      "2013": 0.5,
+      "2014": -1.8,
+      "2015": 3.7,
+      "2016": 1.2,
+      "2017": -3.4,
+      "2018": -5.0,
+      "2019": -5.0,
+      "2020": -7.6,
+      "2021": -4.0,
+      "2022": -4.1
+     },
+     "beats": {
+      "other dates or hours": 91.3,
+      "coin flip": 100.0
+     },
+     "middle_pf": 0.919,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": true,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    }
+   ]
+  },
+  "C": {
+   "name": "The dollar around the London rate",
+   "versions": [
+    {
+     "version": "before",
+     "n": 4656,
+     "pf": 0.857,
+     "pf2": 0.723,
+     "late": 0.835,
+     "mean": -0.015,
+     "per_year": 258.686,
+     "total_r": -69.777,
+     "drop_r": 72.304,
+     "years": {
+      "2005": -1.0,
+      "2006": -5.5,
+      "2007": -12.8,
+      "2008": 3.9,
+      "2009": -3.9,
+      "2010": -3.6,
+      "2011": -0.2,
+      "2012": -3.3,
+      "2013": -2.5,
+      "2014": -5.1,
+      "2015": 2.7,
+      "2016": 0.7,
+      "2017": -15.3,
+      "2018": -3.5,
+      "2019": -10.2,
+      "2020": -3.8,
+      "2021": -4.8,
+      "2022": -1.4
+     },
+     "beats": {
+      "other dates or hours": 56.5,
+      "coin flip": 64.3
+     },
+     "middle_pf": 0.843,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "after",
+     "n": 4649,
+     "pf": 0.89,
+     "pf2": 0.712,
+     "late": 0.814,
+     "mean": -0.009,
+     "per_year": 258.297,
+     "total_r": -40.189,
+     "drop_r": 49.528,
+     "years": {
+      "2005": -0.2,
+      "2006": 7.7,
+      "2007": -4.2,
+      "2008": -1.6,
+      "2009": 1.1,
+      "2010": -2.1,
+      "2011": -3.4,
+      "2012": -2.1,
+      "2013": 0.1,
+      "2014": -9.9,
+      "2015": 2.6,
+      "2016": 1.8,
+      "2017": -2.6,
+      "2018": -6.9,
+      "2019": -5.6,
+      "2020": -4.0,
+      "2021": -4.3,
+      "2022": -6.5
+     },
+     "beats": {
+      "other dates or hours": 91.3,
+      "coin flip": 99.7
+     },
+     "middle_pf": 0.859,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": true,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "both",
+     "n": 4657,
+     "pf": 0.829,
+     "pf2": 0.637,
+     "late": 0.771,
+     "mean": -0.012,
+     "per_year": 258.742,
+     "total_r": -54.908,
+     "drop_r": 57.334,
+     "years": {
+      "2005": -0.6,
+      "2006": 1.2,
+      "2007": -8.5,
+      "2008": 1.1,
+      "2009": -1.4,
+      "2010": -2.9,
+      "2011": -1.8,
+      "2012": -2.8,
+      "2013": -1.2,
+      "2014": -7.4,
+      "2015": 2.7,
+      "2016": 1.3,
+      "2017": -9.0,
+      "2018": -5.2,
+      "2019": -7.9,
+      "2020": -3.9,
+      "2021": -4.5,
+      "2022": -4.0
+     },
+     "beats": {
+      "other dates or hours": 87.0,
+      "coin flip": 97.0
+     },
+     "middle_pf": 0.857,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": true,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    }
+   ]
+  },
+  "D": {
+   "name": "Linked currencies snap back",
+   "versions": [
+    {
+     "version": "1.5 ATR away, out at the average",
+     "n": 927,
+     "pf": 0.905,
+     "pf2": 0.848,
+     "late": 0.935,
+     "mean": -0.039,
+     "per_year": 51.504,
+     "total_r": -36.057,
+     "drop_r": 45.607,
+     "years": {
+      "2005": 1.6,
+      "2006": -1.8,
+      "2007": -1.3,
+      "2008": -12.3,
+      "2009": 11.1,
+      "2010": -13.0,
+      "2011": 1.1,
+      "2012": -0.0,
+      "2013": -9.4,
+      "2014": 2.1,
+      "2015": 3.0,
+      "2016": -8.8,
+      "2017": -6.3,
+      "2018": 1.5,
+      "2019": -2.5,
+      "2020": -2.6,
+      "2021": -0.9,
+      "2022": 2.7
+     },
+     "beats": {
+      "other dates or hours": 10.0,
+      "coin flip": 39.0
+     },
+     "middle_pf": 0.905,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "1.5 ATR away, out after 5 days",
+     "n": 1290,
+     "pf": 0.922,
+     "pf2": 0.848,
+     "late": 0.947,
+     "mean": -0.023,
+     "per_year": 71.672,
+     "total_r": -30.183,
+     "drop_r": 43.056,
+     "years": {
+      "2005": -3.3,
+      "2006": -0.9,
+      "2007": 3.0,
+      "2008": -11.3,
+      "2009": 11.7,
+      "2010": -9.9,
+      "2011": -0.1,
+      "2012": -4.6,
+      "2013": -4.9,
+      "2014": -0.3,
+      "2015": -1.0,
+      "2016": -9.6,
+      "2017": -4.1,
+      "2018": 4.1,
+      "2019": -0.5,
+      "2020": -5.4,
+      "2021": 1.4,
+      "2022": 5.5
+     },
+     "beats": {
+      "other dates or hours": 57.0,
+      "coin flip": 81.7
+     },
+     "middle_pf": 0.905,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "2.5 ATR away, out at the average",
+     "n": 397,
+     "pf": 0.778,
+     "pf2": 0.73,
+     "late": 0.953,
+     "mean": -0.107,
+     "per_year": 22.057,
+     "total_r": -42.527,
+     "drop_r": 46.764,
+     "years": {
+      "2005": -1.6,
+      "2006": 0.1,
+      "2007": -4.4,
+      "2008": -11.3,
+      "2009": 0.7,
+      "2010": -6.8,
+      "2011": -0.9,
+      "2012": -5.2,
+      "2013": -9.1,
+      "2014": 6.9,
+      "2015": -4.8,
+      "2016": -3.2,
+      "2017": -3.9,
+      "2018": 5.9,
+      "2019": -2.1,
+      "2020": -0.1,
+      "2021": -2.4,
+      "2022": -0.1
+     },
+     "beats": {
+      "other dates or hours": 0.0,
+      "coin flip": 2.7
+     },
+     "middle_pf": 0.806,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": false
+     },
+     "passed": false
+    },
+    {
+     "version": "2.5 ATR away, out after 5 days",
+     "n": 466,
+     "pf": 0.806,
+     "pf2": 0.742,
+     "late": 0.94,
+     "mean": -0.069,
+     "per_year": 25.891,
+     "total_r": -31.993,
+     "drop_r": 33.627,
+     "years": {
+      "2005": -5.1,
+      "2006": 5.0,
+      "2007": -4.0,
+      "2008": -6.9,
+      "2009": -0.1,
+      "2010": -4.2,
+      "2011": 0.3,
+      "2012": -6.7,
+      "2013": -5.7,
+      "2014": 7.0,
+      "2015": -0.8,
+      "2016": 0.2,
+      "2017": -5.8,
+      "2018": 3.3,
+      "2019": -1.5,
+      "2020": -2.4,
+      "2021": -3.2,
+      "2022": -1.2
+     },
+     "beats": {
+      "other dates or hours": 11.3,
+      "coin flip": 32.3
+     },
+     "middle_pf": 0.806,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": false
+     },
+     "passed": false
+    }
+   ]
+  },
+  "E": {
+   "name": "Raw materials give back a huge day",
+   "versions": [
+    {
+     "version": "1.5 ATR day, hold 1 days",
+     "n": 1027,
+     "pf": 0.652,
+     "pf2": 0.509,
+     "late": 0.621,
+     "mean": -0.09,
+     "per_year": 57.06,
+     "total_r": -92.84,
+     "drop_r": 100.076,
+     "years": {
+      "2005": -4.0,
+      "2006": 2.0,
+      "2007": -5.3,
+      "2008": -0.3,
+      "2009": -2.0,
+      "2010": -15.8,
+      "2011": -1.6,
+      "2012": -8.4,
+      "2013": -8.3,
+      "2014": -9.8,
+      "2015": -3.1,
+      "2016": -13.4,
+      "2017": -4.7,
+      "2018": 1.9,
+      "2019": -8.5,
+      "2020": -9.9,
+      "2021": -7.1,
+      "2022": 5.5
+     },
+     "beats": {
+      "other dates or hours": 1.7,
+      "coin flip": 6.3
+     },
+     "middle_pf": 0.652,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "1.5 ATR day, hold 3 days",
+     "n": 906,
+     "pf": 0.686,
+     "pf2": 0.583,
+     "late": 0.757,
+     "mean": -0.123,
+     "per_year": 50.337,
+     "total_r": -111.869,
+     "drop_r": 134.482,
+     "years": {
+      "2005": 0.9,
+      "2006": -5.3,
+      "2007": -13.2,
+      "2008": -9.3,
+      "2009": -6.3,
+      "2010": -17.0,
+      "2011": -3.0,
+      "2012": -10.1,
+      "2013": -8.2,
+      "2014": -10.8,
+      "2015": 2.1,
+      "2016": -17.5,
+      "2017": -5.4,
+      "2018": 0.8,
+      "2019": -6.0,
+      "2020": -16.5,
+      "2021": -2.9,
+      "2022": 15.8
+     },
+     "beats": {
+      "other dates or hours": 0.0,
+      "coin flip": 1.3
+     },
+     "middle_pf": 0.686,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "2.5 ATR day, hold 1 days",
+     "n": 88,
+     "pf": 0.594,
+     "pf2": 0.485,
+     "late": 0.589,
+     "mean": -0.139,
+     "per_year": 4.889,
+     "total_r": -12.188,
+     "drop_r": 15.273,
+     "years": {
+      "2005": 1.2,
+      "2006": -3.2,
+      "2007": 0.4,
+      "2008": 1.0,
+      "2009": 0.7,
+      "2010": -2.4,
+      "2011": -0.7,
+      "2012": -0.1,
+      "2013": -2.8,
+      "2014": -2.1,
+      "2015": -0.4,
+      "2016": -0.5,
+      "2017": 0.1,
+      "2018": 2.1,
+      "2019": -0.9,
+      "2020": -3.2,
+      "2021": -2.0,
+      "2022": 0.6
+     },
+     "beats": {
+      "other dates or hours": 3.0,
+      "coin flip": 33.3
+     },
+     "middle_pf": 0.652,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": false
+     },
+     "passed": false
+    },
+    {
+     "version": "2.5 ATR day, hold 3 days",
+     "n": 87,
+     "pf": 0.706,
+     "pf2": 0.606,
+     "late": 0.668,
+     "mean": -0.122,
+     "per_year": 4.834,
+     "total_r": -10.624,
+     "drop_r": 15.021,
+     "years": {
+      "2005": 1.1,
+      "2006": -3.1,
+      "2007": -0.5,
+      "2008": 3.8,
+      "2009": 1.7,
+      "2010": -3.3,
+      "2011": -1.4,
+      "2012": 0.4,
+      "2013": -3.5,
+      "2014": -1.6,
+      "2015": -0.8,
+      "2016": -0.1,
+      "2017": 0.5,
+      "2018": 0.8,
+      "2019": -0.1,
+      "2020": -4.4,
+      "2021": -0.5,
+      "2022": 0.4
+     },
+     "beats": {
+      "other dates or hours": 17.3,
+      "coin flip": 46.3
+     },
+     "middle_pf": 0.686,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": false
+     },
+     "passed": false
+    }
+   ]
+  },
+  "F": {
+   "name": "Coins bounce after a crash",
+   "versions": [
+    {
+     "version": "4-hour crash, hold 12 hours",
+     "n": 1086,
+     "pf": 0.657,
+     "pf2": 0.577,
+     "late": 0.665,
+     "mean": -0.069,
+     "per_year": 217.23,
+     "total_r": -74.753,
+     "drop_r": 83.536,
+     "years": {
+      "2018": -18.2,
+      "2019": -6.0,
+      "2020": -4.4,
+      "2021": -27.7,
+      "2022": -18.5
+     },
+     "beats": {
+      "other dates or hours": 0.0
+     },
+     "middle_pf": 0.644,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "4-hour crash, hold 48 hours",
+     "n": 766,
+     "pf": 0.644,
+     "pf2": 0.593,
+     "late": 0.667,
+     "mean": -0.113,
+     "per_year": 153.221,
+     "total_r": -86.86,
+     "drop_r": 94.662,
+     "years": {
+      "2018": -29.2,
+      "2019": -7.5,
+      "2020": 3.2,
+      "2021": -26.1,
+      "2022": -27.3
+     },
+     "beats": {
+      "other dates or hours": 0.0
+     },
+     "middle_pf": 0.644,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "24-hour crash, hold 12 hours",
+     "n": 544,
+     "pf": 0.601,
+     "pf2": 0.537,
+     "late": 0.589,
+     "mean": -0.101,
+     "per_year": 108.815,
+     "total_r": -54.795,
+     "drop_r": 62.67,
+     "years": {
+      "2018": -12.7,
+      "2019": -2.8,
+      "2020": -7.0,
+      "2021": -19.9,
+      "2022": -12.3
+     },
+     "beats": {
+      "other dates or hours": 0.0
+     },
+     "middle_pf": 0.601,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "24-hour crash, hold 48 hours",
+     "n": 371,
+     "pf": 0.504,
+     "pf2": 0.466,
+     "late": 0.534,
+     "mean": -0.188,
+     "per_year": 74.21,
+     "total_r": -69.626,
+     "drop_r": 76.717,
+     "years": {
+      "2018": -20.4,
+      "2019": -8.3,
+      "2020": -0.8,
+      "2021": -22.7,
+      "2022": -17.5
+     },
+     "beats": {
+      "other dates or hours": 0.0
+     },
+     "middle_pf": 0.601,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    }
+   ]
+  },
+  "G": {
+   "name": "Big stocks bounce after a sharp fall",
+   "versions": [
+    {
+     "version": "2 times normal, hold 3 days",
+     "n": 969,
+     "pf": 0.77,
+     "pf2": 0.721,
+     "late": 0.833,
+     "mean": -0.079,
+     "per_year": 138.415,
+     "total_r": -76.703,
+     "drop_r": 77.728,
+     "years": {
+      "2016": -11.6,
+      "2017": -4.6,
+      "2018": -26.6,
+      "2019": -5.2,
+      "2020": -9.0,
+      "2021": 7.6,
+      "2022": -27.3
+     },
+     "beats": {
+      "other dates or hours": 0.3
+     },
+     "middle_pf": 0.755,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "2 times normal, hold 5 days",
+     "n": 703,
+     "pf": 0.755,
+     "pf2": 0.715,
+     "late": 0.832,
+     "mean": -0.105,
+     "per_year": 100.419,
+     "total_r": -73.634,
+     "drop_r": 75.649,
+     "years": {
+      "2016": -8.6,
+      "2017": -5.6,
+      "2018": -32.0,
+      "2019": -2.3,
+      "2020": -10.9,
+      "2021": 2.6,
+      "2022": -16.7
+     },
+     "beats": {
+      "other dates or hours": 0.0
+     },
+     "middle_pf": 0.755,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "3 times normal, hold 3 days",
+     "n": 589,
+     "pf": 0.64,
+     "pf2": 0.601,
+     "late": 0.705,
+     "mean": -0.141,
+     "per_year": 84.135,
+     "total_r": -83.086,
+     "drop_r": 85.728,
+     "years": {
+      "2016": -15.3,
+      "2017": -7.8,
+      "2018": -25.0,
+      "2019": -6.9,
+      "2020": -19.3,
+      "2021": 2.8,
+      "2022": -11.6
+     },
+     "beats": {
+      "other dates or hours": 0.0
+     },
+     "middle_pf": 0.707,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    },
+    {
+     "version": "3 times normal, hold 5 days",
+     "n": 491,
+     "pf": 0.707,
+     "pf2": 0.671,
+     "late": 0.766,
+     "mean": -0.129,
+     "per_year": 70.136,
+     "total_r": -63.36,
+     "drop_r": 68.857,
+     "years": {
+      "2016": -7.5,
+      "2017": -6.9,
+      "2018": -27.2,
+      "2019": -2.0,
+      "2020": -21.6,
+      "2021": 11.2,
+      "2022": -9.3
+     },
+     "beats": {
+      "other dates or hours": 0.0
+     },
+     "middle_pf": 0.707,
+     "checks": {
+      "profitable": false,
+      "double_costs": false,
+      "beats_80": false,
+      "neighbours": false,
+      "later_half": false,
+      "trades_50": true
+     },
+     "passed": false
+    }
+   ]
+  }
+ },
+ "locked": [],
+ "luck_pct_per_idea": {
+  "A": 0.3,
+  "B": 0.0,
+  "C": 0.0,
+  "D": 7.3,
+  "E": 0.0,
+  "F": 14.0,
+  "G": 29.7
+ },
+ "luck_ideas_expected": 0.51
+}
