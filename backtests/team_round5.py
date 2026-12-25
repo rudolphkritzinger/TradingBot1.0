@@ -34,7 +34,7 @@ GRID = np.r_[np.arange(.25, 5, .25), np.arange(5, 20.1, .5)]        # worst drop
 
 def pool(a, folder, end, times=1, fee_share=1.0):
     days, R4, on4, ent = U_POOL(a, folder, end, times, fee_share)
-    R, on = {k: R4[k] for k in ["bot"] + OLD}, {k: on4[k] for k in ["bot"] + OLD}
+    R, on = {k: R4[k] for k in ["bot", "eth"] + OLD}, {k: on4[k] for k in ["bot", "eth"] + OLD}
     for k in ("bonds", "dips", "rotation", "coinhold"):               # the money limit counts only the days with an open position
         on[k] = (R[k] != 0).astype(float)
     ent = {k: ent[k] for k in R}
@@ -175,10 +175,12 @@ def before(a, folder, start, end):
     return [(t, b.line(t)[1]) for t in TEAMS_BEFORE], b.growth([U.FIVE])[0]
 
 
-def search(B, earlier, five, detail=True):
-    solo = {m: {k: float(np.log1p(b.arr[3][b.rows, b.cols.index(m)] * b.arr[2][b.rows, b.cols.index(m)]).sum()) for k, b in B.items()} for m in OLD + NEW}
-    earns = [m for m in OLD + NEW if solo[m]["double"] > 0]
-    teams = [t for n in range(3, 7) for t in itertools.combinations(earns, n) if len(set(t) & set(NEW)) >= 2]
+def search(B, earlier, five, players=None, sizes=range(3, 7), fits=lambda t: len(set(t) & set(NEW)) >= 2, lean=LEAN, groups=(1, 2), also=None):
+    """`also`: one more test for a team, on top of the plan's bar (round 6 uses it for the team without its bot)."""
+    PLAYERS = players or OLD + NEW
+    solo = {m: {k: float(np.log1p(b.arr[3][b.rows, b.cols.index(m)] * b.arr[2][b.rows, b.cols.index(m)]).sum()) for k, b in B.items()} for m in PLAYERS}
+    earns = [m for m in PLAYERS if solo[m]["double"] > 0]
+    teams = [t for n in sizes for t in itertools.combinations(earns, n) if fits(t)]
     if not teams:
         return solo, pd.DataFrame(), [], {}
     yard = {k: b.yardsticks() for k, b in B.items()}
@@ -205,12 +207,12 @@ def search(B, earlier, five, detail=True):
         D["good"] = D.index.isin(ok) & (D.near >= .5) & (D.double_wins == True) & (D.half_fee_wins == True)  # noqa: E712
     bot, btc = b.curve(("BOT",))[1], b.curve(("BTC",))[1]
     locked, lines = [], list(earlier)
-    for group in (1, 2):
+    for group in groups:
         n = 0
         for i in D[D.good & (D.group == group)].sort_values(["mid", "growth"], ascending=False).index:
             t, x = teams[i], b.curve(teams[i])[1]
             c = lambda y: np.corrcoef(x, y)[0, 1]  # noqa: E731
-            if c(bot) > LEAN or c(btc) > COINS or any(len(set(t) - set(u)) < 2 or c(y) > ALIKE for u, y in lines):
+            if (also and not also(b, t, x)) or c(bot) > lean or c(btc) > COINS or any(len(set(t) - set(u)) < 2 or c(y) > ALIKE for u, y in lines):
                 continue
             p = b.reshuffled(t)
             if p < 80:
@@ -297,27 +299,27 @@ def fixed_size(b, old, team, drop):
     return dict(growth_pct=100 * (out[-1] ** (365.25 / len(out)) - 1), drop_pct=100 * dd, total_pct=100 * (out[-1] - 1))
 
 
-def luck(a, seeds):
-    """The same search with players that earn nothing: each line loses its average gain and is shifted in time. The bot stays as it is."""
-    F = a.data / "practice"
+def luck(a, seeds, how=search, players=None):
+    """The same search with players that earn nothing: each line but the Bitcoin bot loses its average gain and is shifted in time."""
+    F, PL = a.data / "practice", [m for m in players or OLD + NEW if m != "bot"]
     earlier, five = before(a, F, T.START, T.CUT)
     real, n = {x: pool(a, F, T.CUT, *x) for x in CASES.values()}, []
     for s in seeds:
         rng = np.random.default_rng(s)
-        shift = {m: int(rng.integers(100, 1200)) for m in OLD + NEW}
+        shift = {m: int(rng.integers(100, 1200)) for m in PL}
 
         def fake(a, folder, end, times=1, fee_share=1.0):
             days, R, on, ent = real[times, fee_share]
             R = R.copy()
-            for m in OLD + NEW:
+            for m in PL:
                 x = (R[m] * on[m]).to_numpy().copy()
                 k = np.flatnonzero(x != 0)
                 x[k] -= x[k].mean()
                 R[m] = np.roll(x, shift[m])
             o = on.copy()
-            o[OLD + NEW] = (R[OLD + NEW] != 0).astype(float)
+            o[PL] = (R[PL] != 0).astype(float)
             return days, R, o, ent
-        got = search(books(a, F, T.START, T.CUT, fake), earlier, five)
+        got = how(books(a, F, T.START, T.CUT, fake), earlier, five)
         n.append((len(got[1]), int(got[1].good.sum()) if len(got[1]) else 0, len(got[2])))
         print("luck seed", s, *n[-1], flush=True)
 
