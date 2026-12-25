@@ -35,7 +35,7 @@ Source rule: every number here links to the file it came from.
 | 3x Nasdaq above its 200-day average (US fund, not Exness) | Stopped at 4 Research | Grade: **Potential** for the same rule without leverage (12.6% a year, worst drop 39.8%). The 3x version **failed** 2026-12-23, 5 of 8 checks: 19.9% a year against 14.7% for the plain Nasdaq, but a worst drop of 88.1%. None of 24 versions beat the same rule without leverage on return for risk ([result](results/2026-12-23_Nasdaq3x_Trend_v1.md)) | Nothing |
 | Bitcoin bot's rules on other markets (204 markets in 21 groups) | Stopped at 4 Research | Grade: **Drop**. **Failed** 2026-12-25: no group passed on 2023-2025, and markets that were improving up to 2022 did no better afterwards than the rest. Closest: consumer stocks, buy only, PF 1.23, but it beats only 70% of random ([result](results/2026-12-25_Transfer_v1.md)) | Nothing |
 | Search round 1: seven bounce and time-of-day ideas (indices, currencies, raw materials, coins, stocks) | Stopped at 4 Research | Run 2026-12-25 on prices up to 2022: 0 of 26 versions were good enough to lock, so 2023 to 2025 was not opened. Grade **Potential**, but not worth a round: buying an index that closes near its low (PF 1.07, all of it before 2014). **Drop**: the other six ([result](results/2026-12-25_Search_Round1.md)) | Nothing |
-| Search round 2: four ideas about late or forced reactions (indices, coins, currencies) | Stopped at 4 Research | Run 2026-12-25: 1 of 4 ideas was locked, coins that follow Bitcoin late, and it **missed** its one check on 2023 to 2025: PF 1.02 (needed 1.2), 1 of 3 years profitable. Grade **Potential**: that one, buying indices after fear jumps, and commodity currencies that lag behind raw materials (the best lead, but it trades too rarely for the bar). **Drop**: betting against the crowded side in coins ([result](results/2026-12-25_Search_Round2.md)) | Rudolph: refine the raw materials idea, or stop searching |
+| Search round 2: four ideas about late or forced reactions (indices, coins, currencies) | Stopped at 4 Research | Run 2026-12-25: 1 of 4 ideas was locked, coins that follow Bitcoin late, and it **missed** its one check on 2023 to 2025: PF 1.02 (needed 1.2), 1 of 3 years profitable. Grade **Potential**, but not worth a round: that one, and buying indices after fear jumps. **Drop**: betting against the crowded side in coins ([result](results/2026-12-25_Search_Round2.md)), and commodity currencies that lag behind raw materials, which had its one refining round the same day: 0 of 12 versions qualified ([result](results/2026-12-25_Raw_Materials_v2.md)) | Nothing |
 | Trend following across many markets (18 to 28 markets, not only Exness) | Stopped at 4 Research | Grade: **Potential**, but not worth a round. **Failed** 2026-12-23: 0 of 6 versions passed. The best made 2.3% a year at a 12% worst drop (needed 4%). It paid well from 2000 to 2011 (Sharpe 0.80) and almost nothing from 2012 to 2023 (0.14) ([result](results/2026-12-23_MultiMarketTrend_v1.md)) | Nothing |
 
 Roadmap steps: 1 ground rules · 2 idea · 3 data · 4 research · 5 strategy spec · 6 backtest · 7 stress test ·
@@ -79,7 +79,6 @@ Grades: `Testing`, `Potential`, `Drop` or `Parked` (what they mean: section 4). 
 | Trend following across many markets | Many markets | Potential | 4 | Profit factor 1.26, but it has paid almost nothing since 2012. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
 | Breakout after a quiet day | Many markets | Potential | 4 | Profit factor 1.06. It loses money at double costs. | [2026-12-23_Three_Grades_regrade.md](results/2026-12-23_Three_Grades_regrade.md) |
 | Buy an index that closes near its low | Stock indices | Potential | 4 | Profit factor 1.07 on 2005-2022, but it lost from 2014 on and only breaks even at double costs. Not worth a round. | [2026-12-25_Search_Round1.md](results/2026-12-25_Search_Round1.md) |
-| Commodity currencies follow raw materials late | Currencies | Potential | 4 | Profit factor 1.21 on 2005-2022, but only 32 trades a year. Its 2023-2025 check is not used yet. | [2026-12-25_Search_Round2.md](results/2026-12-25_Search_Round2.md) |
 | Coins follow Bitcoin late | Bitcoin and coins | Potential | 4 | Missed its one check on 2023-2025: profit factor 1.02, and 1.2 was needed. Not worth a round. | [2026-12-25_Search_Round2.md](results/2026-12-25_Search_Round2.md) |
 | Buy stock indices after fear jumps | Stock indices | Potential | 4 | Profit factor 1.12 on 2005-2022, but the later half loses. Not worth a round. | [2026-12-25_Search_Round2.md](results/2026-12-25_Search_Round2.md) |
 | Tokyo payday dollars | Currencies | Drop | 4 | Refined once, then narrowly missed on Exness prices: profit factor 1.19, and 1.2 was needed; 2 of 4 years profitable. | [2026-12-24_TokyoFix_v2.md](results/2026-12-24_TokyoFix_v2.md) |
@@ -90,6 +89,7 @@ Grades: `Testing`, `Potential`, `Drop` or `Parked` (what they mean: section 4). 
 | Raw materials give back a huge day | Many markets | Drop | 4 | Huge days tended to carry on: best profit factor 0.71. | [2026-12-25_Search_Round1.md](results/2026-12-25_Search_Round1.md) |
 | Coins bounce after a crash | Bitcoin and coins | Drop | 4 | They do bounce on average, but the hard stop sells near the bottom: best profit factor 0.66. | [2026-12-25_Search_Round1.md](results/2026-12-25_Search_Round1.md) |
 | Big stocks bounce after a sharp fall | Stocks | Drop | 4 | They kept falling on average: best profit factor 0.77. | [2026-12-25_Search_Round1.md](results/2026-12-25_Search_Round1.md) |
+| Commodity currencies follow raw materials late | Currencies | Drop | 4 | Refined once with nine more pairs: 0 of 12 versions qualified, and the new pairs mostly lost (profit factor 0.72 to 1.06). | [2026-12-25_Raw_Materials_v2.md](results/2026-12-25_Raw_Materials_v2.md) |
 | Against the crowded side in coins | Bitcoin and coins | Drop | 4 | The crowd was more often right: best profit factor 0.92. | [2026-12-25_Search_Round2.md](results/2026-12-25_Search_Round2.md) |
 | Trend breakout on gold | Gold | Drop | 4 | Refined once, then failed on unseen 2006-2016: profit factor 0.97, and 1.2 was needed. | [2026-12-24_Gold_round1.md](results/2026-12-24_Gold_round1.md) |
 | Gold in the Asia session | Gold | Drop | 4 | Refined once, then lost on unseen 2006-2016: profit factor 0.89. | [2026-12-24_Gold_round1.md](results/2026-12-24_Gold_round1.md) |
@@ -172,7 +172,7 @@ Still open:
 **Decided 2026-12-25, the strategy search workflow** (Rudolph: "All the steps you mentioned should be part of our official workflow"): search widely, check
 the locked best once on sealed prices, race the survivors on new prices on paper, and combine edges that hold up into one bot where feasible.
 The rule is in the project doc, Step 4; working details in [strategy-search.md](docs/strategy-search.md). **Rounds 1 and 2 are done:**
-11 ideas in 42 versions, one locked, and it missed its check ([round 1](results/2026-12-25_Search_Round1.md), [round 2](results/2026-12-25_Search_Round2.md)). There is no new idea for the race yet. **Open for Rudolph:** refine the raw materials idea once, or stop searching for now. Rudolph still decides, when it comes to building: the brakes of a combined bot (proposal in the same file, part 4).
+11 ideas in 42 versions, one locked, and it missed its check ([round 1](results/2026-12-25_Search_Round1.md), [round 2](results/2026-12-25_Search_Round2.md)). There is no new idea for the race yet. Rudolph then chose to refine the raw materials idea once; it is dropped ([result](results/2026-12-25_Raw_Materials_v2.md)). Rudolph still decides, when it comes to building: the brakes of a combined bot (proposal in the same file, part 4).
 
 ---
 
@@ -213,8 +213,8 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 
 - **Three grades for research ideas** (since 2026-12-23; the rule is in the project doc, Step 6). **Drop:** closed. **Potential:** makes money after
   costs, beats 80% or more of random versions, at least half of its neighbours make money, 30+ trades; it gets one round of refining, with a reason
-  for each change. **Candidate:** passes the strict bar on prices it was not refined on, then demo. All past tests: 0 Candidate, 14 Potential,
-  31 Drop ([grades](results/2026-12-23_Three_Grades_regrade.md), updated after the [gap fade](results/2026-12-23_US500_GapFade_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md) and [Bitcoin Mondays](results/2026-12-24_BTC_Mondays_v2.md) checks, the [pattern ideas](results/2026-12-24_Pattern_round1.md), [Tokyo v2](results/2026-12-24_TokyoFix_v2.md), the [gold round](results/2026-12-24_Gold_round1.md) the [other markets](results/2026-12-25_Transfer_v1.md) [search round 1](results/2026-12-25_Search_Round1.md) and [round 2](results/2026-12-25_Search_Round2.md)). The demo pass bar, risk limits and live block are unchanged.
+  for each change. **Candidate:** passes the strict bar on prices it was not refined on, then demo. All past tests: 0 Candidate, 13 Potential,
+  32 Drop ([grades](results/2026-12-23_Three_Grades_regrade.md), updated after the [gap fade](results/2026-12-23_US500_GapFade_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md) and [Bitcoin Mondays](results/2026-12-24_BTC_Mondays_v2.md) checks, the [pattern ideas](results/2026-12-24_Pattern_round1.md), [Tokyo v2](results/2026-12-24_TokyoFix_v2.md), the [gold round](results/2026-12-24_Gold_round1.md) the [other markets](results/2026-12-25_Transfer_v1.md) [search round 1](results/2026-12-25_Search_Round1.md) [round 2](results/2026-12-25_Search_Round2.md) and the [raw materials round](results/2026-12-25_Raw_Materials_v2.md)). The demo pass bar, risk limits and live block are unchanged.
 - **Research pause:** ended 2026-12-22, when the BTC bot started on demo. Research carries on during the demo test. No test runs
   until Rudolph has seen its plan.
 - **Strategy search workflow** (since 2026-12-25; the rule is in the project doc, Step 4): search, sealed check, shadow race, combine. At most 3 ideas locked
@@ -272,7 +272,7 @@ update and at the Monday check-in.
 
 ## 5. Tries count
 
-**564 settings tried** across 46 tests, 4 passed the strict bar (3 ETH and 1 Bitcoin trend versions, none of them the one picked: [ETH v2](results/2026-12-23_ETH_TrendH4_v2.md), [BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). Counted from the standard results files in
+**576 settings tried** across 47 tests, 4 passed the strict bar (3 ETH and 1 Bitcoin trend versions, none of them the one picked: [ETH v2](results/2026-12-23_ETH_TrendH4_v2.md), [BTC v2](results/2026-12-23_BTC_TrendH4_v2.md)). Counted from the standard results files in
 [`results/runs/`](results/runs/) (one entry per setting), leaving out the BTC trend v1b re-run (18 settings, same
 settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`](results/dashboard/notes.json)).
 
@@ -295,7 +295,8 @@ settings with real swap, marked `recheck_of` in [`results/dashboard/notes.json`]
 | Bitcoin bot's rules on other markets: 21 groups, 21 similar versions | 42 | [2026-12-25_MULTI_TRANSFER_v1.json](results/runs/2026-12-25_MULTI_TRANSFER_v1.json) (one row per group, not per market) |
 | Search round 1: seven ideas | 26 | [results/runs/](results/runs/) `2026-12-25_*_SEARCH1*` (one file per idea) |
 | Search round 2: four ideas | 16 | [results/runs/](results/runs/) `2026-12-25_*_SEARCH2*` (one file per idea) |
-| **Total** | **564** | |
+| Raw materials currency idea, refined | 12 | [2026-12-25_FX_RAWMATERIALS_v2.json](results/runs/2026-12-25_FX_RAWMATERIALS_v2.json) |
+| **Total** | **576** | |
 
 **Counted apart:** 3 stock-picker versions (Test 1, 2026-12-23), 18 hold-Bitcoin-in-uptrends versions
 ([2026-12-23](results/2026-12-23_BTC_HoldSwitch_v1.md)), 24 versions of 3x Nasdaq above its average
@@ -323,7 +324,7 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 2. Compare the MT5 trades log with the backtest every Monday (demo running since 2026-12-22). With the same log, run
    `python backtests/demo_calm_labels.py --mt5-log <trades csv>` and commit `results/demo_calm_labels.json`: it notes whether each trade opened
    in a calm, middle or wild market. Information only, since 25 Dec: the bot never sees it, and it plays no part in the step 9 grade.
-3. Search rounds 1 and 2 are done ([round 2](results/2026-12-25_Search_Round2.md)). No round 3. If Rudolph says yes: a plan to refine the raw materials idea
-   ([workflow](docs/strategy-search.md)).
+3. Search rounds 1 and 2 are done ([round 2](results/2026-12-25_Search_Round2.md)). No round 3, and the raw materials idea is refined and dropped
+   ([result](results/2026-12-25_Raw_Materials_v2.md)). Next search work waits for Rudolph ([workflow](docs/strategy-search.md)).
 
 **Also open:** [PR 1](https://github.com/rudolphkritzinger/tradingbot1.0/pull/1) (US500 data check and loader, a research PR) has been open since 2026-12-14.

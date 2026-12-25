@@ -304,8 +304,14 @@
   "2026-12-25_FX_SEARCH2K_v1": {
    "order": 48,
    "idea": "Search round 2. Trade the Australian, New Zealand and Canadian dollars when they lag behind raw materials. 2005 to 2022.",
-   "grade": "Potential",
-   "grade_note": "PF up to 1.21, but it trades too rarely for the bar. 2023-2025 not opened"
+   "grade": "Drop",
+   "grade_note": "PF up to 1.21 here, but its refining round failed: the new currencies mostly lost"
+  },
+  "2026-12-25_FX_RAWMATERIALS_v2": {
+   "order": 49,
+   "idea": "The raw materials currency idea, refined once: the same rule on 12 currency pairs. 2005 to 2022.",
+   "grade": "Drop",
+   "grade_note": "0 of 12 versions qualified. New pairs PF 0.72 to 1.06. 2023-2025 not opened"
   }
  }
 }

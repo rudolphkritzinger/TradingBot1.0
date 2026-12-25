@@ -10,7 +10,10 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as cf
+import json
 from pathlib import Path
+
+import numpy as np
 
 import search_round1 as S
 import search_round2 as R
@@ -40,6 +43,19 @@ S.TAG, S.SCRIPT, S.REPORT = "RAWMATERIALS_v2", "backtests/raw_materials_v2.py", 
 S.FOUND, S.CHECKED = S.RESULTS / "2026-12-25_Raw_Materials_v2_practice.json", S.RESULTS / "2026-12-25_Raw_Materials_v2_check.json"
 
 
+def old_and_new(data):
+    """Splits each version's trades into the three pairs of round 2 and the pairs added now. Added after the run, to explain the result."""
+    doc, listed, out = json.loads(S.FOUND.read_text()), json.loads((data / f"practice_trades_{S.ROUND}.json").read_text()), {}
+    for i, v in enumerate(doc["ideas"]["L"]["versions"]):
+        part = {}
+        for word, old in (("old_pairs", True), ("new_pairs", False)):
+            r = np.array([x[3] for x in listed[f"L{i}"] if (x[1] in ("AUDUSD", "NZDUSD", "USDCAD")) == old])
+            part[word] = dict(trades=len(r), pf=round(S.pf(r), 2))
+        out[v["version"]] = part
+    doc["ideas"]["L"]["old_and_new_pairs"] = out
+    S.FOUND.write_text(json.dumps(doc, indent=1) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True)
@@ -48,13 +64,13 @@ def main():
     a = ap.parse_args()
     if a.test:
         S.test()
-        S.GRID = {"L": [("all twelve", 1, 2)]}
-        R.test(a.data / "practice", decisions)
+        R.test(a.data / "practice", lambda idea, v, folder: decisions(idea, ("all twelve", 1, 2), folder))
     if a.export:
         S.export(a.data)
     with cf.ProcessPoolExecutor(4) as pool:
         if a.search:
             S.search(a.data, pool)
+            old_and_new(a.data)
         if a.check:
             S.check(a.data, pool)
 

@@ -29,7 +29,7 @@ used it for trend ideas.** From 1 January 2027 every new week is fresh.
 | Other metals, energy, farm goods, indices, currencies, bonds, 10 newer coins, 140 US stocks (4-hour bars) | 2005 to 2025 (coins 2019 on, stocks 2016 on), trend ideas only | 2026, not downloaded | The Bitcoin rules on 21 groups; 2023 to 2025 opened once on 2026-12-25 ([result](../results/2026-12-25_Transfer_v1.md), [plan](../results/plans/2026-12-25_Transfer_v1_plan.md)) |
 | 13 indices (not US500, Nasdaq, US 30 or Germany 30), 6 dollar pairs, 3 linked pairs, 9 raw materials, 25 coins, 136 US stocks | Up to 2022, for bounce and time-of-day ideas | 2023 to 2025, and 2026, for bounce and time-of-day ideas | Search round 1 locked nothing, so its sealed years were not opened ([result](../results/2026-12-25_Search_Round1.md)). A weaker seal: trend ideas were scored on 2023 to 2025 |
 | 25 coins | 2018 to 2025, for ideas about following Bitcoin late | 2026 | 2023 to 2025 opened once on 2026-12-25 ([result](../results/2026-12-25_Search_Round2.md)) |
-| Japan 225, Euro 50, US 2000 after fear jumps; AUD, NZD and CAD against raw materials; the crowded side in coins | Up to 2022 | 2023 to 2025, and 2026 | Not locked in round 2, so not opened ([result](../results/2026-12-25_Search_Round2.md)) |
+| Japan 225, Euro 50, US 2000 after fear jumps; AUD, NZD, CAD, NOK, ZAR and MXN against raw materials; the crowded side in coins | Up to 2022 | 2023 to 2025, and 2026 | Nothing locked, so not opened ([round 2](../results/2026-12-25_Search_Round2.md), [raw materials round](../results/2026-12-25_Raw_Materials_v2.md)) |
 
 ## Rules
 1. An idea opens a sealed set once, with its settings locked. No second look, whatever the result.
