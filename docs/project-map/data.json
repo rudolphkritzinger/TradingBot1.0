@@ -4772,6 +4772,90 @@
    ],
    "tags": "shadow race 30 trades 100 trades luck challenger replace bot",
    "watch": "a new race pass bar, or real race results."
+  },
+  {
+   "id": "faq-prices",
+   "branch": "faq",
+   "faq": "testing",
+   "type": "topic",
+   "date": "2026-12-25",
+   "title": "What does \"the prices we have\" mean?",
+   "text": "The past prices ideas are tested on. They work like exam papers: once you've seen the questions, a good mark proves nothing, so each stretch gives a fair answer only once. For the current search, 2018 to 2022 is the practice paper, 2023 to 2025 is the real exam, and 2026 is the final exam, which stays locked until you say yes. Bitcoin and the main coins have already sat that one for trend ideas. New prices arrive every day, so they never run out, but they are slow. Coins have little history because they are young. Stocks, bonds and gold have free prices going back much further.",
+   "watch": "the price ledger shows which stretches are used up, and it changes with each search round.",
+   "src": [
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M36fDMkbpVagY6YRUK2tJwer"
+    ],
+    [
+     "price-ledger.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/price-ledger.md"
+    ]
+   ],
+   "rel": [
+    "luck",
+    "search-workflow"
+   ],
+   "tags": "unseen history data kept aside sealed holdout 2026 locked exam fresh prices"
+  },
+  {
+   "id": "faq-simulate",
+   "branch": "faq",
+   "faq": "testing",
+   "type": "topic",
+   "date": "2026-12-25",
+   "title": "Can Claude just run simulations until it finds a successful bot?",
+   "text": "Half of it works. Lots of simulations can find good candidates, but only new prices can show which ones are real. Claude simulated a million bots with no edge at all: the best one won 1.68 times what it lost on old prices, then 0.96 times on new ones. So the search tests widely, locks the few best, checks each once on prices kept aside, and then watches the survivors on new prices. You asked for the search to keep going until it finds an edge. It may still come back empty.",
+   "src": [
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3FFzB2XQqCWzHq8FaCfTtMi"
+    ],
+    [
+     "Your message to keep searching",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M39dnY1VyLGQoUDR77MedvBM"
+    ],
+    [
+     "strategy-search.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/strategy-search.md"
+    ]
+   ],
+   "rel": [
+    "search-workflow",
+    "luck",
+    "race-odds"
+   ],
+   "tags": "mass testing brute force keep testing edge lucky winners ton of simulations"
+  },
+  {
+   "id": "faq-improve",
+   "branch": "faq",
+   "faq": "bots",
+   "type": "topic",
+   "date": "2026-12-25",
+   "title": "Should we improve the current Bitcoin bot?",
+   "text": "Not while it's on its demo test, because any rule change restarts the test. We also tried 15 repaired versions on old prices: none passed, and the current rules held up best. The better way is a shadow race: lock a challenger's rules now, and work out on paper what it would have traded on new prices, next to the real bot. A verdict needs about 100 trades, not the 30 Claude first said, and the winner still needs its own demo test.",
+   "watch": "the demo result, or a challenger that finishes its race.",
+   "src": [
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3LPXahTZ8WbMwiJZMZJTeeN"
+    ],
+    [
+     "2026-12-23_Trend_Repairs_v3.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Trend_Repairs_v3.md"
+    ],
+    [
+     "2026-12-25_Shadow_Race_odds.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Shadow_Race_odds.md"
+    ]
+   ],
+   "rel": [
+    "btc-leave",
+    "race-odds",
+    "search-workflow"
+   ],
+   "tags": "change tweak upgrade replace challenger shadow race"
   }
  ]
 }
