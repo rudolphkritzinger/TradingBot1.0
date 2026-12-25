@@ -32,7 +32,7 @@ The currency player had cleared the "star" lines, only because holding the S&P 5
 
 ## What was checked
 - Hiding the future changes nothing in the past. A second calculation of the currency player in plain loops gives the same daily results.
-- 0 of 40 searches with players that earn nothing locked a team.
+- **10 of 40** searches with players that earn nothing locked a team, so luck alone got through this bar 1 time in 4. _Corrected the same day: the first count, 0 of 40, was wrong, see [round 17](2026-12-25_Search_Round17.md)._
 - Costs were half the spread of 2024, doubled. That is a guess for the 1990s, and it decides the result for the raw materials. But even with no costs at all, none of them went above 0.70.
 - The weekly resizing trades a lot, 28 to 49 times the account a year for the main materials players. Slower trading would help, but trying that now would be tuning after seeing the answer.
 

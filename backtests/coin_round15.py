@@ -95,13 +95,13 @@ C.judge = judge
 
 def luck(a, seeds):
     S = Trends(a, C.OLD)
-    H, (L, L2, _) = S.holding(a), C.all_lines(S)
+    H, (L, _, _) = S.holding(a), C.all_lines(S)
     days = next(iter(L.values())).index.to_numpy()
     n = []
     for s in seeds:
         rng = np.random.default_rng(s)
         move = {p: int(rng.integers(60, len(days) - 60)) for p in C.PLAYERS}
-        A, A2 = ({(p, i): pd.Series(np.roll(x.to_numpy() - L[p, i].mean() + add, move[p]), x.index) for (p, i), x in X.items()} for X, add in ((L, 0.0), (L2, 1e-12)))
+        A, A2 = ({(p, i): pd.Series(np.roll(x.to_numpy() - L[p, i].mean() + add, move[p]), x.index) for (p, i), x in X.items()} for X, add in ((L, 0.0), (L, 1e-12)))      # as in round 12: with the double-cost lines every fake would lose and none would ever be tried
         n.append(len(C.choose(A, judge(A, A2, H, days)[1], H, days)))
     print("searches with players that earn nothing that locked something:", sum(v > 0 for v in n), "of", len(n))
 

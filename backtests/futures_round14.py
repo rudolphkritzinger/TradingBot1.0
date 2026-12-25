@@ -197,7 +197,8 @@ def main():
             rng = np.random.default_rng(seed)
             shift = {p: int(rng.integers(250, len(sp) - 250)) for p in PLAYERS}
             move = lambda Q, base: {k: pd.Series(np.roll(Q[k] - base[k].mean(), shift[k[0]]), sp.index) for k in Q}  # noqa: E731
-            n.append(len(judge(move(L, L), move(L2, L), sp)[2]))
+            fake = move(L, L)
+            n.append(len(judge(fake, {k: x + 1e-12 for k, x in fake.items()}, sp)[2]))      # with the double-cost lines every fake would lose and none would be tried
         print("luck seeds", a.luck, "searches that locked something:", sum(v > 0 for v in n), "of", len(n))
     if a.check:
         check(a)

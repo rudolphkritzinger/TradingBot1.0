@@ -81,6 +81,7 @@ def choose(L, q, H, days):
             m = pd.Series(np.log1p(x)).groupby(pd.Series(days.astype("datetime64[D]").astype("datetime64[M]"))).transform("sum")
             top = sorted(set(m.round(12)), reverse=True)[:BEST]
             keep.append(C.pay(x[~m.round(12).isin(top).to_numpy()]) > 0)
+        keep = np.array(keep)
         q = q.assign(good=q.good & keep, partner=q.partner & keep)
     return OLD_CHOOSE(L, q, H, days)
 

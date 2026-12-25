@@ -27,7 +27,7 @@ The tickets were not too dear. For "standing still, monthly" the two sold Bitcoi
 ## What was checked
 - Hiding the future changes nothing in the past. The end result of every "standing still" sale, worked out by hand, matches the engine.
 - No sale lost more than its limit.
-- 0 of 40 searches with players that earn nothing locked a team.
+- 0 of 40 searches with players that earn nothing locked a team. _Counted again the same day after a mistake, with the same outcome, see [round 17](2026-12-25_Search_Round17.md)._
 - Not in the test: real quotes (only trades were available), and money held in coins instead of dollars.
 
 ## What it means
