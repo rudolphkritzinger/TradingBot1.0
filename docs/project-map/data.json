@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "special-moments-of-companies",
+   "name": "Special moments of companies",
+   "market": "US stocks",
+   "grade": "drop",
+   "step": 4,
+   "text": "Bets against new companies lose badly in wild years; waiting for takeovers pays less than holding.",
+   "src": [
+    [
+     "2026-12-25_Search_Round20.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round20.md"
+    ]
+   ]
+  },
+  {
    "id": "selling-coins-for-a-later-date",
    "name": "Selling coins for a later date",
    "market": "Bitcoin and ETH futures",
@@ -4695,6 +4709,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round20",
+   "branch": "ideas",
+   "idea": [
+    "special-moments-of-companies"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 20: takeovers, share splits and new listings",
+   "text": "Trade US companies at special moments, July 2016 to 2020. Owning companies that are being taken over grew 3.7% a year, less than holding for its risk. Bets against new listings lost heavily in 2020. Nothing locked, and 2021 to 2025 stays unopened for these ideas.",
+   "src": [
+    [
+     "2026-12-25_Search_Round20.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round20.md"
+    ],
+    [
+     "2026-12-25_Search_Round20_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round20_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round19",
+    "search-workflow"
+   ],
+   "tags": "merger arbitrage IPO lock-up reverse split stock split takeover US stocks"
+  },
+  {
    "id": "search-round19",
    "branch": "ideas",
    "idea": [
@@ -5421,7 +5466,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Nineteen rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
