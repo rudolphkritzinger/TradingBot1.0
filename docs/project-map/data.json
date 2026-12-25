@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "what-bitcoin-owners-do",
+   "name": "What Bitcoin owners do",
+   "market": "BTC",
+   "grade": "drop",
+   "step": 4,
+   "text": "The records of the Bitcoin network picked good moments until 2022, and no better than random dates since.",
+   "src": [
+    [
+     "2026-12-25_Search_Round29.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round29.md"
+    ]
+   ]
+  },
+  {
    "id": "get-paid-for-waiting",
    "name": "Get paid for waiting",
    "market": "48 futures markets",
@@ -4821,6 +4835,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round29",
+   "branch": "ideas",
+   "idea": [
+    "what-bitcoin-owners-do"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 29: what Bitcoin owners do",
+   "text": "Own Bitcoin or stay out, going by the public records of its network. Two teams beat holding on two old stretches, 2013 to March 2018 and April 2018 to 2022. On their one check, 2023 to 2025, they grew 25.7% and 26.5% a year at a 20% worst drop, and holding grew 42.0%. Their timing was no better than random dates.",
+   "src": [
+    [
+     "2026-12-25_Search_Round29.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round29.md"
+    ],
+    [
+     "2026-12-25_Search_Round29_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round29_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round28",
+    "search-workflow"
+   ],
+   "tags": "on-chain active addresses hash ribbons whales hodl waves miners bitcoin timing"
+  },
+  {
    "id": "search-round28",
    "branch": "ideas",
    "idea": [
@@ -5830,7 +5875,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-eight rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-nine rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
