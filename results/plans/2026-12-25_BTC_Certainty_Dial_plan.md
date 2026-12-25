@@ -84,3 +84,14 @@ What follows is a look at that lead, not a second chance for it to pass.
 - **N. Luck in test F.** How often shifted dials pass test F by chance.
 - Fix: the "1.5x at a new peak" brake in test H never switched on, because the peak included open profits. It now uses the closed balance.
 - Three reverse brakes (1.5x while below the peak) ran without being in the plan. They are reported as extras.
+
+## Second addition, written after K to N and before the runs below
+None of the 36 ladders passed. The nearest miss still halved in 25.7% of runs, needed trades of 7.8x the account, and got much worse if calm means nothing. One thing stood out: at 5% the
+3x rule **refuses** the calm trades instead of making them smaller. So a last round asks what does work.
+
+- **O. Between 2.5% and 5%.** Normal 2.5%; certain 2.5% (only cutting the wild trades), 3%, 3.5%, 4% or 5%; wild 2.5%, 1.25%, 0.5% or none. Certain = calmest third, calmest tenth, or the
+  best third of the calm score (L). Trade-size limit: 3x refusing (today), 3x shrinking the trade to fit, 5x shrinking. The same four checks as K, against a flat 2.5% with the same limit rule.
+  Checks 3 and 4 only run where 1 and 2 pass.
+- **P. What win rate 5% needs.** A simple coin-toss account, 158 trades in three years, losers -1.02R, average result held at +0.13R (weak) or +0.37R (backtest): the win rate at which a flat 5%
+  halves in at most 1 run in 4.
+- With this many ladders, some pass by luck. Whatever passes is a proposal to watch on the demo, not a setting to switch on.
