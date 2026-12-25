@@ -85,7 +85,7 @@ def pool(a, folder, end, times=1, fee_share=1.0):
         p = d.c.groupby(d.index // 86400).last()
         up = (p > p.rolling(200).mean()).astype(float).shift(2).reindex(days).fillna(0)
         x, w = x + .5 * up * p.pct_change().reindex(days).fillna(0), w + [.5 * up]
-    w = pd.concat(w, axis=1)
+    w = pd.concat(w, axis=1, keys=["BTC", "ETH"])
     R["coinhold"], on["coinhold"] = x - turnover(w) * COST["coinhold"] * times, ones
     ent["coinhold"] = np.concatenate([starts(w[c]) for c in w])
     # the other coins
@@ -339,8 +339,9 @@ def main():
     ap = argparse.ArgumentParser()
     for k in ("data", "coins", "exness"):
         ap.add_argument(f"--{k}", type=Path, required=True)
-    for k in ("test", "search", "luck", "check"):
+    for k in ("test", "search", "check"):
         ap.add_argument(f"--{k}", action="store_true")
+    ap.add_argument("--luck", type=int, nargs=2, help="first seed and last seed + 1; the plan uses 0 40, in parts if you like")
     a = ap.parse_args()
     if a.test:
         test(a)
@@ -364,7 +365,7 @@ def main():
                                          locked=rows, teams=[["+".join(x.team), round(x.main, 1), round(x.double, 1), round(x.half_fee, 1), round(x.near, 2), round(x.entries), bool(x.good)] for x in keep.itertuples()]),
                                     default=float) + "\n")
     if a.luck:
-        luck(a)
+        luck(a, range(*a.luck))
     if a.check:
         if CHECKED.exists():
             raise SystemExit("The kept-aside years were already opened. No second look.")
@@ -388,10 +389,10 @@ def main():
         CHECKED.write_text(json.dumps(dict(years="2023 to 2025", opened="2026-12-25", yardsticks={k: dict(zip(("bot", "hold Bitcoin", "hold Nasdaq"), g[-3:].round(2).tolist())) for k, g in G.items()}, bot_size_fixed_before=f, rows=rows), indent=1, default=float) + "\n")
 
 
-def luck(a, times=40):
+def luck(a, seeds):
     """The same search with players that earn nothing: every line except the Bitcoin bot loses its average gain and is shifted in time."""
     n = []
-    for s in range(times):
+    for s in seeds:
         rng = np.random.default_rng(s)
         shift = {m: int(rng.integers(100, 1200)) for m in POOL}
 
@@ -407,8 +408,9 @@ def luck(a, times=40):
         B = LUCK_BOOKS(a, fake)
         got = search(B, reshuffle=True)
         n.append((int(got[1].good.sum()) if len(got[1]) else 0, len(got[2])))
+        print("luck seed", s, *n[-1], flush=True)
     n = np.array(n)
-    print(f"luck, {times} searches with players that earn nothing: teams over the bar on average {n[:, 0].mean():.1f}, locked on average {n[:, 1].mean():.2f}, at least one locked in {100 * (n[:, 1] > 0).mean():.0f}%, five or more in {100 * (n[:, 1] >= 5).mean():.0f}%")
+    print(f"luck, {len(n)} searches with players that earn nothing: teams over the bar on average {n[:, 0].mean():.1f}, locked on average {n[:, 1].mean():.2f}, at least one locked in {100 * (n[:, 1] > 0).mean():.0f}%, five or more in {100 * (n[:, 1] >= 5).mean():.0f}%")
 
 
 CACHE = {}
