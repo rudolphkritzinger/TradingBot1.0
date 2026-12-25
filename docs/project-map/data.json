@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "selling-coins-for-a-later-date",
+   "name": "Selling coins for a later date",
+   "market": "Bitcoin and ETH futures",
+   "grade": "drop",
+   "step": 4,
+   "text": "Earns a little above cash, too little for leaving the coins with an exchange.",
+   "src": [
+    [
+     "2026-12-25_Search_Round19.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round19.md"
+    ]
+   ]
+  },
+  {
    "id": "following-company-news",
    "name": "Following company news",
    "market": "US stocks",
@@ -4681,6 +4695,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round19",
+   "branch": "ideas",
+   "idea": [
+    "selling-coins-for-a-later-date"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 19: selling Bitcoin for a later date",
+   "text": "Own Bitcoin or ETH and sell the future that ends on a fixed date, so the premium is known from the start. The best player grew 4.5% a year above cash in 2020 to 2025, about 2.5% since 2022: too little for leaving the coins with an exchange. Nothing locked, and September 2017 to 2019 stays unopened.",
+   "src": [
+    [
+     "2026-12-25_Search_Round19.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round19.md"
+    ],
+    [
+     "2026-12-25_Search_Round19_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round19_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round18",
+    "search-workflow"
+   ],
+   "tags": "basis cash and carry dated futures quarterly premium Deribit funding"
+  },
+  {
    "id": "search-round18",
    "branch": "ideas",
    "idea": [
@@ -5376,7 +5421,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Eighteen rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Nineteen rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
