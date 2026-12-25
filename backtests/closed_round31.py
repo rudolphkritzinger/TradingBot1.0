@@ -21,6 +21,10 @@ G.FOUND, G.CHECKED = G.RESULTS / "2026-12-26_Search_Round31_practice.json", G.RE
 G.OLD, G.NEW, G.OPENED = ("2006-07-01", "2016-12-31"), ("2017-01-01", "2025-12-31"), "2026-12-26"
 G.PLAYERS = dict(rebound=("fell behind its neighbours in the past weeks", HEDGE, (21, 10, 42)), cheap=("fell behind its neighbours over the past year or so", HEDGE, (250, 125, 375)),
                  january=("the year's losers, sold for tax in December", HEDGE, (10, 5, 15)), panic=("own them all after savers fled", HEDGE, (60, 30, 120)))
+if "--refined" in sys.argv:                                            # the one refining round, plan part 2
+    G.PLAYERS = dict(taxloss=("only real losers of the year, bought in three parts in December", HEDGE, (20, 10, 33)))
+    G.FOUND, G.CHECKED = (f.with_name(f.name.replace("Round31", "Round31b")) for f in (G.FOUND, G.CHECKED))
+    sys.argv.remove("--refined")
 G.TOP = 3.0
 G.STAR, G.PARTNER, G.CHECK = .7, (1.0, .7, .8), (.7, .5)
 COST, COST_INDEX, BORROW = .0010, .0002, .005 / 252                    # per dollar traded: funds, index funds; a day's fee for selling index funds short
@@ -72,11 +76,11 @@ class Boxes(G.Markets):
             beta[i], gap[i] = b, day[i] - day[i] @ W.T
         return beta, pd.DataFrame(gap, self.days, self.f.columns)
 
-    def lowest(self, s):
-        """Equal money in the lowest fifth."""
+    def lowest(self, s, share=.2, below=np.inf):
+        """Equal money in the lowest fifth, and only in funds below `below`. With fewer than 20 left, part of the money stays idle."""
         s = s.where(self.live)
-        k = (s.notna().sum(axis=1) / 5).round()
-        w = s.rank(axis=1, method="first").le(k, axis=0).astype(float)
+        k = (s.notna().sum(axis=1) * share).round()
+        w = (s.rank(axis=1, method="first").le(k, axis=0) & (s < below)).astype(float)
         return w.div(w.sum(axis=1).clip(lower=1 / SLOT), axis=0)
 
     def kept(self, s, when):
@@ -97,18 +101,24 @@ class Boxes(G.Markets):
         if player in ("rebound", "cheap"):
             g = self.gap.rolling(n, min_periods=int(n * .8)).sum() / self.gap.rolling(250, min_periods=150).std()
             return self.kept(g, (week if player == "rebound" else self.month).to_numpy())
+        if player == "taxloss":
+            return sum(self.december(d, n / 100, 0) for d in (5, 10, 15)) / 3
         if player == "january":
-            year = pd.Series(self.days.year, self.days)
-            left = (pd.Series([np.busday_count(d.date(), f"{d.year}-12-31") for d in self.days], self.days) + 1)      # weekdays left, from the calendar
-            so_far = np.log1p(self.f.fillna(0)).groupby(year.to_numpy()).cumsum()
-            buy = (left <= n) & (left.shift().fillna(999) > n)
-            w = self.lowest(so_far).where(buy)
-            w.loc[(self.days.month == 1) & (self.days.day >= 29) | (self.days.month == 2) & (self.days.day <= 5)] = 0.0
-            return w.ffill()
+            return self.december(n)
         a = self.alone(everything.where(self.month).ffill())
         g = a.rolling(n).sum()
         z = (-g / g.rolling(1000, min_periods=125).std()).clip(0, 2) / 2
         return everything.where(self.month).ffill().mul((z * 4).round() / 4, axis=0).where(week).ffill()
+
+    def december(self, n, share=.2, below=np.inf):
+        """The year's losers, bought n weekdays before the end of the year and held until the end of January."""
+        year = pd.Series(self.days.year, self.days)
+        left = (pd.Series([np.busday_count(d.date(), f"{d.year}-12-31") for d in self.days], self.days) + 1)      # weekdays left, from the calendar
+        so_far = np.log1p(self.f.fillna(0)).groupby(year.to_numpy()).cumsum()
+        buy = (left <= n) & (left.shift().fillna(999) > n)
+        w = self.lowest(so_far, share, below).where(buy)
+        w.loc[(self.days.month == 1) & (self.days.day >= 29) | (self.days.month == 2) & (self.days.day <= 5)] = 0.0
+        return w.ffill()
 
     def alone(self, w):
         """What the funds in `w` made each day beyond the index funds that move with them, without costs."""
@@ -132,7 +142,7 @@ class Boxes(G.Markets):
 
 
 G.YEAR = 252
-G.Markets, base, NONE = Boxes, G.judge, 0
+G.Markets, base = Boxes, G.judge
 
 
 def judge(L, L2, sp):
@@ -176,7 +186,7 @@ if __name__ == "__main__":
         print("funds that can be bought, by year:", S.live.sum(axis=1).groupby(S.days.year).median().to_dict())
         b = S.f.where(S.live).stack()
         print("largest days outside 2008:", b[(b.abs() > .3) & (b.index.get_level_values(0).year != 2008)].round(2).to_dict())
-        w = S.wanted("january", 10).sum(axis=1)["2012-12-01":"2013-02-15"]
+        w = S.december(10).sum(axis=1)["2012-12-01":"2013-02-15"]
         print("January bet:", w.index[w > 0][0].date(), "to", w.index[w > 0][-1].date())
     else:
         G.main()
