@@ -7,9 +7,10 @@ unless it links to a source.
 **In plain words:** we hold auditions. Lots of ideas try out on old prices. The best three sing once for judges who have never heard them. The survivors
 then perform live every week, on paper. The ones that keep doing well join one band.
 
-**Status:** three search rounds ran on 2026-12-25. Rounds [1](../results/2026-12-25_Search_Round1.md) and [2](../results/2026-12-25_Search_Round2.md) found nothing, and the raw
+**Status:** four search rounds ran on 2026-12-25. Rounds [1](../results/2026-12-25_Search_Round1.md) and [2](../results/2026-12-25_Search_Round2.md) found nothing, and the raw
 materials idea was refined once and dropped ([result](../results/2026-12-25_Raw_Materials_v2.md)). [Round 3](../results/2026-12-25_Search_Round3.md) found a **team of five** that beats the Bitcoin
-bot and holding at the same worst drop. It waits for its 2026 check, which needs Rudolph's yes. Nobody races yet.
+bot and holding at the same worst drop. It is flagged for 2026, to be used only if no better team turns up (Rudolph,
+2026-12-25). Rudolph wants 5 to 10 teams as good or better. [Round 4](../results/2026-12-25_Search_Round4.md) tried 957 teams, locked 7, and 3 passed. Nobody races yet.
 
 **The search doesn't stop until there is an edge** (Rudolph, 2026-12-25): "Edge must be better than my bitcoin bot, and must be better than simply holding". Claude's reading, fixed
 before round 3: **sized to the same 20% worst drop, it grows at least 1.1 times as fast as the Bitcoin bot and faster than holding Bitcoin or the Nasdaq.** The plain total return is
@@ -25,6 +26,8 @@ reported beside it. From round 3 on, a team's trades are counted together: 50 or
 | 4. Combine | The race's own trades | One bot on its own demo account |
 
 How it fits the roadmap: steps 1 and 2 are roadmap steps 4 and 6. The race comes between roadmap steps 6 and 8. A race never replaces the demo test (step 9).
+
+**Team rounds may lock up to 10**, instead of 3, when the teams differ (daily results move together at 0.80 or less) and the luck count is reported. Since round 4, for Rudolph's 5 to 10 teams.
 
 ## 1. Search widely
 - One **round** at a time. The plan lists every idea, its reason to work, every version, the practice years and the sealed prices. It is committed before

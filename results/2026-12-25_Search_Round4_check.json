@@ -1,0 +1,378 @@
+{
+ "years": "2023 to 2025",
+ "opened": "2026-12-25",
+ "yardsticks": {
+  "main": {
+   "bot": 42.15,
+   "hold Bitcoin": 42.22,
+   "hold Nasdaq": 28.28
+  },
+  "double": {
+   "bot": 33.41,
+   "hold Bitcoin": 42.22,
+   "hold Nasdaq": 28.28
+  },
+  "half_fee": {
+   "bot": 42.15,
+   "hold Bitcoin": 42.22,
+   "hold Nasdaq": 28.28
+  }
+ },
+ "bot_size_fixed_before": {
+  "growth_pct": 37.880846395924664,
+  "drop_pct": 18.083619750583512,
+  "total_pct": 162.18467758647702,
+  "size": 6.847796875000002,
+  "years": {
+   "2023": 72.1,
+   "2024": 41.3,
+   "2025": 7.9
+  }
+ },
+ "rows": [
+  {
+   "team": [
+    "eth",
+    "bonds",
+    "carry",
+    "altfees",
+    "coinhold"
+   ],
+   "name": "ETH bot + month-end bonds + Bitcoin and ETH fees + other coins' fees + coins in uptrends",
+   "growth_pct": 54.57418560744658,
+   "drop_pct": 19.999999181007887,
+   "total_pct": 269.4369739849398,
+   "size": 0.05873957061767579,
+   "years": {
+    "2023": 50.2,
+    "2024": 50.1,
+    "2025": 63.9
+   },
+   "double": 43.570799312691854,
+   "half_fee": 49.666536231504345,
+   "reshuffled": 75.5,
+   "size_fixed_before": {
+    "growth_pct": 55.4795329248968,
+    "drop_pct": 20.533729370151033,
+    "total_pct": 275.9679938979284,
+    "size": 0.06052998352050781,
+    "years": {
+     "2023": 50.5,
+     "2024": 50.8,
+     "2025": 65.7
+    }
+   },
+   "checks": {
+    "better_than_bot": true,
+    "better_than_holding": true,
+    "double_costs": true,
+    "half_the_fee": true,
+    "reshuffled": false,
+    "all_years": true
+   },
+   "passed": false,
+   "as_good_as_five": false
+  },
+  {
+   "team": [
+    "bot",
+    "eth",
+    "carry",
+    "altfees",
+    "dips"
+   ],
+   "name": "Bitcoin bot + ETH bot + Bitcoin and ETH fees + other coins' fees + index dips",
+   "growth_pct": 68.0018001735036,
+   "drop_pct": 19.999996885810013,
+   "total_pct": 374.3468543636302,
+   "size": 0.04939309692382813,
+   "years": {
+    "2023": 69.2,
+    "2024": 82.6,
+    "2025": 53.6
+   },
+   "double": 49.78857906269898,
+   "half_fee": 62.45706754712563,
+   "reshuffled": 92.7,
+   "size_fixed_before": {
+    "growth_pct": 43.78700137573723,
+    "drop_pct": 11.816443783341112,
+    "total_pct": 197.349240448175,
+    "size": 0.028411602020263674,
+    "years": {
+     "2023": 47.5,
+     "2024": 53.2,
+     "2025": 31.6
+    }
+   },
+   "checks": {
+    "better_than_bot": true,
+    "better_than_holding": true,
+    "double_costs": true,
+    "half_the_fee": true,
+    "reshuffled": true,
+    "all_years": true
+   },
+   "passed": true,
+   "as_good_as_five": false
+  },
+  {
+   "team": [
+    "bot",
+    "eth",
+    "altfees",
+    "coinhold",
+    "goldtrend"
+   ],
+   "name": "Bitcoin bot + ETH bot + other coins' fees + coins in uptrends + gold trend",
+   "growth_pct": 73.77403107729721,
+   "drop_pct": 19.99999778887681,
+   "total_pct": 424.95114544747673,
+   "size": 0.025591007232666017,
+   "years": {
+    "2023": 83.5,
+    "2024": 72.0,
+    "2025": 66.3
+   },
+   "double": 57.44997015668836,
+   "half_fee": 66.3703699168257,
+   "reshuffled": 97.3,
+   "size_fixed_before": {
+    "growth_pct": 97.42027334502022,
+    "drop_pct": 25.48779275440888,
+    "total_pct": 669.7991572399046,
+    "size": 0.03313815307617187,
+    "years": {
+     "2023": 105.8,
+     "2024": 95.8,
+     "2025": 91.0
+    }
+   },
+   "checks": {
+    "better_than_bot": true,
+    "better_than_holding": true,
+    "double_costs": true,
+    "half_the_fee": true,
+    "reshuffled": true,
+    "all_years": true
+   },
+   "passed": true,
+   "as_good_as_five": false
+  },
+  {
+   "team": [
+    "eth",
+    "altfees",
+    "coinhold",
+    "bondtrend",
+    "dips"
+   ],
+   "name": "ETH bot + other coins' fees + coins in uptrends + bond trend + index dips",
+   "growth_pct": 27.47439972962851,
+   "drop_pct": 19.99999835156331,
+   "total_pct": 107.17678284226633,
+   "size": 0.04492729187011718,
+   "years": {
+    "2023": 20.9,
+    "2024": 24.5,
+    "2025": 37.7
+   },
+   "double": 14.830172136983899,
+   "half_fee": 21.79083253784151,
+   "reshuffled": 35.699999999999996,
+   "size_fixed_before": {
+    "growth_pct": 21.768788773125024,
+    "drop_pct": 16.60348741736627,
+    "total_pct": 80.5786927169625,
+    "size": 0.032265403747558596,
+    "years": {
+     "2023": 18.3,
+     "2024": 20.4,
+     "2025": 26.7
+    }
+   },
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": false,
+    "double_costs": false,
+    "half_the_fee": false,
+    "reshuffled": false,
+    "all_years": true
+   },
+   "passed": false,
+   "as_good_as_five": false
+  },
+  {
+   "team": [
+    "bot",
+    "eth",
+    "nasdaq",
+    "carry",
+    "coinhold"
+   ],
+   "name": "Bitcoin bot + ETH bot + Nasdaq trend + Bitcoin and ETH fees + coins in uptrends",
+   "growth_pct": 118.15936927945145,
+   "drop_pct": 19.999999767666665,
+   "total_pct": 938.8515356908016,
+   "size": 0.03966899108886719,
+   "years": {
+    "2023": 222.7,
+    "2024": 102.6,
+    "2025": 58.9
+   },
+   "double": 99.32534828031372,
+   "half_fee": 110.21001480808819,
+   "reshuffled": 96.6,
+   "size_fixed_before": {
+    "growth_pct": 60.04659150665432,
+    "drop_pct": 15.495849771092885,
+    "total_pct": 310.08991336360526,
+    "size": 0.02130798721313476,
+    "years": {
+     "2023": 101.5,
+     "2024": 54.0,
+     "2025": 32.1
+    }
+   },
+   "checks": {
+    "better_than_bot": true,
+    "better_than_holding": true,
+    "double_costs": true,
+    "half_the_fee": true,
+    "reshuffled": true,
+    "all_years": true
+   },
+   "passed": true,
+   "as_good_as_five": true
+  },
+  {
+   "team": [
+    "bot",
+    "carry",
+    "altfees",
+    "coinhold",
+    "bondtrend"
+   ],
+   "name": "Bitcoin bot + Bitcoin and ETH fees + other coins' fees + coins in uptrends + bond trend",
+   "growth_pct": 13.897805869876901,
+   "drop_pct": 19.99999837361367,
+   "total_pct": 47.769483848259206,
+   "size": 0.019844894409179695,
+   "years": {
+    "2023": 32.6,
+    "2024": 11.2,
+    "2025": 0.2
+   },
+   "double": 11.236641411474736,
+   "half_fee": 10.62260089219329,
+   "reshuffled": 8.6,
+   "size_fixed_before": {
+    "growth_pct": 15.501925344669655,
+    "drop_pct": 23.485295541979244,
+    "total_pct": 54.10279337115209,
+    "size": 0.0238952522277832,
+    "years": {
+     "2023": 38.5,
+     "2024": 11.7,
+     "2025": -0.3
+    }
+   },
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": false,
+    "double_costs": false,
+    "half_the_fee": false,
+    "reshuffled": false,
+    "all_years": true
+   },
+   "passed": false,
+   "as_good_as_five": false
+  },
+  {
+   "team": [
+    "bot",
+    "eth",
+    "nasdaq",
+    "altfees",
+    "bondtrend"
+   ],
+   "name": "Bitcoin bot + ETH bot + Nasdaq trend + other coins' fees + bond trend",
+   "growth_pct": 48.147885326791375,
+   "drop_pct": 19.99999895754754,
+   "total_pct": 225.2394401374264,
+   "size": 0.03965589141845703,
+   "years": {
+    "2023": 84.1,
+    "2024": 31.3,
+    "2025": 34.5
+   },
+   "double": 19.76836321533728,
+   "half_fee": 40.792402424785145,
+   "reshuffled": 40.9,
+   "size_fixed_before": {
+    "growth_pct": 25.287862436730247,
+    "drop_pct": 15.888342112840203,
+    "total_pct": 96.69531428093028,
+    "size": 0.023086151123046877,
+    "years": {
+     "2023": 38.3,
+     "2024": 18.3,
+     "2025": 20.3
+    }
+   },
+   "checks": {
+    "better_than_bot": true,
+    "better_than_holding": true,
+    "double_costs": false,
+    "half_the_fee": false,
+    "reshuffled": false,
+    "all_years": true
+   },
+   "passed": false,
+   "as_good_as_five": false
+  },
+  {
+   "team": [
+    "bot",
+    "nasdaq",
+    "bonds",
+    "gold",
+    "carry"
+   ],
+   "name": "Bitcoin bot + Nasdaq trend + month-end bonds + weekend gold + Bitcoin and ETH fees",
+   "growth_pct": 83.87493149971787,
+   "drop_pct": 19.99999968694972,
+   "total_pct": 521.9401980874454,
+   "size": 0.11179933166503908,
+   "years": {
+    "2023": 158.1,
+    "2024": 99.1,
+    "2025": 21.0
+   },
+   "double": 72.86387485911277,
+   "half_fee": 79.03504278758098,
+   "reshuffled": 99.9,
+   "size_fixed_before": {
+    "growth_pct": 61.59783141461064,
+    "drop_pct": 13.301047422201373,
+    "total_pct": 322.1329488209223,
+    "size": 0.059119773864746095,
+    "years": {
+     "2023": 111.2,
+     "2024": 69.3,
+     "2025": 18.1
+    }
+   },
+   "checks": {
+    "better_than_bot": true,
+    "better_than_holding": true,
+    "double_costs": true,
+    "half_the_fee": true,
+    "reshuffled": true,
+    "all_years": true
+   },
+   "passed": true,
+   "as_good_as_five": true
+  }
+ ]
+}
