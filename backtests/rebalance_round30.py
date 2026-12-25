@@ -26,6 +26,11 @@ G.PLAYERS = dict(drift=("funds that rebalance once their mix is off", NAMES, (25
                  after=("the pressure is gone in the new month", NAMES, (5, 3, 8)), hedge=("foreign owners sell dollars after a good month for US shares", NAMES, (4, 2, 6)), wild=("funds that cut their shares when markets get wild", NAMES, (20, 10, 40)))
 G.TOP = 3.0
 G.STAR, G.PARTNER, G.CHECK = .7, (1.0, .7, .8), (.7, .5)
+HOME = dict(GBP="FTSE100", EUR="DAX")                                  # currencies whose own share market is in the files
+if "--refined" in sys.argv:                                            # the one refining round, plan part 2
+    G.PLAYERS = dict(monthend2=("funds that rebalance at month end, three countries", NAMES, (5, 4, 7)), after2=("the pressure is gone in the new month, three countries", NAMES, (5, 4, 7)), hedge2=("owners on both sides hedge their currency", NAMES, (4, 3, 6)))
+    G.FOUND, G.CHECKED = (f.with_name(f.name.replace("Round30", "Round30b")) for f in (G.FOUND, G.CHECKED))
+    sys.argv.remove("--refined")
 RISK, FLOOR, MOST, STEP = .10 / G.YEAR ** .5, .33, 3.0, .25           # a day's usual swing at a full bet; vol never below a third of its 5-year middle; dollars per market; traded when the wish is this much of a full bet away
 LATE = (.5, .35)                                                       # gain for the risk when everything is traded one day later: search, check
 NOW = {}
@@ -73,6 +78,8 @@ class Funds(G.Markets):
                 z = self.score(self.mix(s, b, n)).fillna(0) / (2 * len(pairs)) ** .5
                 w[s], w[b] = -z, z
             return w
+        if player in ("monthend2", "after2", "hedge2"):
+            return self.refined(player, n)
         gap = self.since(self.r.SP500 - self.r.US10)
         z = self.score(gap)
         if player == "monthend":                                       # from the close with n trading days left
@@ -90,6 +97,24 @@ class Funds(G.Markets):
         else:
             hold = (.10 / G.YEAR ** .5 / self.r.SP500.rolling(n, min_periods=n // 2).std()).clip(upper=1.5)
             w.SP500 = self.score(hold - hold.rolling(5).mean())
+        return w
+
+    def refined(self, player, n):
+        """The refining round: the same forced trades in every market we have, with the bet averaged over a window of n-2, n and n+2 days instead of one guess."""
+        w = pd.DataFrame(0.0, self.days, NAMES)
+        for d in (n - 2, n, n + 2):
+            last = (self.left <= d) & (self.left >= 1)
+            if player == "hedge2":                                     # owners on both sides hedge, so the winner's currency is sold
+                for c in FX:
+                    own = self.since(self.r[HOME[c]]).where(self.on[HOME[c]], 0) if c in HOME else 0
+                    w[c] += self.score(self.since(self.r.SP500) - own).where(last, 0).where(self.on[c], 0) / self.on[FX].sum(axis=1).clip(lower=1) / .7 / 3
+                continue
+            count = sum((self.on[a] & self.on[b]).astype(int) for a, b in US + ABROAD).clip(lower=1)
+            for a, b in US + ABROAD:
+                z = self.score(self.since(self.r[a] - self.r[b]).where(self.on[a] & self.on[b])).fillna(0) / (2 * count) ** .5 / 3
+                bet = -z.where(last, 0) if player == "monthend2" else z.where(self.left == 0).ffill(limit=d).where((self.left == 0) | (self.gone < d), 0)
+                w[a] += bet
+                w[b] -= bet
         return w
 
     def held(self, player, n, wait=1):
@@ -121,7 +146,7 @@ def judge(L, L2, sp):
     earns, rows, _ = base(L, L2, sp)
     locked, real = [], L2[next(iter(L2))] is NOW.get("L2")
     for r in [r for r in rows if r["star"]] + [r for r in rows if r["partner"] and not r["star"]]:
-        if r["team"] == ["monthend"] or len(locked) == 3 or any(len(set(r["team"]) ^ set(q["team"])) < 2 for q in locked):
+        if r["team"] in (["monthend"], ["monthend2"]) or len(locked) == 3 or any(len(set(r["team"]) ^ set(q["team"])) < 2 for q in locked):
             continue
         if real:                                                     # fakes skip this line, so the luck count is on the strict side
             r["late"] = NOW["S"].late(r["team"])
@@ -138,7 +163,7 @@ def lines(M, how=G.lines):
 
 
 def extra(M, t):
-    rest = [p for p in t if p != "monthend"]
+    rest = [p for p in t if not p.startswith("monthend")]
     x = G.pay(G.team({(p, G.PLAYERS[p][2][0]): M.line(p, G.PLAYERS[p][2][0])[0] for p in rest}, [(p, G.PLAYERS[p][2][0]) for p in rest]))
     late = M.late(t)
     return dict(late=late, without_monthend=x), dict(late=late >= LATE[1], without_monthend=x >= LATE[1])
@@ -159,6 +184,8 @@ if __name__ == "__main__":
         print("cost, 0.01%:", (1e4 * S.cost[NAMES].loc["1997":].median()).round(2).to_dict(), "first day:", {m: str(S.on[m].idxmax().date()) for m in NAMES})
         z = S.r[NAMES].loc["1997":].div(S.v.shift()).stack()
         print("largest days, in usual days:", z[z.abs() > 9].round(0).to_dict())
+        if "monthend" not in G.PLAYERS:
+            raise SystemExit
         h = S.held("monthend", 5).SP500["2005-03-20":"2005-04-05"]
         print("month-end bet earns on:", [str(d.date()) for d in h.index[h != 0]], "; after:", [str(d.date()) for d in (lambda q: q.index[q != 0])(S.held("after", 5).SP500["2005-03-20":"2005-04-12"])])
     else:
