@@ -1,0 +1,80 @@
+{
+ "years": "2023 to 2025",
+ "opened": "2026-12-25",
+ "rows": [
+  {
+   "version": "team / all five / equal risk",
+   "growth_pct": 94.51,
+   "drop_pct": 20.0,
+   "scale": 0.1,
+   "years": {
+    "2023": 194.2,
+    "2024": 107.3,
+    "2025": 20.7
+   },
+   "double": 79.58,
+   "half_fee": 88.45,
+   "bot": {
+    "main": 42.15,
+    "double": 33.41,
+    "half_fee": 42.15
+   },
+   "hold": {
+    "hold Bitcoin": 42.22,
+    "hold Nasdaq": 28.28
+   },
+   "beats_bot_pct": 99.85,
+   "entries_per_year": 120.97,
+   "checks": {
+    "better_than_bot": true,
+    "better_than_holding": true,
+    "double_costs": true,
+    "half_the_fee": true,
+    "resampled": true,
+    "all_years": true
+   }
+  },
+  {
+   "version": "bot",
+   "growth_pct": 42.15,
+   "drop_pct": 20.0,
+   "scale": 7.61,
+   "years": {
+    "2023": 81.2,
+    "2024": 46.2,
+    "2025": 8.4
+   },
+   "double": 33.41,
+   "half_fee": 42.15,
+   "checks": null
+  },
+  {
+   "version": "hold Bitcoin",
+   "growth_pct": 42.22,
+   "drop_pct": 20.0,
+   "scale": 0.59,
+   "years": {
+    "2023": 77.6,
+    "2024": 64.9,
+    "2025": -1.7
+   },
+   "double": 42.22,
+   "half_fee": 42.22,
+   "checks": null
+  },
+  {
+   "version": "hold Nasdaq",
+   "growth_pct": 28.28,
+   "drop_pct": 20.0,
+   "scale": 0.87,
+   "years": {
+    "2023": 46.4,
+    "2024": 22.1,
+    "2025": 18.2
+   },
+   "double": 28.28,
+   "half_fee": 28.28,
+   "checks": null
+  }
+ ]
+}

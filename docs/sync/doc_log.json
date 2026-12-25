@@ -565,6 +565,18 @@
     "gold-shelf"
    ],
    "seen": "4b709b0d7548"
+  },
+  "2026-12-25 | Don't pause the search": {
+   "map": [
+    "search-dont-stop"
+   ],
+   "seen": "d7e38f5ac73e"
+  },
+  "2026-12-25 | Strategy search round 3": {
+   "map": [
+    "search-round3"
+   ],
+   "seen": "907c85f2ba6e"
   }
  },
  "elsewhere": []

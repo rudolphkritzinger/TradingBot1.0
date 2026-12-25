@@ -32,6 +32,18 @@
    [
     "Open a second Exness demo account for the ETH bot and install a second MT5 in its own folder."
    ]
+  ],
+  [
+   [
+    "Decide whether the team of five may open the 2026 prices once ("
+   ],
+   [
+    "plan",
+    "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Team_2026_check_plan.md"
+   ],
+   [
+    ")."
+   ]
   ]
  ],
  "tries": 576,
@@ -303,6 +315,34 @@
     [
      "2026-12-25_Search_Round2.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round2.md"
+    ]
+   ]
+  },
+  {
+   "id": "team-of-five-ideas-equal-risk",
+   "name": "Team of five ideas, equal risk",
+   "market": "Many markets",
+   "grade": "potential",
+   "step": 4,
+   "text": "Beat the Bitcoin bot and holding at the same worst drop, on 2018-2022 and in its one check on 2023-2025. Four of the five members had seen those years.",
+   "src": [
+    [
+     "2026-12-25_Search_Round3.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round3.md"
+    ]
+   ]
+  },
+  {
+   "id": "earn-bitcoin-and-eth-funding-fees",
+   "name": "Earn Bitcoin and ETH funding fees",
+   "market": "Bitcoin and coins",
+   "grade": "potential",
+   "step": 4,
+   "text": "12% to 15% a year on 2020-2022 with tiny drops, but exchange risk is not in the test. Not possible on Exness.",
+   "src": [
+    [
+     "2026-12-25_Search_Round3.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round3.md"
     ]
    ]
   },
@@ -4347,6 +4387,67 @@
    "tags": "transfer stocks sectors health care medical energy metals currencies indices bonds recent years improving S&P 500"
   },
   {
+   "id": "search-round3",
+   "branch": "ideas",
+   "idea": [
+    "team-of-five-ideas-equal-risk",
+    "earn-bitcoin-and-eth-funding-fees"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "potential",
+   "title": "Search round 3: a team of five beat the Bitcoin bot",
+   "text": "The Bitcoin bot, the Nasdaq trend, month-end bonds, weekend gold and funding fees share the risk equally. Sized to the same 20% worst drop, the team grew 44.6% a year on July 2018 to 2022 (bot 32.5%) and passed its one check on 2023 to 2025. With the size fixed beforehand it made 61.6% a year there, against 37.9% for the bot. Not proof yet: four of the five members were picked with those years in view, and the fees can't be earned on Exness. 2026 needs your yes.",
+   "src": [
+    [
+     "2026-12-25_Search_Round3.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round3.md"
+    ],
+    [
+     "2026-12-25_Search_Round3_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round3_plan.md"
+    ],
+    [
+     "2026-12-25_Team_2026_check_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Team_2026_check_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-workflow",
+    "search-round2",
+    "luck",
+    "tries"
+   ],
+   "tags": "combine portfolio team funding rate carry perpetual Nasdaq bonds gold equal risk holding"
+  },
+  {
+   "id": "search-dont-stop",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-25",
+   "title": "Search until we find an edge",
+   "text": "You said not to stop until there is an edge that beats your Bitcoin bot and simply holding, and that combining edges is fine. Claude reads better as: sized to the same worst drop, it grows faster. The pass bar doesn't get easier.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "strategy-search.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/strategy-search.md"
+    ]
+   ],
+   "rel": [
+    "search-workflow",
+    "search-round3"
+   ],
+   "tags": "pause stop continue better than holding"
+  },
+  {
    "id": "raw-materials-v2",
    "branch": "ideas",
    "idea": [
@@ -4391,7 +4492,7 @@
    "date": "2026-12-25",
    "verdict": "fail",
    "title": "Search round 2: one idea locked, then missed",
-   "text": "Four ideas about late or forced reactions, in 16 versions. One qualified on old prices: coins that follow Bitcoin with a delay. On 2023 to 2025 it made a profit factor of 1.02 (needed 1.2), because the delayed move is now smaller than the cost. The best lead left, currencies of raw-material countries that lag behind raw materials, was then refined once and dropped. No round 3 for now.",
+   "text": "Four ideas about late or forced reactions, in 16 versions. One qualified on old prices: coins that follow Bitcoin with a delay. On 2023 to 2025 it made a profit factor of 1.02 (needed 1.2), because the delayed move is now smaller than the cost. The best lead left, currencies of raw-material countries that lag behind raw materials, was then refined once and dropped.",
    "src": [
     [
      "2026-12-25_Search_Round2.md",
@@ -4460,7 +4561,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Two rounds ran on 25 December: one idea of 11 was locked, and it missed its check. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Three rounds ran on 25 December; round 3 found a team that waits for its 2026 check. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
