@@ -1,0 +1,785 @@
+{
+ "test_id": "2026-12-25_BTC_CHOOSER_v1",
+ "script": "backtests/btc_chooser_v1.py",
+ "start": "2018-03-22",
+ "end": "2025-12-31",
+ "risk_pct": 2.5,
+ "cases": {},
+ "benchmarks": {
+  "bot": {
+   "growth20": 32.38,
+   "scale": 0.679,
+   "end100": 2104.4,
+   "drop": 28.2
+  },
+  "hold": {
+   "growth20": 8.25,
+   "scale": 0.173,
+   "end100": 986.3,
+   "drop": 77.0
+  },
+  "mix": {
+   "growth20": 17.41,
+   "scale": 0.356,
+   "end100": 2373.7,
+   "drop": 48.3
+  }
+ },
+ "benchmarks_fee": {
+  "bot": {
+   "growth20": 30.27,
+   "scale": 0.673,
+   "end100": 1792.1,
+   "drop": 28.4
+  },
+  "hold": {
+   "growth20": 6.3,
+   "scale": 0.162,
+   "end100": 512.9,
+   "drop": 79.0
+  },
+  "mix": {
+   "growth20": 14.1,
+   "scale": 0.329,
+   "end100": 1579.7,
+   "drop": 50.9
+  }
+ },
+ "benchmarks_eth": {
+  "bot": {
+   "growth20": 23.8,
+   "scale": 0.426,
+   "end100": 3698.1,
+   "drop": 41.8
+  },
+  "hold": {
+   "growth20": 5.63,
+   "scale": 0.107,
+   "end100": 531.1,
+   "drop": 90.1
+  },
+  "mix": {
+   "growth20": 16.88,
+   "scale": 0.308,
+   "end100": 2963.2,
+   "drop": 52.9
+  }
+ },
+ "bot_halves": [
+  46.24,
+  22.91
+ ],
+ "hindsight": {
+  "week": {
+   "perfect": {
+    "growth20": 702.13,
+    "scale": 0.917,
+    "end100": 4322615149.4,
+    "drop": 21.7
+   },
+   "decisions": 407,
+   "share": {
+    "cash": 0.28,
+    "bot": 0.26,
+    "hold": 0.46
+   },
+   "curve": {
+    "0.3": {
+     "growth20": 4.3,
+     "end100": 234,
+     "lucky_low": 0.8
+    },
+    "0.35": {
+     "growth20": 10.4,
+     "end100": 827,
+     "lucky_low": 4.5
+    },
+    "0.4": {
+     "growth20": 17.1,
+     "end100": 2808,
+     "lucky_low": 9.7
+    },
+    "0.45": {
+     "growth20": 26.8,
+     "end100": 9846,
+     "lucky_low": 13.2
+    },
+    "0.5": {
+     "growth20": 37.1,
+     "end100": 25918,
+     "lucky_low": 24.0
+    },
+    "0.55": {
+     "growth20": 45.9,
+     "end100": 87941,
+     "lucky_low": 30.0
+    },
+    "0.6": {
+     "growth20": 63.0,
+     "end100": 309231,
+     "lucky_low": 40.0
+    },
+    "0.65": {
+     "growth20": 88.2,
+     "end100": 922992,
+     "lucky_low": 53.2
+    },
+    "0.7": {
+     "growth20": 120.7,
+     "end100": 4074637,
+     "lucky_low": 69.9
+    },
+    "0.75": {
+     "growth20": 165.6,
+     "end100": 11860787,
+     "lucky_low": 89.8
+    },
+    "0.8": {
+     "growth20": 216.1,
+     "end100": 35598256,
+     "lucky_low": 119.2
+    },
+    "0.85": {
+     "growth20": 269.5,
+     "end100": 116014425,
+     "lucky_low": 137.9
+    },
+    "0.9": {
+     "growth20": 430.7,
+     "end100": 407016242,
+     "lucky_low": 170.4
+    },
+    "0.95": {
+     "growth20": 587.3,
+     "end100": 1406282195,
+     "lucky_low": 307.5
+    },
+    "1.0": {
+     "growth20": 702.1,
+     "end100": 4322615149,
+     "lucky_low": 702.1
+    }
+   }
+  },
+  "month": {
+   "perfect": {
+    "growth20": 126.67,
+    "scale": 0.631,
+    "end100": 1770400.2,
+    "drop": 30.4
+   },
+   "decisions": 94,
+   "share": {
+    "cash": 0.31,
+    "bot": 0.23,
+    "hold": 0.46
+   },
+   "curve": {
+    "0.3": {
+     "growth20": 6.4,
+     "end100": 428,
+     "lucky_low": 2.1
+    },
+    "0.35": {
+     "growth20": 9.1,
+     "end100": 749,
+     "lucky_low": 3.6
+    },
+    "0.4": {
+     "growth20": 11.8,
+     "end100": 1137,
+     "lucky_low": 5.1
+    },
+    "0.45": {
+     "growth20": 15.6,
+     "end100": 2488,
+     "lucky_low": 8.5
+    },
+    "0.5": {
+     "growth20": 17.3,
+     "end100": 3920,
+     "lucky_low": 9.8
+    },
+    "0.55": {
+     "growth20": 22.9,
+     "end100": 7487,
+     "lucky_low": 13.5
+    },
+    "0.6": {
+     "growth20": 27.1,
+     "end100": 13501,
+     "lucky_low": 16.9
+    },
+    "0.65": {
+     "growth20": 33.9,
+     "end100": 26599,
+     "lucky_low": 21.3
+    },
+    "0.7": {
+     "growth20": 39.5,
+     "end100": 49307,
+     "lucky_low": 26.6
+    },
+    "0.75": {
+     "growth20": 52.9,
+     "end100": 92118,
+     "lucky_low": 30.6
+    },
+    "0.8": {
+     "growth20": 65.7,
+     "end100": 164958,
+     "lucky_low": 35.5
+    },
+    "0.85": {
+     "growth20": 81.6,
+     "end100": 306329,
+     "lucky_low": 42.4
+    },
+    "0.9": {
+     "growth20": 96.8,
+     "end100": 555458,
+     "lucky_low": 47.4
+    },
+    "0.95": {
+     "growth20": 115.7,
+     "end100": 1004012,
+     "lucky_low": 77.3
+    },
+    "1.0": {
+     "growth20": 126.7,
+     "end100": 1770400,
+     "lucky_low": 126.7
+    }
+   }
+  },
+  "quarter": {
+   "perfect": {
+    "growth20": 102.0,
+    "scale": 0.739,
+    "end100": 132713.5,
+    "drop": 26.4
+   },
+   "decisions": 32,
+   "share": {
+    "cash": 0.16,
+    "bot": 0.41,
+    "hold": 0.44
+   },
+   "curve": {
+    "0.3": {
+     "growth20": 6.5,
+     "end100": 460,
+     "lucky_low": 1.9
+    },
+    "0.35": {
+     "growth20": 7.1,
+     "end100": 594,
+     "lucky_low": 2.7
+    },
+    "0.4": {
+     "growth20": 10.1,
+     "end100": 974,
+     "lucky_low": 4.1
+    },
+    "0.45": {
+     "growth20": 11.1,
+     "end100": 1347,
+     "lucky_low": 4.7
+    },
+    "0.5": {
+     "growth20": 14.1,
+     "end100": 2128,
+     "lucky_low": 6.3
+    },
+    "0.55": {
+     "growth20": 18.3,
+     "end100": 3326,
+     "lucky_low": 8.1
+    },
+    "0.6": {
+     "growth20": 19.7,
+     "end100": 5791,
+     "lucky_low": 10.2
+    },
+    "0.65": {
+     "growth20": 25.9,
+     "end100": 8993,
+     "lucky_low": 12.5
+    },
+    "0.7": {
+     "growth20": 29.3,
+     "end100": 14657,
+     "lucky_low": 14.7
+    },
+    "0.75": {
+     "growth20": 32.2,
+     "end100": 19031,
+     "lucky_low": 15.1
+    },
+    "0.8": {
+     "growth20": 42.3,
+     "end100": 25601,
+     "lucky_low": 20.0
+    },
+    "0.85": {
+     "growth20": 54.4,
+     "end100": 42518,
+     "lucky_low": 21.7
+    },
+    "0.9": {
+     "growth20": 70.6,
+     "end100": 63111,
+     "lucky_low": 25.9
+    },
+    "0.95": {
+     "growth20": 90.3,
+     "end100": 95003,
+     "lucky_low": 45.5
+    },
+    "1.0": {
+     "growth20": 102.0,
+     "end100": 132714,
+     "lucky_low": 102.0
+    }
+   }
+  },
+  "year": {
+   "perfect": {
+    "growth20": 18.9,
+    "scale": 0.239,
+    "end100": 11438.6,
+    "drop": 66.9
+   },
+   "decisions": 8,
+   "share": {
+    "cash": 0.12,
+    "bot": 0.25,
+    "hold": 0.62
+   },
+   "curve": {}
+  }
+ },
+ "versions": {
+  "A|week": {
+   "growth20": 21.33,
+   "scale": 0.33,
+   "end100": 4990.8,
+   "drop": 54.1,
+   "beats": 94.5,
+   "random_median": 8.4,
+   "halves": [
+    30.41,
+    18.65
+   ],
+   "eth": 22.31,
+   "fee": 18.31,
+   "switches": 56,
+   "stops": 0,
+   "hit": 0.364,
+   "share": {
+    "cash": 0.17,
+    "bot": 0.27,
+    "hold": 0.56
+   },
+   "ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "A|month": {
+   "growth20": 15.24,
+   "scale": 0.261,
+   "end100": 3301.0,
+   "drop": 62.2,
+   "beats": 82.1,
+   "random_median": 8.2,
+   "halves": [
+    21.76,
+    24.18
+   ],
+   "eth": 15.82,
+   "fee": 13.23,
+   "switches": 29,
+   "stops": 2,
+   "hit": 0.383,
+   "share": {
+    "cash": 0.17,
+    "bot": 0.28,
+    "hold": 0.56
+   },
+   "ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "B|week": {
+   "growth20": 29.74,
+   "scale": 0.451,
+   "end100": 5571.4,
+   "drop": 40.2,
+   "beats": 93.4,
+   "random_median": 10.6,
+   "halves": [
+    45.77,
+    18.98
+   ],
+   "eth": 14.14,
+   "fee": 27.42,
+   "switches": 80,
+   "stops": 2,
+   "hit": 0.332,
+   "share": {
+    "cash": 0.17,
+    "bot": 0.57,
+    "hold": 0.25
+   },
+   "ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "B|month": {
+   "growth20": 14.32,
+   "scale": 0.31,
+   "end100": 1601.3,
+   "drop": 55.2,
+   "beats": 67.9,
+   "random_median": 11.0,
+   "halves": [
+    15.41,
+    25.26
+   ],
+   "eth": 9.51,
+   "fee": 12.49,
+   "switches": 31,
+   "stops": 2,
+   "hit": 0.351,
+   "share": {
+    "cash": 0.17,
+    "bot": 0.59,
+    "hold": 0.25
+   },
+   "ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "C30|week": {
+   "growth20": 14.58,
+   "scale": 0.332,
+   "end100": 1436.3,
+   "drop": 50.9,
+   "beats": 92.1,
+   "random_median": 7.7,
+   "halves": [
+    23.27,
+    9.07
+   ],
+   "eth": 15.69,
+   "fee": 11.93,
+   "switches": 139,
+   "stops": 4,
+   "hit": 0.351,
+   "share": {
+    "cash": 0.28,
+    "bot": 0.27,
+    "hold": 0.46
+   },
+   "ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "C30|month": {
+   "growth20": 6.33,
+   "scale": 0.224,
+   "end100": 480.9,
+   "drop": 66.5,
+   "beats": 42.1,
+   "random_median": 7.3,
+   "halves": [
+    22.44,
+    -1.5
+   ],
+   "eth": 17.55,
+   "fee": 5.32,
+   "switches": 64,
+   "stops": 5,
+   "hit": 0.309,
+   "share": {
+    "cash": 0.33,
+    "bot": 0.25,
+    "hold": 0.43
+   },
+   "ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "C90|week": {
+   "growth20": 13.79,
+   "scale": 0.299,
+   "end100": 1596.0,
+   "drop": 56.4,
+   "beats": 79.0,
+   "random_median": 9.0,
+   "halves": [
+    32.16,
+    8.65
+   ],
+   "eth": 14.17,
+   "fee": 18.37,
+   "switches": 62,
+   "stops": 0,
+   "hit": 0.354,
+   "share": {
+    "cash": 0.19,
+    "bot": 0.34,
+    "hold": 0.47
+   },
+   "ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "C90|month": {
+   "growth20": 12.11,
+   "scale": 0.277,
+   "end100": 1309.7,
+   "drop": 62.6,
+   "beats": 69.0,
+   "random_median": 8.9,
+   "halves": [
+    28.92,
+    4.48
+   ],
+   "eth": 14.21,
+   "fee": 10.89,
+   "switches": 28,
+   "stops": 2,
+   "hit": 0.34,
+   "share": {
+    "cash": 0.17,
+    "bot": 0.36,
+    "hold": 0.47
+   },
+   "ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "M|week": {
+   "growth20": 19.89,
+   "scale": 0.436,
+   "end100": 1858.1,
+   "drop": 43.1,
+   "beats": 89.9,
+   "random_median": 10.1,
+   "halves": [
+    30.28,
+    11.43
+   ],
+   "eth": 4.83,
+   "fee": 17.35,
+   "switches": 54,
+   "stops": 4,
+   "hit": 0.349,
+   "share": {
+    "cash": 0.32,
+    "bot": 0.39,
+    "hold": 0.29
+   },
+   "ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "M|month": {
+   "growth20": 14.92,
+   "scale": 0.374,
+   "end100": 1316.2,
+   "drop": 46.4,
+   "beats": 79.3,
+   "random_median": 9.6,
+   "halves": [
+    22.53,
+    8.53
+   ],
+   "eth": 3.38,
+   "fee": 13.17,
+   "switches": 33,
+   "stops": 5,
+   "hit": 0.362,
+   "share": {
+    "cash": 0.31,
+    "bot": 0.41,
+    "hold": 0.28
+   },
+   "ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "L|week": {
+   "growth20": 40.47,
+   "scale": 0.437,
+   "end100": 25851.2,
+   "drop": 42.2,
+   "beats": 99.4,
+   "random_median": 14.2,
+   "halves": [
+    55.82,
+    43.55
+   ],
+   "eth": 20.03,
+   "fee": 29.82,
+   "switches": 68,
+   "stops": 0,
+   "hit": 0.351,
+   "share": {
+    "cash": 0.04,
+    "bot": 0.69,
+    "hold": 0.27
+   },
+   "ok": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ]
+  },
+  "L|month": {
+   "growth20": 31.38,
+   "scale": 0.463,
+   "end100": 6496.5,
+   "drop": 38.9,
+   "beats": 94.2,
+   "random_median": 16.4,
+   "halves": [
+    43.89,
+    21.4
+   ],
+   "eth": 16.91,
+   "fee": 28.95,
+   "switches": 28,
+   "stops": 0,
+   "hit": 0.34,
+   "share": {
+    "cash": 0.04,
+    "bot": 0.76,
+    "hold": 0.19
+   },
+   "ok": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    false
+   ]
+  },
+  "V|week": {
+   "growth20": 23.15,
+   "scale": 0.331,
+   "end100": 7088.8,
+   "drop": 53.2,
+   "beats": 90.8,
+   "random_median": 10.2,
+   "halves": [
+    32.69,
+    30.19
+   ],
+   "eth": 26.71,
+   "fee": 36.98,
+   "switches": 77,
+   "stops": 0,
+   "hit": 0.344,
+   "share": {
+    "cash": 0.14,
+    "bot": 0.48,
+    "hold": 0.37
+   },
+   "ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  "V|month": {
+   "growth20": 14.62,
+   "scale": 0.26,
+   "end100": 3004.2,
+   "drop": 62.5,
+   "beats": 73.8,
+   "random_median": 10.3,
+   "halves": [
+    21.57,
+    22.7
+   ],
+   "eth": 16.35,
+   "fee": 12.64,
+   "switches": 32,
+   "stops": 2,
+   "hit": 0.34,
+   "share": {
+    "cash": 0.13,
+    "bot": 0.53,
+    "hold": 0.33
+   },
+   "ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "locked": []
+}
