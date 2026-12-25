@@ -8,6 +8,7 @@ Usage:  pip install numpy pandas numba pyarrow requests
         python backtests/search_round1.py --data /tmp/s1 --test         rules checked on made-up prices
         python backtests/search_round1.py --data /tmp/s1 --search       step 1, writes the locked versions
         python backtests/search_round1.py --data /tmp/s1 --check        step 2, once
+        python backtests/search_round1.py --data /tmp/s1 --export       files for the dashboard
 
 Results are in R after costs: 1R = the distance from entry to the hard stop.
 """
@@ -410,6 +411,29 @@ def check(data, pool):
         print({k: v for k, v in x.items() if k != "trades"})
 
 
+CHECKS = dict(profitable="Profit factor above 1 after costs", double_costs="At least 1 at double costs", beats_80="Beats 80% of random versions", neighbours="Half of its neighbours make money",
+              later_half="The later half of the years makes money too", trades_50="50 trades a year")
+
+
+def export(data):
+    """Standard results files for the dashboard: one per idea, one row per version, practice years only."""
+    from results_format import make_variation, write_results
+    doc, listed = json.loads(FOUND.read_text()), json.loads((data / "practice_trades.json").read_text())
+    market = dict(A=("INDICES", "13 stock indices"), B=("FX", "5 dollar pairs"), C=("FX", "6 dollar pairs"), D=("FX", "3 linked pairs"), E=("COMMODITIES", "9 raw materials"), F=("COINS", "25 coins"), G=("STOCKS", "136 US stocks"))
+    for a, x in doc["ideas"].items():
+        vs = []
+        for i, v in enumerate(x["versions"]):
+            tr = [[t[:10], s, int(t[11:13]) * 60 + int(t[14:16]), r, "exit or stop"] for t, _, s, r in listed[f"{a}{i}"]]
+            vs.append(make_variation(f"{a}{i + 1}", v["version"], dict(version=v["version"]), tr, v["checks"], v["passed"],
+                                     dict(kind="harder of: other dates or hours, coin flip per month", runs=RUNS if a not in "BC" else 23, beats_pct=min(v["beats"].values())),
+                                     dict(pf_cost_2x=v["pf2"], pf_later_half=v["late"], trades_per_year=round(v["per_year"]))))
+        first = str(pd.Timestamp(START[a], unit="s"))[:10]
+        write_results(dict(schema="tradingbot-results/1", test_id=f"2026-12-25_{market[a][0]}_SEARCH1{a}_v1", run_date="2026-12-25", kind="backtest", market=market[a][0], symbol=market[a][1], strategy=NAMES[a], strategy_id=f"SEARCH1{a}",
+                           version="v1", period="in_sample", data={"file": "Oanda (Hugging Face), Binance, Alpaca", "from": first, "to": "2022-12-31"}, costs=dict(note="Assumed round trip, see the plan. No overnight fee"),
+                           script="backtests/search_round1.py", pass_bar=dict(text=["To be locked: " + "; ".join(CHECKS.values())], checks=CHECKS), fixed_settings={}, grid=dict(versions=len(vs)),
+                           verdict="fail", summary="No version was locked. See results/2026-12-25_Search_Round1.md", next="2023 to 2026 not opened for this idea", variations=vs))
+
+
 def test():
     """Made-up prices with a known answer."""
     t = np.arange(10, dtype=np.int64) * H
@@ -428,11 +452,13 @@ def test():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True)
-    for k in ("test", "search", "check"):
+    for k in ("test", "search", "check", "export"):
         ap.add_argument(f"--{k}", action="store_true")
     a = ap.parse_args()
     if a.test:
         test()
+    if a.export:
+        export(a.data)
     with cf.ProcessPoolExecutor(4) as pool:
         if a.search:
             search(a.data, pool)

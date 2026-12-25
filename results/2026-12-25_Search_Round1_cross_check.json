@@ -1,0 +1,258 @@
+{
+ "after_a_fall": {
+  "Coins, fall over 4, 3 times normal, next 12": {
+   "signals": 9221,
+   "days": 591,
+   "avg_pct": 0.22,
+   "avg_pct_per_day": 1.57,
+   "median_pct": 0.28,
+   "usual_pct": 0.075
+  },
+  "Coins, fall over 4, 3 times normal, next 48": {
+   "signals": 9221,
+   "days": 591,
+   "avg_pct": 1.07,
+   "avg_pct_per_day": 2.02,
+   "median_pct": 0.5,
+   "usual_pct": 0.289
+  },
+  "Coins, fall over 24, 3 times normal, next 12": {
+   "signals": 11061,
+   "days": 255,
+   "avg_pct": 0.85,
+   "avg_pct_per_day": 2.39,
+   "median_pct": 0.91,
+   "usual_pct": 0.075
+  },
+  "Coins, fall over 24, 3 times normal, next 48": {
+   "signals": 11061,
+   "days": 255,
+   "avg_pct": 1.1,
+   "avg_pct_per_day": 2.16,
+   "median_pct": 0.22,
+   "usual_pct": 0.289
+  },
+  "Stocks, fall over 3, 2 times normal, next 3": {
+   "signals": 7870,
+   "days": 1211,
+   "avg_pct": -0.26,
+   "avg_pct_per_day": -0.07,
+   "median_pct": 0.08,
+   "usual_pct": 0.162
+  },
+  "Stocks, fall over 3, 2 times normal, next 5": {
+   "signals": 7870,
+   "days": 1211,
+   "avg_pct": -0.2,
+   "avg_pct_per_day": -0.02,
+   "median_pct": 0.13,
+   "usual_pct": 0.272
+  },
+  "Stocks, fall over 3, 3 times normal, next 3": {
+   "signals": 2743,
+   "days": 752,
+   "avg_pct": -0.66,
+   "avg_pct_per_day": -0.11,
+   "median_pct": -0.2,
+   "usual_pct": 0.162
+  },
+  "Stocks, fall over 3, 3 times normal, next 5": {
+   "signals": 2743,
+   "days": 752,
+   "avg_pct": -1.01,
+   "avg_pct_per_day": -0.03,
+   "median_pct": -0.43,
+   "usual_pct": 0.272
+  }
+ },
+ "profit_factor_without_costs": {
+  "A: lowest 10%, out after 1 day": {
+   "no_cost": 1.06,
+   "half_cost": 1.02,
+   "no_cost_later_half": 0.99
+  },
+  "A: lowest 10%, out at first close in the top half": {
+   "no_cost": 1.14,
+   "half_cost": 1.1,
+   "no_cost_later_half": 1.02
+  },
+  "A: lowest 20%, out after 1 day": {
+   "no_cost": 1.05,
+   "half_cost": 1.0,
+   "no_cost_later_half": 1.01
+  },
+  "A: lowest 20%, out at first close in the top half": {
+   "no_cost": 1.09,
+   "half_cost": 1.06,
+   "no_cost_later_half": 1.03
+  },
+  "B: own hours": {
+   "no_cost": 1.12,
+   "half_cost": 1.04,
+   "no_cost_later_half": 1.12
+  },
+  "B: US hours": {
+   "no_cost": 1.12,
+   "half_cost": 1.02,
+   "no_cost_later_half": 1.03
+  },
+  "B: both": {
+   "no_cost": 1.16,
+   "half_cost": 1.03,
+   "no_cost_later_half": 1.1
+  },
+  "C: before": {
+   "no_cost": 1.02,
+   "half_cost": 0.93,
+   "no_cost_later_half": 1.0
+  },
+  "C: after": {
+   "no_cost": 1.11,
+   "half_cost": 0.99,
+   "no_cost_later_half": 1.04
+  },
+  "C: both": {
+   "no_cost": 1.08,
+   "half_cost": 0.95,
+   "no_cost_later_half": 1.03
+  },
+  "D: 1.5 ATR away, out at the average": {
+   "no_cost": 0.96,
+   "half_cost": 0.93,
+   "no_cost_later_half": 0.99
+  },
+  "D: 1.5 ATR away, out after 5 days": {
+   "no_cost": 1.0,
+   "half_cost": 0.96,
+   "no_cost_later_half": 1.03
+  },
+  "D: 2.5 ATR away, out at the average": {
+   "no_cost": 0.83,
+   "half_cost": 0.8,
+   "no_cost_later_half": 1.01
+  },
+  "D: 2.5 ATR away, out after 5 days": {
+   "no_cost": 0.88,
+   "half_cost": 0.84,
+   "no_cost_later_half": 1.01
+  },
+  "E: 1.5 ATR day, hold 1 days": {
+   "no_cost": 0.84,
+   "half_cost": 0.74,
+   "no_cost_later_half": 0.81
+  },
+  "E: 1.5 ATR day, hold 3 days": {
+   "no_cost": 0.81,
+   "half_cost": 0.74,
+   "no_cost_later_half": 0.9
+  },
+  "E: 2.5 ATR day, hold 1 days": {
+   "no_cost": 0.73,
+   "half_cost": 0.66,
+   "no_cost_later_half": 0.73
+  },
+  "E: 2.5 ATR day, hold 3 days": {
+   "no_cost": 0.82,
+   "half_cost": 0.76,
+   "no_cost_later_half": 0.79
+  },
+  "F: 4-hour crash, hold 12 hours": {
+   "no_cost": 0.75,
+   "half_cost": 0.7,
+   "no_cost_later_half": 0.75
+  },
+  "F: 4-hour crash, hold 48 hours": {
+   "no_cost": 0.7,
+   "half_cost": 0.67,
+   "no_cost_later_half": 0.72
+  },
+  "F: 24-hour crash, hold 12 hours": {
+   "no_cost": 0.67,
+   "half_cost": 0.64,
+   "no_cost_later_half": 0.65
+  },
+  "F: 24-hour crash, hold 48 hours": {
+   "no_cost": 0.54,
+   "half_cost": 0.52,
+   "no_cost_later_half": 0.57
+  },
+  "G: 2 times normal, hold 3 days": {
+   "no_cost": 0.82,
+   "half_cost": 0.8,
+   "no_cost_later_half": 0.88
+  },
+  "G: 2 times normal, hold 5 days": {
+   "no_cost": 0.8,
+   "half_cost": 0.78,
+   "no_cost_later_half": 0.87
+  },
+  "G: 3 times normal, hold 3 days": {
+   "no_cost": 0.68,
+   "half_cost": 0.66,
+   "no_cost_later_half": 0.74
+  },
+  "G: 3 times normal, hold 5 days": {
+   "no_cost": 0.75,
+   "half_cost": 0.73,
+   "no_cost_later_half": 0.8
+  }
+ },
+ "average_move_pct_without_costs": {
+  "F: 4-hour crash, hold 12 hours": {
+   "every signal, with stop": -0.14,
+   "at most 2 open, with stop": -0.6,
+   "stopped_pct": 10,
+   "every signal, no stop": 0.22,
+   "at most 2 open, no stop": 0.59
+  },
+  "F: 4-hour crash, hold 48 hours": {
+   "every signal, with stop": 0.18,
+   "at most 2 open, with stop": -1.21,
+   "stopped_pct": 22,
+   "every signal, no stop": 1.07,
+   "at most 2 open, no stop": 0.59
+  },
+  "F: 24-hour crash, hold 12 hours": {
+   "every signal, with stop": 0.4,
+   "at most 2 open, with stop": -0.99,
+   "stopped_pct": 18,
+   "every signal, no stop": 0.85,
+   "at most 2 open, no stop": 1.2
+  },
+  "F: 24-hour crash, hold 48 hours": {
+   "every signal, with stop": -0.34,
+   "at most 2 open, with stop": -2.15,
+   "stopped_pct": 30,
+   "every signal, no stop": 1.1,
+   "at most 2 open, no stop": 0.89
+  },
+  "G: 2 times normal, hold 3 days": {
+   "every signal, with stop": -0.25,
+   "at most 2 open, with stop": -0.25,
+   "stopped_pct": 20,
+   "every signal, no stop": -0.25,
+   "at most 2 open, no stop": 0.01
+  },
+  "G: 2 times normal, hold 5 days": {
+   "every signal, with stop": -0.13,
+   "at most 2 open, with stop": -0.21,
+   "stopped_pct": 33,
+   "every signal, no stop": -0.2,
+   "at most 2 open, no stop": 0.36
+  },
+  "G: 3 times normal, hold 3 days": {
+   "every signal, with stop": -0.68,
+   "at most 2 open, with stop": -0.49,
+   "stopped_pct": 25,
+   "every signal, no stop": -0.66,
+   "at most 2 open, no stop": -0.27
+  },
+  "G: 3 times normal, hold 5 days": {
+   "every signal, with stop": -0.66,
+   "at most 2 open, with stop": -0.39,
+   "stopped_pct": 33,
+   "every signal, no stop": -1.01,
+   "at most 2 open, no stop": 0.06
+  }
+ }
+}

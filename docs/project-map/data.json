@@ -34,7 +34,7 @@
    ]
   ]
  ],
- "tries": 522,
+ "tries": 548,
  "branches": [
   {
    "id": "btc",
@@ -265,6 +265,20 @@
    ]
   },
   {
+   "id": "buy-an-index-that-closes-near-its-low",
+   "name": "Buy an index that closes near its low",
+   "market": "Stock indices",
+   "grade": "potential",
+   "step": 4,
+   "text": "Profit factor 1.07 on 2005-2022, but it lost from 2014 on and only breaks even at double costs. Not worth a round.",
+   "src": [
+    [
+     "2026-12-25_Search_Round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round1.md"
+    ]
+   ]
+  },
+  {
    "id": "tokyo-payday-dollars",
    "name": "Tokyo payday dollars",
    "market": "Currencies",
@@ -289,6 +303,90 @@
     [
      "2026-12-25_Transfer_v1.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Transfer_v1.md"
+    ]
+   ]
+  },
+  {
+   "id": "currencies-in-their-own-working-hours",
+   "name": "Currencies in their own working hours",
+   "market": "Currencies",
+   "grade": "drop",
+   "step": 4,
+   "text": "The pattern is there before costs (profit factor 1.16), but costs are bigger than the gain.",
+   "src": [
+    [
+     "2026-12-25_Search_Round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round1.md"
+    ]
+   ]
+  },
+  {
+   "id": "the-dollar-around-the-london-rate",
+   "name": "The dollar around the London rate",
+   "market": "Currencies",
+   "grade": "drop",
+   "step": 4,
+   "text": "Best profit factor 0.89 after costs.",
+   "src": [
+    [
+     "2026-12-25_Search_Round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round1.md"
+    ]
+   ]
+  },
+  {
+   "id": "linked-currencies-snap-back",
+   "name": "Linked currencies snap back",
+   "market": "Currencies",
+   "grade": "drop",
+   "step": 4,
+   "text": "Best profit factor 0.92, no better than random dates.",
+   "src": [
+    [
+     "2026-12-25_Search_Round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round1.md"
+    ]
+   ]
+  },
+  {
+   "id": "raw-materials-give-back-a-huge-day",
+   "name": "Raw materials give back a huge day",
+   "market": "Many markets",
+   "grade": "drop",
+   "step": 4,
+   "text": "Huge days tended to carry on: best profit factor 0.71.",
+   "src": [
+    [
+     "2026-12-25_Search_Round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round1.md"
+    ]
+   ]
+  },
+  {
+   "id": "coins-bounce-after-a-crash",
+   "name": "Coins bounce after a crash",
+   "market": "Bitcoin and coins",
+   "grade": "drop",
+   "step": 4,
+   "text": "They do bounce on average, but the hard stop sells near the bottom: best profit factor 0.66.",
+   "src": [
+    [
+     "2026-12-25_Search_Round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round1.md"
+    ]
+   ]
+  },
+  {
+   "id": "big-stocks-bounce-after-a-sharp-fall",
+   "name": "Big stocks bounce after a sharp fall",
+   "market": "Stocks",
+   "grade": "drop",
+   "step": 4,
+   "text": "They kept falling on average: best profit factor 0.77.",
+   "src": [
+    [
+     "2026-12-25_Search_Round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round1.md"
     ]
    ]
   },
@@ -2443,7 +2541,7 @@
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
-   "text": "480 across 34 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
+   "text": "548 across 42 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
    "src": [
     [
      "STATUS.md",
@@ -4193,12 +4291,51 @@
    "tags": "transfer stocks sectors health care medical energy metals currencies indices bonds recent years improving S&P 500"
   },
   {
+   "id": "search-round1",
+   "branch": "ideas",
+   "idea": [
+    "buy-an-index-that-closes-near-its-low",
+    "currencies-in-their-own-working-hours",
+    "the-dollar-around-the-london-rate",
+    "linked-currencies-snap-back",
+    "raw-materials-give-back-a-huge-day",
+    "coins-bounce-after-a-crash",
+    "big-stocks-bounce-after-a-sharp-fall"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 1: seven ideas, none locked",
+   "text": "Seven ideas in 26 versions on prices up to 2022. None was good enough, so the kept-aside years 2023 to 2025 were not opened. Costs ate three patterns, among them currencies falling in their own working hours. Coins do bounce after a crash, but our hard stop sells near the bottom. Best of the round: buying an index that closes near its low, profit factor 1.07, but it lost money from 2014 on. Round 2 looks for bigger moves per trade.",
+   "src": [
+    [
+     "2026-12-25_Search_Round1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round1.md"
+    ],
+    [
+     "2026-12-25_Search_Round1_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round1_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-workflow",
+    "transfer",
+    "luck",
+    "tries"
+   ],
+   "tags": "mean reversion bounce crash London fix currencies hours costs spread hard stop snap back"
+  },
+  {
    "id": "search-workflow",
    "branch": "how",
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. It starts after the test on other markets. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Round 1 ran on 25 December and locked nothing. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
@@ -4218,6 +4355,7 @@
     ]
    ],
    "rel": [
+    "search-round1",
     "race-odds",
     "grades-ok",
     "luck",

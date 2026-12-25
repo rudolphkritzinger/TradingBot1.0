@@ -7,6 +7,12 @@
    ],
    "seen": "f32e6c3d5a0a"
   },
+  "2026-12-25 | Strategy search round 1": {
+   "map": [
+    "search-round1"
+   ],
+   "seen": "c1577c4410e3"
+  },
   "2026-12-25 | The Bitcoin bot's exact rules on 204": {
    "map": [
     "transfer"
