@@ -589,6 +589,18 @@
     "search-round4"
    ],
    "seen": "288cac99c62f"
+  },
+  "2026-12-25 | Any platform is fine": {
+   "map": [
+    "lean-less"
+   ],
+   "seen": "96c90ab0aeb8"
+  },
+  "2026-12-25 | Strategy search rounds 5 and 6": {
+   "map": [
+    "search-round6"
+   ],
+   "seen": "3a204fd5f605"
   }
  },
  "elsewhere": []
