@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "selling-bitcoin-insurance",
+   "name": "Selling Bitcoin insurance",
+   "market": "Bitcoin and ETH options",
+   "grade": "drop",
+   "step": 4,
+   "text": "The tickets were not too dear: the price moved more than buyers paid for.",
+   "src": [
+    [
+     "2026-12-25_Search_Round16.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round16.md"
+    ]
+   ]
+  },
+  {
    "id": "trends-in-hundreds-of-coins",
    "name": "Trends in hundreds of coins",
    "market": "Coins",
@@ -4639,6 +4653,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round16",
+   "branch": "ideas",
+   "idea": [
+    "selling-bitcoin-insurance"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 16: selling insurance on Bitcoin's swings",
+   "text": "Sell options on Bitcoin and ETH and buy cheaper ones further away, on real Deribit prices from September 2017 to 2021. Five of six players lost money. The price moved more than the buyers paid for. 2022 to 2025 stays unopened.",
+   "src": [
+    [
+     "2026-12-25_Search_Round16.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round16.md"
+    ],
+    [
+     "2026-12-25_Search_Round16_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round16_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round15",
+    "search-workflow"
+   ],
+   "tags": "options volatility premium Deribit iron condor put spread insurance"
+  },
+  {
    "id": "search-round15",
    "branch": "ideas",
    "idea": [
@@ -5241,7 +5286,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifteen rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Sixteen rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",

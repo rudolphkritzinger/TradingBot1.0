@@ -96,7 +96,7 @@ C.judge = judge
 def luck(a, seeds):
     S = Trends(a, C.OLD)
     H, (L, L2, _) = S.holding(a), C.all_lines(S)
-    days = L["both", 0].index.to_numpy()
+    days = next(iter(L.values())).index.to_numpy()
     n = []
     for s in seeds:
         rng = np.random.default_rng(s)
