@@ -4085,6 +4085,35 @@
     "rule-never"
    ],
    "tags": "martingale range AUDNZD"
+  },
+  {
+   "id": "faq-95-percent",
+   "branch": "faq",
+   "faq": "testing",
+   "type": "topic",
+   "date": "2026-12-25",
+   "title": "Beating 89% of random is still good, so why does it have to be 95%?",
+   "text": "89% is good enough to keep looking, but not to raise the risk on. We tested 20 signals, not one. If all 20 were useless, about two would still beat 89% of random luck, and about one would beat 95% (Claude's sums). So 95% is a common cut-off, not magic. Calm markets then got one more check, on 2026 prices, with a bar of 90% because it was a single idea by then. They beat 74%, so the idea was dropped.",
+   "src": [
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M386bEf9K8awZbLM1XhPsW2Y"
+    ],
+    [
+     "2026-12-25_BTC_Certainty_Dial.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_BTC_Certainty_Dial.md"
+    ],
+    [
+     "2026-12-25_Calm_2026_check.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Calm_2026_check.md"
+    ]
+   ],
+   "rel": [
+    "luck",
+    "calm-dial",
+    "calm-2026"
+   ],
+   "tags": "89% 95% 90% random luck test pass bar significance coin flip"
   }
  ]
 }
