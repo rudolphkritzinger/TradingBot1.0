@@ -31,6 +31,7 @@ RESULTS = Path(__file__).resolve().parents[1] / "results"
 PICKS, OUT = RESULTS / "2026-12-25_Transfer_v1_discovery.json", RESULTS / "2026-12-25_Transfer_v1_check.json"
 DAY, RUNS = 1440, 1000
 CUT, END = L.to_min("2023-01-01"), L.to_min("2026-01-01")
+BROKEN = {"AA", "DD", "DOW", "UTX"}                      # a company split the source never adjusted for: a fake jump of -74% to +115%
 KNOWN = ("Gold (known)", "Bitcoin (known)")
 EXACT = (20, 0, 4)                                        # bars, buy only, trail in ATR
 VERSIONS = [(n, lo, k) for n in (20, 100) for lo in (0, 1) for k in (4, 8)]
@@ -106,6 +107,8 @@ class Market:
         self.name, self.group, self.first = name, group, first
         self.T, self.O, self.H, self.L, self.C = z["T"][k], *(z[x][k].astype(float) for x in "OHLC")
         H, Lo, C = self.H, self.L, self.C
+        top, low = np.maximum(self.O, C), np.minimum(self.O, C)       # a wick 3 times beyond the bar's own prices is a broken print (ATOM, one minute)
+        H[H > 3 * top], Lo[Lo < low / 3] = top[H > 3 * top], low[Lo < low / 3]
         pc = np.r_[C[:1], C[:-1]]
         tr = np.maximum(H - Lo, np.maximum(abs(H - pc), abs(Lo - pc)))
         self.atr = pd.Series(tr).rolling(20).mean().shift(1).to_numpy()
@@ -139,9 +142,11 @@ class Market:
         return self.tabs[k]
 
 
-def load(folder, first_of, last, btc=None):
+def load(folder, first_of, last, kinds=("cfd", "coin", "stk")):
     out = []
-    for f in sorted(folder.glob("*/*.npz")):
+    for f in sorted(x for k in kinds for x in folder.glob(f"{k}/*.npz")):
+        if f.stem in BROKEN:
+            continue
         z = np.load(f)
         g = json.loads(str(z["meta"]))["group"]
         out.append(Market(f.stem, g, z, first_of(g), last))
@@ -237,11 +242,11 @@ def per_market(ms, d, a, s, b):
     return out
 
 
-def discover(folder):
-    if PICKS.exists():
-        sys.exit("discovery is already frozen")
-    out = {}
-    for g, ms in grouped(load(folder, first_day, CUT)).items():
+def discover(folder, kinds):
+    out = json.loads(PICKS.read_text()) if PICKS.exists() else {}
+    for g, ms in grouped(load(folder, first_day, CUT, kinds)).items():
+        if g in out:
+            sys.exit(f"{g} is already frozen")
         a, s = first_day(g), split_day(g)
         d = all_trades(ms, EXACT)
         r = dict(exact=score(ms, d, EXACT, a, CUT), markets=per_market(ms, d, a, s, CUT))
@@ -320,6 +325,48 @@ def check(folder):
     OUT.write_text(json.dumps(out, indent=1))
 
 
+CHECKS = dict(pf_12="PF 1.2 or more", trades_150="150+ trades", drop_15="Worst drop 15R or less", random_95="Beats 95% of random",
+              beats_long="More than always buying (two-way versions)", years="2023, 2024 and 2025 all profitable")
+
+
+def export(folder):
+    """Standard results file for the dashboard: one row per group, plus the similar versions that were tried. R is an equal share per market."""
+    from results_format import make_variation, write_results
+    disc, chk = json.loads(PICKS.read_text()), json.loads(OUT.read_text())
+    old, new = grouped(load(folder, first_day, CUT)), grouped(load(folder, lambda g: CUT, END))
+    vs = []
+    for g, r in disc.items():
+        if g in KNOWN:
+            continue
+        for v in [EXACT] + ([w for w in VERSIONS if w != EXACT] if r.get("pick") else []):
+            pick = r.get("pick") == list(v)
+            d = all_trades(old[g], v)
+            d["share"] = d.r / r["exact"]["markets"]
+            c, checks = None, {k: False for k in CHECKS}
+            if v == EXACT or pick:
+                e = all_trades(new[g], v)
+                c = chk[g]["picked" if pick else "exact"]
+                e["share"] = e.r / c["markets"]
+                d = pd.concat([d, e])
+                checks = c.get("strict") or dict(pf_12=c["pf"] >= 1.2, trades_150=c["n"] >= 150, drop_15=c["drop_r"] <= 15, random_95=c["hardest"] >= 95,
+                                                 beats_long=c["total_r"] > c["always_long_total"], years=all(c["years"].get(str(y), [0, 0])[1] > 0 for y in (2023, 2024, 2025)))
+            d = d.sort_values(["t", "market"])
+            tr = [[str(L.min_to_ts(t))[:10], int(z), int(t % DAY), q, "end" if o else "stop"] for t, z, q, o in zip(d.t, d.side, d.share, d.open)]
+            base = c or r["versions"][vname(v)]
+            slug = g.replace("Stocks: ", "").replace(" ", "")
+            vs.append(make_variation(f"{'STK_' if g.startswith('Stocks') else ''}{slug}_n{v[0]}_{'long' if v[1] else 'both'}_k{v[2]}", f"{g}: {'exact bot rules' if v == EXACT else vname(v)}",
+                                     dict(group=g, breakout=v[0], buy_only=bool(v[1]), trail_atr=v[2]), tr, checks, False,
+                                     dict(kind="harder of: other dates, coin flip per month", runs=RUNS, beats_pct=base["hardest"]),
+                                     dict(checked_years_pf=c and c["pf"], pf_to_2022=(r["exact"] if v == EXACT else r["versions"][vname(v)])["pf"], pf_cost_2x=base["pf_2x_costs"], pf_with_fee=base["pf_with_fee"])))
+    write_results(dict(
+        test_id="2026-12-25_MULTI_TRANSFER_v1", run_date="2026-12-25", kind="backtest", market="MULTI", symbol="21 groups of markets", strategy="Bitcoin bot's rules on other markets",
+        strategy_id="TRANSFER", version="v1", period="in_sample", data={"file": "Oanda (Hugging Face), Alpaca, Binance", "from": "2005-01-01", "to": "2025-12-31"},
+        costs=dict(note="0.015% to 0.35% round trip by market, no overnight fee"), script="backtests/transfer_v1.py",
+        pass_bar=dict(text=["Judged on 2023 to 2025 only. " + "; ".join(CHECKS.values())], checks=CHECKS), fixed_settings={}, grid=dict(groups=len(disc) - 1),
+        verdict="fail", summary="See results/2026-12-25_Transfer_v1.md", next="See results/2026-12-25_Transfer_v1.md", variations=vs))
+    print(len(vs), "rows,", sum(len(v["trades"]) for v in vs), "trades")
+
+
 def gate(csv):
     import niche_ideas_v1 as N
     m = L.load_m1("BTC", csv)
@@ -355,17 +402,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True, type=Path)
     ap.add_argument("--gate", type=Path)
-    for x in ("quality", "discover", "check"):
+    for x in ("quality", "discover", "check", "export"):
         ap.add_argument("--" + x, action="store_true")
+    ap.add_argument("--kinds", nargs="+", default=["cfd", "coin", "stk"], help="which folders to use in --discover")
     a = ap.parse_args()
     if a.gate:
         gate(a.gate)
     if a.quality:
         quality(a.data)
     if a.discover:
-        discover(a.data)
+        discover(a.data, a.kinds)
     if a.check:
         check(a.data)
+    if a.export:
+        export(a.data)
 
 
 if __name__ == "__main__":

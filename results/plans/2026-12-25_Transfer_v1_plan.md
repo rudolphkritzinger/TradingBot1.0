@@ -88,3 +88,10 @@ A Candidate would get its one 2026 check only after Rudolph says yes.
 **Stocks: the 15 most traded members of each sector instead of all 504,** ranked by dollars traded from January to June 2016, still on the July 2016 list. Telecom has only 5, so that makes 140 stocks.
 Reason: the free price source allows about 200 requests a minute and one stock needs about 100, so all 504 would take over 4 hours. Nothing had been run through the rules yet, apart from the
 Bitcoin check (427 of 427 trades the same). Everything else stays. Total: about 206 markets instead of 570.
+
+## Price problems found, before 2023-2025 was opened (15:35 UTC)
+- Left out: Alcoa (AA), DuPont (DD), Dow (DOW), United Technologies (UTX). Each split into new companies and the price source never adjusted for it, so the chart has a fake jump (-74%, -63%, +115%, -70%).
+  All other overnight jumps above 17% were read one by one and look like real news (oil crash, March 2020, earnings, drug trials).
+- Lockheed Martin's prices stopped in August 2016 under the 2016 name lookup. They were downloaded again under today's lookup.
+- A 4-hour bar with a wick more than 3 times beyond its own prices counts as a broken print (one minute of ATOM, October 2025).
+- I had already seen the first results up to 2022 for the two sectors involved (materials, industrials). Both failed the gate before and after the fix.

@@ -95,16 +95,19 @@ def cfd(out, pool):
 
 def stocks(out, pool):
     members = pd.read_csv(io.StringIO(get(SP500).text), keep_default_na=False)
+    members["Symbol"] = members.Symbol.str.replace("-", ".")
 
     # The 15 most traded of each sector, by dollars traded January to June 2016 (before the first trade)
-    q, vol = dict(symbols=",".join(members.Symbol), timeframe="1Day", start="2016-01-01", end="2016-06-30", limit=10000, feed="sip", asof="2016-07-01"), {}
-    while True:
-        j = get(ALPACA, params=q, headers=KEYS).json()
-        for sym, bars in j["bars"].items():
-            vol[sym] = vol.get(sym, 0) + sum(b["c"] * b["v"] for b in bars)
-        if not j.get("next_page_token"):
-            break
-        q["page_token"] = j["next_page_token"]
+    vol = {}
+    for part in range(0, len(members), 60):
+        q = dict(symbols=",".join(members.Symbol[part:part + 60]), timeframe="1Day", start="2016-01-01", end="2016-06-30", limit=10000, feed="sip", asof="2016-07-01")
+        while True:
+            j = get(ALPACA, params=q, headers=KEYS).json()
+            for sym, bars in j["bars"].items():
+                vol[sym] = vol.get(sym, 0) + sum(b["c"] * b["v"] for b in bars)
+            if not j.get("next_page_token"):
+                break
+            q["page_token"] = j["next_page_token"]
     print("no daily prices:", sorted(set(members.Symbol) - set(vol)), flush=True)
     members["vol"] = members.Symbol.map(vol).fillna(0)
     members["rank"] = members.groupby("Sector").vol.rank(ascending=False)
@@ -117,6 +120,8 @@ def stocks(out, pool):
             return
         bars, q = [], dict(symbols=row.Symbol, timeframe="30Min", start="2016-01-01", end="2025-12-31T23:59:59Z", limit=10000,
                            adjustment="all", feed="sip", asof="2016-07-01")
+        if row.Symbol == "LMT":              # the July 2016 name lookup stops in August 2016; today's lookup has it all
+            del q["asof"]
         while True:
             with LOCK:                       # the free plan allows 200 requests a minute
                 time.sleep(0.305)
