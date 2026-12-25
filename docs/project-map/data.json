@@ -4114,6 +4114,35 @@
     "calm-2026"
    ],
    "tags": "89% 95% 90% random luck test pass bar significance coin flip"
+  },
+  {
+   "id": "faq-calm",
+   "branch": "faq",
+   "faq": "testing",
+   "type": "topic",
+   "date": "2026-12-25",
+   "title": "How do we decide when a market is calm?",
+   "text": "By comparing the last two weeks with the past year, the way you'd call a day windy for that place. Take how far the price swings in each 4-hour bar, as a percentage of the price, and average the last 14 days. Then rank that against the past 365 days: the lowest third is calm, the top third is wild. It only uses bars that closed before the trade opened, so the test can't peek at the future.",
+   "src": [
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M35a76faWtM5F9mjUjVzXrss"
+    ],
+    [
+     "2026-12-25_BTC_Certainty_Dial_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_BTC_Certainty_Dial_plan.md"
+    ],
+    [
+     "2026-12-25_Calm_2026_check_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Calm_2026_check_plan.md"
+    ]
+   ],
+   "rel": [
+    "calm-dial",
+    "calm-2026",
+    "adapt-map"
+   ],
+   "tags": "quiet wild volatility ATR true range signal measure determine"
   }
  ]
 }
