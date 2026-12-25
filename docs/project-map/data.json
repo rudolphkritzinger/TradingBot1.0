@@ -4426,6 +4426,38 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round7",
+   "branch": "ideas",
+   "idea": [
+    "teams-that-lean-less-on-the-bitcoin-bot"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 7: eight players from new sources",
+   "text": "We added players that earn from the price of fear, oil futures, month ends, takeovers and more. Five teams looked far better than our first team on old prices, up to 79.2% a year. All five missed their one check on 2023 to 2025. The star newcomer, near against far fear, earned nothing in those years. Next: teams without coins on much longer history.",
+   "src": [
+    [
+     "2026-12-25_Search_Round7.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round7.md"
+    ],
+    [
+     "2026-12-25_Search_Round7_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round7_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round6",
+    "search-workflow",
+    "luck"
+   ],
+   "tags": "VIX futures oil twins pairs month end countries takeover managed futures Interactive Brokers"
+  },
+  {
    "id": "search-round6",
    "branch": "ideas",
    "idea": [
@@ -4719,7 +4751,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Six rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Seven rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
