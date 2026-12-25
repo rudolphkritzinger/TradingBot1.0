@@ -65,6 +65,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Search round 1: seven bounce and time-of-day ideas | Stopped at step 4: 0 of 26 versions were locked on 25 Dec 2026. One is graded Potential but not worth a round, six are dropped | Failed | None |
 | Team of five (Bitcoin bot, Nasdaq trend, bonds at month end, gold into the weekend, funding fees) | Step 4: found in search round 3 on 25 Dec 2026. It beat the Bitcoin bot and holding at the same worst drop, but on years most members had already seen | Potential | Flagged for 2026, only if no better team turns up |
 | Three more teams (search round 4) | Step 4: three of seven locked teams passed on 2023 to 2025. All of them lean on the Bitcoin and ETH bots and need funding fees | Potential | Flagged behind the first team for 2026 |
+| What producers and big funds hold (search round 25) | Step 4: 40 futures markets on 1990 to 2009, nothing locked | Drop | Nothing |
 | US bond auctions (search round 24) | Step 4: locked on 1990 to 2009, missed its check on 2010 to March 2024 | Drop | Nothing |
 | Following hurried buyers and large trades (search round 23) | Step 4: hundreds of coins on 2018 to 2022, nothing locked | Drop | Nothing |
 | Two prices for the same thing (search round 22) | Step 4: one player refined once and locked on prices up to 2022, missed its check on 2023 to 2025 | Drop | Nothing |
@@ -282,7 +283,7 @@ Each strategy’s status is in the track table under Roadmap. First US500 round:
 
 ### Strategy search workflow (official from 25 Dec 2026)
 
-Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Twenty-four rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
+Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Twenty-five rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
 
 | Step | What happens | Moves on if |
 | --- | --- | --- |
@@ -698,6 +699,7 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 
 | Date | Idea | Result | Lesson |
 | --- | --- | --- | --- |
+| 2026-12-25 | Strategy search round 25: what producers, big funds and small traders hold in 40 futures markets. Four players, 12 versions, 1990 to 2009. results/2026-12-25\_Search\_Round25.md | Failed, graded Drop. The best, taking over the producers’ risk, had a gain for the risk of 0.46 after costs and 0.73 without, and 1.0 was needed. | 2010 to March 2024 stays unopened for these ideas. 2026 not used. |
 | 2026-12-25 | Strategy search round 24: US bond auctions. Sell before or own after each auction. Four players, 12 versions, 1990 to 2009. results/2026-12-25\_Search\_Round24.md | Failed, graded Drop. Own after the auction had a gain for the risk of 1.12 and was locked. On its one check, 2010 to March 2024, it had 0.22 and grew 1.0% a year, and 7.3% was needed. | The effect faded. What is left sits around month end, which the first team already uses. 2026 not used. |
 | 2026-12-25 | Strategy search round 23: who is buying, not what the price did. Hurried buyers and large trades in hundreds of coins. Three players, 9 versions, July 2020 to 2022 and January 2018 to March 2020. results/2026-12-25\_Search\_Round23.md | Failed, graded Drop. The best main setting had a gain for the risk of 0.14 in 2020 to 2022, and 1.0 was needed. It lost in 2018 to March 2020. | The exam on two stretches of old prices is kept for coin ideas. 2023 to 2025 stays unopened for this kind. 2026 not used. |
 | 2026-12-25 | Strategy search round 22: two prices for the same thing. Digital dollars, wrapped coins, twin shares, and the same coin on two futures markets. 15 versions, one refining round included. results/2026-12-25\_Search\_Round22.md | Failed, graded Drop. The same coin on two futures markets had a gain for the risk of 2.58 up to 2022 and -1.16 on its one check, 2023 to 2025. The bar was 0.70. | The fee difference dried up after 2022. 2023 to 2025 stays unopened for the other three players. 2026 not used. |

@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "what-producers-and-big-funds-hold",
+   "name": "What producers and big funds hold",
+   "market": "40 futures markets",
+   "grade": "drop",
+   "step": 4,
+   "text": "Taking over the producers' risk pays a little, but too little after costs. Producers are no guide to where prices go.",
+   "src": [
+    [
+     "2026-12-25_Search_Round25.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round25.md"
+    ]
+   ]
+  },
+  {
    "id": "us-bond-auctions",
    "name": "US bond auctions",
    "market": "US bond futures, 2 to 30 years",
@@ -4765,6 +4779,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round25",
+   "branch": "ideas",
+   "idea": [
+    "what-producers-and-big-funds-hold"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 25: what producers and big funds hold",
+   "text": "Follow the weekly US reports on who owns and who has sold each future, in 40 markets from 1990 to 2009. The best player, taking over the producers' risk, had a gain for the risk of 0.46, and 1.0 was needed. Nothing locked, and 2010 to March 2024 stays unopened for this kind of idea.",
+   "src": [
+    [
+     "2026-12-25_Search_Round25.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round25.md"
+    ],
+    [
+     "2026-12-25_Search_Round25_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round25_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round24",
+    "search-workflow"
+   ],
+   "tags": "COT commitments of traders CFTC hedging pressure speculators commercials positioning futures"
+  },
+  {
    "id": "search-round24",
    "branch": "ideas",
    "idea": [
@@ -5650,7 +5695,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-four rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-five rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
