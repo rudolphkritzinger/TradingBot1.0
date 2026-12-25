@@ -65,10 +65,14 @@ class Moments(N.News):
                 if player == "new":
                     s, z = i + 45, i + how[0]
                 else:
-                    e = self.days.searchsorted(day + pd.Timedelta(days=180))
+                    free = day + pd.Timedelta(days=180)
+                    e = self.days.searchsorted(free)
+                    if free > self.days[-1]:                          # beyond our prices: count ordinary weekdays
+                        e = n + int(np.busday_count((self.days[-1] + pd.Timedelta(days=1)).date(), free.date()))
                     s, z = e - how[0] - 1, e + 5 - 1
                 if s < n and live[s, k] and self.usual[s, k] >= WILD:
                     on[s:z, k] = True
+        on &= self.C.notna().to_numpy()                               # a company that stopped trading frees its place
         return on / np.maximum(on.sum(axis=1, keepdims=True), 1 / SLOT) * (-1 if player in self.short else 1)
 
 
