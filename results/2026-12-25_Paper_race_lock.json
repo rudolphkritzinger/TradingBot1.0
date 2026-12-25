@@ -1,0 +1,83 @@
+{
+ "locked": "2026-12-25",
+ "scored_from": "2027-01-01",
+ "size_from": "July 2020 to 2022, 20% worst drop",
+ "runners": {
+  "helper alone": {
+   "members": [
+    "helper"
+   ],
+   "size": 0.009573954757547895,
+   "risk_pay_backtest": 1.195069024876593,
+   "out_at_six_months_below_pct": -13.700132412257641,
+   "out_at_any_time_drop_pct": 28.530437201480947,
+   "pass_risk_pay_after_a_year": 0.5975345124382965,
+   "passes_pct": {
+    "as_good_as_backtest": 70.755,
+    "half_as_good": 50.615,
+    "no_edge": 29.92
+   }
+  },
+  "first team + helper": {
+   "members": [
+    "bot",
+    "nasdaq",
+    "bonds",
+    "gold",
+    "carry",
+    "helper"
+   ],
+   "size": 0.06657426581472593,
+   "risk_pay_backtest": 1.9175961029701407,
+   "out_at_six_months_below_pct": -7.14207716150756,
+   "out_at_any_time_drop_pct": 23.40409005715919,
+   "pass_risk_pay_after_a_year": 0.9587980514850704,
+   "passes_pct": {
+    "as_good_as_backtest": 81.035,
+    "half_as_good": 47.28,
+    "no_edge": 18.77
+   }
+  },
+  "team B + helper": {
+   "members": [
+    "bot",
+    "eth",
+    "altfees",
+    "coinhold",
+    "goldtrend",
+    "helper"
+   ],
+   "size": 0.03125025958542263,
+   "risk_pay_backtest": 2.229924417056125,
+   "out_at_six_months_below_pct": -5.896446773253273,
+   "out_at_any_time_drop_pct": 25.620165718644248,
+   "pass_risk_pay_after_a_year": 1.1149622085280626,
+   "passes_pct": {
+    "as_good_as_backtest": 83.56,
+    "half_as_good": 48.795,
+    "no_edge": 16.97
+   }
+  },
+  "no coin bot": {
+   "members": [
+    "carry",
+    "altfees",
+    "nasdaq",
+    "bonds",
+    "coinhold",
+    "goldtrend",
+    "helper"
+   ],
+   "size": 0.0292089781110845,
+   "risk_pay_backtest": 2.2709126722398816,
+   "out_at_six_months_below_pct": -1.9245554240851308,
+   "out_at_any_time_drop_pct": 17.66470899197736,
+   "pass_risk_pay_after_a_year": 1.1354563361199408,
+   "passes_pct": {
+    "as_good_as_backtest": 86.185,
+    "half_as_good": 50.495000000000005,
+    "no_edge": 14.115
+   }
+  }
+ }
+}
