@@ -54,6 +54,7 @@ print(n, "trades;", wrong_signal, "without a signal;", int((e > .001).sum()), "w
 import sys                                                         # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backtests"))
 import search_round2 as R                                          # noqa: E402
+R.setup()
 S, facts = R.S, {}
 for years, part, a, b in (("2018 to 2022", "practice", S.START["I"], S.CUT), ("2023 to 2025, opened once by the check", "sealed", S.CUT, S.END)):
     if part == "sealed" and not S.CHECKED.exists():

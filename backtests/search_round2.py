@@ -50,6 +50,28 @@ def day_range(m):
     return ((g.h - g.l) / g.c).rolling(20).mean().shift(1).reindex(day).to_numpy()
 
 
+def late_currencies(folder, pairs, k, hold, cost):
+    """Commodity currencies that have not followed raw materials yet. pairs: +1 if the commodity currency is quoted first."""
+    def score(x):
+        r = x.diff(5)
+        return r / r.rolling(250, min_periods=120).std().shift(5)
+    closes = {}
+    for name in RAW + tuple(pairs):
+        m = S.load(folder, name)
+        dec = S.daily_bar(m["t"], "Europe/London", 17, 3 if name in pairs else 0)      # raw materials: never a price later than 17:00
+        closes[name] = (m, dec, pd.Series(np.log(m["c"][dec - 1]), index=S.local(m["t"][dec], "Europe/London")[1]))
+    raw = pd.concat([score(closes[n][2]) for n in RAW], axis=1).sort_index()
+    raw = raw.mean(axis=1).where(raw.notna().sum(axis=1) >= 4)
+    raw = raw / raw.rolling(250, min_periods=120).std()
+    out = []
+    for name, q in pairs.items():
+        m, dec, c = closes[name]
+        z, x = score(c).to_numpy() * q, raw.reindex(c.index).to_numpy()
+        side = np.where((abs(x) > k) & (z * np.sign(x) < abs(x) / 2), np.sign(np.nan_to_num(x)), 0) * q
+        out.append((name, m, dec, S.ranges(m, dec), side.astype(int), np.nan_to_num(abs(x) - z * np.sign(x)), None, None, hold, cost[name]))
+    return out
+
+
 def decisions(idea, v, folder):
     out = []
     if idea == "H":                                               # buy at the next opening after the fear gauge jumps
@@ -91,36 +113,9 @@ def decisions(idea, v, folder):
             p, a, b = known(pay, t), known(lo, t), known(hi, t)
             side = np.where((p <= a) & (p < 0), 1, np.where((p >= b) & (p > .0001), -1, 0))
             out.append((name, m, dec, day_range(m)[dec], side, np.nan_to_num(abs(p)), None, None, v[1], .15))
-    if idea == "K":                                               # commodity currencies that have not followed raw materials yet
-        def score(x):
-            r = x.diff(5)
-            return r / r.rolling(250, min_periods=120).std().shift(5)
-        closes = {}
-        for name in RAW + tuple(PAIRS):
-            m = S.load(folder, name)
-            dec = S.daily_bar(m["t"], "Europe/London", 17, 3 if name in PAIRS else 0)      # raw materials: never a price later than 17:00
-            closes[name] = (m, dec, pd.Series(np.log(m["c"][dec - 1]), index=S.local(m["t"][dec], "Europe/London")[1]))
-        raw = pd.concat([score(closes[n][2]) for n in RAW], axis=1).sort_index()
-        raw = raw.mean(axis=1).where(raw.notna().sum(axis=1) >= 4)
-        raw = raw / raw.rolling(250, min_periods=120).std()
-        for name, q in PAIRS.items():
-            m, dec, c = closes[name]
-            z, x = score(c).to_numpy() * q, raw.reindex(c.index).to_numpy()
-            side = np.where((abs(x) > v[0]) & (z * np.sign(x) < abs(x) / 2), np.sign(np.nan_to_num(x)), 0) * q
-            out.append((name, m, dec, S.ranges(m, dec), side.astype(int), np.nan_to_num(abs(x) - z * np.sign(x)), None, None, v[1], .015))
+    if idea == "K":
+        out = late_currencies(folder, PAIRS, v[0], v[1], dict.fromkeys(PAIRS, .015))
     return out
-
-
-S.decisions = decisions
-S.NAMES = {"H": "Buy stock indices after fear jumps", "I": "Coins follow Bitcoin late", "J": "Against the crowded side in coins", "K": "Commodity currencies follow raw materials late"}
-S.GRID = {"H": [(q, n) for q in (.1, .2) for n in (1, 3)], "I": [(w, n) for w in (4, 24) for n in (12, 48)],
-          "J": [(q, n) for q in (.05, .1) for n in (3, 7)], "K": [(k, n) for k in (1, 1.5) for n in (2, 5)]}
-S.START = {"H": S.sec("2005-01-01"), "I": S.sec("2018-01-01"), "J": S.sec("2020-07-01"), "K": S.sec("2005-01-01")}
-S.STOP = dict.fromkeys("HIJK", 2)
-S.TWO_SIDED = "IJK"
-S.FOUND, S.CHECKED = S.RESULTS / "2026-12-25_Search_Round2_practice.json", S.RESULTS / "2026-12-25_Search_Round2_check.json"
-S.MARKET = dict(H=("INDICES", "3 stock indices"), I=("COINS", "25 coins"), J=("COINS", "25 coins"), K=("FX", "3 commodity currencies"))
-S.ROUND, S.PLAN = 2, PLAN
 
 
 def label(idea, i):
@@ -129,10 +124,22 @@ def label(idea, i):
             "K": f"raw materials move {a} times normal, hold {n} days"}[idea]
 
 
-S.label = label
+def setup():
+    """Points the shared engine at this round."""
+    S.decisions = decisions
+    S.NAMES = {"H": "Buy stock indices after fear jumps", "I": "Coins follow Bitcoin late", "J": "Against the crowded side in coins", "K": "Commodity currencies follow raw materials late"}
+    S.GRID = {"H": [(q, n) for q in (.1, .2) for n in (1, 3)], "I": [(w, n) for w in (4, 24) for n in (12, 48)],
+              "J": [(q, n) for q in (.05, .1) for n in (3, 7)], "K": [(k, n) for k in (1, 1.5) for n in (2, 5)]}
+    S.START = {"H": S.sec("2005-01-01"), "I": S.sec("2018-01-01"), "J": S.sec("2020-07-01"), "K": S.sec("2005-01-01")}
+    S.STOP = dict.fromkeys("HIJK", 2)
+    S.TWO_SIDED = "IJK"
+    S.FOUND, S.CHECKED = S.RESULTS / "2026-12-25_Search_Round2_practice.json", S.RESULTS / "2026-12-25_Search_Round2_check.json"
+    S.MARKET = dict(H=("INDICES", "3 stock indices"), I=("COINS", "25 coins"), J=("COINS", "25 coins"), K=("FX", "3 commodity currencies"))
+    S.ROUND, S.PLAN = 2, PLAN
+    S.label = label
 
 
-def test(folder):
+def test(folder, decisions=decisions):
     """No look-ahead: cutting off the future must not change any earlier signal. (Reads practice prices only, prints no results.)"""
     import shutil
     import tempfile
@@ -159,6 +166,7 @@ def test(folder):
 
 
 def main():
+    setup()
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True)
     for k in ("test", "search", "check", "export"):

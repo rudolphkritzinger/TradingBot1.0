@@ -8,7 +8,8 @@ unless it links to a source.
 then perform live every week, on paper. The ones that keep doing well join one band.
 
 **Status:** two search rounds ran on 2026-12-25: 11 ideas, 42 versions. Round 1 locked nothing ([result](../results/2026-12-25_Search_Round1.md)). Round 2 locked one idea,
-which missed its check ([result](../results/2026-12-25_Search_Round2.md), with proposed changes to this workflow). Nobody races yet. No round 3 for now.
+which missed its check ([result](../results/2026-12-25_Search_Round2.md), with proposed changes to this workflow). The best lead left, commodity currencies that lag behind raw
+materials, was refined once and dropped ([result](../results/2026-12-25_Raw_Materials_v2.md)). Nobody races yet. No round 3 for now.
 
 **Learned in round 1:** ideas that trade often need moves clearly bigger than the spread, and buying a fall doesn't go together with a hard stop.
 
@@ -99,7 +100,7 @@ The test on other markets added no candidate. Expected time to 100 trades is the
 | Gold into the weekend ([result](../results/2026-12-24_Gold_round1.md)) | about 50, one a week | 2 | Its 2026 check. Rudolph kept those prices for a better idea on 24 Dec, so that is their call |
 | US bonds at month end ([result](../results/2026-12-24_Pattern_round1.md)) | 12, one a month | 8 | Its 2026 check, and a place to trade US bonds |
 
-None of these reaches a verdict within a year. Round 1 looked for ideas that trade more often, and costs ate them. Round 2 found one slower lead ([result](../results/2026-12-25_Search_Round2.md)).
+None of these reaches a verdict within a year. Round 1 looked for ideas that trade more often, and costs ate them. Round 2 found one slower lead, which failed its refining round ([result](../results/2026-12-25_Raw_Materials_v2.md)).
 
 ## What would break first at 10 to 100 times the size
 - **More ideas:** lucky winners. That is why locks and race places are capped.

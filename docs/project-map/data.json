@@ -34,7 +34,7 @@
    ]
   ]
  ],
- "tries": 564,
+ "tries": 576,
  "branches": [
   {
    "id": "btc",
@@ -279,20 +279,6 @@
    ]
   },
   {
-   "id": "commodity-currencies-follow-raw-materials-late",
-   "name": "Commodity currencies follow raw materials late",
-   "market": "Currencies",
-   "grade": "potential",
-   "step": 4,
-   "text": "Profit factor 1.21 on 2005-2022, but only 32 trades a year. Its 2023-2025 check is not used yet.",
-   "src": [
-    [
-     "2026-12-25_Search_Round2.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round2.md"
-    ]
-   ]
-  },
-  {
    "id": "coins-follow-bitcoin-late",
    "name": "Coins follow Bitcoin late",
    "market": "Bitcoin and coins",
@@ -429,6 +415,20 @@
     [
      "2026-12-25_Search_Round1.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round1.md"
+    ]
+   ]
+  },
+  {
+   "id": "commodity-currencies-follow-raw-materials-late",
+   "name": "Commodity currencies follow raw materials late",
+   "market": "Currencies",
+   "grade": "drop",
+   "step": 4,
+   "text": "Refined once with nine more pairs: 0 of 12 versions qualified, and the new pairs mostly lost (profit factor 0.72 to 1.06).",
+   "src": [
+    [
+     "2026-12-25_Raw_Materials_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Raw_Materials_v2.md"
     ]
    ]
   },
@@ -2597,7 +2597,7 @@
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
-   "text": "564 across 46 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
+   "text": "576 across 47 tests. Only 4 cleared the strict bar in full: 3 ETH and 1 Bitcoin trend versions, none of them the one picked. The BTC bot's setting missed one line, and you approved its 2026 check anyway. Older notes say 286, which was an adding-up mistake.",
    "src": [
     [
      "STATUS.md",
@@ -4347,6 +4347,38 @@
    "tags": "transfer stocks sectors health care medical energy metals currencies indices bonds recent years improving S&P 500"
   },
   {
+   "id": "raw-materials-v2",
+   "branch": "ideas",
+   "idea": [
+    "commodity-currencies-follow-raw-materials-late"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Raw materials currency idea refined: dropped",
+   "text": "You chose to refine it once. The rule stayed the same, with nine more currency pairs so that it would trade more often. 0 of 12 versions qualified on 2005 to 2022. On the new pairs the profit factor was 0.72 to 1.06, so the good result on the first three currencies was mostly luck of the pick. 2023 to 2025 was not opened. Dropped, no second round.",
+   "src": [
+    [
+     "2026-12-25_Raw_Materials_v2.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Raw_Materials_v2.md"
+    ],
+    [
+     "2026-12-25_Raw_Materials_v2_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Raw_Materials_v2_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round2",
+    "luck",
+    "tries"
+   ],
+   "tags": "commodity currencies AUD NZD CAD rand krone peso yen euro copper refine"
+  },
+  {
    "id": "search-round2",
    "branch": "ideas",
    "idea": [
@@ -4359,7 +4391,7 @@
    "date": "2026-12-25",
    "verdict": "fail",
    "title": "Search round 2: one idea locked, then missed",
-   "text": "Four ideas about late or forced reactions, in 16 versions. One qualified on old prices: coins that follow Bitcoin with a delay. On 2023 to 2025 it made a profit factor of 1.02 (needed 1.2), because the delayed move is now smaller than the cost. The best lead left is currencies of raw-material countries that lag behind raw materials: 1.21, but only 32 trades a year. Its check is not used yet. No round 3 for now.",
+   "text": "Four ideas about late or forced reactions, in 16 versions. One qualified on old prices: coins that follow Bitcoin with a delay. On 2023 to 2025 it made a profit factor of 1.02 (needed 1.2), because the delayed move is now smaller than the cost. The best lead left, currencies of raw-material countries that lag behind raw materials, was then refined once and dropped. No round 3 for now.",
    "src": [
     [
      "2026-12-25_Search_Round2.md",
@@ -4375,6 +4407,7 @@
     ]
    ],
    "rel": [
+    "raw-materials-v2",
     "search-round1",
     "search-workflow",
     "luck",

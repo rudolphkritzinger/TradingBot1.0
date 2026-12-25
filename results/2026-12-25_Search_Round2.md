@@ -37,6 +37,8 @@ Total +1.2R in three years, and a loss at double costs (PF 0.89). By the plan's 
 - **Potential:** H (faded: its later half loses), I (above) and K.
 - **Drop:** J. The crowd was more often right than wrong.
 
+_Update, same day: K had its one refining round and is now a **Drop** ([result](2026-12-25_Raw_Materials_v2.md))._
+
 **K is the best lead left.** Three of its four versions failed on trade count, and one of those also failed to beat enough random runs. Its 2023 to 2025 prices have **not** been opened.
 Caution: published evidence for it is weak, and it is one good result among 11 ideas.
 
