@@ -1,0 +1,231 @@
+{
+ "years": "2023 to 2025",
+ "opened": "2026-12-25",
+ "team_of_five": 83.87493149971787,
+ "rows": [
+  {
+   "name": "ETH bot + month-end bonds + other coins' fees + coins in uptrends + near against far fear + S&P 500 around month end",
+   "team": [
+    "eth",
+    "bonds",
+    "altfees",
+    "coinhold",
+    "fearcurve",
+    "monthturn"
+   ],
+   "growth_pct": 27.04065221215135,
+   "drop_pct": 19.999998280351573,
+   "total_pct": 105.0686578539481,
+   "years": {
+    "2023": 36.9,
+    "2024": 10.1,
+    "2025": 36.0
+   },
+   "bot": 42.14902803203702,
+   "hold": 42.220779408696615,
+   "double": 21.362284701235822,
+   "half_fee": 22.3783225730968,
+   "reshuffled": 45.800000000000004,
+   "with_bot": 0.378762707380544,
+   "without_bot": 15.999448572332199,
+   "without_bot_drop": 19.999998565056153,
+   "with_eth_bot": 0.5227420124515652,
+   "size_fixed_before": {
+    "growth_pct": 29.558484963454013,
+    "drop_pct": 22.336767511346743,
+    "total_pct": 117.50766245490118
+   },
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": false,
+    "double_costs": false,
+    "half_the_fee": false,
+    "reshuffled": false,
+    "all_years": true,
+    "leans_little": true,
+    "good_without_bot": false
+   },
+   "passed": false,
+   "as_good_as_five": false
+  },
+  {
+   "name": "ETH bot + index dips + other coins' fees + strongest sectors + near against far fear + S&P 500 around month end",
+   "team": [
+    "eth",
+    "dips",
+    "altfees",
+    "sectors",
+    "fearcurve",
+    "monthturn"
+   ],
+   "growth_pct": 38.173067119008095,
+   "drop_pct": 19.999997238066435,
+   "total_pct": 163.85559555163815,
+   "years": {
+    "2023": 26.4,
+    "2024": 17.6,
+    "2025": 77.4
+   },
+   "bot": 42.1490257040031,
+   "hold": 42.220770089716275,
+   "double": 17.686132196659443,
+   "half_fee": 20.395533041843205,
+   "reshuffled": 44.7,
+   "with_bot": 0.4018370367964672,
+   "without_bot": 9.339853446225877,
+   "without_bot_drop": 19.999999039782026,
+   "with_eth_bot": 0.8117379647493437,
+   "size_fixed_before": {
+    "growth_pct": 27.529332767583583,
+    "drop_pct": 19.74908563511112,
+    "total_pct": 107.44479793986099
+   },
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": false,
+    "double_costs": false,
+    "half_the_fee": false,
+    "reshuffled": false,
+    "all_years": true,
+    "leans_little": false,
+    "good_without_bot": false
+   },
+   "passed": false,
+   "as_good_as_five": false
+  },
+  {
+   "name": "ETH bot + other coins' fees + coins in uptrends + strongest sectors + near against far fear + takeover fund",
+   "team": [
+    "eth",
+    "altfees",
+    "coinhold",
+    "sectors",
+    "fearcurve",
+    "mergers"
+   ],
+   "growth_pct": 35.6998322037684,
+   "drop_pct": 19.999998734909784,
+   "total_pct": 149.93592085366708,
+   "years": {
+    "2023": 25.4,
+    "2024": 26.2,
+    "2025": 57.8
+   },
+   "bot": 42.14902904733207,
+   "hold": 42.220779408696615,
+   "double": 26.981858765272726,
+   "half_fee": 30.854034088266303,
+   "reshuffled": 57.49999999999999,
+   "with_bot": 0.49137892129804134,
+   "without_bot": 12.92923424918131,
+   "without_bot_drop": 10.243669783628706,
+   "with_eth_bot": 0.8480536593845742,
+   "size_fixed_before": {
+    "growth_pct": 24.709777118291655,
+    "drop_pct": 13.388437019023069,
+    "total_pct": 93.98455347536346
+   },
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": false,
+    "double_costs": false,
+    "half_the_fee": false,
+    "reshuffled": false,
+    "all_years": true,
+    "leans_little": false,
+    "good_without_bot": false
+   },
+   "passed": false,
+   "as_good_as_five": false
+  },
+  {
+   "name": "ETH bot + gold trend + index dips + Bitcoin and ETH fees + near against far fear + S&P 500 around month end",
+   "team": [
+    "eth",
+    "goldtrend",
+    "dips",
+    "carry",
+    "fearcurve",
+    "monthturn"
+   ],
+   "growth_pct": 51.37067893302996,
+   "drop_pct": 19.999994888119566,
+   "total_pct": 246.93531412475886,
+   "years": {
+    "2023": 27.1,
+    "2024": 22.1,
+    "2025": 123.6
+   },
+   "bot": 42.1490204551937,
+   "hold": 42.220770089716275,
+   "double": 40.3190370685627,
+   "half_fee": 46.40758899977251,
+   "reshuffled": 72.2,
+   "with_bot": 0.373307195340582,
+   "without_bot": 21.141032252324887,
+   "without_bot_drop": 14.183628844712338,
+   "with_eth_bot": 0.8131415095883301,
+   "size_fixed_before": {
+    "growth_pct": 32.880692205060335,
+    "drop_pct": 12.175788288490585,
+    "total_pct": 134.6767960914407
+   },
+   "checks": {
+    "better_than_bot": true,
+    "better_than_holding": true,
+    "double_costs": true,
+    "half_the_fee": true,
+    "reshuffled": false,
+    "all_years": true,
+    "leans_little": false,
+    "good_without_bot": false
+   },
+   "passed": false,
+   "as_good_as_five": false
+  },
+  {
+   "name": "Bitcoin bot + coins in uptrends + strongest sectors + near against far fear + S&P 500 around month end",
+   "team": [
+    "bot",
+    "coinhold",
+    "sectors",
+    "fearcurve",
+    "monthturn"
+   ],
+   "growth_pct": 28.83401384483446,
+   "drop_pct": 19.999999025939342,
+   "total_pct": 113.87839892728202,
+   "years": {
+    "2023": 58.8,
+    "2024": 15.0,
+    "2025": 17.2
+   },
+   "bot": 42.14902969737174,
+   "hold": 42.220779408696615,
+   "double": 26.634811002294214,
+   "half_fee": 28.83401384483446,
+   "reshuffled": 42.4,
+   "with_bot": 0.5581950514891266,
+   "without_bot": 11.11331822913122,
+   "without_bot_drop": 19.999998896698322,
+   "with_eth_bot": 0.25450613643436043,
+   "size_fixed_before": {
+    "growth_pct": 49.03996685951748,
+    "drop_pct": 27.224121059414486,
+    "total_pct": 231.1515980820288
+   },
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": false,
+    "double_costs": false,
+    "half_the_fee": false,
+    "reshuffled": false,
+    "all_years": true,
+    "leans_little": true,
+    "good_without_bot": false
+   },
+   "passed": false,
+   "as_good_as_five": false
+  }
+ ]
+}
