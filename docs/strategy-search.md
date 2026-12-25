@@ -7,9 +7,13 @@ unless it links to a source.
 **In plain words:** we hold auditions. Lots of ideas try out on old prices. The best three sing once for judges who have never heard them. The survivors
 then perform live every week, on paper. The ones that keep doing well join one band.
 
-**Status:** two search rounds ran on 2026-12-25: 11 ideas, 42 versions. Round 1 locked nothing ([result](../results/2026-12-25_Search_Round1.md)). Round 2 locked one idea,
-which missed its check ([result](../results/2026-12-25_Search_Round2.md), with proposed changes to this workflow). The best lead left, commodity currencies that lag behind raw
-materials, was refined once and dropped ([result](../results/2026-12-25_Raw_Materials_v2.md)). Nobody races yet. No round 3 for now.
+**Status:** three search rounds ran on 2026-12-25. Rounds [1](../results/2026-12-25_Search_Round1.md) and [2](../results/2026-12-25_Search_Round2.md) found nothing, and the raw
+materials idea was refined once and dropped ([result](../results/2026-12-25_Raw_Materials_v2.md)). [Round 3](../results/2026-12-25_Search_Round3.md) found a **team of five** that beats the Bitcoin
+bot and holding at the same worst drop. It waits for its 2026 check, which needs Rudolph's yes. Nobody races yet.
+
+**The search doesn't stop until there is an edge** (Rudolph, 2026-12-25): "Edge must be better than my bitcoin bot, and must be better than simply holding". Claude's reading, fixed
+before round 3: **sized to the same 20% worst drop, it grows at least 1.1 times as fast as the Bitcoin bot and faster than holding Bitcoin or the Nasdaq.** The plain total return is
+reported beside it. From round 3 on, a team's trades are counted together: 50 or more entries a year.
 
 **Learned in round 1:** ideas that trade often need moves clearly bigger than the spread, and buying a fall doesn't go together with a hard stop.
 
