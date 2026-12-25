@@ -226,7 +226,9 @@ def check(a):
         r = dict(team=q["team"], growth=g, drop=d, double=fit(x2)[0], hold=h, pay=pay(x), pay_double=pay(x2), with_sp=float(np.corrcoef(x, sp)[0, 1]), with_bot=float(np.corrcoef(y, bot)[0, 1]), bot_pay=pay(bot), both_pay=pay(both), good_years=100 * float(np.mean([v > 0 for v in yr.values()])), years=yr)
         if q["star"]:
             r["checks"] = dict(growth=g >= 1.1 * h, double=r["double"] > h)
-        else:
+        if q["star"] and q["partner"]:                                 # since round 28: a team locked as both sits both exams
+            r["star_checks"] = {k: bool(v) for k, v in r["checks"].items()}
+        if q["partner"]:
             r["checks"] = dict(pay=r["pay"] >= CHECK[0], double=r["pay_double"] >= CHECK[1], own_way=max(r["with_sp"], r["with_bot"]) <= .3, helps_the_bot=r["both_pay"] > r["bot_pay"], years=r["good_years"] >= 60)
         r["checks"] = {k: bool(v) for k, v in r["checks"].items()}
         r["passed"] = all(r["checks"].values())

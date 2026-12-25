@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "get-paid-for-waiting",
+   "name": "Get paid for waiting",
+   "market": "48 futures markets",
+   "grade": "drop",
+   "step": 4,
+   "text": "Being paid for waiting was a real income until about 2014, and hardly anything since.",
+   "src": [
+    [
+     "2026-12-25_Search_Round28.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round28.md"
+    ]
+   ]
+  },
+  {
    "id": "raw-materials-that-are-linked-in-real-life",
    "name": "Raw materials that are linked in real life",
    "market": "17 pairs of raw materials as futures",
@@ -4807,6 +4821,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round28",
+   "branch": "ideas",
+   "idea": [
+    "get-paid-for-waiting"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 28: get paid for waiting",
+   "text": "Own the futures that pay for waiting, in 48 markets and six groups. The best team had 1.23 for its risk from 1990 to 2009, but only 0.35 on its one check, 2010 to March 2024, where 0.70 was needed. The income faded after 2014. All three locked teams missed.",
+   "src": [
+    [
+     "2026-12-25_Search_Round28.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round28.md"
+    ],
+    [
+     "2026-12-25_Search_Round28_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round28_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round27",
+    "search-workflow"
+   ],
+   "tags": "carry risk parity roll yield skew value futures diversified managed futures all weather"
+  },
+  {
    "id": "search-round27",
    "branch": "ideas",
    "idea": [
@@ -5785,7 +5830,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-seven rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-eight rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
