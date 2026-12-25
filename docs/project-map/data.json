@@ -32,6 +32,18 @@
    [
     "Open a second Exness demo account for the ETH bot and install a second MT5 in its own folder."
    ]
+  ],
+  [
+   [
+    "Decide whether the near-miss team of round 6 may have its one check on 2023 to 2025 ("
+   ],
+   [
+    "result",
+    "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round6.md"
+   ],
+   [
+    ")."
+   ]
   ]
  ],
  "tries": 576,
@@ -331,6 +343,20 @@
     [
      "2026-12-25_Search_Round4.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round4.md"
+    ]
+   ]
+  },
+  {
+   "id": "teams-that-lean-less-on-the-bitcoin-bot",
+   "name": "Teams that lean less on the Bitcoin bot",
+   "market": "Many markets",
+   "grade": "potential",
+   "step": 4,
+   "text": "Nothing locked in rounds 5 and 6. The near miss grew 55.5% a year on 2018-2022, but keeps 47% of that without its bot (needed 50%).",
+   "src": [
+    [
+     "2026-12-25_Search_Round6.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round6.md"
     ]
    ]
   },
@@ -4389,6 +4415,69 @@
    "tags": "transfer stocks sectors health care medical energy metals currencies indices bonds recent years improving S&P 500"
   },
   {
+   "id": "search-round6",
+   "branch": "ideas",
+   "idea": [
+    "teams-that-lean-less-on-the-bitcoin-bot"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "near",
+   "title": "Search rounds 5 and 6: teams that lean less on your bot",
+   "text": "You asked for teams that don't lean too heavily on your bot, on any platform. Without any coin bot, the best team grew 37.3% a year on old prices, but its lead over your bot could be luck. With one coin bot in a bigger team, 239 teams were as strong as the first one, but none met all the rules set beforehand. One near miss grew 55.5% a year and keeps 47% of that without its bot; 50% was needed. 2023 to 2025 was not opened.",
+   "src": [
+    [
+     "2026-12-25_Search_Round6.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round6.md"
+    ],
+    [
+     "2026-12-25_Search_Round5.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round5.md"
+    ],
+    [
+     "2026-12-25_Search_Round6_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round6_plan.md"
+    ],
+    [
+     "2026-12-25_Search_Round5_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round5_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round4",
+    "search-workflow",
+    "luck"
+   ],
+   "tags": "platform Interactive Brokers VALR ETF funds volatility VIX sectors credit overnight balanced correlation"
+  },
+  {
+   "id": "lean-less",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-25",
+   "title": "Any platform, and lean less on the Bitcoin bot",
+   "text": "You said not to worry about Exness: another platform with other stocks is fine. The search should focus on options that don't lean too heavily on your Bitcoin bot. Claude set the limits for too heavily.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "strategy-search.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/strategy-search.md"
+    ]
+   ],
+   "rel": [
+    "search-round6",
+    "teams-5-to-10"
+   ],
+   "tags": "Exness platform broker Interactive Brokers crypto exchange"
+  },
+  {
    "id": "search-round4",
    "branch": "ideas",
    "idea": [
@@ -4619,7 +4708,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Four rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Six rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",

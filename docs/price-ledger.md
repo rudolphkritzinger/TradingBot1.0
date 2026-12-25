@@ -33,6 +33,7 @@ used it for trend ideas.** From 1 January 2027 every new week is fresh.
 | Bitcoin and ETH funding fees | 2020 to 2025 | 2026 | 2023 to 2025 opened once on 2026-12-25 ([round 3](../results/2026-12-25_Search_Round3.md)) |
 | Team of the Bitcoin bot, Nasdaq trend, month-end bonds, weekend gold and funding fees | 2018 to 2025 | 2026, except the bot's part | Opened once on 2026-12-25 ([round 3](../results/2026-12-25_Search_Round3.md)). Flagged for 2026, needs Rudolph's yes ([plan](../results/plans/2026-12-25_Team_2026_check_plan.md)) |
 | Teams of the 14 players of round 4 | 2018 to 2025 | 2026, except the parts Bitcoin and the coins already used for trend ideas | 2023 to 2025 opened for 7 locked teams on 2026-12-25, so it is used up for teams of these players ([round 4](../results/2026-12-25_Search_Round4.md)) |
+| Seven US fund players (fear premium, sectors, five funds, company bonds, calm against wild stocks, overnight, balanced), and teams with at least two of them | 2018 to 2022 | 2023 to 2025, and 2026 | Nothing locked in [round 5](../results/2026-12-25_Search_Round5.md) and [round 6](../results/2026-12-25_Search_Round6.md), so not opened |
 
 ## Rules
 1. An idea opens a sealed set once, with its settings locked. No second look, whatever the result.
