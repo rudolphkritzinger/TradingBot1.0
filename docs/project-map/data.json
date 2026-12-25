@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "following-hurried-buyers-and-large-trades",
+   "name": "Following hurried buyers and large trades",
+   "market": "637 coin futures, 208 older coins",
+   "grade": "drop",
+   "step": 4,
+   "text": "What worked a little in 2020 to 2022 lost in 2018 to 2020, so it was luck.",
+   "src": [
+    [
+     "2026-12-25_Search_Round23.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round23.md"
+    ]
+   ]
+  },
+  {
    "id": "two-prices-for-the-same-thing",
    "name": "Two prices for the same thing",
    "market": "Digital dollars, wrapped coins, coin futures, US shares",
@@ -4737,6 +4751,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round23",
+   "branch": "ideas",
+   "idea": [
+    "following-hurried-buyers-and-large-trades"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 23: who is buying, not what the price did",
+   "text": "Follow hurried buyers and large trades in hundreds of coins. The best main setting had a gain for the risk of 0.14 in July 2020 to 2022, where 1.0 was needed, and lost in 2018 to March 2020. Nothing locked, and 2023 to 2025 stays unopened for this kind of idea.",
+   "src": [
+    [
+     "2026-12-25_Search_Round23.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round23.md"
+    ],
+    [
+     "2026-12-25_Search_Round23_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round23_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round22",
+    "search-workflow"
+   ],
+   "tags": "order flow taker buy volume trade size whales crypto cross-section accumulation"
+  },
+  {
    "id": "search-round22",
    "branch": "ideas",
    "idea": [
@@ -5560,7 +5605,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-two rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-three rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
