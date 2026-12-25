@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "us-bond-auctions",
+   "name": "US bond auctions",
+   "market": "US bond futures, 2 to 30 years",
+   "grade": "drop",
+   "step": 4,
+   "text": "Real for 20 years, then it faded. A known effect gets traded away.",
+   "src": [
+    [
+     "2026-12-25_Search_Round24.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round24.md"
+    ]
+   ]
+  },
+  {
    "id": "following-hurried-buyers-and-large-trades",
    "name": "Following hurried buyers and large trades",
    "market": "637 coin futures, 208 older coins",
@@ -4751,6 +4765,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round24",
+   "branch": "ideas",
+   "idea": [
+    "us-bond-auctions"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 24: US bond auctions",
+   "text": "Own US bonds for a week after each government auction. It had a gain for the risk of 1.12 in 1990 to 2009 and met every line. On its one check, 2010 to March 2024, it had 0.22 and grew 1.0% a year, where 7.3% was needed. What is left sits around month end.",
+   "src": [
+    [
+     "2026-12-25_Search_Round24.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round24.md"
+    ],
+    [
+     "2026-12-25_Search_Round24_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round24_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round23",
+    "search-workflow"
+   ],
+   "tags": "treasury auction cycle bonds notes dealers supply concession futures month end"
+  },
+  {
    "id": "search-round23",
    "branch": "ideas",
    "idea": [
@@ -5605,7 +5650,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-three rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-four rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
