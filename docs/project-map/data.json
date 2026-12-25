@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "new-coins-partner",
+   "name": "New coins partner",
+   "market": "Bitcoin and coins",
+   "grade": "potential",
+   "step": 4,
+   "text": "Passed its one check on 2023-2025 as a partner for the bot, but the last two quarters of 2025 lost about 20% each.",
+   "src": [
+    [
+     "2026-12-25_Search_Round12.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round12.md"
+    ]
+   ]
+  },
+  {
    "id": "us-stocks-against-each-other",
    "name": "US stocks against each other",
    "market": "Stocks",
@@ -4583,6 +4597,38 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round12",
+   "branch": "ideas",
+   "idea": [
+    "new-coins-partner"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "pass",
+   "title": "Search round 12: bet against newly listed coins",
+   "text": "New coins tend to sink against Bitcoin and older coins. A team that bets against new and high-fee coins passed its check on 2023 to 2025 as a partner for the Bitcoin bot. It moves with neither Bitcoin nor the bot. But it grew only 10.2% a year at a 20% worst drop, and lost about 20% in each of the last two quarters of 2025. It is followed on paper from January 2027.",
+   "src": [
+    [
+     "2026-12-25_Search_Round12.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round12.md"
+    ],
+    [
+     "2026-12-25_Search_Round12_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round12_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round11",
+    "search-workflow",
+    "race-odds"
+   ],
+   "tags": "listing altcoins short perpetual futures funding fee Binance hedge partner shadow race"
+  },
+  {
    "id": "search-round11",
    "branch": "ideas",
    "idea": [
@@ -5058,7 +5104,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Eleven rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twelve rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
