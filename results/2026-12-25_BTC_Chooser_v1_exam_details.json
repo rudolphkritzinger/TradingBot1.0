@@ -1,0 +1,124 @@
+{
+ "switches": 49,
+ "hard_stops": 6,
+ "share": {
+  "cash": 0.004,
+  "bot": 0.291,
+  "hold": 0.705
+ },
+ "years": {
+  "2013": {
+   "learner": 3176.0,
+   "bot": 292.7,
+   "hold": 5424.8,
+   "mix": 2081.6
+  },
+  "2014": {
+   "learner": 34.3,
+   "bot": 54.7,
+   "hold": -56.1,
+   "mix": -8.6
+  },
+  "2015": {
+   "learner": 38.5,
+   "bot": 187.2,
+   "hold": 34.2,
+   "mix": 112.3
+  },
+  "2016": {
+   "learner": 70.7,
+   "bot": 149.2,
+   "hold": 124.3,
+   "mix": 144.3
+  },
+  "2017": {
+   "learner": 1326.0,
+   "bot": 126.1,
+   "hold": 1336.4,
+   "mix": 538.6
+  },
+  "2018": {
+   "learner": -46.9,
+   "bot": 2.5,
+   "hold": -35.9,
+   "mix": -13.4
+  }
+ },
+ "without_2013": {
+  "bot": {
+   "growth20": 82.51,
+   "scale": 0.766,
+   "end100": 2565.1,
+   "drop": 25.4
+  },
+  "hold": {
+   "growth20": 13.99,
+   "scale": 0.153,
+   "end100": 1215.0,
+   "drop": 82.3
+  },
+  "mix": {
+   "growth20": 48.15,
+   "scale": 0.477,
+   "end100": 2621.5,
+   "drop": 38.5
+  },
+  "learner": {
+   "growth20": 24.09,
+   "scale": 0.227,
+   "end100": 2408.1,
+   "drop": 67.2
+  }
+ },
+ "bot_trades": 251,
+ "bot_in_R": {
+  "all": {
+   "trades": 251,
+   "pf": 2.72,
+   "total": 207.6,
+   "drop": 8.4
+  },
+  "buys": {
+   "trades": 153,
+   "pf": 3.38,
+   "total": 167.8,
+   "drop": 5.2
+  },
+  "sells": {
+   "trades": 98,
+   "pf": 1.79,
+   "total": 39.8,
+   "drop": 8.7
+  },
+  "without_best_5": {
+   "trades": 246,
+   "pf": 2.24,
+   "total": 150.0,
+   "drop": 14.0
+  },
+  "double_costs": {
+   "trades": 251,
+   "pf": 2.55,
+   "total": 195.9,
+   "drop": 9.1
+  },
+  "four_times_costs": {
+   "trades": 251,
+   "pf": 2.24,
+   "total": 172.4,
+   "drop": 10.6
+  },
+  "years": {
+   "2013": 60.9,
+   "2014": 25.1,
+   "2015": 43.9,
+   "2016": 44.2,
+   "2017": 31.7,
+   "2018": 1.8
+  },
+  "beats_random_directions_pct": 100.0,
+  "beats_random_months_pct": 100.0,
+  "always_buying": 181.8,
+  "with_fee_total": 202.1
+ }
+}

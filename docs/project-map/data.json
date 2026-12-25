@@ -237,20 +237,6 @@
    ]
   },
   {
-   "id": "choose-bot-hold-or-cash",
-   "name": "Choose bot, hold or cash",
-   "market": "Bitcoin and coins",
-   "grade": "potential",
-   "step": 4,
-   "text": "One learner made 40.5% a year at a 20% worst drop against 32.4% for the bot, but missed 2 of 6 lines. The other 13 versions did worse than the bot.",
-   "src": [
-    [
-     "2026-12-25_BTC_Chooser_v1.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_BTC_Chooser_v1.md"
-    ]
-   ]
-  },
-  {
    "id": "trend-following-across-many-markets",
    "name": "Trend following across many markets",
    "market": "Many markets",
@@ -653,6 +639,20 @@
     [
      "2026-12-23_ETH_TrendH4_v2_2026_check.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_ETH_TrendH4_v2_2026_check.md"
+    ]
+   ]
+  },
+  {
+   "id": "choose-bot-hold-or-cash",
+   "name": "Choose bot, hold or cash",
+   "market": "Bitcoin and coins",
+   "grade": "drop",
+   "step": 4,
+   "text": "0 of 14 choosers passed. The near miss failed its exam on 2013 to March 2018: 42.0% a year at a 20% worst drop, against 99.5% for the bot alone.",
+   "src": [
+    [
+     "2026-12-25_BTC_Chooser_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_BTC_Chooser_v1.md"
     ]
    ]
   },
@@ -3294,11 +3294,11 @@
    ],
    "type": "result",
    "date": "2026-12-25",
-   "verdict": "potential",
+   "verdict": "fail",
    "faq": "other",
    "q": "Can we tell when to run the bot, hold Bitcoin or sit in cash?",
    "title": "Bot, hold or cash: a weekly chooser",
-   "text": "Not reliably yet. A chooser that knew the future would turn $100 into about $1.8 million by choosing right every month from 2018 to 2025, but nobody can do that. A real one must be right about half the time each week to beat the bot. We tried 14 choosers and none passed all six lines. One that learns from the past came close: 40.5% a year at a 20% worst drop, against 32.4% for the bot alone. It failed on ETH and in its monthly version.",
+   "text": "Not reliably. A chooser that knew the future would turn $100 into about $1.8 million by choosing right every month from 2018 to 2025, but nobody can do that. A real one must be right about half the time each week to beat the bot. We tried 14 choosers and none passed. You let the one near miss take an exam on 2013 to March 2018, and it missed: 42.0% a year at a 20% worst drop, against 99.5% for the bot alone. Dropped.",
    "src": [
     [
      "2026-12-25_BTC_Chooser_v1.md",
@@ -3318,12 +3318,60 @@
     ]
    ],
    "rel": [
+    "btc-old-years",
     "adapt-hold",
     "adapt-map",
     "btc-backtest"
    ],
-   "tags": "switch regime timing hindsight ceiling machine learning market mood",
-   "watch": "an exam on 2013 to March 2018 prices, if Rudolph says yes."
+   "tags": "switch regime timing hindsight ceiling machine learning market mood"
+  },
+  {
+   "id": "btc-old-years",
+   "branch": "btc",
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "pass",
+   "title": "Your bot's rules on 2013 to 2018",
+   "text": "The bot's unchanged rules made 251 trades with a profit factor of 2.72 and +207.6R, and all 5 full years were profitable. The settings were never picked on those years, so this speaks against a lucky fit. But the edge shrinks: 1.61 on 2018 to 2025 and 1.21 in 2026. Early Bitcoin was easier to trade on paper than in real life. It was an extra look without a pass bar, so the demo test is still the proof that counts.",
+   "src": [
+    [
+     "2026-12-25_BTC_Chooser_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_BTC_Chooser_v1.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "chooser",
+    "btc-backtest",
+    "btc-2026"
+   ],
+   "tags": "older prices Bitstamp out of sample unseen years fading edge"
+  },
+  {
+   "id": "chooser-exam",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-25",
+   "title": "Let the near-miss chooser take one exam",
+   "text": "The weekly learner passed 4 of 6 lines, and the plan said to keep the 2013 to March 2018 prices sealed. You chose to let it take one exam on them. It missed and is dropped.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "2026-12-25_BTC_Chooser_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_BTC_Chooser_v1.md"
+    ]
+   ],
+   "rel": [
+    "chooser",
+    "near-miss-check"
+   ],
+   "tags": "exam once sealed prices exception"
   },
   {
    "id": "adapt-hold",
