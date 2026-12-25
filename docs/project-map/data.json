@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "following-company-news",
+   "name": "Following company news",
+   "market": "US stocks",
+   "grade": "drop",
+   "step": 4,
+   "text": "Almost nothing before costs, a loss after them.",
+   "src": [
+    [
+     "2026-12-25_Search_Round18.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round18.md"
+    ]
+   ]
+  },
+  {
    "id": "buying-tickets-on-big-moves",
    "name": "Buying tickets on big moves",
    "market": "Bitcoin and ETH options",
@@ -4667,6 +4681,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round18",
+   "branch": "ideas",
+   "idea": [
+    "following-company-news"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 18: following company news",
+   "text": "Buy US companies whose own bosses bought shares, or trade in the direction of the reaction to results, July 2016 to 2020. Worth almost nothing before costs, and all 18 versions lost after them. Nothing locked, and 2021 to 2025 stays unopened for company news.",
+   "src": [
+    [
+     "2026-12-25_Search_Round18.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round18.md"
+    ],
+    [
+     "2026-12-25_Search_Round18_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round18_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round17",
+    "search-workflow"
+   ],
+   "tags": "insider buying earnings drift PEAD results days Form 4 US stocks news"
+  },
+  {
    "id": "search-round17",
    "branch": "ideas",
    "idea": [
@@ -5331,7 +5376,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Seventeen rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Eighteen rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",

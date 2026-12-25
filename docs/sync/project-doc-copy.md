@@ -65,6 +65,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Search round 1: seven bounce and time-of-day ideas | Stopped at step 4: 0 of 26 versions were locked on 25 Dec 2026. One is graded Potential but not worth a round, six are dropped | Failed | None |
 | Team of five (Bitcoin bot, Nasdaq trend, bonds at month end, gold into the weekend, funding fees) | Step 4: found in search round 3 on 25 Dec 2026. It beat the Bitcoin bot and holding at the same worst drop, but on years most members had already seen | Potential | Flagged for 2026, only if no better team turns up |
 | Three more teams (search round 4) | Step 4: three of seven locked teams passed on 2023 to 2025. All of them lean on the Bitcoin and ETH bots and need funding fees | Potential | Flagged behind the first team for 2026 |
+| Following company news (search round 18) | Step 4: all six players lost on July 2016 to 2020, nothing locked | Drop | Nothing |
 | Buying tickets on big moves (search round 17) | Step 4: not reliably better than holding on September 2017 to 2021, nothing locked | Drop | Nothing |
 | Selling Bitcoin insurance (search round 16) | Step 4: five of six players lost money on September 2017 to 2021, nothing locked | Drop | Nothing |
 | Trends in hundreds of coins (search round 15) | Step 4: good up to 2022, missed its one check on 2023 to 2025 | Drop | Nothing |
@@ -275,7 +276,7 @@ Each strategy’s status is in the track table under Roadmap. First US500 round:
 
 ### Strategy search workflow (official from 25 Dec 2026)
 
-Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Seventeen rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
+Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Eighteen rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
 
 | Step | What happens | Moves on if |
 | --- | --- | --- |
@@ -691,6 +692,7 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 
 | Date | Idea | Result | Lesson |
 | --- | --- | --- | --- |
+| 2026-12-25 | Strategy search round 18: following company news in US companies, with index funds against it. Bosses buying their own shares, and results days. Six players, 18 versions, July 2016 to 2020. results/2026-12-25\_Search\_Round18.md | Failed, graded Drop. The players earned between -2.0% and 3.8% a year before costs and stops, and lost between 4.2% and 11.0% a year after them. | Confirms the studies that made us set both ideas aside on 23 December. 2021 to 2025 stays unopened for company news. 2026 not used. |
 | 2026-12-25 | Strategy search round 17: buying options on big moves of Bitcoin and ETH, on real traded prices from Deribit. Six players, 18 versions, September 2017 to 2021. results/2026-12-25\_Search\_Round17.md | Failed, graded Drop. Monthly options on a big rise grew 21.7% a year at a 20% worst drop, against 17.2% for holding the Nasdaq fund, but stayed ahead in only 54.8% of reshuffled histories, and 80% was needed. | Mostly another way of owning Bitcoin. 2022 to 2025 stays unopened for options. Also corrects the luck counts of rounds 14 to 16: round 14 is 10 of 40, not 0 of 40. 2026 not used. |
 | 2026-12-25 | Strategy search round 16: selling options on Bitcoin and ETH with a limited loss, on real traded prices from Deribit. Six players, 18 versions, September 2017 to 2021. results/2026-12-25\_Search\_Round16.md | Failed, graded Drop. Five of six players lost money. The best, monthly crash insurance, earned 0.45 for the risk taken, and 1.0 was needed. | The price moved more than the buyers of options had paid for. 2022 to 2025 stays unopened for options. 2026 not used. |
 | 2026-12-25 | Strategy search round 15: trends in hundreds of coins on Binance futures, removed coins included. Six players, 18 versions, April 2020 to 2022, then one locked team once on 2023 to 2025. results/2026-12-25\_Search\_Round15.md | Failed, graded Drop. The locked partner earned -0.04 for the risk taken in 2023 to 2025, and 0.70 was needed. Only 1 of 3 years made a profit. | Coin ideas picked only on 2020 to 2022 keep failing afterwards. The next rounds look for ideas with a longer or a different history. 2026 not used. |
