@@ -31,6 +31,7 @@ RESULTS = Path(__file__).resolve().parents[1] / "results"
 FOUND, CHECKED = RESULTS / "2026-12-25_Search_Round1_practice.json", RESULTS / "2026-12-25_Search_Round1_check.json"
 RUNS, H, DAY = 300, 3600, 86400
 ROUND, PLAN = 1, "results/plans/2026-12-25_Search_Round1_plan.md"          # round 2 (search_round2.py) reuses this engine with its own settings
+TAG = SCRIPT = REPORT = None                                              # names for the dashboard file, if it is not a search round
 sec = lambda s: int(pd.Timestamp(s).timestamp())  # noqa: E731
 CUT, END = sec("2023-01-01"), sec("2026-01-01")
 
@@ -431,10 +432,10 @@ def export(data):
                                      dict(kind="harder of: other dates or hours, coin flip per month", runs=RUNS if a not in "BC" else 23, beats_pct=min(v["beats"].values())),
                                      dict(pf_cost_2x=v["pf2"], pf_later_half=v["late"], trades_per_year=round(v["per_year"]))))
         first = str(pd.Timestamp(START[a], unit="s"))[:10]
-        write_results(dict(schema="tradingbot-results/1", test_id=f"2026-12-25_{market[a][0]}_SEARCH{ROUND}{a}_v1", run_date="2026-12-25", kind="backtest", market=market[a][0], symbol=market[a][1], strategy=NAMES[a], strategy_id=f"SEARCH{ROUND}{a}",
+        write_results(dict(schema="tradingbot-results/1", test_id=f"2026-12-25_{market[a][0]}_{TAG or f'SEARCH{ROUND}{a}_v1'}", run_date="2026-12-25", kind="backtest", market=market[a][0], symbol=market[a][1], strategy=NAMES[a], strategy_id=TAG or f"SEARCH{ROUND}{a}",
                            version="v1", period="in_sample", data={"file": "Oanda (Hugging Face), Binance, Alpaca", "from": first, "to": "2022-12-31"}, costs=dict(note="Assumed round trip, see the plan. No overnight fee"),
-                           script=f"backtests/search_round{ROUND}.py", pass_bar=dict(text=["To be locked: " + "; ".join(CHECKS.values())], checks=CHECKS), fixed_settings={}, grid=dict(versions=len(vs)),
-                           verdict="fail", summary=f"See results/2026-12-25_Search_Round{ROUND}.md", next="Locked, then checked once on 2023 to 2025: see the report" if a in [x["idea"] for x in doc["locked"]] else "2023 to 2026 not opened for this idea", variations=vs))
+                           script=SCRIPT or f"backtests/search_round{ROUND}.py", pass_bar=dict(text=["To be locked: " + "; ".join(CHECKS.values())], checks=CHECKS), fixed_settings={}, grid=dict(versions=len(vs)),
+                           verdict="fail", summary=f"See {REPORT or f'results/2026-12-25_Search_Round{ROUND}.md'}", next="Locked, then checked once on 2023 to 2025: see the report" if a in [x["idea"] for x in doc["locked"]] else "2023 to 2026 not opened for this idea", variations=vs))
 
 
 def test():
