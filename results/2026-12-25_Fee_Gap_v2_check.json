@@ -1,0 +1,52 @@
+{
+ "years": "2023-01-01 to 2025-12-31",
+ "opened": "2026-12-25",
+ "rows": [
+  {
+   "growth": -4.881952560023029,
+   "drop": 19.999999991595274,
+   "hold": 37.29189222140676,
+   "double": -6.390628476218896,
+   "double_hold": 37.29189222140676,
+   "risk_pay": -1.162459435977339,
+   "double_pay": -2.862045970119067,
+   "with_bitcoin": -0.04460314018075803,
+   "with_bot": 0.02415995899121803,
+   "bot_at_same_drop": 42.65250501482054,
+   "bot_risk_pay": 1.214308674666864,
+   "half_bot_half_this_pay": 0.03583920604976868,
+   "years": {
+    "2023": -9.9,
+    "2024": -8.3,
+    "2025": 4.2
+   },
+   "team": [
+    "feegap"
+   ],
+   "name": "the same coin on two futures markets",
+   "group": "partner",
+   "checks": {
+    "risk_pay": false,
+    "double_costs": false,
+    "own_way": true,
+    "helps_the_bot": false,
+    "years": false
+   },
+   "passed": false,
+   "counts": false
+  }
+ ],
+ "players": {
+  "feegap": {
+   "trades": 155,
+   "money_in_use": 0.33503649635036503,
+   "risk_pay": -1.162459435977339,
+   "plain": -1.883345664103242,
+   "years": {
+    "2023": -3.9,
+    "2024": -3.2,
+    "2025": 1.6
+   }
+  }
+ }
+}
