@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "steps": [
   "Ground rules",
   "Idea",
@@ -359,6 +359,20 @@
     [
      "2026-12-25_Search_Round6.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round6.md"
+    ]
+   ]
+  },
+  {
+   "id": "trading-around-forced-rebalancing",
+   "name": "Trading around forced rebalancing",
+   "market": "Many markets",
+   "grade": "drop",
+   "step": 4,
+   "text": "Month end earns a little in shares, bonds and currencies, but most of it is gone if you trade one day late.",
+   "src": [
+    [
+     "2026-12-26_Search_Round30.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round30.md"
     ]
    ]
   },
@@ -4835,6 +4849,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round30",
+   "branch": "ideas",
+   "idea": [
+    "trading-around-forced-rebalancing"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 30: trading around forced rebalancing",
+   "text": "Pension funds with a fixed mix must sell what rose, shares or bonds. Trading around that at month end scored 0.69 for its risk on 1997 to 2014, and 0.76 after one refining round, where 1.0 was needed. With every trade one day late only 0.35 was left. Nothing was locked, and 2015 to March 2024 is unopened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round30.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round30.md"
+    ],
+    [
+     "2026-12-26_Search_Round30_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round30_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round29",
+    "search-workflow"
+   ],
+   "tags": "rebalancing pension funds month end 60/40 currency hedging futures bonds shares"
+  },
+  {
    "id": "search-round29",
    "branch": "ideas",
    "idea": [
@@ -5875,7 +5920,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-nine rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
