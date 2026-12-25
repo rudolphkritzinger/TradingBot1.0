@@ -1,0 +1,1818 @@
+{
+ "plan": "results/plans/2026-12-25_Search_Round8_plan.md",
+ "years": "1990 to 2012",
+ "teams": 1008,
+ "ahead_of_holding": 992,
+ "over_the_bar": 17,
+ "players": {
+  "growing": {
+   "yearly_1970_1989": 3.07935124352502,
+   "yearly_1990_2012": 4.502967037634467,
+   "growth": 4.891159207397755,
+   "drop": 19.999998228144232,
+   "entries": 2.521664087608618,
+   "risk_pay": 0.39035349002342534,
+   "in_pool": true
+  },
+  "dear": {
+   "yearly_1970_1989": 2.9423877246803642,
+   "yearly_1990_2012": 4.067931314864494,
+   "growth": 1.5254239498076139,
+   "drop": 19.99999956639744,
+   "entries": 2.9129567908582312,
+   "risk_pay": 0.37863741361635717,
+   "in_pool": true
+  },
+  "profitable": {
+   "yearly_1970_1989": 5.070309454895075,
+   "yearly_1990_2012": 3.307123651366574,
+   "growth": 2.226238932635005,
+   "drop": 19.999999732642916,
+   "entries": 3.2172955600523747,
+   "risk_pay": 0.3303010655035033,
+   "in_pool": true
+  },
+  "bigstrong": {
+   "yearly_1970_1989": 4.064265896707178,
+   "yearly_1990_2012": 5.503895563693726,
+   "growth": 1.9624532533663475,
+   "drop": 19.99999999277896,
+   "entries": 2.3042792524699443,
+   "risk_pay": 0.4435820604581838,
+   "in_pool": true
+  },
+  "smallstrong": {
+   "yearly_1970_1989": 10.970198777809744,
+   "yearly_1990_2012": 8.568986370481293,
+   "growth": 6.017790979002768,
+   "drop": 19.9999982431449,
+   "entries": 2.347756219497679,
+   "risk_pay": 0.6281065501472856,
+   "in_pool": true
+  },
+  "industries": {
+   "yearly_1970_1989": 7.087731369417708,
+   "yearly_1990_2012": 11.64669880931535,
+   "growth": 7.676158050074133,
+   "drop": 19.999999614683382,
+   "entries": 0.0869539340554696,
+   "risk_pay": 0.5991321860261848,
+   "in_pool": true
+  },
+  "strongweak": {
+   "yearly_1970_1989": 0.8936539608720219,
+   "yearly_1990_2012": 0.5717262317220211,
+   "growth": 1.879623608883807,
+   "drop": 19.999998081195493,
+   "entries": 0.0,
+   "risk_pay": 0.10853548827415586,
+   "in_pool": false
+  },
+  "goodbad": {
+   "yearly_1970_1989": 0.12163818115602822,
+   "yearly_1990_2012": 1.4256330277537095,
+   "growth": 1.3225577148377132,
+   "drop": 19.999998882342684,
+   "entries": 0.0,
+   "risk_pay": 0.2606376834892449,
+   "in_pool": false
+  },
+  "fedday": {
+   "yearly_1970_1989": 0.0,
+   "yearly_1990_2012": 1.675395148005683,
+   "growth": 3.5043292664102887,
+   "drop": 17.232291064276083,
+   "entries": 6.608498988215689,
+   "risk_pay": 0.5352213929879154,
+   "in_pool": true
+  },
+  "monthend": {
+   "yearly_1970_1989": 4.659590059200607,
+   "yearly_1990_2012": 2.9751510284586047,
+   "growth": 3.425452404165341,
+   "drop": 19.99999973725297,
+   "entries": 11.95616593262707,
+   "risk_pay": 0.4065338510187142,
+   "in_pool": true
+  },
+  "bonds": {
+   "yearly_1970_1989": 0.0,
+   "yearly_1990_2012": 1.3101112103585508,
+   "growth": 1.4166070884174653,
+   "drop": 19.99999668850735,
+   "entries": 4.043357933579336,
+   "risk_pay": 0.33975085352889894,
+   "in_pool": true
+  },
+  "bondtrend": {
+   "yearly_1970_1989": 0.0,
+   "yearly_1990_2012": 0.5929133037998374,
+   "growth": 0.6263337036293448,
+   "drop": 19.999998962863007,
+   "entries": 0.869539340554696,
+   "risk_pay": 0.11758034476557633,
+   "in_pool": true
+  },
+  "goldtrend": {
+   "yearly_1970_1989": 0.0,
+   "yearly_1990_2012": 2.8055147239168967,
+   "growth": 2.440542271735535,
+   "drop": 19.99999868469248,
+   "entries": 0.6521545054160219,
+   "risk_pay": 0.3189779549456756,
+   "in_pool": true
+  }
+ },
+ "holding": {
+  "growing": {
+   "yearly_unscaled": 3.363412749697803,
+   "worst_drop_unscaled": 77.46503281567463,
+   "growth": 0.9275977904204202,
+   "with_trend": 4.891159207397755
+  },
+  "dear": {
+   "yearly_unscaled": 5.0747707575818035,
+   "worst_drop_unscaled": 64.32015541052587,
+   "growth": 1.6176023730117173,
+   "with_trend": 1.5254239498076139
+  },
+  "profitable": {
+   "yearly_unscaled": 6.515886592961495,
+   "worst_drop_unscaled": 47.95451177743054,
+   "growth": 2.8024063438633284,
+   "with_trend": 2.226238932635005
+  },
+  "bigstrong": {
+   "yearly_unscaled": 7.116364313525092,
+   "worst_drop_unscaled": 51.57384218615795,
+   "growth": 2.7126283149706776,
+   "with_trend": 1.9624532533663475
+  },
+  "smallstrong": {
+   "yearly_unscaled": 10.862370506271613,
+   "worst_drop_unscaled": 60.15352623935419,
+   "growth": 3.2129220020173044,
+   "with_trend": 6.017790979002768
+  },
+  "MKT": {
+   "yearly_unscaled": 5.264872870584436,
+   "worst_drop_unscaled": 59.170763237547504,
+   "growth": 1.9092750760962618,
+   "with_trend": null
+  },
+  "QQQ": {
+   "yearly_unscaled": -0.054506696499334595,
+   "worst_drop_unscaled": 84.60579776167467,
+   "growth": 0.35983113641400166,
+   "with_trend": null
+  }
+ },
+ "locked": [
+  {
+   "team": [
+    "growing",
+    "smallstrong",
+    "industries",
+    "fedday",
+    "monthend"
+   ],
+   "name": "fastest-growing companies in uptrends + strongest small stocks in uptrends + 5 strongest of 49 industries + the day of a Fed decision + US stocks around month end",
+   "growth_pct": 10.564888702705089,
+   "drop_pct": 19.999998014554333,
+   "total_pct": 907.4562960372399,
+   "years": {
+    "1990": -3.0,
+    "1991": 45.4,
+    "1992": 0.9,
+    "1993": 17.8,
+    "1994": -10.2,
+    "1995": 47.3,
+    "1996": 10.9,
+    "1997": 20.8,
+    "1998": 3.7,
+    "1999": 28.0,
+    "2000": 3.9,
+    "2001": -1.2,
+    "2002": -8.0,
+    "2003": 48.3,
+    "2004": 10.6,
+    "2005": 5.0,
+    "2006": 1.6,
+    "2007": 6.1,
+    "2008": -5.6,
+    "2009": 26.2,
+    "2010": 10.9,
+    "2011": 1.3,
+    "2012": 8.9
+   },
+   "hold": 1.9092748864353506,
+   "double": 7.09449642349258,
+   "near": 1.0,
+   "entries": 23.521039162004524,
+   "reshuffled": 99.3,
+   "risk_pay": 0.8556944369824908
+  }
+ ],
+ "fastest_200": [
+  [
+   "growing+smallstrong+industries+monthend+goldtrend",
+   11.1,
+   1.9,
+   1.0,
+   18,
+   true
+  ],
+  [
+   "growing+smallstrong+industries+monthend+bonds",
+   10.9,
+   1.9,
+   1.0,
+   21,
+   true
+  ],
+  [
+   "smallstrong+industries+monthend+bonds+goldtrend",
+   10.8,
+   1.9,
+   1.0,
+   19,
+   true
+  ],
+  [
+   "smallstrong+industries+monthend+bondtrend+goldtrend",
+   10.8,
+   1.9,
+   1.0,
+   16,
+   true
+  ],
+  [
+   "smallstrong+industries+bonds+goldtrend",
+   10.7,
+   1.9,
+   1.0,
+   7,
+   false
+  ],
+  [
+   "smallstrong+industries+bondtrend+goldtrend",
+   10.7,
+   1.9,
+   1.0,
+   4,
+   false
+  ],
+  [
+   "smallstrong+industries+bonds+bondtrend+goldtrend",
+   10.7,
+   1.9,
+   1.0,
+   8,
+   false
+  ],
+  [
+   "smallstrong+industries+goldtrend",
+   10.7,
+   1.9,
+   1.0,
+   3,
+   false
+  ],
+  [
+   "growing+smallstrong+monthend+bondtrend+goldtrend",
+   10.7,
+   1.9,
+   1.0,
+   18,
+   true
+  ],
+  [
+   "smallstrong+industries+monthend+bonds+bondtrend",
+   10.7,
+   1.9,
+   1.0,
+   19,
+   true
+  ],
+  [
+   "growing+smallstrong+industries+monthend+bondtrend",
+   10.7,
+   1.9,
+   1.0,
+   18,
+   true
+  ],
+  [
+   "growing+smallstrong+monthend+bonds+goldtrend",
+   10.7,
+   1.9,
+   1.0,
+   22,
+   true
+  ],
+  [
+   "smallstrong+industries+monthend+goldtrend",
+   10.6,
+   1.9,
+   1.0,
+   15,
+   true
+  ],
+  [
+   "growing+smallstrong+industries+fedday+monthend",
+   10.6,
+   1.9,
+   1.0,
+   24,
+   true
+  ],
+  [
+   "smallstrong+industries+bonds+bondtrend",
+   10.5,
+   1.9,
+   1.0,
+   7,
+   false
+  ],
+  [
+   "growing+smallstrong+monthend+bonds+bondtrend",
+   10.5,
+   1.9,
+   1.0,
+   22,
+   true
+  ],
+  [
+   "smallstrong+industries+bonds",
+   10.5,
+   1.9,
+   1.0,
+   6,
+   false
+  ],
+  [
+   "smallstrong+industries+monthend+bonds",
+   10.5,
+   1.9,
+   1.0,
+   18,
+   true
+  ],
+  [
+   "smallstrong+industries+bondtrend",
+   10.4,
+   1.9,
+   1.0,
+   3,
+   false
+  ],
+  [
+   "growing+smallstrong+industries+fedday+goldtrend",
+   10.4,
+   1.9,
+   1.0,
+   12,
+   true
+  ],
+  [
+   "growing+smallstrong+industries+bondtrend+goldtrend",
+   10.3,
+   1.9,
+   1.0,
+   6,
+   false
+  ],
+  [
+   "growing+smallstrong+industries+bonds+goldtrend",
+   10.3,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "growing+smallstrong+industries+goldtrend",
+   10.3,
+   1.9,
+   1.0,
+   6,
+   false
+  ],
+  [
+   "growing+smallstrong+industries+fedday+bonds",
+   10.2,
+   1.9,
+   1.0,
+   16,
+   true
+  ],
+  [
+   "smallstrong+industries+monthend+bondtrend",
+   10.2,
+   1.9,
+   1.0,
+   15,
+   true
+  ],
+  [
+   "growing+smallstrong+industries+bonds+bondtrend",
+   10.2,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "growing+smallstrong+industries+fedday",
+   10.2,
+   1.9,
+   1.0,
+   12,
+   false
+  ],
+  [
+   "growing+smallstrong+industries+fedday+bondtrend",
+   10.2,
+   1.9,
+   1.0,
+   12,
+   true
+  ],
+  [
+   "growing+smallstrong+industries+bonds",
+   10.1,
+   1.9,
+   1.0,
+   9,
+   false
+  ],
+  [
+   "growing+smallstrong+industries+bondtrend",
+   10.1,
+   1.9,
+   1.0,
+   6,
+   false
+  ],
+  [
+   "growing+smallstrong+monthend+goldtrend",
+   10.1,
+   1.9,
+   1.0,
+   17,
+   true
+  ],
+  [
+   "smallstrong+industries+fedday+monthend+goldtrend",
+   9.9,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "growing+smallstrong+monthend+bonds",
+   9.8,
+   1.9,
+   1.0,
+   21,
+   false
+  ],
+  [
+   "smallstrong+industries+fedday+monthend+bonds",
+   9.7,
+   1.9,
+   1.0,
+   25,
+   false
+  ],
+  [
+   "smallstrong+industries+fedday+monthend+bondtrend",
+   9.7,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "smallstrong+industries+fedday+monthend",
+   9.6,
+   1.9,
+   1.0,
+   21,
+   false
+  ],
+  [
+   "growing+industries+goldtrend",
+   9.6,
+   1.9,
+   1.0,
+   3,
+   false
+  ],
+  [
+   "growing+industries+bonds+goldtrend",
+   9.5,
+   1.9,
+   1.0,
+   7,
+   false
+  ],
+  [
+   "growing+industries+bondtrend+goldtrend",
+   9.5,
+   1.9,
+   1.0,
+   4,
+   false
+  ],
+  [
+   "smallstrong+industries+fedday+goldtrend",
+   9.4,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "growing+industries+bonds+bondtrend+goldtrend",
+   9.4,
+   1.9,
+   1.0,
+   8,
+   false
+  ],
+  [
+   "growing+industries+fedday+monthend+goldtrend",
+   9.4,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "smallstrong+industries+fedday+bonds+goldtrend",
+   9.4,
+   1.9,
+   1.0,
+   14,
+   false
+  ],
+  [
+   "growing+industries+bonds",
+   9.3,
+   1.9,
+   1.0,
+   7,
+   false
+  ],
+  [
+   "smallstrong+industries+fedday+bondtrend+goldtrend",
+   9.3,
+   1.9,
+   1.0,
+   11,
+   false
+  ],
+  [
+   "smallstrong+industries+fedday+bonds",
+   9.3,
+   1.9,
+   1.0,
+   13,
+   false
+  ],
+  [
+   "growing+industries+fedday+monthend+bonds",
+   9.3,
+   1.9,
+   1.0,
+   25,
+   false
+  ],
+  [
+   "growing+industries+bonds+bondtrend",
+   9.2,
+   1.9,
+   1.0,
+   8,
+   false
+  ],
+  [
+   "smallstrong+industries+fedday",
+   9.2,
+   1.9,
+   1.0,
+   9,
+   false
+  ],
+  [
+   "smallstrong+industries+fedday+bonds+bondtrend",
+   9.2,
+   1.9,
+   1.0,
+   14,
+   false
+  ],
+  [
+   "growing+industries+bondtrend",
+   9.2,
+   1.9,
+   1.0,
+   3,
+   false
+  ],
+  [
+   "growing+industries+fedday+monthend+bondtrend",
+   9.2,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "smallstrong+industries+fedday+bondtrend",
+   9.2,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "smallstrong+goldtrend",
+   9.2,
+   1.9,
+   0.96,
+   3,
+   false
+  ],
+  [
+   "smallstrong+industries",
+   9.2,
+   1.9,
+   1.0,
+   2,
+   false
+  ],
+  [
+   "growing+industries+fedday+monthend",
+   9.1,
+   1.9,
+   1.0,
+   21,
+   false
+  ],
+  [
+   "smallstrong+bondtrend+goldtrend",
+   9.1,
+   1.9,
+   0.97,
+   4,
+   false
+  ],
+  [
+   "smallstrong+bonds+goldtrend",
+   9.1,
+   1.9,
+   0.97,
+   7,
+   false
+  ],
+  [
+   "growing+smallstrong+fedday+monthend+goldtrend",
+   9.1,
+   1.9,
+   1.0,
+   24,
+   false
+  ],
+  [
+   "smallstrong+bonds+bondtrend+goldtrend",
+   9.1,
+   1.9,
+   0.97,
+   8,
+   false
+  ],
+  [
+   "smallstrong+fedday+goldtrend",
+   9.0,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "growing+smallstrong+fedday+monthend+bonds",
+   8.9,
+   1.9,
+   1.0,
+   27,
+   false
+  ],
+  [
+   "smallstrong+fedday+bonds+goldtrend",
+   8.9,
+   1.9,
+   1.0,
+   14,
+   false
+  ],
+  [
+   "growing+smallstrong+monthend+bondtrend",
+   8.9,
+   1.9,
+   1.0,
+   18,
+   false
+  ],
+  [
+   "growing+smallstrong+fedday+monthend+bondtrend",
+   8.9,
+   1.9,
+   1.0,
+   24,
+   false
+  ],
+  [
+   "smallstrong+monthend+bonds+bondtrend+goldtrend",
+   8.9,
+   1.9,
+   1.0,
+   20,
+   false
+  ],
+  [
+   "smallstrong+bonds+bondtrend",
+   8.8,
+   1.9,
+   0.97,
+   7,
+   false
+  ],
+  [
+   "growing+smallstrong+fedday+monthend",
+   8.8,
+   1.9,
+   1.0,
+   23,
+   false
+  ],
+  [
+   "smallstrong+bonds",
+   8.8,
+   1.9,
+   0.96,
+   6,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+monthend+goldtrend",
+   8.8,
+   1.9,
+   1.0,
+   18,
+   false
+  ],
+  [
+   "smallstrong+monthend+bonds+goldtrend",
+   8.8,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "growing+industries+fedday+goldtrend",
+   8.8,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "smallstrong+fedday+bonds",
+   8.8,
+   1.9,
+   1.0,
+   13,
+   false
+  ],
+  [
+   "growing+industries+monthend+bonds+goldtrend",
+   8.8,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "growing+industries+monthend+bondtrend+goldtrend",
+   8.8,
+   1.9,
+   1.0,
+   16,
+   false
+  ],
+  [
+   "growing+industries+fedday+bonds+goldtrend",
+   8.8,
+   1.9,
+   1.0,
+   14,
+   false
+  ],
+  [
+   "smallstrong+fedday+bondtrend+goldtrend",
+   8.8,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "smallstrong+monthend+bondtrend+goldtrend",
+   8.8,
+   1.9,
+   1.0,
+   16,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+monthend+bondtrend",
+   8.8,
+   1.9,
+   1.0,
+   18,
+   false
+  ],
+  [
+   "smallstrong+fedday+bonds+bondtrend+goldtrend",
+   8.7,
+   1.9,
+   1.0,
+   15,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+monthend+bonds",
+   8.7,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "growing+industries+fedday+bonds",
+   8.7,
+   1.9,
+   1.0,
+   13,
+   false
+  ],
+  [
+   "growing+industries+monthend+bonds+bondtrend",
+   8.7,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "smallstrong+bondtrend",
+   8.7,
+   1.9,
+   0.96,
+   3,
+   false
+  ],
+  [
+   "growing+industries+monthend+goldtrend",
+   8.7,
+   1.9,
+   1.0,
+   15,
+   false
+  ],
+  [
+   "growing+smallstrong+fedday+goldtrend",
+   8.7,
+   1.9,
+   1.0,
+   12,
+   false
+  ],
+  [
+   "growing+industries+fedday+bondtrend+goldtrend",
+   8.6,
+   1.9,
+   1.0,
+   11,
+   false
+  ],
+  [
+   "smallstrong+monthend+bonds+bondtrend",
+   8.6,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "smallstrong+fedday+monthend+bonds+goldtrend",
+   8.6,
+   1.9,
+   1.0,
+   26,
+   false
+  ],
+  [
+   "growing+industries+fedday",
+   8.6,
+   1.9,
+   1.0,
+   9,
+   false
+  ],
+  [
+   "smallstrong+fedday",
+   8.6,
+   1.9,
+   1.0,
+   9,
+   false
+  ],
+  [
+   "smallstrong+fedday+bonds+bondtrend",
+   8.6,
+   1.9,
+   1.0,
+   14,
+   false
+  ],
+  [
+   "smallstrong+fedday+monthend+goldtrend",
+   8.6,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "smallstrong+monthend+goldtrend",
+   8.6,
+   1.9,
+   1.0,
+   15,
+   false
+  ],
+  [
+   "growing+smallstrong+fedday+bonds+goldtrend",
+   8.6,
+   1.9,
+   1.0,
+   16,
+   false
+  ],
+  [
+   "growing+smallstrong+bondtrend+goldtrend",
+   8.6,
+   1.9,
+   1.0,
+   6,
+   false
+  ],
+  [
+   "growing+industries+monthend+bonds",
+   8.6,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "growing+smallstrong+bonds+bondtrend+goldtrend",
+   8.6,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "smallstrong+fedday+monthend+bondtrend+goldtrend",
+   8.5,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "growing+industries+fedday+bonds+bondtrend",
+   8.5,
+   1.9,
+   1.0,
+   14,
+   false
+  ],
+  [
+   "growing+smallstrong+bonds+goldtrend",
+   8.5,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "growing+smallstrong+goldtrend",
+   8.5,
+   1.9,
+   1.0,
+   6,
+   false
+  ],
+  [
+   "growing+industries+monthend+bondtrend",
+   8.5,
+   1.9,
+   1.0,
+   15,
+   false
+  ],
+  [
+   "growing+smallstrong+fedday+bondtrend+goldtrend",
+   8.5,
+   1.9,
+   1.0,
+   13,
+   false
+  ],
+  [
+   "growing+smallstrong+fedday+bonds",
+   8.5,
+   1.9,
+   1.0,
+   16,
+   false
+  ],
+  [
+   "smallstrong+fedday+bondtrend",
+   8.5,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "growing+industries+fedday+bondtrend",
+   8.5,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "growing+smallstrong+industries",
+   8.5,
+   1.9,
+   1.0,
+   5,
+   false
+  ],
+  [
+   "smallstrong+fedday+monthend+bonds+bondtrend",
+   8.5,
+   1.9,
+   1.0,
+   26,
+   false
+  ],
+  [
+   "smallstrong+fedday+monthend+bonds",
+   8.4,
+   1.9,
+   1.0,
+   25,
+   false
+  ],
+  [
+   "smallstrong+monthend+bonds",
+   8.4,
+   1.9,
+   1.0,
+   18,
+   false
+  ],
+  [
+   "growing+smallstrong+fedday",
+   8.4,
+   1.9,
+   1.0,
+   11,
+   false
+  ],
+  [
+   "growing+smallstrong+fedday+bonds+bondtrend",
+   8.4,
+   1.9,
+   1.0,
+   16,
+   false
+  ],
+  [
+   "growing+smallstrong+bonds+bondtrend",
+   8.4,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+bondtrend+goldtrend",
+   8.4,
+   1.9,
+   1.0,
+   7,
+   false
+  ],
+  [
+   "growing+smallstrong+fedday+bondtrend",
+   8.4,
+   1.9,
+   1.0,
+   12,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+bonds+goldtrend",
+   8.4,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "smallstrong+fedday+monthend+bondtrend",
+   8.3,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "growing+smallstrong+bonds",
+   8.3,
+   1.9,
+   1.0,
+   9,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+goldtrend",
+   8.3,
+   1.9,
+   1.0,
+   6,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+bonds+bondtrend",
+   8.3,
+   1.9,
+   1.0,
+   11,
+   false
+  ],
+  [
+   "smallstrong+fedday+monthend",
+   8.3,
+   1.9,
+   1.0,
+   21,
+   false
+  ],
+  [
+   "growing+smallstrong+bondtrend",
+   8.3,
+   1.9,
+   1.0,
+   6,
+   false
+  ],
+  [
+   "industries+goldtrend",
+   8.2,
+   1.9,
+   0.96,
+   1,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+bonds",
+   8.2,
+   1.9,
+   1.0,
+   10,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+bondtrend",
+   8.2,
+   1.9,
+   1.0,
+   7,
+   false
+  ],
+  [
+   "growing+smallstrong+industries+monthend",
+   8.2,
+   1.9,
+   1.0,
+   17,
+   false
+  ],
+  [
+   "growing+profitable+smallstrong+industries+goldtrend",
+   8.2,
+   1.9,
+   1.0,
+   9,
+   false
+  ],
+  [
+   "growing+profitable+smallstrong+industries+monthend",
+   8.2,
+   1.9,
+   1.0,
+   20,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+fedday+monthend",
+   8.2,
+   1.9,
+   1.0,
+   24,
+   false
+  ],
+  [
+   "growing+profitable+smallstrong+industries+bondtrend",
+   8.1,
+   1.9,
+   1.0,
+   9,
+   false
+  ],
+  [
+   "industries+bonds+goldtrend",
+   8.1,
+   1.9,
+   0.97,
+   5,
+   false
+  ],
+  [
+   "growing+profitable+smallstrong+industries+bonds",
+   8.1,
+   1.9,
+   1.0,
+   12,
+   false
+  ],
+  [
+   "growing+industries",
+   8.0,
+   1.9,
+   1.0,
+   3,
+   false
+  ],
+  [
+   "industries+bonds",
+   8.0,
+   1.9,
+   0.96,
+   4,
+   false
+  ],
+  [
+   "smallstrong+monthend+bondtrend",
+   8.0,
+   1.9,
+   1.0,
+   15,
+   false
+  ],
+  [
+   "industries+bondtrend+goldtrend",
+   8.0,
+   1.9,
+   0.97,
+   2,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries",
+   8.0,
+   1.9,
+   1.0,
+   6,
+   false
+  ],
+  [
+   "smallstrong+industries+monthend",
+   7.9,
+   1.9,
+   1.0,
+   14,
+   false
+  ],
+  [
+   "industries+bonds+bondtrend+goldtrend",
+   7.9,
+   1.9,
+   0.97,
+   6,
+   false
+  ],
+  [
+   "growing+profitable+smallstrong+industries",
+   7.9,
+   1.9,
+   1.0,
+   8,
+   false
+  ],
+  [
+   "industries+bonds+bondtrend",
+   7.8,
+   1.9,
+   0.97,
+   5,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+monthend",
+   7.8,
+   1.9,
+   1.0,
+   18,
+   false
+  ],
+  [
+   "industries+bondtrend",
+   7.7,
+   1.9,
+   0.96,
+   1,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+fedday+goldtrend",
+   7.7,
+   1.9,
+   1.0,
+   13,
+   false
+  ],
+  [
+   "growing+profitable+smallstrong+industries+fedday",
+   7.7,
+   1.9,
+   1.0,
+   15,
+   false
+  ],
+  [
+   "growing+industries+monthend",
+   7.7,
+   1.9,
+   1.0,
+   15,
+   false
+  ],
+  [
+   "industries",
+   7.7,
+   1.9,
+   0.94,
+   0,
+   false
+  ],
+  [
+   "industries+monthend+bonds+bondtrend+goldtrend",
+   7.7,
+   1.9,
+   1.0,
+   18,
+   false
+  ],
+  [
+   "industries+monthend+bonds+goldtrend",
+   7.7,
+   1.9,
+   1.0,
+   17,
+   false
+  ],
+  [
+   "growing+profitable+industries+monthend+goldtrend",
+   7.6,
+   1.9,
+   1.0,
+   18,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+fedday+bonds",
+   7.6,
+   1.9,
+   1.0,
+   16,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+fedday",
+   7.6,
+   1.9,
+   1.0,
+   12,
+   false
+  ],
+  [
+   "profitable+smallstrong+industries+fedday+bondtrend",
+   7.6,
+   1.9,
+   1.0,
+   13,
+   false
+  ],
+  [
+   "growing+profitable+industries+monthend+bondtrend",
+   7.6,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "industries+monthend+bondtrend+goldtrend",
+   7.6,
+   1.9,
+   1.0,
+   14,
+   false
+  ],
+  [
+   "growing+profitable+industries+monthend+bonds",
+   7.5,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "industries+monthend+goldtrend",
+   7.5,
+   1.9,
+   1.0,
+   13,
+   false
+  ],
+  [
+   "growing+profitable+smallstrong+monthend+goldtrend",
+   7.5,
+   1.9,
+   1.0,
+   21,
+   false
+  ],
+  [
+   "industries+monthend+bonds+bondtrend",
+   7.5,
+   1.9,
+   1.0,
+   17,
+   false
+  ],
+  [
+   "industries+fedday+monthend+goldtrend",
+   7.5,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "industries+fedday+monthend+bonds+goldtrend",
+   7.5,
+   1.9,
+   1.0,
+   23,
+   false
+  ],
+  [
+   "growing+profitable+smallstrong+monthend+bondtrend",
+   7.4,
+   1.9,
+   1.0,
+   21,
+   false
+  ],
+  [
+   "industries+monthend+bonds",
+   7.4,
+   1.9,
+   1.0,
+   16,
+   false
+  ],
+  [
+   "growing+profitable+smallstrong+monthend+bonds",
+   7.4,
+   1.9,
+   1.0,
+   24,
+   false
+  ],
+  [
+   "industries+fedday+monthend+bondtrend+goldtrend",
+   7.4,
+   1.9,
+   1.0,
+   20,
+   false
+  ],
+  [
+   "growing+monthend+bonds+bondtrend+goldtrend",
+   7.4,
+   1.9,
+   1.0,
+   20,
+   false
+  ],
+  [
+   "industries+fedday+monthend+bonds",
+   7.4,
+   1.9,
+   1.0,
+   23,
+   false
+  ],
+  [
+   "growing+profitable+industries+monthend",
+   7.3,
+   1.9,
+   1.0,
+   18,
+   false
+  ],
+  [
+   "growing+monthend+bonds+goldtrend",
+   7.3,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "industries+fedday+monthend+bonds+bondtrend",
+   7.3,
+   1.9,
+   1.0,
+   24,
+   false
+  ],
+  [
+   "profitable+smallstrong+monthend+bonds+goldtrend",
+   7.3,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "profitable+industries+monthend+bonds+goldtrend",
+   7.3,
+   1.9,
+   1.0,
+   20,
+   false
+  ],
+  [
+   "profitable+smallstrong+monthend+bondtrend+goldtrend",
+   7.3,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "growing+monthend+bondtrend+goldtrend",
+   7.3,
+   1.9,
+   1.0,
+   16,
+   false
+  ],
+  [
+   "industries+monthend+bondtrend",
+   7.3,
+   1.9,
+   1.0,
+   13,
+   false
+  ],
+  [
+   "profitable+industries+monthend+bondtrend+goldtrend",
+   7.3,
+   1.9,
+   1.0,
+   17,
+   false
+  ],
+  [
+   "industries+fedday+monthend+bondtrend",
+   7.3,
+   1.9,
+   1.0,
+   20,
+   false
+  ],
+  [
+   "industries+fedday+monthend",
+   7.3,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "profitable+smallstrong+monthend+bonds+bondtrend",
+   7.2,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "profitable+industries+monthend+bonds+bondtrend",
+   7.2,
+   1.9,
+   1.0,
+   20,
+   false
+  ],
+  [
+   "growing+monthend+goldtrend",
+   7.2,
+   1.9,
+   1.0,
+   15,
+   false
+  ],
+  [
+   "profitable+industries+monthend+goldtrend",
+   7.2,
+   1.9,
+   1.0,
+   16,
+   false
+  ],
+  [
+   "growing+monthend+bonds+bondtrend",
+   7.1,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "profitable+smallstrong+monthend+goldtrend",
+   7.1,
+   1.9,
+   1.0,
+   18,
+   false
+  ],
+  [
+   "growing+fedday+monthend+goldtrend",
+   7.1,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "growing+fedday+monthend+bonds+goldtrend",
+   7.1,
+   1.9,
+   1.0,
+   26,
+   false
+  ],
+  [
+   "profitable+industries+monthend+bonds",
+   7.1,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "profitable+industries+monthend+bondtrend",
+   7.1,
+   1.9,
+   1.0,
+   16,
+   false
+  ],
+  [
+   "profitable+smallstrong+monthend+bonds",
+   7.0,
+   1.9,
+   1.0,
+   22,
+   false
+  ],
+  [
+   "growing+fedday+monthend+bondtrend+goldtrend",
+   7.0,
+   1.9,
+   1.0,
+   23,
+   false
+  ],
+  [
+   "profitable+smallstrong+monthend+bondtrend",
+   7.0,
+   1.9,
+   1.0,
+   18,
+   false
+  ],
+  [
+   "growing+profitable+industries+fedday+monthend",
+   7.0,
+   1.9,
+   1.0,
+   24,
+   false
+  ],
+  [
+   "growing+fedday+monthend+bonds",
+   7.0,
+   1.9,
+   1.0,
+   25,
+   false
+  ],
+  [
+   "growing+monthend+bonds",
+   7.0,
+   1.9,
+   1.0,
+   19,
+   false
+  ],
+  [
+   "growing+fedday+monthend+bonds+bondtrend",
+   6.9,
+   1.9,
+   1.0,
+   26,
+   false
+  ],
+  [
+   "growing+profitable+smallstrong+monthend",
+   6.9,
+   1.9,
+   1.0,
+   20,
+   false
+  ],
+  [
+   "bigstrong+smallstrong+industries+monthend+goldtrend",
+   6.9,
+   1.9,
+   1.0,
+   17,
+   false
+  ],
+  [
+   "growing+monthend+bondtrend",
+   6.9,
+   1.9,
+   1.0,
+   15,
+   false
+  ],
+  [
+   "growing+fedday+monthend",
+   6.9,
+   1.9,
+   1.0,
+   21,
+   false
+  ]
+ ]
+}
