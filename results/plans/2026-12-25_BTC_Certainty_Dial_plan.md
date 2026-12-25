@@ -66,3 +66,21 @@ Weak edge, late stops, seed, blocks of 8 trades and 10,000 three-year runs: as i
 - **Quiet markets have the tightest stops,** so 5% there means the biggest trades. The 3x rule may refuse exactly those, and a price jump would hurt most there.
 - The 20 signals are counted as tries of an idea in the report, apart from the strategy settings count (no strategy setting changes).
 - **At 10 to 100 times the size,** the certain trades hit slippage first, because they are the largest.
+
+## Addition, written after tests A to J and before the runs below
+Two things changed. Rudolph set the frame (25 Dec): **2.5% is the highest normal risk, and the question is when 5% is safe.** And the first tests showed that calm markets
+(signal 1) are the strongest lead: clear on 15 of 16 coins, but only better than 89% of luck on Bitcoin, so by the bar above it is a Drop. The bar stays as it is.
+What follows is a look at that lead, not a second chance for it to pass.
+
+- **K. The 2.5% / 5% ladder.** Certain = the calmest third, sixth or tenth of the last year. Certain trades 5%, normal 2.5%, wild third 2.5%, 1.25%, 0.5% or no trade.
+  Trade-size limit 3x, 5x and off. 36 ladders. A ladder is worth it only if **all** hold:
+  1. it passes the four safety rules;
+  2. its middle weak-edge run grows at least 1 point a year faster than a flat 2.5% with the same trade-size limit;
+  3. **it stays safe if the signal turns out worthless:** with the dial shifted to random trades, the middle of 200 tries still halves in at most 1 run in 4;
+  4. its weak-edge growth beats 95% of those 200 shifted dials.
+- **L. One calm score.** The average rank of every weather signal that passed the exam on the coins, same dial, one test on Bitcoin (tests A, B and F). The individual Bitcoin
+  results were already seen, so this is weak evidence.
+- **M. Dose and response.** Average result per tenth of calmness, on Bitcoin and on the 16 coins. A real effect should fade gradually, not jump.
+- **N. Luck in test F.** How often shifted dials pass test F by chance.
+- Fix: the "1.5x at a new peak" brake in test H never switched on, because the peak included open profits. It now uses the closed balance.
+- Three reverse brakes (1.5x while below the peak) ran without being in the plan. They are reported as extras.
