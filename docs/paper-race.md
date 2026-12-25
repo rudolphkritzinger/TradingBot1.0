@@ -32,7 +32,22 @@ These runners are judged by daily results, not by single trades, so the 100-trad
 - **One year is still weak proof.** A team with no edge gets through about 1 time in 6. A pass leads to a build and a demo test, never straight to real money.
 
 ## The log
-Once a week one line per runner is added. Old lines are never changed. A bug fix is allowed, but then that runner starts again.
+One line per runner per week, in `results/paper-race-log.csv`. Old lines are never changed. A bug fix is allowed, but then that runner starts again.
+
+The lines are written once a month, because Binance's free archive publishes the fees by the month. The last week of a month follows a month later, because the month-end bond trade is only visible once the next month has begun.
+
+## The program
+`research/paper_race_run.py`, built on 25 December 2026, before the race.
+
+- **It refuses every price after December 2025** unless it is told that Rudolph said yes to the warm-up. Even then it scores nothing before 1 January 2027.
+- **It stops, and writes nothing,** if a replay disagrees with a line that is already in the log.
+- **Rehearsal on 2023 to 2025, with freshly downloaded prices:** the helper and the team without a coin bot came out exactly as in round 13. The two teams with the Bitcoin bot came out close, not equal: +447% against +429% for the first team, +650% against +639% for team B. Their daily results move alike at 0.97 and 0.99, where 1 is identical. The largest gap on one day was 6.1%.
+- **Why those two differ:** the Bitcoin bot runs on Binance's minute prices here, because Exness has no free price file. On 2023 to 2025 that bot made +17.3% against +17.1% on Exness prices, with 174 against 176 trades.
+- **Rehearsal of the log on 2025:** the June lines stayed the same when December was added. In that rehearsal the helper alone would have been out on 25 October 2025, because its drop reached 28.6% and the line is 28.5%.
+- Repeat it with the commands at the top of the program.
 
 ## Still open
-Players such as the Nasdaq trend need 200 trading days of earlier prices. Reading 2026 prices just to warm up needs Rudolph's yes. Without it they sit out until about October 2027.
+Players such as the Nasdaq trend need 200 trading days of earlier prices. Reading 2026 prices just to warm up needs Rudolph's yes.
+
+- **There is no rush.** The rules are locked and the price files stay online, so the race can be worked out later with the same lines.
+- **If the answer is no,** the players start cold and those with a 200-day average sit out until about October 2027. The program can't do a cold start yet.
