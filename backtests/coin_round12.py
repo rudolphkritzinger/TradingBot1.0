@@ -220,7 +220,7 @@ def by_year(x):
 def search(a):
     S = Coins(a, OLD)
     H, (L, L2, facts) = S.holding(a), all_lines(S)
-    days, single = L["newbtc", 0].index.to_numpy(), {}
+    days, single = next(iter(L.values())).index.to_numpy(), {}
     for (p, i), x in L.items():
         f = team(L, [(p, i)])
         _, g, d, k = O.fit(f, days)
