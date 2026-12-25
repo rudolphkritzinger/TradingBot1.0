@@ -1,0 +1,79 @@
+{
+ "years": "2023 to 2025",
+ "opened": "2026-12-25",
+ "rows": [
+  {
+   "growth": -0.7935248087225455,
+   "drop": 19.999999997846896,
+   "hold": 37.26451055002897,
+   "double": -1.9518931889277447,
+   "double_hold": 37.26451055002897,
+   "risk_pay": -0.042127020800111596,
+   "double_pay": -0.19998471397568443,
+   "with_bitcoin": 0.2807669704301479,
+   "with_bot": 0.127903519362123,
+   "bot_at_same_drop": 42.65250504931688,
+   "bot_risk_pay": 1.2137523383705788,
+   "half_bot_half_this_pay": 0.7800775402886836,
+   "years": {
+    "2023": 12.4,
+    "2024": -6.8,
+    "2025": -6.8
+   },
+   "team": [
+    "both",
+    "up",
+    "relup"
+   ],
+   "name": "both ways + up only + up only, compared with Bitcoin",
+   "group": "partner",
+   "checks": {
+    "risk_pay": false,
+    "double_costs": false,
+    "own_way": true,
+    "helps_the_bot": false,
+    "years": false
+   },
+   "passed": false,
+   "counts": false
+  }
+ ],
+ "players": {
+  "both": {
+   "trades": 5248,
+   "stops": 310,
+   "turnover_a_day": 0.23934769502376116,
+   "risk_pay": 0.4788702996147771,
+   "plain": 12.09763624833391,
+   "years": {
+    "2023": 42.8,
+    "2024": -11.1,
+    "2025": 11.0
+   }
+  },
+  "relup": {
+   "trades": 1847,
+   "stops": 80,
+   "turnover_a_day": 0.1553577676399451,
+   "risk_pay": -0.9068462724602991,
+   "plain": -40.22263474560203,
+   "years": {
+    "2023": 25.1,
+    "2024": -60.9,
+    "2025": -56.3
+   }
+  },
+  "up": {
+   "trades": 2188,
+   "stops": 85,
+   "turnover_a_day": 0.12264185653015938,
+   "risk_pay": 0.2669015980178896,
+   "plain": -6.0968599163238935,
+   "years": {
+    "2023": 125.5,
+    "2024": -18.9,
+    "2025": -54.7
+   }
+  }
+ }
+}
