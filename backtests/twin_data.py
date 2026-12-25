@@ -41,7 +41,7 @@ def paid_in_coin(sym):
     k, g, f = (P.files(f"{root}/{x}/") for x in (f"klines/{sym}/1d", f"premiumIndexKlines/{sym}/5m", f"fundingRate/{sym}"))
     g = [x for x in g if x[-11:-4] <= "2022-12"]                         # later fees are all in the files
     if not k or not (f or g):
-        return sym, None, None, None
+        return sym, None, None, None, None
     d = pd.concat([P.table(x, COLS) for x in k])
     d["t"] = stamp(d.t)
     made = real = None
@@ -57,7 +57,8 @@ def paid_in_coin(sym):
         f = pd.concat([P.table(x, ["t", "hours", "rate"]) for x in f])
         f["t"] = (pd.to_datetime(f.t, unit="ms") - pd.Timedelta(seconds=60)).dt.floor("D")
         real = f.groupby("t").rate.sum()[pd.Timestamp("2022-07-01"):]
-    return sym, d.drop_duplicates("t").set_index("t").close, made, real
+    d = d.drop_duplicates("t").set_index("t")
+    return sym, d.close, made, real, d.volume * (100 if sym == "BTCUSD_PERP" else 10)      # one contract is $100 for Bitcoin and $10 for the others
 
 
 def stocks(names, adjust):
@@ -90,6 +91,7 @@ if __name__ == "__main__":
         with cf.ThreadPoolExecutor(50) as pool:
             cm = [x for x in pool.map(paid_in_coin, [s for s in syms if re.fullmatch(r"[A-Z0-9]+USD_PERP", s)]) if x[1] is not None]
         pd.DataFrame({x[0][:-5] + "T": x[1] for x in cm}).sort_index().to_pickle(out / "cm_close.pkl")
+        pd.DataFrame({x[0][:-5] + "T": x[4] for x in cm}).sort_index().to_pickle(out / "cm_money.pkl")
         made, real = (pd.DataFrame({x[0][:-5] + "T": x[i] for x in cm if x[i] is not None}).sort_index() for i in (2, 3))
         both = pd.DataFrame(dict(made=made["2022-07-01":].stack(), real=real[:"2022-12-31"].stack())).dropna()
         print("fees worked out against real ones, July to December 2022: move together %.3f, middle miss %.6f, average difference %.6f a day" % (both.corr().iloc[0, 1], (both.made - both.real).abs().median(), (both.made - both.real).mean()))
