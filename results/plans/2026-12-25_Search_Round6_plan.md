@@ -22,3 +22,8 @@ The same check as round 5, with both lean rules (0.60 with either bot; without i
 - **This round exists because round 5 failed**, so it is a second try on the same old prices. The bar stays the same and the luck count covers this round's search.
 - The check years are fresh for the seven fund players, not for the coin bots, fees and coins in uptrends. Knowing round 4's results, I expect teams with the coin bots to do well there. The test "without its bot" is the more honest part.
 - The rest as in [round 5's plan](2026-12-25_Search_Round5_plan.md). 2026 stays locked.
+
+## Change by Rudolph, after the old-price run and before the check years were opened
+No team was locked. One near miss met every line except "keeps half of its growth without the bot": it keeps 47%. Rudolph chose "Yes, check it once" on 25 December. So that line becomes 45%, for this team only in practice: no other team meets the rest. Order from here:
+1. The luck count, 40 searches with the changed line. It is reported whatever it says.
+2. The one check on 2023 to 2025, with the bar above unchanged. A miss is a miss.

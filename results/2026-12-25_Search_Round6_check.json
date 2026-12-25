@@ -1,0 +1,53 @@
+{
+ "years": "2023 to 2025",
+ "opened": "2026-12-25",
+ "team_of_five": 83.87493149971787,
+ "rows": [
+  {
+   "name": "Bitcoin bot + month-end bonds + bond trend + other coins' fees + coins in uptrends + fear premium + five funds in uptrends",
+   "team": [
+    "bot",
+    "bonds",
+    "bondtrend",
+    "altfees",
+    "coinhold",
+    "volprem",
+    "fivefunds"
+   ],
+   "growth_pct": 20.07465508981785,
+   "drop_pct": 19.99999716519223,
+   "total_pct": 73.14439010721883,
+   "years": {
+    "2023": 43.4,
+    "2024": 13.3,
+    "2025": 6.5
+   },
+   "bot": 42.14902554123227,
+   "hold": 42.220770089716275,
+   "double": 15.903761900923929,
+   "half_fee": 16.181264806972617,
+   "reshuffled": 35.3,
+   "with_bot": 0.4660762220141989,
+   "without_bot": 9.814190814164615,
+   "without_bot_drop": 19.999999412001536,
+   "with_eth_bot": 0.1711308063992144,
+   "size_fixed_before": {
+    "growth_pct": 39.946747101831946,
+    "drop_pct": 25.876570967652633,
+    "total_pct": 174.1500509025287
+   },
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": false,
+    "double_costs": false,
+    "half_the_fee": false,
+    "reshuffled": false,
+    "all_years": true,
+    "leans_little": true,
+    "good_without_bot": false
+   },
+   "passed": false,
+   "as_good_as_five": false
+  }
+ ]
+}

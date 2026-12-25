@@ -18,7 +18,7 @@ import team_round5 as V
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 FOUND, CHECKED = RESULTS / "2026-12-25_Search_Round6_practice.json", RESULTS / "2026-12-25_Search_Round6_check.json"
-BOTS, LEAN, LEFT = ("bot", "eth"), .60, .50
+BOTS, LEAN, LEFT = ("bot", "eth"), .60, .45                        # LEFT was .50 in the plan; Rudolph let the near miss (47%) through on 25 December, before its check
 PLAYERS = list(BOTS) + V.OLD + V.NEW
 
 

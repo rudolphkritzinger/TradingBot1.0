@@ -601,6 +601,18 @@
     "search-round6"
    ],
    "seen": "3a204fd5f605"
+  },
+  "2026-12-25 | Let the near-miss team": {
+   "map": [
+    "near-miss-check"
+   ],
+   "seen": "373fd8804258"
+  },
+  "2026-12-25 | Near-miss team of round 6": {
+   "map": [
+    "search-round6"
+   ],
+   "seen": "20ee19e8d0be"
   }
  },
  "elsewhere": []

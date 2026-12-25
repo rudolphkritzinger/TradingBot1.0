@@ -11,9 +11,11 @@ then perform live every week, on paper. The ones that keep doing well join one b
 materials idea was refined once and dropped ([result](../results/2026-12-25_Raw_Materials_v2.md)). [Round 3](../results/2026-12-25_Search_Round3.md) found a **team of five** that beats the Bitcoin
 bot and holding at the same worst drop. It is flagged for 2026, to be used only if no better team turns up (Rudolph,
 2026-12-25). Rudolph wants 5 to 10 teams as good or better. [Round 4](../results/2026-12-25_Search_Round4.md) tried 957 teams, locked 7, and 3 passed. Rudolph then asked
-for teams that don't lean too heavily on the Bitcoin bot, on any platform: [round 5](../results/2026-12-25_Search_Round5.md) and [round 6](../results/2026-12-25_Search_Round6.md) locked none. Nobody races yet.
+for teams that don't lean too heavily on the Bitcoin bot, on any platform: [round 5](../results/2026-12-25_Search_Round5.md) and [round 6](../results/2026-12-25_Search_Round6.md) locked none; one near miss took its check with Rudolph's yes, and missed. Nobody races yet.
 
 **Leaning on the bot** (Claude's limits, since round 6): daily results move together at 0.60 or less with either coin bot, and without its bot a team keeps at least half its growth.
+
+**Learned in round 6:** the luck count can pass a team whose players' edges are fading. It is a warning light, not proof.
 
 **The search doesn't stop until there is an edge** (Rudolph, 2026-12-25): "Edge must be better than my bitcoin bot, and must be better than simply holding". Claude's reading, fixed
 before round 3: **sized to the same 20% worst drop, it grows at least 1.1 times as fast as the Bitcoin bot and faster than holding Bitcoin or the Nasdaq.** The plain total return is
