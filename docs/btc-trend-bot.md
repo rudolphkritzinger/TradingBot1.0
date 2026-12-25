@@ -55,7 +55,7 @@ python backtests/btc_trend_mql5_check.py --data <folder with the BTC M1 csv> --m
 7. Open a **BTCUSDm** chart (H4 is easiest to watch). Drag **BTC_TrendH4** onto it. Tick *Allow Algo Trading*.
    On the Inputs tab click **Load** and pick `config/profiles/BTC_trend.set`. Click OK, and make sure
    the **Algo Trading** button is on.
-8. The Experts tab should show `START INFO TradingBot 0.2.2 on BTCUSDm [BTC] (DEMO account)`. Then, at each new
+8. The Experts tab should show `START INFO TradingBot 0.2.3 on BTCUSDm [BTC] (DEMO account)`. Then, at each new
    4-hour bar, it shows a line with the 20-bar high and low, ATR, average, and which side is allowed.
 9. Leave MT5 running all week. BTC trades 24/7, so the bot needs the PC (or a VPS) on to manage its trailing stop.
    If MT5 is off, the stop already placed with the broker still protects the trade, but it isn't tightened.
