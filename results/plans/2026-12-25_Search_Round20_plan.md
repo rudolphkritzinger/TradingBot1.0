@@ -37,3 +37,8 @@ Exactly that of [round 18](2026-12-25_Search_Round18_plan.md): a star needs 1.1 
 - **Spin-offs are left out:** our list holds only 4 of them before 2021.
 - **Platform:** a US stock broker with an automatic connection, such as Interactive Brokers.
 - **At 10 to 100 times the size:** borrowing shares of small new companies runs out first.
+
+## Correction, written after the first run and before the second
+The first run lost on all 15 versions but one, and nothing was locked. It also showed a mistake in this plan. A company that is being taken over hardly follows the stock market any more: its price sticks to the bid. Setting $1 of index funds against it is then simply a bet against the whole market (it moved with the S&P 500 at -0.78). That is not the idea.
+
+So there is a sixth player, and only for this reason: **own companies that are being taken over, without index funds.** Same rule, same three settings, same bar. Its results are above the interest on cash. That makes 18 versions. The other four players hardly move with the market (-0.09 to 0.07), so they stay as they are.

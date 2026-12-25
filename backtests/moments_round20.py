@@ -20,11 +20,12 @@ C, F = N.C, N.F
 C.PLAN = "results/plans/2026-12-25_Search_Round20_plan.md"
 C.FOUND, C.CHECKED = C.RESULTS / "2026-12-25_Search_Round20_practice.json", C.RESULTS / "2026-12-25_Search_Round20_check.json"
 C.PLAYERS = dict(deal=("own companies that are being taken over", [(.15,), (.10,), (.25,)]), split=("own companies after a share split", [(120,), (60,), (250,)]), glue=("bet against companies after a reverse split", [(120,), (60,), (250,)]),
-                 new=("bet against new listings", [(250,), (125,), (375,)]), lock=("bet against new listings when insiders may first sell", [(10,), (5,), (20,)]))
+                 alone=("own companies that are being taken over, without index funds", [(.15,), (.10,), (.25,)]), new=("bet against new listings", [(250,), (125,), (375,)]), lock=("bet against new listings when insiders may first sell", [(10,), (5,), (20,)]))
 SLOT, CALM, WILD, LAST = .05, .015, .01, 250                          # most money per company; largest daily move while a takeover waits; least usual daily move of a real new company; most sessions in a takeover
 
 
 class Moments(N.News):
+    bare = {"alone"}
     short, borrow = {"glue", "new", "lock"}, dict(glue=.15, new=.10, lock=.10)
 
     def __init__(self, a, span, hide=None):
@@ -40,7 +41,7 @@ class Moments(N.News):
 
     def target(self, player, how):
         n, on, live = len(self.days), np.zeros(self.C.shape, bool), self.live.to_numpy()
-        if player == "deal":
+        if player in ("deal", "alone"):
             R = self.r.to_numpy() - self.funds.SPY.to_numpy()[:, None]
             with np.errstate(invalid="ignore"):
                 calm = np.abs(self.r.to_numpy()) <= CALM

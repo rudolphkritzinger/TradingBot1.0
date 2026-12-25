@@ -40,6 +40,7 @@ def cost(money):
 
 
 class News:
+    bare = set()                                                      # players without index funds against them; their money could have earned the interest on cash
     short, borrow = {"bad"}, {}                                       # players that bet against companies; yearly borrowing cost where it isn't SHORT_FEE
 
     def __init__(self, a, span, hide=None):
@@ -146,7 +147,8 @@ class News:
             fresh = (new != 0) & (~on | hit)
             entry = np.where(fresh, K[i], np.where(new != 0, entry, np.nan))
             step = np.abs(new - now)
-            g = -new.sum()
+            g = 0.0 if player in self.bare else -new.sum()
+            x[i] -= pos.sum() * self.cash.iloc[i] if player in self.bare else 0.0
             x[i] -= (step * toll[i]).sum() + abs(g - h * (1 + self.hedge[i])) * FUND_COST * times
             turn[i] = step.sum()
             if i >= self.lo:
