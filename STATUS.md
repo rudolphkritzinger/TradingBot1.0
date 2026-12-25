@@ -66,7 +66,6 @@ Grades: `Testing`, `Potential`, `Drop` or `Parked` (what they mean: section 4). 
 
 | Idea | Market | Grade | Step reached | In one line | Source |
 |---|---|---|---|---|---|
-| Bet more in calm markets, less in wild ones | Bitcoin and coins | Testing | 4 | Calm trades did better on 15 of 16 other coins, but beat only 89% of luck on Bitcoin (95% was needed). 5% a trade is not proven safe. | [2026-12-25_BTC_Certainty_Dial.md](results/2026-12-25_BTC_Certainty_Dial.md) |
 | US bonds at month end | Bonds | Potential | 4 | Last 3 days of the month: profit factor 1.79 on 2016-2025, 9 of 10 years profitable. Needs a bond market, not confirmed at Exness. | [2026-12-24_Pattern_round1.md](results/2026-12-24_Pattern_round1.md) |
 | Month-end laggard, stocks or bonds | Many markets | Potential | 4 | Profit factor 2.32 on 2016-2025, but only 81 trades. | [2026-12-24_Pattern_round1.md](results/2026-12-24_Pattern_round1.md) |
 | Gold into the weekend | Gold | Potential | 4 | Buy Thursday evening, sell Friday evening: profit factor 1.24 on 2006-2016 and 1.32 on 2017-2025. Part of it is simply gold rising. | [2026-12-24_Gold_round1.md](results/2026-12-24_Gold_round1.md) |
@@ -81,6 +80,7 @@ Grades: `Testing`, `Potential`, `Drop` or `Parked` (what they mean: section 4). 
 | Gold in the Asia session | Gold | Drop | 4 | Refined once, then lost on unseen 2006-2016: profit factor 0.89. | [2026-12-24_Gold_round1.md](results/2026-12-24_Gold_round1.md) |
 | Gold at the London open | Gold | Drop | 4 | Refined once, then made too little on unseen 2006-2016: profit factor 1.06, and 1.2 was needed. | [2026-12-24_Gold_round1.md](results/2026-12-24_Gold_round1.md) |
 | Sell gold in Western hours | Gold | Drop | 4 | Lost in 8 of 9 years since 2017: profit factor 0.82. | [2026-12-24_Gold_round1.md](results/2026-12-24_Gold_round1.md) |
+| Bet more in calm markets, less in wild ones | Bitcoin and coins | Drop | 4 | Missed its one 2026 check on 15 coins: calm trades did better, but the gap beat only 74% of luck, and 90% was needed. | [2026-12-25_Calm_2026_check.md](results/2026-12-25_Calm_2026_check.md) |
 | Bitcoin on Mondays | Bitcoin and coins | Drop | 4 | Refined once, then failed on 16 other coins: profit factor 1.08, and 1.2 was needed. | [2026-12-24_BTC_Mondays_v2.md](results/2026-12-24_BTC_Mondays_v2.md) |
 | US500 noise band | US indices | Drop | 4 | Refined once, then failed on unseen years: profit factor 0.99, and 1.2 was needed. | [2026-12-24_US500_NoiseBand_v2.md](results/2026-12-24_US500_NoiseBand_v2.md) |
 | US500 gap fade | US indices | Drop | 4 | Refined once, then failed on unseen years: profit factor 1.11, and 1.2 was needed. | [2026-12-23_US500_GapFade_v2.md](results/2026-12-23_US500_GapFade_v2.md) |
@@ -152,7 +152,7 @@ Still open:
 1. **Parked:** post-earnings drift test. The small-cap path became the stock-picker track, which failed Test 1.
 2. **Pattern ideas (24 Dec):** the first round is done ([result](results/2026-12-24_Pattern_round1.md)). Rudolph picked Tokyo payday dollars to dig into and approved its v2 plan; it narrowly missed and is dropped ([result](results/2026-12-24_TokyoFix_v2.md)). Next in line is US bonds at month end, which needs a place to trade US bonds. The 0 to 100 score was used; the strict bar still guards the demo.
 3. **Gold (24 Dec):** Rudolph asked to start testing the gold ideas. Five ideas ran ([result](results/2026-12-24_Gold_round1.md)); one is left, gold into the weekend. He chose to leave gold here for now, so the once-only 2026 check was not run. Unknown: whether swap-free covers gold.
-4. **When is 5% safe? (25 Dec, Rudolph's question):** 20 signals tested, none passed all six tests; calm markets are the lead ([result](results/2026-12-25_BTC_Certainty_Dial.md)). Waiting for Rudolph's yes on one check with 2026 prices of 15 other coins. The demo bot is unchanged.
+4. **When is 5% safe? (25 Dec, Rudolph's question): answered, not proven safe.** Calm markets were the best of 20 signals ([result](results/2026-12-25_BTC_Certainty_Dial.md)), but missed their one 2026 check ([check](results/2026-12-25_Calm_2026_check.md)). The bot keeps one risk level; 2.5% stays the highest normal risk.
 
 ---
 
@@ -194,7 +194,7 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 - **Three grades for research ideas** (since 2026-12-23; the rule is in the project doc, Step 6). **Drop:** closed. **Potential:** makes money after
   costs, beats 80% or more of random versions, at least half of its neighbours make money, 30+ trades; it gets one round of refining, with a reason
   for each change. **Candidate:** passes the strict bar on prices it was not refined on, then demo. All past tests: 0 Candidate, 10 Potential,
-  22 Drop ([grades](results/2026-12-23_Three_Grades_regrade.md), updated after the [gap fade](results/2026-12-23_US500_GapFade_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md) and [Bitcoin Mondays](results/2026-12-24_BTC_Mondays_v2.md) checks, the [pattern ideas](results/2026-12-24_Pattern_round1.md), [Tokyo v2](results/2026-12-24_TokyoFix_v2.md) and the [gold round](results/2026-12-24_Gold_round1.md)). The demo pass bar, risk limits and live block are unchanged.
+  23 Drop ([grades](results/2026-12-23_Three_Grades_regrade.md), updated after the [gap fade](results/2026-12-23_US500_GapFade_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md) and [Bitcoin Mondays](results/2026-12-24_BTC_Mondays_v2.md) checks, the [pattern ideas](results/2026-12-24_Pattern_round1.md), [Tokyo v2](results/2026-12-24_TokyoFix_v2.md) and the [gold round](results/2026-12-24_Gold_round1.md)). The demo pass bar, risk limits and live block are unchanged.
 - **Research pause:** ended 2026-12-22, when the BTC bot started on demo. Research carries on during the demo test. No test runs
   until Rudolph has seen its plan.
 - **Soft block per strategy** (section 2); each strategy has its own track. **Hard block:** nothing touches live until step 9 passes.

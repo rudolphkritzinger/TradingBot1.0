@@ -1,6 +1,12 @@
 {
  "about": "Links every row of the project doc's decision log and results log to the map entries that tell it. 'rows': start of the row -> map ids, plus a fingerprint of the row when it was last checked against them. 'elsewhere': map decisions or results that need no row in the doc's logs.",
  "rows": {
+  "2026-12-25 | Calm markets, the one 2026 check": {
+   "map": [
+    "calm-2026"
+   ],
+   "seen": "951bd6bccbf0"
+  },
   "2026-12-25 | When is it safe to bet 5%": {
    "map": [
     "calm-dial"

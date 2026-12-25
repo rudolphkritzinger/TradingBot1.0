@@ -139,20 +139,6 @@
  ],
  "ideas": [
   {
-   "id": "bet-more-in-calm-markets-less-in-wild-ones",
-   "name": "Bet more in calm markets, less in wild ones",
-   "market": "Bitcoin and coins",
-   "grade": "testing",
-   "step": 4,
-   "text": "Calm trades did better on 15 of 16 other coins, but beat only 89% of luck on Bitcoin (95% was needed). 5% a trade is not proven safe.",
-   "src": [
-    [
-     "2026-12-25_BTC_Certainty_Dial.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_BTC_Certainty_Dial.md"
-    ]
-   ]
-  },
-  {
    "id": "us-bonds-at-month-end",
    "name": "US bonds at month end",
    "market": "Bonds",
@@ -345,6 +331,20 @@
     [
      "2026-12-24_Gold_round1.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Gold_round1.md"
+    ]
+   ]
+  },
+  {
+   "id": "bet-more-in-calm-markets-less-in-wild-ones",
+   "name": "Bet more in calm markets, less in wild ones",
+   "market": "Bitcoin and coins",
+   "grade": "drop",
+   "step": 4,
+   "text": "Missed its one 2026 check on 15 coins: calm trades did better, but the gap beat only 74% of luck, and 90% was needed.",
+   "src": [
+    [
+     "2026-12-25_Calm_2026_check.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Calm_2026_check.md"
     ]
    ]
   },
@@ -3494,7 +3494,7 @@
    "date": "2026-12-25",
    "verdict": "near",
    "title": "When is it safe to bet 5%?",
-   "text": "You asked how to tell certain times from uncertain ones. Of 20 signals, calm markets work best: trades there did better on Bitcoin and on 15 of 16 other coins, but it just missed the luck test on Bitcoin. 5% on every trade is never safe, because about 65% of trades lose. 5% in only the calmest tenth can pass, if the bet drops to 0.5% in wild markets and calm really matters. Betting less in wild markets is the safer win. The bot is unchanged.",
+   "text": "You asked how to tell certain times from uncertain ones. Of 20 signals, calm markets work best: trades there did better on Bitcoin and on 15 of 16 other coins, but it just missed the luck test on Bitcoin. 5% on every trade is never safe, because about 65% of trades lose. 5% in only the calmest tenth can pass, if the bet drops to 0.5% in wild markets and calm really matters. It then missed its one check on 2026 prices, so the idea is dropped. The bot is unchanged.",
    "src": [
     [
      "2026-12-25_BTC_Certainty_Dial.md",
@@ -3514,6 +3514,42 @@
     "tries"
    ],
    "tags": "certain uncertain dynamic position sizing volatility calm wild 5% risk dial raise lower"
+  },
+  {
+   "id": "calm-2026",
+   "branch": "ideas",
+   "idea": [
+    "bet-more-in-calm-markets-less-in-wild-ones"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Calm markets checked on 2026: dropped",
+   "text": "You approved one check on 2026 prices of 15 other coins. Calm trades averaged +0.09R and wild ones -0.16R, and calm was better on 10 of 15 coins. But the gap beat only 74% of luck, and 90% was needed. So the bot keeps one risk level and 5% stays unproven. It is a weak no: a real effect would also miss in about half of single years.",
+   "src": [
+    [
+     "2026-12-25_Calm_2026_check.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Calm_2026_check.md"
+    ],
+    [
+     "2026-12-25_Calm_2026_check_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Calm_2026_check_plan.md"
+    ],
+    [
+     "Your go-ahead",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3TwjH1yV89qnuC8hVmc1aTH"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "calm-dial",
+    "risk-profiles",
+    "faq-5-percent"
+   ],
+   "tags": "holdout 2026 calm wild volatility 5% risk"
   },
   {
    "id": "pattern-ideas",
@@ -3863,8 +3899,7 @@
    "type": "topic",
    "date": "2026-12-25",
    "title": "Why was the worst drop 69% at 5% risk, if the bot breaks above 2.5%?",
-   "text": "They are two different tests. The 69% assumed the bot stays as good as it was in 2018 to 2025. The 2.5% test also tried a weaker bot, like 2026, and called it broken if more than 1 run in 4 lost half the account. \"Breaks\" means it failed that safety rule, not that the money was gone. You then chose 2.5% as the highest normal risk. The tests on 5% are done: it is not proven safe yet, and calm markets are the lead.",
-   "watch": "a check of the calm-market lead on 2026 prices waits for your yes.",
+   "text": "They are two different tests. The 69% assumed the bot stays as good as it was in 2018 to 2025. The 2.5% test also tried a weaker bot, like 2026, and called it broken if more than 1 run in 4 lost half the account. \"Breaks\" means it failed that safety rule, not that the money was gone. You then chose 2.5% as the highest normal risk. The tests on 5% are done: 5% is not proven safe, not even in calm markets.",
    "src": [
     [
      "Answer in chat",
@@ -3886,7 +3921,8 @@
    "rel": [
     "risk-profiles",
     "adapt-map",
-    "calm-dial"
+    "calm-dial",
+    "calm-2026"
    ],
    "tags": "increase risk 3% 4% 5% drawdown safe extreme"
   },
