@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "two-prices-for-the-same-thing",
+   "name": "Two prices for the same thing",
+   "market": "Digital dollars, wrapped coins, coin futures, US shares",
+   "grade": "drop",
+   "step": 4,
+   "text": "The gaps are smaller than the costs, and the one that paid faded after 2022.",
+   "src": [
+    [
+     "2026-12-25_Search_Round22.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round22.md"
+    ]
+   ]
+  },
+  {
    "id": "bonds-and-share-indices-against-each-other",
    "name": "Bonds and share indices against each other",
    "market": "10 bonds and rates, 9 share indices",
@@ -4723,6 +4737,41 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round22",
+   "branch": "ideas",
+   "idea": [
+    "two-prices-for-the-same-thing"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 22: two prices for the same thing",
+   "text": "Buy the cheap one and sell the dear one: digital dollars, wrapped coins, twin shares, and the same coin on two Binance futures markets. The last one was refined once and had a gain for the risk of 2.58 up to 2022. On its one check, 2023 to 2025, it had -1.16, because the fee difference dried up.",
+   "src": [
+    [
+     "2026-12-25_Search_Round22.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round22.md"
+    ],
+    [
+     "2026-12-25_Search_Round22_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round22_plan.md"
+    ],
+    [
+     "2026-12-25_Fee_Gap_v2_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Fee_Gap_v2_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round21",
+    "search-workflow"
+   ],
+   "tags": "arbitrage stablecoin depeg USDC UST WBTC PAXG share classes funding spread coin-margined pairs"
+  },
+  {
    "id": "search-round21",
    "branch": "ideas",
    "idea": [
@@ -5511,7 +5560,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-one rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-two rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
