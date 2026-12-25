@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "raw-materials-that-are-linked-in-real-life",
+   "name": "Raw materials that are linked in real life",
+   "market": "17 pairs of raw materials as futures",
+   "grade": "drop",
+   "step": 4,
+   "text": "Large gaps between linked raw materials more often kept growing than closed.",
+   "src": [
+    [
+     "2026-12-25_Search_Round27.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round27.md"
+    ]
+   ]
+  },
+  {
    "id": "the-same-raw-material-for-two-delivery-months",
    "name": "The same raw material for two delivery months",
    "market": "21 raw materials as futures",
@@ -4793,6 +4807,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round27",
+   "branch": "ideas",
+   "idea": [
+    "raw-materials-that-are-linked-in-real-life"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 27: linked raw materials against each other",
+   "text": "Bet on the gap between goods that are linked in real life, such as beans and soy oil or wheat and corn, on 17 pairs from 1990 to 2009. The best main setting had 0.21 for its risk after costs, and 1.0 was needed. Betting that a gap closes lost even without costs. Nothing locked, and 2010 to March 2024 stays unopened for this kind of bet.",
+   "src": [
+    [
+     "2026-12-25_Search_Round27.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round27.md"
+    ],
+    [
+     "2026-12-25_Search_Round27_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round27_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round26",
+    "search-workflow"
+   ],
+   "tags": "pairs crack spread crush spread gold silver ratio mean reversion inter-commodity seasonality futures"
+  },
+  {
    "id": "search-round26",
    "branch": "ideas",
    "idea": [
@@ -5740,7 +5785,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-six rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-seven rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
