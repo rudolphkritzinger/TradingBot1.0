@@ -65,6 +65,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Search round 1: seven bounce and time-of-day ideas | Stopped at step 4: 0 of 26 versions were locked on 25 Dec 2026. One is graded Potential but not worth a round, six are dropped | Failed | None |
 | Team of five (Bitcoin bot, Nasdaq trend, bonds at month end, gold into the weekend, funding fees) | Step 4: found in search round 3 on 25 Dec 2026. It beat the Bitcoin bot and holding at the same worst drop, but on years most members had already seen | Potential | Flagged for 2026, only if no better team turns up |
 | Three more teams (search round 4) | Step 4: three of seven locked teams passed on 2023 to 2025. All of them lean on the Bitcoin and ETH bots and need funding fees | Potential | Flagged behind the first team for 2026 |
+| Get paid for waiting, in 48 futures markets (search round 28) | Step 4: three teams locked on 1990 to 2009, all missed on 2010 to March 2024 | Drop | Nothing |
 | Raw materials that are linked in real life (search round 27) | Step 4: 17 pairs on 1990 to 2009, nothing locked | Drop | Nothing |
 | The same raw material for two delivery months (search round 26) | Step 4: 21 raw materials on 1990 to 2009, nothing locked | Drop | Nothing |
 | What producers and big funds hold (search round 25) | Step 4: 40 futures markets on 1990 to 2009, nothing locked | Drop | Nothing |
@@ -285,7 +286,7 @@ Each strategy’s status is in the track table under Roadmap. First US500 round:
 
 ### Strategy search workflow (official from 25 Dec 2026)
 
-Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Twenty-seven rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
+Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Twenty-eight rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
 
 | Step | What happens | Moves on if |
 | --- | --- | --- |
@@ -701,6 +702,7 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 
 | Date | Idea | Result | Lesson |
 | --- | --- | --- | --- |
+| 2026-12-25 | Strategy search round 28: own what pays for waiting in 48 futures markets, six groups. Five players, 15 versions, 1990 to 2009, then one check on 2010 to March 2024. results/2026-12-25\_Search\_Round28.md | Failed, graded Drop. Three teams locked. The best had a gain for the risk of 1.23 before 2010 and 0.35 on the check, and 0.70 was needed. | The income faded after 2014. 2010 to March 2024 is used for these ideas. 2026 not used. |
 | 2026-12-25 | Strategy search round 27: bet on the gap between linked raw materials, such as beans and soy oil, on 17 pairs. Four players, 12 versions, 1990 to 2009. results/2026-12-25\_Search\_Round27.md | Failed, graded Drop. The best main setting, time of year, had a gain for the risk of 0.21 after costs and 0.64 without, and 1.0 was needed. Betting that a gap closes lost even without costs. | 2010 to March 2024 stays unopened for these bets. 2026 not used. |
 | 2026-12-25 | Strategy search round 26: own a raw material for one delivery month and sell it for another, in 21 markets. Five players, 15 versions, 1990 to 2009. results/2026-12-25\_Search\_Round26.md | Failed, graded Drop. All versions lost after costs. The best, owning the later month, had a gain for the risk of 0.72 without costs and -0.41 with, and 1.0 was needed. | 2010 to March 2024 stays unopened for these bets. 2026 not used. |
 | 2026-12-25 | Strategy search round 25: what producers, big funds and small traders hold in 40 futures markets. Four players, 12 versions, 1990 to 2009. results/2026-12-25\_Search\_Round25.md | Failed, graded Drop. The best, taking over the producers’ risk, had a gain for the risk of 0.46 after costs and 0.73 without, and 1.0 was needed. | 2010 to March 2024 stays unopened for these ideas. 2026 not used. |
