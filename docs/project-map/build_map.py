@@ -19,6 +19,7 @@ PULL = "https://github.com/rudolphkritzinger/tradingbot1.0/pull/"
 DOC = "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
 CHAT = "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3"
 TYPES = {"decision", "result", "doc", "topic"}
+FAQ_THEMES = {"money", "bots", "testing", "other", "work"}
 GRADES = {"testing", "potential", "drop", "parked"}
 VERDICTS = {"pass", "near", "potential", "fail"}
 STEPS = ["Ground rules", "Idea", "Data", "Research", "Strategy spec", "Backtest", "Stress test", "Build",
@@ -160,6 +161,10 @@ def main():
             problems.append(f"{where}: type must be one of {sorted(TYPES)}")
         if i.get("type") == "result" and i.get("verdict") not in VERDICTS:
             problems.append(f"{where}: a result needs a verdict: {sorted(VERDICTS)}")
+        if i.get("branch") == "faq" and i.get("type") != "topic":
+            problems.append(f"{where}: entries in branch 'faq' have type 'topic'")
+        if ("faq" in i or i.get("branch") == "faq") and i.get("faq") not in FAQ_THEMES:
+            problems.append(f"{where}: faq must be one of {sorted(FAQ_THEMES)}")
         if not i.get("src"):
             problems.append(f"{where}: no source (source rule)")
         for r in i.get("rel", []):
@@ -180,6 +185,11 @@ def main():
     if "--check" not in sys.argv:
         (HERE / "data.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"OK: {len(branches)} branches, {len(ideas)} ideas, {len(items)} entries, updated {newest}")
+    aging = [i for i in items if i.get("watch")]
+    if aging:
+        print("FAQ answers that can go out of date, reread them:")
+        for i in aging:
+            print(f"- {i['id']} ({i['date']}): {i['watch']}")
 
 
 if __name__ == "__main__":
