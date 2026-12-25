@@ -24,7 +24,7 @@ Each has two other settings (24 versions in all) that only test the neighbourhoo
 
 ## How it is counted
 - Decide at the close, trade at the next open. What is left of the market's own move is hedged with SPY, using only the past 63 days.
-- **Costs:** 0.05% of every dollar traded, plus 0.5% a year for borrowing the stocks sold short. The double-cost test doubles both. This is an assumption for big stocks, not a measurement.
+- **Costs:** 0.05% of every dollar traded, plus 0.5% a year for borrowing the stocks sold short. The double-cost test doubles both. That fits our [spread check](../2026-12-23_SmallMid_cost_check.md): stocks trading over $100M a day cost a median 0.11% for a full round trip at 10:30 in 2025. The first minutes of the day are wider, and the borrowing cost is an assumption.
 - Everything is above the cash rate. At most $2 on each side for every $1 in the account.
 - Teams of 1 to 4 players, equal risk, set monthly.
 
