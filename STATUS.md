@@ -5,7 +5,7 @@ Update it at the end of every chat, then **update the [project map](https://clau
 ([how](docs/project-map/README.md)) and **run the [sync check](docs/sync/README.md)**. The [project doc](https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB) holds the
 rules, specs and logs; if the two disagree, the doc wins and this file gets fixed.
 
-Last updated: **2026-12-24**.
+Last updated: **2026-12-25**.
 
 **In plain words:** the Bitcoin trend bot is now running on the practice (demo) account, after every safety
 brake was tested once. It needs about a month to prove the machinery works and about 30 trades to prove the
@@ -66,6 +66,7 @@ Grades: `Testing`, `Potential`, `Drop` or `Parked` (what they mean: section 4). 
 
 | Idea | Market | Grade | Step reached | In one line | Source |
 |---|---|---|---|---|---|
+| Bet more in calm markets, less in wild ones | Bitcoin and coins | Testing | 4 | Calm trades did better on 15 of 16 other coins, but beat only 89% of luck on Bitcoin (95% was needed). 5% a trade is not proven safe. | [2026-12-25_BTC_Certainty_Dial.md](results/2026-12-25_BTC_Certainty_Dial.md) |
 | US bonds at month end | Bonds | Potential | 4 | Last 3 days of the month: profit factor 1.79 on 2016-2025, 9 of 10 years profitable. Needs a bond market, not confirmed at Exness. | [2026-12-24_Pattern_round1.md](results/2026-12-24_Pattern_round1.md) |
 | Month-end laggard, stocks or bonds | Many markets | Potential | 4 | Profit factor 2.32 on 2016-2025, but only 81 trades. | [2026-12-24_Pattern_round1.md](results/2026-12-24_Pattern_round1.md) |
 | Gold into the weekend | Gold | Potential | 4 | Buy Thursday evening, sell Friday evening: profit factor 1.24 on 2006-2016 and 1.32 on 2017-2025. Part of it is simply gold rising. | [2026-12-24_Gold_round1.md](results/2026-12-24_Gold_round1.md) |
@@ -151,6 +152,7 @@ Still open:
 1. **Parked:** post-earnings drift test. The small-cap path became the stock-picker track, which failed Test 1.
 2. **Pattern ideas (24 Dec):** the first round is done ([result](results/2026-12-24_Pattern_round1.md)). Rudolph picked Tokyo payday dollars to dig into and approved its v2 plan; it narrowly missed and is dropped ([result](results/2026-12-24_TokyoFix_v2.md)). Next in line is US bonds at month end, which needs a place to trade US bonds. The 0 to 100 score was used; the strict bar still guards the demo.
 3. **Gold (24 Dec):** Rudolph asked to start testing the gold ideas. Five ideas ran ([result](results/2026-12-24_Gold_round1.md)); one is left, gold into the weekend. He chose to leave gold here for now, so the once-only 2026 check was not run. Unknown: whether swap-free covers gold.
+4. **When is 5% safe? (25 Dec, Rudolph's question):** 20 signals tested, none passed all six tests; calm markets are the lead ([result](results/2026-12-25_BTC_Certainty_Dial.md)). Waiting for Rudolph's yes on one check with 2026 prices of 15 other coins. The demo bot is unchanged.
 
 ---
 

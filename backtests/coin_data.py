@@ -46,7 +46,7 @@ def month(coin, ym):
     if hashlib.sha256(raw).hexdigest() != get(url + ".CHECKSUM").decode().split()[0]:
         raise ValueError(f"checksum mismatch {coin} {ym}")
     z = zipfile.ZipFile(io.BytesIO(raw))
-    a = pd.read_csv(z.open(z.namelist()[0]), header=None, usecols=[0, 1, 2, 3, 4]).to_numpy(float)
+    a = pd.read_csv(z.open(z.namelist()[0]), header=None, usecols=[0, 1, 2, 3, 4, 5]).to_numpy(float)
     ts = a[:, 0]
     minute = np.where(ts > 1e14, ts / 60_000_000, ts / 60_000).astype(np.int64)    # microseconds from 2025
     return minute, a[:, 1:]
@@ -57,7 +57,8 @@ def fetch(coin, out, pool):
     t = np.concatenate([p[0] for p in parts])
     px = np.concatenate([p[1] for p in parts])
     t, first = np.unique(t, return_index=True)
-    np.savez(out / f"{coin}.npz", t=t, o=px[first, 0], h=px[first, 1], l=px[first, 2], c=px[first, 3])
+    np.savez(out / f"{coin}.npz", t=t, o=px[first, 0], h=px[first, 1], l=px[first, 2], c=px[first, 3],
+             v=px[first, 4])
     return len(parts), t
 
 

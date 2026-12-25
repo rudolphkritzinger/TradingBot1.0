@@ -1,0 +1,1664 @@
+{
+ "trades": 427,
+ "total_r": 156.2,
+ "coin_trades": 6765,
+ "shifts": 5000,
+ "flat_score": 0.1322,
+ "best_of_20_luck": {
+  "median_gain_pct": 10.6,
+  "p95_gain_pct": 18.9
+ },
+ "smallest_gap_seen_80pct_r": 0.82,
+ "flat_2pct": {
+  "weak": {
+   "growth": 10.0,
+   "drop_p95": 50.6,
+   "half_pct": 5.5,
+   "lose_pct": 23.8,
+   "refused_pct": 0.0
+  },
+  "backtest": {
+   "growth": 37.8,
+   "drop_p95": 42.1,
+   "half_pct": 0.9,
+   "lose_pct": 1.9,
+   "refused_pct": 0.0
+  }
+ },
+ "certainty_score": {
+  "signals": [
+   "above_200bar",
+   "coins_agree",
+   "partner_agrees",
+   "drop_from_peak"
+  ],
+  "gain_pct": 22.7,
+  "beats_shifted": 100.0,
+  "coins": {
+   "gain_pct": -2.3,
+   "beats_shifted": 68.1,
+   "coins_better": 4
+  },
+  "account": {
+   "base_risk": 2.06,
+   "weak": {
+    "growth": 24.5,
+    "drop_p95": 50.5,
+    "half_pct": 5.5,
+    "lose_pct": 8.8,
+    "refused_pct": 0.0
+   },
+   "backtest": {
+    "growth": 60.4,
+    "drop_p95": 44.7,
+    "half_pct": 1.8,
+    "lose_pct": 0.6,
+    "refused_pct": 0.0
+   }
+  }
+ },
+ "blind_pick": {
+  "years": [
+   {
+    "year": 2021,
+    "picked": "coins_agree",
+    "certain_when": "low",
+    "past_gain_pct": 10.6,
+    "flat_r": 10.3,
+    "dial_r_same_avg_bet": 14.0,
+    "better": true
+   },
+   {
+    "year": 2022,
+    "picked": "coins_agree",
+    "certain_when": "low",
+    "past_gain_pct": 8.1,
+    "flat_r": -2.4,
+    "dial_r_same_avg_bet": 1.2,
+    "better": true
+   },
+   {
+    "year": 2023,
+    "picked": "coins_agree",
+    "certain_when": "low",
+    "past_gain_pct": 10.9,
+    "flat_r": 38.0,
+    "dial_r_same_avg_bet": 38.2,
+    "better": true
+   },
+   {
+    "year": 2024,
+    "picked": "partner_agrees",
+    "certain_when": "low",
+    "past_gain_pct": 20.0,
+    "flat_r": 22.3,
+    "dial_r_same_avg_bet": 31.2,
+    "better": true
+   },
+   {
+    "year": 2025,
+    "picked": "partner_agrees",
+    "certain_when": "low",
+    "past_gain_pct": 19.7,
+    "flat_r": 6.1,
+    "dial_r_same_avg_bet": 4.6,
+    "better": false
+   }
+  ],
+  "score_gain_pct": 17.1,
+  "years_better": 4,
+  "passes": true
+ },
+ "brakes": {
+  "half size below -10%": {
+   "base_risk": 3.67,
+   "weak": {
+    "growth": 6.8,
+    "drop_p95": 50.5,
+    "half_pct": 5.5,
+    "lose_pct": 30.1,
+    "refused_pct": 0.0
+   },
+   "backtest": {
+    "growth": 34.5,
+    "drop_p95": 42.6,
+    "half_pct": 0.9,
+    "lose_pct": 2.9,
+    "refused_pct": 0.0
+   },
+   "passes": false
+  },
+  "half size below -20%": {
+   "base_risk": 3.25,
+   "weak": {
+    "growth": 5.2,
+    "drop_p95": 50.5,
+    "half_pct": 5.8,
+    "lose_pct": 35.9,
+    "refused_pct": 0.0
+   },
+   "backtest": {
+    "growth": 37.0,
+    "drop_p95": 43.8,
+    "half_pct": 0.9,
+    "lose_pct": 4.5,
+    "refused_pct": 0.0
+   },
+   "passes": false
+  },
+  "half size below -30%": {
+   "base_risk": 2.82,
+   "weak": {
+    "growth": 7.0,
+    "drop_p95": 50.5,
+    "half_pct": 5.7,
+    "lose_pct": 34.5,
+    "refused_pct": 0.0
+   },
+   "backtest": {
+    "growth": 45.1,
+    "drop_p95": 44.8,
+    "half_pct": 1.0,
+    "lose_pct": 4.6,
+    "refused_pct": 0.0
+   },
+   "passes": false
+  },
+  "1.5x at a new peak": {
+   "base_risk": 1.96,
+   "weak": {
+    "growth": 9.1,
+    "drop_p95": 50.5,
+    "half_pct": 5.4,
+    "lose_pct": 25.3,
+    "refused_pct": 0.0
+   },
+   "backtest": {
+    "growth": 36.8,
+    "drop_p95": 42.4,
+    "half_pct": 1.0,
+    "lose_pct": 2.2,
+    "refused_pct": 0.0
+   },
+   "passes": false
+  },
+  "1.5x below -10%": {
+   "base_risk": 1.45,
+   "weak": {
+    "growth": 11.5,
+    "drop_p95": 50.5,
+    "half_pct": 5.4,
+    "lose_pct": 19.9,
+    "refused_pct": 0.0
+   },
+   "backtest": {
+    "growth": 35.0,
+    "drop_p95": 41.7,
+    "half_pct": 1.0,
+    "lose_pct": 1.6,
+    "refused_pct": 0.0
+   },
+   "passes": true
+  },
+  "1.5x below -20%": {
+   "base_risk": 1.6,
+   "weak": {
+    "growth": 10.2,
+    "drop_p95": 50.5,
+    "half_pct": 5.3,
+    "lose_pct": 18.9,
+    "refused_pct": 0.0
+   },
+   "backtest": {
+    "growth": 32.1,
+    "drop_p95": 40.5,
+    "half_pct": 1.0,
+    "lose_pct": 1.2,
+    "refused_pct": 0.0
+   },
+   "passes": false
+  },
+  "1.5x below -30%": {
+   "base_risk": 1.74,
+   "weak": {
+    "growth": 9.6,
+    "drop_p95": 50.5,
+    "half_pct": 5.4,
+    "lose_pct": 20.5,
+    "refused_pct": 0.0
+   },
+   "backtest": {
+    "growth": 33.3,
+    "drop_p95": 39.9,
+    "half_pct": 1.0,
+    "lose_pct": 1.4,
+    "refused_pct": 0.0
+   },
+   "passes": false
+  }
+ },
+ "ladder": {
+  "wildness": {
+   "3x": {
+    "avg_risk": 3.22,
+    "refused_5pct_trades": 47,
+    "n_5pct": 208,
+    "safe": false,
+    "why": [
+     "grows under 10.3% a year",
+     "halves in over 1 run in 4",
+     "bad-luck drop 75% or more",
+     "loses with late stops"
+    ],
+    "weak": {
+     "growth": -2.2,
+     "drop_p95": 78.5,
+     "half_pct": 61.2,
+     "lose_pct": 53.8,
+     "refused_pct": 10.9
+    },
+    "weak_late": {
+     "growth": -3.4,
+     "drop_p95": 79.1,
+     "half_pct": 62.7,
+     "lose_pct": 55.6,
+     "refused_pct": 10.9
+    },
+    "backtest": {
+     "growth": 25.5,
+     "drop_p95": 71.8,
+     "half_pct": 44.5,
+     "lose_pct": 19.0,
+     "refused_pct": 10.9
+    },
+    "flat_same_avg": {
+     "safe": false,
+     "why": [
+      "grows under 10.3% a year",
+      "halves in over 1 run in 4"
+     ],
+     "weak": {
+      "growth": 3.3,
+      "drop_p95": 71.5,
+      "half_pct": 46.8,
+      "lose_pct": 43.4,
+      "refused_pct": 2.6
+     },
+     "weak_late": {
+      "growth": 1.3,
+      "drop_p95": 73.5,
+      "half_pct": 51.5,
+      "lose_pct": 47.4,
+      "refused_pct": 2.6
+     },
+     "backtest": {
+      "growth": 41.2,
+      "drop_p95": 61.5,
+      "half_pct": 24.0,
+      "lose_pct": 6.6,
+      "refused_pct": 2.6
+     }
+    }
+   },
+   "5x": {
+    "avg_risk": 3.22,
+    "refused_5pct_trades": 9,
+    "n_5pct": 208,
+    "safe": false,
+    "why": [
+     "halves in over 1 run in 4",
+     "bad-luck drop 75% or more"
+    ],
+    "weak": {
+     "growth": 11.8,
+     "drop_p95": 75.3,
+     "half_pct": 54.7,
+     "lose_pct": 32.0,
+     "refused_pct": 2.1
+    },
+    "weak_late": {
+     "growth": 10.6,
+     "drop_p95": 75.9,
+     "half_pct": 56.4,
+     "lose_pct": 33.7,
+     "refused_pct": 2.1
+    },
+    "backtest": {
+     "growth": 55.2,
+     "drop_p95": 67.7,
+     "half_pct": 39.3,
+     "lose_pct": 5.3,
+     "refused_pct": 2.1
+    },
+    "flat_same_avg": {
+     "safe": false,
+     "why": [
+      "halves in over 1 run in 4"
+     ],
+     "weak": {
+      "growth": 13.0,
+      "drop_p95": 68.6,
+      "half_pct": 39.1,
+      "lose_pct": 27.9,
+      "refused_pct": 0.2
+     },
+     "weak_late": {
+      "growth": 10.8,
+      "drop_p95": 70.6,
+      "half_pct": 44.3,
+      "lose_pct": 31.3,
+      "refused_pct": 0.2
+     },
+     "backtest": {
+      "growth": 59.3,
+      "drop_p95": 59.0,
+      "half_pct": 19.1,
+      "lose_pct": 2.8,
+      "refused_pct": 0.2
+     }
+    }
+   },
+   "off": {
+    "avg_risk": 3.22,
+    "refused_5pct_trades": 0,
+    "n_5pct": 208,
+    "safe": false,
+    "why": [
+     "halves in over 1 run in 4"
+    ],
+    "weak": {
+     "growth": 22.7,
+     "drop_p95": 74.1,
+     "half_pct": 53.3,
+     "lose_pct": 21.3,
+     "refused_pct": 0.0
+    },
+    "weak_late": {
+     "growth": 21.3,
+     "drop_p95": 74.9,
+     "half_pct": 55.0,
+     "lose_pct": 22.4,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 75.9,
+     "drop_p95": 67.3,
+     "half_pct": 38.9,
+     "lose_pct": 2.5,
+     "refused_pct": 0.0
+    },
+    "flat_same_avg": {
+     "safe": false,
+     "why": [
+      "halves in over 1 run in 4"
+     ],
+     "weak": {
+      "growth": 12.5,
+      "drop_p95": 68.9,
+      "half_pct": 40.0,
+      "lose_pct": 28.7,
+      "refused_pct": 0.0
+     },
+     "weak_late": {
+      "growth": 10.3,
+      "drop_p95": 70.9,
+      "half_pct": 45.1,
+      "lose_pct": 32.0,
+      "refused_pct": 0.0
+     },
+     "backtest": {
+      "growth": 58.6,
+      "drop_p95": 59.2,
+      "half_pct": 19.5,
+      "lose_pct": 2.9,
+      "refused_pct": 0.0
+     }
+    }
+   }
+  }
+ },
+ "what_it_takes": {
+  "wildness": {
+   "needed": null,
+   "today_weak": {
+    "avg_r_certain": 0.27,
+    "avg_r_rest": 0.0,
+    "safe": false,
+    "why": [
+     "halves in over 1 run in 4"
+    ],
+    "growth": 20.8,
+    "half_pct": 52.5,
+    "drop_p95": 74.0
+   },
+   "backtest_avg_r_certain": 0.55
+  }
+ },
+ "avg_r": {
+  "backtest": 0.366,
+  "weak": 0.132,
+  "unseen": 0.247
+ },
+ "signals": {
+  "wildness": {
+   "certain_when": "low",
+   "score": 0.136,
+   "gain_pct": 2.9,
+   "certain": {
+    "n": 208,
+    "avg_r": 0.553,
+    "pf": 1.96,
+    "total_r": 115.0
+   },
+   "middle": {
+    "n": 117,
+    "avg_r": 0.394
+   },
+   "uncertain": {
+    "n": 102,
+    "avg_r": -0.048,
+    "pf": 0.92,
+    "total_r": -4.9
+   },
+   "beats_shifted": 88.8,
+   "h1_better": true,
+   "h2_better": true,
+   "h1_gap": 0.508,
+   "h2_gap": 0.757,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": 40.7,
+    "beats_shifted": 100.0,
+    "coins_better": 15,
+    "certain_avg_r": 0.268,
+    "uncertain_avg_r": -0.102
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 1.89,
+    "weak": {
+     "growth": 15.2,
+     "drop_p95": 50.5,
+     "half_pct": 5.5,
+     "lose_pct": 16.2,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 44.4,
+     "drop_p95": 43.9,
+     "half_pct": 1.3,
+     "lose_pct": 1.3,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": true,
+    "C": false,
+    "D": true,
+    "E": true,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "wildness_rising": {
+   "certain_when": "low",
+   "score": 0.1336,
+   "gain_pct": 1.1,
+   "certain": {
+    "n": 163,
+    "avg_r": 0.748,
+    "pf": 2.45,
+    "total_r": 121.9
+   },
+   "middle": {
+    "n": 163,
+    "avg_r": 0.066
+   },
+   "uncertain": {
+    "n": 101,
+    "avg_r": 0.234,
+    "pf": 1.46,
+    "total_r": 23.6
+   },
+   "beats_shifted": 74.8,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": 0.542,
+   "h2_gap": 0.505,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": 23.4,
+    "beats_shifted": 100.0,
+    "coins_better": 13,
+    "certain_avg_r": 0.245,
+    "uncertain_avg_r": -0.021
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 2.01,
+    "weak": {
+     "growth": 15.5,
+     "drop_p95": 50.5,
+     "half_pct": 5.6,
+     "lose_pct": 17.2,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 46.1,
+     "drop_p95": 43.5,
+     "half_pct": 1.3,
+     "lose_pct": 1.3,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": true,
+    "E": true,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "box_width": {
+   "certain_when": "low",
+   "score": 0.1341,
+   "gain_pct": 1.5,
+   "certain": {
+    "n": 220,
+    "avg_r": 0.413,
+    "pf": 1.75,
+    "total_r": 90.8
+   },
+   "middle": {
+    "n": 132,
+    "avg_r": 0.122
+   },
+   "uncertain": {
+    "n": 75,
+    "avg_r": 0.658,
+    "pf": 2.15,
+    "total_r": 49.4
+   },
+   "beats_shifted": 80.7,
+   "h1_better": false,
+   "h2_better": false,
+   "h1_gap": 0.053,
+   "h2_gap": -0.517,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": 16.1,
+    "beats_shifted": 99.9,
+    "coins_better": 12,
+    "certain_avg_r": 0.179,
+    "uncertain_avg_r": -0.044
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 1.87,
+    "weak": {
+     "growth": 9.0,
+     "drop_p95": 50.5,
+     "half_pct": 5.5,
+     "lose_pct": 25.3,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 34.2,
+     "drop_p95": 42.6,
+     "half_pct": 1.1,
+     "lose_pct": 2.7,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": true,
+    "E": true,
+    "F": false
+   },
+   "grade": "Drop"
+  },
+  "straightness": {
+   "certain_when": "low",
+   "score": 0.1336,
+   "gain_pct": 1.1,
+   "certain": {
+    "n": 188,
+    "avg_r": 0.506,
+    "pf": 1.9,
+    "total_r": 95.2
+   },
+   "middle": {
+    "n": 130,
+    "avg_r": 0.437
+   },
+   "uncertain": {
+    "n": 109,
+    "avg_r": 0.038,
+    "pf": 1.06,
+    "total_r": 4.2
+   },
+   "beats_shifted": 81.5,
+   "h1_better": true,
+   "h2_better": true,
+   "h1_gap": 0.577,
+   "h2_gap": 0.376,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": -15.4,
+    "beats_shifted": 8.8,
+    "coins_better": 3,
+    "certain_avg_r": 0.059,
+    "uncertain_avg_r": 0.147
+   },
+   "neighbours_better": 2,
+   "account": {
+    "base_risk": 1.91,
+    "weak": {
+     "growth": 14.3,
+     "drop_p95": 50.5,
+     "half_pct": 5.5,
+     "lose_pct": 18.5,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 43.0,
+     "drop_p95": 43.0,
+     "half_pct": 1.2,
+     "lose_pct": 1.4,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": true,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "unsteady_range": {
+   "certain_when": "low",
+   "score": 0.1406,
+   "gain_pct": 6.4,
+   "certain": {
+    "n": 147,
+    "avg_r": 0.557,
+    "pf": 2.06,
+    "total_r": 81.9
+   },
+   "middle": {
+    "n": 138,
+    "avg_r": 0.163
+   },
+   "uncertain": {
+    "n": 142,
+    "avg_r": 0.364,
+    "pf": 1.6,
+    "total_r": 51.7
+   },
+   "beats_shifted": 94.0,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": 0.192,
+   "h2_gap": 0.195,
+   "beats_best_of_20": 12.7,
+   "coins": {
+    "gain_pct": 20.7,
+    "beats_shifted": 100.0,
+    "coins_better": 11,
+    "certain_avg_r": 0.21,
+    "uncertain_avg_r": -0.003
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 1.93,
+    "weak": {
+     "growth": 12.7,
+     "drop_p95": 50.5,
+     "half_pct": 5.4,
+     "lose_pct": 20.0,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 40.5,
+     "drop_p95": 43.3,
+     "half_pct": 1.4,
+     "lose_pct": 1.9,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": true,
+    "E": true,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "above_200bar": {
+   "certain_when": "low",
+   "score": 0.1431,
+   "gain_pct": 8.3,
+   "certain": {
+    "n": 4,
+    "avg_r": -0.541,
+    "pf": 0.29,
+    "total_r": -2.2
+   },
+   "middle": {
+    "n": 187,
+    "avg_r": 0.493
+   },
+   "uncertain": {
+    "n": 236,
+    "avg_r": 0.281,
+    "pf": 1.47,
+    "total_r": 66.2
+   },
+   "beats_shifted": 95.8,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": -1.079,
+   "h2_gap": NaN,
+   "beats_best_of_20": 26.7,
+   "coins": {
+    "gain_pct": -8.4,
+    "beats_shifted": 34.2,
+    "coins_better": 6,
+    "certain_avg_r": 0.138,
+    "uncertain_avg_r": 0.128
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 2.06,
+    "weak": {
+     "growth": 13.2,
+     "drop_p95": 50.5,
+     "half_pct": 5.5,
+     "lose_pct": 18.5,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 43.2,
+     "drop_p95": 43.1,
+     "half_pct": 1.1,
+     "lose_pct": 1.3,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": true,
+    "B": false,
+    "C": false,
+    "D": false,
+    "E": true,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "move_30d": {
+   "certain_when": "low",
+   "score": 0.1296,
+   "gain_pct": -1.9,
+   "certain": {
+    "n": 39,
+    "avg_r": 0.008,
+    "pf": 1.01,
+    "total_r": 0.3
+   },
+   "middle": {
+    "n": 170,
+    "avg_r": 0.726
+   },
+   "uncertain": {
+    "n": 218,
+    "avg_r": 0.149,
+    "pf": 1.26,
+    "total_r": 32.5
+   },
+   "beats_shifted": 69.7,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": -0.727,
+   "h2_gap": 0.358,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": -22.2,
+    "beats_shifted": 2.8,
+    "coins_better": 3,
+    "certain_avg_r": -0.123,
+    "uncertain_avg_r": 0.145
+   },
+   "neighbours_better": 1,
+   "account": {
+    "base_risk": 1.9,
+    "weak": {
+     "growth": 12.6,
+     "drop_p95": 50.5,
+     "half_pct": 5.3,
+     "lose_pct": 20.2,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 40.2,
+     "drop_p95": 42.9,
+     "half_pct": 1.2,
+     "lose_pct": 1.9,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "above_200day": {
+   "certain_when": "low",
+   "score": 0.1334,
+   "gain_pct": 0.9,
+   "certain": {
+    "n": 87,
+    "avg_r": 0.282,
+    "pf": 1.48,
+    "total_r": 24.5
+   },
+   "middle": {
+    "n": 145,
+    "avg_r": 0.544
+   },
+   "uncertain": {
+    "n": 195,
+    "avg_r": 0.27,
+    "pf": 1.46,
+    "total_r": 52.7
+   },
+   "beats_shifted": 81.2,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": -0.15,
+   "h2_gap": 0.138,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": -8.9,
+    "beats_shifted": 45.9,
+    "coins_better": 8,
+    "certain_avg_r": 0.099,
+    "uncertain_avg_r": 0.141
+   },
+   "neighbours_better": 2,
+   "account": {
+    "base_risk": 1.86,
+    "weak": {
+     "growth": 10.4,
+     "drop_p95": 50.5,
+     "half_pct": 5.4,
+     "lose_pct": 23.2,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 36.3,
+     "drop_p95": 43.0,
+     "half_pct": 1.2,
+     "lose_pct": 2.5,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": false
+   },
+   "grade": "Drop"
+  },
+  "near_year_high": {
+   "certain_when": "high",
+   "score": 0.1286,
+   "gain_pct": -2.7,
+   "certain": {
+    "n": 203,
+    "avg_r": 0.172,
+    "pf": 1.3,
+    "total_r": 35.0
+   },
+   "middle": {
+    "n": 123,
+    "avg_r": 0.864
+   },
+   "uncertain": {
+    "n": 101,
+    "avg_r": 0.148,
+    "pf": 1.24,
+    "total_r": 14.9
+   },
+   "beats_shifted": 65.7,
+   "h1_better": false,
+   "h2_better": false,
+   "h1_gap": -0.066,
+   "h2_gap": 0.103,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": -4.9,
+    "beats_shifted": 56.1,
+    "coins_better": 5,
+    "certain_avg_r": 0.131,
+    "uncertain_avg_r": 0.104
+   },
+   "neighbours_better": 1,
+   "account": {
+    "base_risk": 1.91,
+    "weak": {
+     "growth": 8.4,
+     "drop_p95": 50.5,
+     "half_pct": 5.5,
+     "lose_pct": 26.9,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 33.9,
+     "drop_p95": 42.4,
+     "half_pct": 1.0,
+     "lose_pct": 2.7,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": false
+   },
+   "grade": "Drop"
+  },
+  "volume": {
+   "certain_when": "low",
+   "score": 0.1278,
+   "gain_pct": -3.3,
+   "certain": {
+    "n": 158,
+    "avg_r": 0.528,
+    "pf": 2.0,
+    "total_r": 83.5
+   },
+   "middle": {
+    "n": 172,
+    "avg_r": 0.315
+   },
+   "uncertain": {
+    "n": 97,
+    "avg_r": 0.191,
+    "pf": 1.32,
+    "total_r": 18.5
+   },
+   "beats_shifted": 57.8,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": 0.3,
+   "h2_gap": 0.364,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": 12.6,
+    "beats_shifted": 99.3,
+    "coins_better": 9,
+    "certain_avg_r": 0.2,
+    "uncertain_avg_r": 0.016
+   },
+   "neighbours_better": 0,
+   "account": {
+    "base_risk": 1.94,
+    "weak": {
+     "growth": 12.8,
+     "drop_p95": 50.5,
+     "half_pct": 5.5,
+     "lose_pct": 19.9,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 40.7,
+     "drop_p95": 42.9,
+     "half_pct": 1.1,
+     "lose_pct": 1.8,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "last_bar_size": {
+   "certain_when": "high",
+   "score": 0.1322,
+   "gain_pct": 0.0,
+   "certain": {
+    "n": 201,
+    "avg_r": 0.447,
+    "pf": 1.8,
+    "total_r": 89.8
+   },
+   "middle": {
+    "n": 139,
+    "avg_r": 0.418
+   },
+   "uncertain": {
+    "n": 87,
+    "avg_r": 0.094,
+    "pf": 1.15,
+    "total_r": 8.2
+   },
+   "beats_shifted": 73.5,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": 0.114,
+   "h2_gap": 0.58,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": -19.7,
+    "beats_shifted": 2.8,
+    "coins_better": 3,
+    "certain_avg_r": 0.05,
+    "uncertain_avg_r": 0.163
+   },
+   "neighbours_better": 1,
+   "account": {
+    "base_risk": 2.02,
+    "weak": {
+     "growth": 12.9,
+     "drop_p95": 50.5,
+     "half_pct": 5.5,
+     "lose_pct": 19.8,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 42.1,
+     "drop_p95": 42.7,
+     "half_pct": 1.1,
+     "lose_pct": 1.6,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "coins_agree": {
+   "certain_when": "low",
+   "score": 0.1518,
+   "gain_pct": 14.9,
+   "certain": {
+    "n": 25,
+    "avg_r": 1.398,
+    "pf": 4.08,
+    "total_r": 35.0
+   },
+   "middle": {
+    "n": 158,
+    "avg_r": 0.406
+   },
+   "uncertain": {
+    "n": 244,
+    "avg_r": 0.234,
+    "pf": 1.38,
+    "total_r": 57.2
+   },
+   "beats_shifted": 98.6,
+   "h1_better": true,
+   "h2_better": true,
+   "h1_gap": 0.409,
+   "h2_gap": 2.241,
+   "beats_best_of_20": 82.6,
+   "coins": {
+    "gain_pct": -0.4,
+    "beats_shifted": 76.3,
+    "coins_better": 5,
+    "certain_avg_r": 0.242,
+    "uncertain_avg_r": 0.09
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 1.98,
+    "weak": {
+     "growth": 17.8,
+     "drop_p95": 50.5,
+     "half_pct": 5.4,
+     "lose_pct": 14.1,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 49.2,
+     "drop_p95": 43.6,
+     "half_pct": 1.3,
+     "lose_pct": 1.1,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": true,
+    "B": true,
+    "C": false,
+    "D": false,
+    "E": true,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "partner_agrees": {
+   "certain_when": "low",
+   "score": 0.1523,
+   "gain_pct": 15.2,
+   "certain": {
+    "n": 50,
+    "avg_r": 0.761,
+    "pf": 2.39,
+    "total_r": 38.1
+   },
+   "middle": {
+    "n": 160,
+    "avg_r": 0.455
+   },
+   "uncertain": {
+    "n": 217,
+    "avg_r": 0.209,
+    "pf": 1.34,
+    "total_r": 45.3
+   },
+   "beats_shifted": 99.5,
+   "h1_better": true,
+   "h2_better": true,
+   "h1_gap": 0.467,
+   "h2_gap": 0.626,
+   "beats_best_of_20": 84.7,
+   "coins": {
+    "gain_pct": -0.8,
+    "beats_shifted": 77.9,
+    "coins_better": 8,
+    "certain_avg_r": 0.125,
+    "uncertain_avg_r": 0.089
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 1.96,
+    "weak": {
+     "growth": 16.8,
+     "drop_p95": 50.5,
+     "half_pct": 5.4,
+     "lose_pct": 14.7,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 47.6,
+     "drop_p95": 44.0,
+     "half_pct": 1.5,
+     "lose_pct": 1.2,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": true,
+    "B": true,
+    "C": false,
+    "D": false,
+    "E": true,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "coins_together": {
+   "certain_when": "low",
+   "score": 0.1323,
+   "gain_pct": 0.1,
+   "certain": {
+    "n": 144,
+    "avg_r": 0.59,
+    "pf": 2.04,
+    "total_r": 85.0
+   },
+   "middle": {
+    "n": 149,
+    "avg_r": 0.508
+   },
+   "uncertain": {
+    "n": 134,
+    "avg_r": -0.034,
+    "pf": 0.94,
+    "total_r": -4.5
+   },
+   "beats_shifted": 79.8,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": 0.262,
+   "h2_gap": 0.91,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": 19.4,
+    "beats_shifted": 99.9,
+    "coins_better": 13,
+    "certain_avg_r": 0.151,
+    "uncertain_avg_r": -0.041
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 1.84,
+    "weak": {
+     "growth": 15.4,
+     "drop_p95": 50.5,
+     "half_pct": 5.4,
+     "lose_pct": 17.3,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 43.8,
+     "drop_p95": 43.6,
+     "half_pct": 1.4,
+     "lose_pct": 1.9,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": true,
+    "E": true,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "weekend": {
+   "certain_when": "low",
+   "score": 0.1257,
+   "gain_pct": -4.9,
+   "certain": {
+    "n": 370,
+    "avg_r": 0.362,
+    "pf": 1.63,
+    "total_r": 133.8
+   },
+   "middle": {
+    "n": 0,
+    "avg_r": null
+   },
+   "uncertain": {
+    "n": 57,
+    "avg_r": 0.393,
+    "pf": 1.73,
+    "total_r": 22.4
+   },
+   "beats_shifted": 32.9,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": -0.483,
+   "h2_gap": 0.479,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": -9.5,
+    "beats_shifted": 22.3,
+    "coins_better": 6,
+    "certain_avg_r": 0.099,
+    "uncertain_avg_r": 0.178
+   },
+   "neighbours_better": 0,
+   "account": {
+    "base_risk": 1.9,
+    "weak": {
+     "growth": 9.0,
+     "drop_p95": 50.5,
+     "half_pct": 5.6,
+     "lose_pct": 25.9,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 35.0,
+     "drop_p95": 42.5,
+     "half_pct": 1.0,
+     "lose_pct": 2.6,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "E": false,
+    "F": false
+   },
+   "grade": "Drop"
+  },
+  "side": {
+   "certain_when": "high",
+   "score": 0.1341,
+   "gain_pct": 1.4,
+   "certain": {
+    "n": 225,
+    "avg_r": 0.588,
+    "pf": 2.06,
+    "total_r": 132.2
+   },
+   "middle": {
+    "n": 0,
+    "avg_r": null
+   },
+   "uncertain": {
+    "n": 202,
+    "avg_r": 0.119,
+    "pf": 1.2,
+    "total_r": 24.0
+   },
+   "beats_shifted": 87.7,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": 0.285,
+   "h2_gap": 0.608,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": -21.4,
+    "beats_shifted": 13.7,
+    "coins_better": 1,
+    "certain_avg_r": 0.119,
+    "uncertain_avg_r": 0.114
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 1.95,
+    "weak": {
+     "growth": 17.1,
+     "drop_p95": 50.5,
+     "half_pct": 5.5,
+     "lose_pct": 15.3,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 47.7,
+     "drop_p95": 43.5,
+     "half_pct": 1.2,
+     "lose_pct": 1.4,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "E": true,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "last10_total": {
+   "certain_when": "low",
+   "score": 0.1377,
+   "gain_pct": 4.2,
+   "certain": {
+    "n": 146,
+    "avg_r": 0.624,
+    "pf": 2.16,
+    "total_r": 91.1
+   },
+   "middle": {
+    "n": 158,
+    "avg_r": 0.455
+   },
+   "uncertain": {
+    "n": 123,
+    "avg_r": -0.055,
+    "pf": 0.91,
+    "total_r": -6.8
+   },
+   "beats_shifted": 90.7,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": 0.378,
+   "h2_gap": 0.898,
+   "beats_best_of_20": 1.0,
+   "coins": {
+    "gain_pct": 12.3,
+    "beats_shifted": 94.5,
+    "coins_better": 10,
+    "certain_avg_r": 0.189,
+    "uncertain_avg_r": 0.058
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 1.97,
+    "weak": {
+     "growth": 17.4,
+     "drop_p95": 50.5,
+     "half_pct": 5.6,
+     "lose_pct": 14.7,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 48.2,
+     "drop_p95": 44.0,
+     "half_pct": 1.5,
+     "lose_pct": 0.8,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "E": true,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "drop_from_peak": {
+   "certain_when": "high",
+   "score": 0.1521,
+   "gain_pct": 15.1,
+   "certain": {
+    "n": 158,
+    "avg_r": 0.927,
+    "pf": 2.82,
+    "total_r": 146.5
+   },
+   "middle": {
+    "n": 150,
+    "avg_r": 0.213
+   },
+   "uncertain": {
+    "n": 119,
+    "avg_r": -0.187,
+    "pf": 0.69,
+    "total_r": -22.3
+   },
+   "beats_shifted": 99.5,
+   "h1_better": true,
+   "h2_better": true,
+   "h1_gap": 1.017,
+   "h2_gap": 1.181,
+   "beats_best_of_20": 83.8,
+   "coins": {
+    "gain_pct": -3.3,
+    "beats_shifted": 69.4,
+    "coins_better": 8,
+    "certain_avg_r": 0.119,
+    "uncertain_avg_r": 0.051
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 2.03,
+    "weak": {
+     "growth": 24.6,
+     "drop_p95": 50.5,
+     "half_pct": 5.5,
+     "lose_pct": 8.7,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 60.4,
+     "drop_p95": 45.3,
+     "half_pct": 1.9,
+     "lose_pct": 0.4,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": true,
+    "B": true,
+    "C": false,
+    "D": false,
+    "E": true,
+    "F": true
+   },
+   "grade": "Drop"
+  },
+  "losing_streak": {
+   "certain_when": "high",
+   "score": 0.1323,
+   "gain_pct": 0.1,
+   "certain": {
+    "n": 147,
+    "avg_r": 0.323,
+    "pf": 1.58,
+    "total_r": 47.4
+   },
+   "middle": {
+    "n": 137,
+    "avg_r": 0.226
+   },
+   "uncertain": {
+    "n": 143,
+    "avg_r": 0.544,
+    "pf": 1.95,
+    "total_r": 77.8
+   },
+   "beats_shifted": 76.1,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": -0.484,
+   "h2_gap": -0.002,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": 14.8,
+    "beats_shifted": 100.0,
+    "coins_better": 12,
+    "certain_avg_r": 0.185,
+    "uncertain_avg_r": 0.028
+   },
+   "neighbours_better": 2,
+   "account": {
+    "base_risk": 1.83,
+    "weak": {
+     "growth": 7.5,
+     "drop_p95": 50.5,
+     "half_pct": 5.4,
+     "lose_pct": 27.2,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 31.7,
+     "drop_p95": 43.0,
+     "half_pct": 1.1,
+     "lose_pct": 2.3,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": true,
+    "E": false,
+    "F": false
+   },
+   "grade": "Drop"
+  },
+  "days_since_trade": {
+   "certain_when": "low",
+   "score": 0.1344,
+   "gain_pct": 1.7,
+   "certain": {
+    "n": 143,
+    "avg_r": 0.132,
+    "pf": 1.22,
+    "total_r": 18.8
+   },
+   "middle": {
+    "n": 154,
+    "avg_r": 0.584
+   },
+   "uncertain": {
+    "n": 130,
+    "avg_r": 0.365,
+    "pf": 1.62,
+    "total_r": 47.4
+   },
+   "beats_shifted": 82.5,
+   "h1_better": false,
+   "h2_better": true,
+   "h1_gap": -0.225,
+   "h2_gap": -0.248,
+   "beats_best_of_20": 0.0,
+   "coins": {
+    "gain_pct": -1.4,
+    "beats_shifted": 76.5,
+    "coins_better": 7,
+    "certain_avg_r": 0.079,
+    "uncertain_avg_r": 0.072
+   },
+   "neighbours_better": 3,
+   "account": {
+    "base_risk": 1.79,
+    "weak": {
+     "growth": 7.1,
+     "drop_p95": 50.5,
+     "half_pct": 5.4,
+     "lose_pct": 28.5,
+     "refused_pct": 0.0
+    },
+    "backtest": {
+     "growth": 30.6,
+     "drop_p95": 42.4,
+     "half_pct": 1.1,
+     "lose_pct": 3.1,
+     "refused_pct": 0.0
+    }
+   },
+   "checks": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false,
+    "E": true,
+    "F": false
+   },
+   "grade": "Drop"
+  }
+ }
+}
