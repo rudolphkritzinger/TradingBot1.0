@@ -62,3 +62,8 @@ If nothing is locked, the exam stays sealed.
 - 14 versions: about one could pass line 3 by luck alone.
 - The bot's own settings were chosen on 2018-2025, which flatters the bot here.
 - Counted as whole accounts, apart from the trade-based tries, like the hold/switch test.
+
+## Added 2026-12-25 after the practice run, before the exam
+Nothing was locked. Rudolph chose on a decision card to let the near miss, the weekly learner (`L|week`), take the exam once anyway.
+Nothing in the rule, the script or the bar changed: lines 1 to 3, all three must hold at 0.10% spread. A miss is a Drop, with no second look.
+Checked beforehand without scoring: 0 impossible bars, no missing minutes, and the daily close is within 0.3% (middle value) of Coin Metrics' price. The script was rehearsed on made-up prices.

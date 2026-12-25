@@ -1,0 +1,80 @@
+{
+ "exam1": {
+  "benchmarks": {
+   "bot": {
+    "growth20": 99.46,
+    "scale": 0.766,
+    "end100": 10074.0,
+    "drop": 25.4
+   },
+   "hold": {
+    "growth20": 30.2,
+    "scale": 0.153,
+    "end100": 67126.6,
+    "drop": 85.2
+   },
+   "mix": {
+    "growth20": 68.45,
+    "scale": 0.396,
+    "end100": 57190.9,
+    "drop": 46.4
+   }
+  },
+  "versions": {
+   "L|week": [
+    {
+     "growth20": 41.99,
+     "scale": 0.208,
+     "end100": 78891.4,
+     "drop": 77.3
+    },
+    93.5,
+    24.0,
+    [
+     false,
+     false,
+     false
+    ]
+   ]
+  }
+ },
+ "exam4": {
+  "benchmarks": {
+   "bot": {
+    "growth20": 59.91,
+    "scale": 0.628,
+    "end100": 4244.3,
+    "drop": 30.1
+   },
+   "hold": {
+    "growth20": 30.19,
+    "scale": 0.153,
+    "end100": 66985.6,
+    "drop": 85.2
+   },
+   "mix": {
+    "growth20": 63.02,
+    "scale": 0.396,
+    "end100": 37164.5,
+    "drop": 46.4
+   }
+  },
+  "versions": {
+   "L|week": [
+    {
+     "growth20": 43.02,
+     "scale": 0.208,
+     "end100": 104158.6,
+     "drop": 77.3
+    },
+    97.8,
+    20.5,
+    [
+     false,
+     false,
+     true
+    ]
+   ]
+  }
+ }
+}

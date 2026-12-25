@@ -5,9 +5,10 @@
 
 ## In plain words
 A coach picks one of three players each week: the bot, holding Bitcoin, or cash. A coach who already knew the results would get absurdly rich.
-A real coach has to guess, and 13 of our 14 coaches did worse than leaving the bot on. One coach, the learner, did better on Bitcoin, but not steadily enough to pass.
+A real coach has to guess, and 13 of our 14 coaches did worse than leaving the bot on. One coach, the learner, did better on 2018 to 2025, but failed its exam on older prices.
 
-**Verdict: 0 of 14 versions passed all six lines, so nothing was locked and the 2013 to 2018 exam stays sealed. Grade: Potential, for the learner only.**
+**Verdict: Drop.** 0 of 14 versions passed all six lines on 2018 to 2025. Rudolph let the one near miss take an exam on Bitcoin 2013 to March 2018. **It missed all three lines** (section 5).
+**The good news from the exam:** the demo bot's own unchanged rules did very well on those five years.
 
 Main score: growth per year when sized to the same 20% worst drop. "$100 becomes" is the plain account: the bot at 2.5% risk a trade, or the whole account in Bitcoin.
 
@@ -70,6 +71,38 @@ Our 14 real ones were right 31% to 38% of the time. Being right in the weeks tha
 - With the overnight fee it falls to 29.8%, below the bot's 30.3%. A small change in the inputs moves it a lot.
 - With 14 tries, the chance that at least one beats 99.4% of random calendars by luck is up to about 8%.
 
+## 5. The exam: Bitcoin 2013 to March 2018, once
+Prices this project had never scored (Bitstamp). Nothing was changed after the practice run. Numbers: [exam](2026-12-25_BTC_Chooser_v1_exam.json),
+[details](2026-12-25_BTC_Chooser_v1_exam_details.json) (`research/btc_chooser_exam_details.py`).
+
+| Line | Needed | The learner got | |
+|---|---|---|---|
+| 1. Growth at a 20% drop | 109.4% (1.1 x the bot's 99.5%), and above holding's 30.2% | 42.0% | **miss** |
+| 2. Beats half and half | 68.5% | 42.0% | **miss** |
+| 3. Not luck | Beats 95% of moved calendars | 93.5% | **miss** |
+
+- It held Bitcoin 70% of the time and took its deep falls: worst drop of the plain account 77.3%, against 25.4% for the bot.
+- With four times the costs it still loses to the bot, 43.0% against 59.9%.
+- **By the rule agreed beforehand: Drop, no second look.**
+
+### What the exam says about the demo bot
+The same rules as the demo bot, no overnight fee, 0.10% spread. "PF" = money won divided by money lost. "R" = the amount risked on one trade.
+
+| | 2013 to March 2018 |
+|---|---|
+| Trades | 251 (153 buys, 98 sells) |
+| PF | **2.72** (2.55 at double costs, 2.24 at four times the costs) |
+| Total and worst drop | +207.6R, 8.4R |
+| Years | All 5 full years profitable, +25.1R to +60.9R |
+| Without its 5 best trades | PF 2.24 |
+| Against random directions | Beats 100% (whole months flipped together) |
+| Against always buying at the same moments | +202.1R against +181.8R, both with the overnight fee |
+
+- **This is the best evidence so far that the rules are not a lucky fit to 2018 to 2025.** The settings were never picked on these years.
+- **But the edge shrinks:** PF 2.72 here, 1.61 on 2018 to 2025 and 1.21 in 2026 (the last two with the overnight fee, [STATUS.md](../STATUS.md)). Expect today's bot to look like the later numbers.
+- Early Bitcoin was wild and thin. Real fills would have been worse than 0.10% spread, and selling short was hard then.
+- We already knew that Bitcoin trended strongly in those years, so this is weaker proof than new prices. The plan set no pass bar for the bot here, so **its grade and the demo test don't change.**
+
 ## What we learned
 1. **The gap between perfect and possible is huge.** The dream result says nothing about what a real chooser earns.
 2. **Simple rules cost more than they save.** Trend, recent winner and cheap or expensive all did worse than leaving the bot on. They mostly swap the bot for Bitcoin's deep falls.
@@ -78,9 +111,9 @@ Our 14 real ones were right 31% to 38% of the time. Being right in the weeks tha
    A Bitcoin study that switched on predicted market moods found no clear gain on new prices ([Digital Finance, 2024](https://link.springer.com/article/10.1007/s42521-024-00123-2)).
 
 ## What happens next
-- The demo bot stays as it is.
-- By the plan the exam stays sealed. Letting the learner take it once anyway is Rudolph's decision.
-- No other averages, lookbacks, days or sizes on 2018 to 2025.
+- The idea is closed. No other averages, lookbacks, days or sizes on these prices.
+- The demo bot stays as it is, and its demo test is still the proof that counts.
+- Bitcoin 2013 to March 2018 is now used up for trend ideas and choosers.
 
 ## Limits
 - Eight years hold only two or three big Bitcoin cycles. The bot's own settings were chosen on these prices, and rule B came from them.
