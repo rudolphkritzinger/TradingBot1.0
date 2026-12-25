@@ -295,6 +295,8 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 
 **Claude**
 1. Fix compile errors Rudolph sends.
-2. Compare the MT5 trades log with the backtest every Monday (demo running since 2026-12-22).
+2. Compare the MT5 trades log with the backtest every Monday (demo running since 2026-12-22). With the same log, run
+   `python backtests/demo_calm_labels.py --mt5-log <trades csv>` and commit `results/demo_calm_labels.json`: it notes whether each trade opened
+   in a calm, middle or wild market. Information only, since 25 Dec: the bot never sees it, and it plays no part in the step 9 grade.
 
 **Also open:** [PR 1](https://github.com/rudolphkritzinger/tradingbot1.0/pull/1) (US500 data check and loader, a research PR) has been open since 2026-12-14.
