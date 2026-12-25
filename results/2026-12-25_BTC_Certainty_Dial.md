@@ -8,6 +8,8 @@ But even in calm weather the bot loses about 2 trades out of 3. So 5% is not pro
 
 **Status:** research only. The demo bot is unchanged. By the bar set in advance, **none of the 20 signals passed**. Calm markets came closest: they beat 89% of luck on Bitcoin, and 95% was needed.
 
+**Update, same day:** the 2026 check in section 5 ran once and missed ([check](2026-12-25_Calm_2026_check.md)). The idea is dropped.
+
 "R" = the amount risked on one trade. "Weak edge" = the bot as good as in 2026, not as good as its backtest.
 
 ## 1. The answer on 5%

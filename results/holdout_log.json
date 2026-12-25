@@ -43,6 +43,19 @@
    "win": 24.06,
    "passed": false,
    "note": "Formal, once, frozen settings, seven coins added together at 1R per trade, Binance prices, assumed costs. Bar: total above 0 and PF >= 1.1. Approved by Rudolph 2026-12-23 14:43 UTC as an override, because the version missed the fixed bar."
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "formal",
+   "strategy_id": "CALM",
+   "market": "ETH+XRP+TRX+ADA+ETC+NEO+BNB+LTC+QTUM+IOTA+XLM+ICX+ONT+VET+LINK",
+   "test_id": "2026-12-25_CALM_2026",
+   "settings": "Frozen BTC bot rules; calm = 14-day range in the lowest third of its past year; calm against wild trades",
+   "n": 437,
+   "pf": 1.136,
+   "tot_r": 38.279,
+   "passed": false,
+   "note": "Formal, once. Numbers are the calm trades, 1R each, no overnight fee, Binance prices, assumed costs. Bar: calm beats wild, better than 90% of shifted labels, on two thirds of the coins. Approved by Rudolph 2026-12-25 13:45 UTC."
   }
  ]
 }
