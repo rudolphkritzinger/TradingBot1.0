@@ -1,0 +1,610 @@
+{
+ "plan": "results/plans/2026-12-25_Search_Round13_plan.md",
+ "first_team": {
+  "old": 31.08922114684123,
+  "new": 96.20763202125791
+ },
+ "teams": {
+  "1 first team": {
+   "team": [
+    "bot",
+    "nasdaq",
+    "bonds",
+    "gold",
+    "carry",
+    "helper"
+   ],
+   "passed": true,
+   "misses": [],
+   "luck": {
+    "real": 4.8759892461729635,
+    "fakes_as_good_pct": 0.0,
+    "fakes_helping_both_pct": 0.0
+   },
+   "old": {
+    "growth_pct": 38.78105854993652,
+    "drop_pct": 19.99999968432915,
+    "total_pct": 127.07350225981537,
+    "years": {
+     "2020": 50.1,
+     "2021": 61.7,
+     "2022": -6.4
+    },
+    "bot": 17.81957581242429,
+    "hold": 8.053348842712321,
+    "double": 28.229354196316116,
+    "half_fee": 30.28455957339551,
+    "reshuffled": 98.9,
+    "with_bot": 0.8609705244381602,
+    "with_eth_bot": 0.4208100264426535,
+    "without_helper": 31.08922114684123,
+    "without_helper_drop": 19.999999498525334,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": true,
+     "helper_helps": true
+    }
+   },
+   "new": {
+    "growth_pct": 101.08362126743087,
+    "drop_pct": 19.999999571352035,
+    "total_pct": 713.4628861175033,
+    "years": {
+     "2023": 188.5,
+     "2024": 140.8,
+     "2025": 17.1
+    },
+    "bot": 42.14903091559812,
+    "hold": 42.220778359385356,
+    "double": 83.66910491296929,
+    "half_fee": 95.60786519347002,
+    "reshuffled": 99.4,
+    "with_bot": 0.9459852351975814,
+    "with_eth_bot": 0.45133647158861445,
+    "without_helper": 96.20763202125791,
+    "without_helper_drop": 19.999998162723053,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": true,
+     "helper_helps": true
+    }
+   }
+  },
+  "2 team A": {
+   "team": [
+    "bot",
+    "eth",
+    "nasdaq",
+    "carry",
+    "coinhold",
+    "helper"
+   ],
+   "passed": false,
+   "misses": [
+    "new: helper_helps"
+   ],
+   "luck": {
+    "real": -0.5328451159541316,
+    "fakes_as_good_pct": 0.0,
+    "fakes_helping_both_pct": 0.0
+   },
+   "old": {
+    "growth_pct": 67.43150479949567,
+    "drop_pct": 19.99999781719355,
+    "total_pct": 263.1860676092767,
+    "years": {
+     "2020": 103.6,
+     "2021": 95.1,
+     "2022": -8.6
+    },
+    "bot": 17.81957417302568,
+    "hold": 8.053348078061322,
+    "double": 54.083118798755024,
+    "half_fee": 54.983102191708525,
+    "reshuffled": 98.3,
+    "with_bot": 0.630807590197599,
+    "with_eth_bot": 0.692435741689938,
+    "without_helper": 52.88993355206504,
+    "without_helper_drop": 19.999998316764056,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": true,
+     "helper_helps": true
+    }
+   },
+   "new": {
+    "growth_pct": 117.62652416349732,
+    "drop_pct": 19.999999411265158,
+    "total_pct": 931.2563325351291,
+    "years": {
+     "2023": 187.8,
+     "2024": 151.6,
+     "2025": 42.4
+    },
+    "bot": 42.14903055803025,
+    "hold": 42.220777967499764,
+    "double": 86.2061822500459,
+    "half_fee": 102.52188098321606,
+    "reshuffled": 97.8,
+    "with_bot": 0.7006126174090793,
+    "with_eth_bot": 0.6369375910569444,
+    "without_helper": 118.15936927945145,
+    "without_helper_drop": 19.999999767666665,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": true,
+     "helper_helps": false
+    }
+   }
+  },
+  "3 team B": {
+   "team": [
+    "bot",
+    "eth",
+    "altfees",
+    "coinhold",
+    "goldtrend",
+    "helper"
+   ],
+   "passed": true,
+   "misses": [],
+   "luck": {
+    "real": 3.994212932842146,
+    "fakes_as_good_pct": 0.0,
+    "fakes_helping_both_pct": 0.0
+   },
+   "old": {
+    "growth_pct": 60.591768381964826,
+    "drop_pct": 19.999999880446097,
+    "total_pct": 227.19076395628667,
+    "years": {
+     "2020": 99.1,
+     "2021": 72.4,
+     "2022": -4.7
+    },
+    "bot": 17.81957598462059,
+    "hold": 8.053348923028405,
+    "double": 42.51746894764887,
+    "half_fee": 46.38630178554175,
+    "reshuffled": 93.30000000000001,
+    "with_bot": 0.6240493358148778,
+    "with_eth_bot": 0.677318529393538,
+    "without_helper": 56.59755544912268,
+    "without_helper_drop": 19.99999869771214,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": true,
+     "helper_helps": true
+    }
+   },
+   "new": {
+    "growth_pct": 120.50549282284719,
+    "drop_pct": 19.999998091903436,
+    "total_pct": 972.7370849177605,
+    "years": {
+     "2023": 137.7,
+     "2024": 150.0,
+     "2025": 80.5
+    },
+    "bot": 42.14902761112183,
+    "hold": 42.220774737760635,
+    "double": 96.4634081823631,
+    "half_fee": 112.75814942686652,
+    "reshuffled": 99.3,
+    "with_bot": 0.7096838305880964,
+    "with_eth_bot": 0.6639411243318519,
+    "without_helper": 74.21666372506736,
+    "without_helper_drop": 19.999997788876843,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": true,
+     "helper_helps": true
+    }
+   }
+  },
+  "4 team C": {
+   "team": [
+    "bot",
+    "eth",
+    "carry",
+    "altfees",
+    "dips",
+    "helper"
+   ],
+   "passed": false,
+   "misses": [
+    "new: as_good_as_first"
+   ],
+   "luck": {
+    "real": 1.893018212375594,
+    "fakes_as_good_pct": 0.0,
+    "fakes_helping_both_pct": 0.0
+   },
+   "old": {
+    "growth_pct": 64.13696527118728,
+    "drop_pct": 19.999999477428464,
+    "total_pct": 245.56643395893508,
+    "years": {
+     "2020": 88.2,
+     "2021": 95.5,
+     "2022": -6.1
+    },
+    "bot": 17.81957563075955,
+    "hold": 8.053348757979956,
+    "double": 48.99171890539389,
+    "half_fee": 52.285506808724655,
+    "reshuffled": 98.5,
+    "with_bot": 0.6780473631131103,
+    "with_eth_bot": 0.7066139276847229,
+    "without_helper": 54.19505465767469,
+    "without_helper_drop": 19.999999103831723,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": true,
+     "helper_helps": true
+    }
+   },
+   "new": {
+    "growth_pct": 69.89481838587919,
+    "drop_pct": 19.999996912450847,
+    "total_pct": 390.56657086691257,
+    "years": {
+     "2023": 91.8,
+     "2024": 102.6,
+     "2025": 26.2
+    },
+    "bot": 42.149024976712546,
+    "hold": 42.22077185051287,
+    "double": 48.773226661032524,
+    "half_fee": 63.15091429179019,
+    "reshuffled": 93.5,
+    "with_bot": 0.7145403227074496,
+    "with_eth_bot": 0.6931201989093421,
+    "without_helper": 68.0018001735036,
+    "without_helper_drop": 19.999996885810013,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": false,
+     "helper_helps": true
+    }
+   }
+  },
+  "5 one of each, Bitcoin bot": {
+   "team": [
+    "bot",
+    "altfees",
+    "nasdaq",
+    "bonds",
+    "helper"
+   ],
+   "passed": false,
+   "misses": [
+    "old: leans_little",
+    "new: as_good_as_first",
+    "new: leans_little"
+   ],
+   "luck": {
+    "real": 0.6794846192354669,
+    "fakes_as_good_pct": 5.0,
+    "fakes_helping_both_pct": 6.5
+   },
+   "old": {
+    "growth_pct": 46.44064228741564,
+    "drop_pct": 19.99999816544954,
+    "total_pct": 159.74722995719915,
+    "years": {
+     "2020": 53.9,
+     "2021": 93.9,
+     "2022": -13.0
+    },
+    "bot": 17.819574478804427,
+    "hold": 8.05334822068315,
+    "double": 30.94139968238121,
+    "half_fee": 34.44679861347066,
+    "reshuffled": 95.7,
+    "with_bot": 0.610313756478086,
+    "with_eth_bot": 0.28280153544617304,
+    "without_helper": 28.584904723219395,
+    "without_helper_drop": 19.999998942251786,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": true,
+     "leans_little": false
+    }
+   },
+   "new": {
+    "growth_pct": 67.92663042333136,
+    "drop_pct": 19.999998386476214,
+    "total_pct": 373.7102770944866,
+    "years": {
+     "2023": 102.0,
+     "2024": 113.5,
+     "2025": 9.8
+    },
+    "bot": 42.149028269075586,
+    "hold": 42.220775458861766,
+    "double": 50.0787928269947,
+    "half_fee": 61.723183533995,
+    "reshuffled": 91.4,
+    "with_bot": 0.6117629008381509,
+    "with_eth_bot": 0.2918280049090559,
+    "without_helper": 67.2471458040959,
+    "without_helper_drop": 19.9999989227154,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": false,
+     "leans_little": false
+    }
+   }
+  },
+  "6 one of each, ETH bot": {
+   "team": [
+    "eth",
+    "carry",
+    "nasdaq",
+    "goldtrend",
+    "helper"
+   ],
+   "passed": false,
+   "misses": [
+    "old: reshuffled",
+    "new: as_good_as_first",
+    "new: leans_little"
+   ],
+   "luck": {
+    "real": -14.1445949369797,
+    "fakes_as_good_pct": 0.5,
+    "fakes_helping_both_pct": 0.0
+   },
+   "old": {
+    "growth_pct": 36.12792246708696,
+    "drop_pct": 19.999998443907284,
+    "total_pct": 116.36595596673006,
+    "years": {
+     "2020": 59.6,
+     "2021": 51.0,
+     "2022": -10.2
+    },
+    "bot": 17.819574723298313,
+    "hold": 8.05334833472039,
+    "double": 28.12730262122414,
+    "half_fee": 26.875535339165822,
+    "reshuffled": 79.5,
+    "with_bot": 0.2866735337333505,
+    "with_eth_bot": 0.5652498988408856,
+    "without_helper": 24.326807629680115,
+    "without_helper_drop": 19.999998412801144,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": false,
+     "as_good_as_first": true,
+     "leans_little": true
+    }
+   },
+   "new": {
+    "growth_pct": 85.83444796734024,
+    "drop_pct": 19.999999258439438,
+    "total_pct": 542.0411627251605,
+    "years": {
+     "2023": 60.5,
+     "2024": 96.5,
+     "2025": 103.6
+    },
+    "bot": 42.14903021668079,
+    "hold": 42.220777593389165,
+    "double": 71.37148977872117,
+    "half_fee": 80.21929659593394,
+    "reshuffled": 93.2,
+    "with_bot": 0.355025649273327,
+    "with_eth_bot": 0.7569657053447716,
+    "without_helper": 99.97904290431994,
+    "without_helper_drop": 19.99999875589672,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": false,
+     "leans_little": false
+    }
+   }
+  },
+  "7 no bot": {
+   "team": [
+    "carry",
+    "altfees",
+    "nasdaq",
+    "bonds",
+    "helper"
+   ],
+   "passed": false,
+   "misses": [
+    "old: reshuffled",
+    "new: half_fees",
+    "new: reshuffled",
+    "new: as_good_as_first"
+   ],
+   "luck": {
+    "real": 11.092718176724283,
+    "fakes_as_good_pct": 0.0,
+    "fakes_helping_both_pct": 1.0
+   },
+   "old": {
+    "growth_pct": 36.1165887130837,
+    "drop_pct": 18.50370333308049,
+    "total_pct": 116.32088007760895,
+    "years": {
+     "2020": 36.8,
+     "2021": 84.0,
+     "2022": -14.0
+    },
+    "bot": 16.502837571709616,
+    "hold": 7.440922561457962,
+    "double": 28.588480553678064,
+    "half_fee": 26.97387330146843,
+    "reshuffled": 79.2,
+    "with_bot": 0.058519079933272995,
+    "with_eth_bot": 0.006622411587517835,
+    "without_helper": 19.36385676705448,
+    "without_helper_drop": 19.999999262263156,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": false,
+     "as_good_as_first": true,
+     "leans_little": true
+    }
+   },
+   "new": {
+    "growth_pct": 40.19214942766472,
+    "drop_pct": 17.284722960679634,
+    "total_pct": 175.59511169466973,
+    "years": {
+     "2023": 43.2,
+     "2024": 76.0,
+     "2025": 9.3
+    },
+    "bot": 36.11226370925251,
+    "hold": 35.68243021700875,
+    "double": 32.11043778881215,
+    "half_fee": 36.53415562724804,
+    "reshuffled": 67.60000000000001,
+    "with_bot": 0.0005582386249871158,
+    "with_eth_bot": 0.026441801742391767,
+    "without_helper": 29.099431250940434,
+    "without_helper_drop": 19.999999272009028,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": false,
+     "reshuffled": false,
+     "as_good_as_first": false,
+     "leans_little": true
+    }
+   }
+  },
+  "8 no bot, more players": {
+   "team": [
+    "carry",
+    "altfees",
+    "nasdaq",
+    "bonds",
+    "coinhold",
+    "goldtrend",
+    "helper"
+   ],
+   "passed": false,
+   "misses": [
+    "new: as_good_as_first"
+   ],
+   "luck": {
+    "real": -10.153804815340209,
+    "fakes_as_good_pct": 0.0,
+    "fakes_helping_both_pct": 0.0
+   },
+   "old": {
+    "growth_pct": 36.093722247245275,
+    "drop_pct": 19.99999930488584,
+    "total_pct": 116.22995418046985,
+    "years": {
+     "2020": 49.0,
+     "2021": 60.9,
+     "2022": -9.8
+    },
+    "bot": 17.81957547926218,
+    "hold": 8.053348687318302,
+    "double": 28.62177966641406,
+    "half_fee": 26.095347474744912,
+    "reshuffled": 80.2,
+    "with_bot": 0.12616825429345818,
+    "with_eth_bot": 0.10705705001271695,
+    "without_helper": 27.7349232644561,
+    "without_helper_drop": 19.999998414564246,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": true,
+     "leans_little": true
+    }
+   },
+   "new": {
+    "growth_pct": 62.13452438829816,
+    "drop_pct": 14.071250614442155,
+    "total_pct": 326.35381925379033,
+    "years": {
+     "2023": 64.9,
+     "2024": 81.5,
+     "2025": 42.5
+    },
+    "bot": 29.030767235112176,
+    "hold": 28.280914145918057,
+    "double": 55.0559716241009,
+    "half_fee": 57.90725571789417,
+    "reshuffled": 93.2,
+    "with_bot": 0.1326545240920755,
+    "with_eth_bot": 0.08829078876303563,
+    "without_helper": 72.28832920363837,
+    "without_helper_drop": 19.999999426536995,
+    "checks": {
+     "beats_bot": true,
+     "beats_holding": true,
+     "double_costs": true,
+     "half_fees": true,
+     "reshuffled": true,
+     "as_good_as_first": false,
+     "leans_little": true
+    }
+   }
+  }
+ }
+}

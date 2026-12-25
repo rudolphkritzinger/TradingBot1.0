@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "teams-with-the-helper",
+   "name": "Teams with the helper",
+   "market": "Several",
+   "grade": "potential",
+   "step": 4,
+   "text": "Two of eight teams passed, on years already seen, so only new prices can prove them.",
+   "src": [
+    [
+     "2026-12-25_Search_Round13.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round13.md"
+    ]
+   ]
+  },
+  {
    "id": "new-coins-partner",
    "name": "New coins partner",
    "market": "Bitcoin and coins",
@@ -4597,6 +4611,38 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round13",
+   "branch": "ideas",
+   "idea": [
+    "teams-with-the-helper"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "potential",
+   "title": "Search round 13: the helper joins the teams",
+   "text": "Eight teams were written down in advance. The first team and team B got better with the helper of round 12 and passed. A team without a coin bot grew 57.8% a year in 2023 to 2025 with a 12.5% worst drop, size fixed beforehand, but missed one line. All of this is on years already seen. Four runners are followed on paper from January 2027.",
+   "src": [
+    [
+     "2026-12-25_Search_Round13.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round13.md"
+    ],
+    [
+     "2026-12-25_Search_Round13_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round13_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round12",
+    "search-workflow",
+    "race-odds"
+   ],
+   "tags": "combine team portfolio helper partner no bot shadow race"
+  },
+  {
    "id": "search-round12",
    "branch": "ideas",
    "idea": [
@@ -5104,7 +5150,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twelve rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirteen rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
