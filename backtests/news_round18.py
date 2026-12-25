@@ -40,6 +40,9 @@ def cost(money):
 
 
 class News:
+    bare = set()                                                      # players without index funds against them; their money could have earned the interest on cash
+    short, borrow = {"bad"}, {}                                       # players that bet against companies; yearly borrowing cost where it isn't SHORT_FEE
+
     def __init__(self, a, span, hide=None):
         end = hide or span[1]
         P = {k: pd.read_pickle(a.panel / f"{k}.pkl")[:end] for k in ("open", "high", "low", "close", "money", "price")}
@@ -127,7 +130,8 @@ class News:
         toll = np.vstack([np.full(K.shape[1], .0026), cost(self.M.to_numpy())[:-1]]) * times
         N, M = W.shape
         pos, entry, block, last, x, turn = np.zeros(M), np.full(M, np.nan), np.zeros(M, bool), np.full(M, np.nan), np.zeros(N), np.zeros(N)
-        side, h, stops, trades, held = -1 if player == "bad" else 1, 0.0, 0, 0, []
+        side, h, stops, trades, held = -1 if player in self.short else 1, 0.0, 0, 0, []
+        fee = self.borrow[player] / 252 if player in self.borrow else SHORT_FEE
         for i in range(max(self.lo - 130, 1), N):
             on, r = pos != 0, np.nan_to_num(R[i])
             stop = entry * (1 - side * STOP)
@@ -135,7 +139,7 @@ class News:
                 hit = on & np.isfinite(last) & ((Lo[i] <= stop) if side > 0 else (Hi[i] >= stop))
                 fill = np.minimum(Op[i], stop) if side > 0 else np.maximum(Op[i], stop)
             r = np.where(hit, fill / last - 1, r)
-            x[i] = (pos * r).sum() + h * self.hedge[i] - np.maximum(-pos, 0).sum() * SHORT_FEE - max(-h, 0) * FUND_FEE
+            x[i] = (pos * r).sum() + h * self.hedge[i] - np.maximum(-pos, 0).sum() * fee - max(-h, 0) * FUND_FEE
             now = pos * (1 + r)
             want = W[i - 1]                                          # decided one close earlier
             block = (block | hit) & (want != 0)                      # after a stop, wait until this signal has ended
@@ -143,7 +147,8 @@ class News:
             fresh = (new != 0) & (~on | hit)
             entry = np.where(fresh, K[i], np.where(new != 0, entry, np.nan))
             step = np.abs(new - now)
-            g = -new.sum()
+            g = 0.0 if player in self.bare else -new.sum()
+            x[i] -= pos.sum() * self.cash.iloc[i] if player in self.bare else 0.0
             x[i] -= (step * toll[i]).sum() + abs(g - h * (1 + self.hedge[i])) * FUND_COST * times
             turn[i] = step.sum()
             if i >= self.lo:

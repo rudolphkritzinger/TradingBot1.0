@@ -72,6 +72,8 @@ if __name__ == "__main__":
     F.to_pickle(a.out / "funds.pkl")
     # which company carried a ticker on a day: first the last trading day on or before it
     look = b.loc[b.company.isin(keep), ["date", "ticker", "company", "close"]].sort_values("date").rename(columns={"date": "seen", "close": "was"})
+    look.groupby(["company", "ticker"]).seen.agg(["min", "max"]).reset_index().to_pickle(a.out / "names.pkl")      # for company_data.py
+    pd.DataFrame({"first": b.groupby("company").date.min(), "last": b.groupby("company").date.max(), "name": info.name.reindex(b.company.unique())}).loc[keep].to_pickle(a.out / "life.pkl")
 
     def owner(e, on):
         e = e.dropna(subset=["ticker", on]).copy()
