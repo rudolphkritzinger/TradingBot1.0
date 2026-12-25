@@ -5,7 +5,7 @@
    "map": [
     "calm-2026"
    ],
-   "seen": ""
+   "seen": "951bd6bccbf0"
   },
   "2026-12-25 | When is it safe to bet 5%": {
    "map": [
@@ -449,6 +449,12 @@
     "gapfade-v2"
    ],
    "seen": "5a18e324c18c"
+  },
+  "2026-12-25 | Extreme (2.5%) risk profile approved": {
+   "map": [
+    "risk-profiles"
+   ],
+   "seen": "b1f9a35ca904"
   },
   "2026-12-24 | Balanced (0.5%), Bold (1%) and Extra Bold (2%) risk profiles": {
    "map": [
