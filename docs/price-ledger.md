@@ -1,0 +1,38 @@
+# Price ledger: which prices are used up
+
+Unseen prices are the scarcest thing in this project. This page says what is left. Update it in the same PR as any test or sealed check.
+Formal uses of 2026 are logged in [holdout_log.json](../results/holdout_log.json); files and sources in [data-log.md](data-log.md).
+
+**In plain words:** a sealed year is an exam paper. Once an idea has seen it, it can't be that idea's exam again.
+
+**Where we stand on 2026-12-25:** practice years are used up almost everywhere. **2026 is the last sealed year, and Bitcoin and the main coins have already
+used it for trend ideas.** From 1 January 2027 every new week is fresh.
+
+- **Used:** ideas were built, picked or checked on these prices. Fine for practice, no longer proof.
+- **Sealed:** nobody has scored an idea of that kind on them.
+
+| Market | Used | Sealed | Notes |
+|---|---|---|---|
+| Bitcoin | 2018 to 2025 | 2026, but not for trend ideas | 2026 used once by the demo bot's rules ([log](../results/holdout_log.json)) |
+| ETH, XRP, TRX, ADA, ETC, NEO, BNB | 2018 to 2025 | 2026, but not for trend or calm-market ideas | 2026 used twice ([log](../results/holdout_log.json)) |
+| LTC, QTUM, IOTA, XLM, ICX, ONT, VET, LINK | 2018 to 2025 | 2026, but not for trend or calm-market ideas | 2026 used once, for calm markets with the trend rules ([log](../results/holdout_log.json)) |
+| EOS | 2018 to 2025 | 2026 | In [stage 1](../results/2026-12-23_Coins_TrendH4_stage1.md) and [Mondays](../results/2026-12-24_BTC_Mondays_v2.md), in no 2026 check |
+| US500 | 2005 to 2025 | 2026, but not for the opening range breakout | One accidental peek on 2026-12-14 ([log](../results/holdout_log.json)) |
+| Gold | 2006 to 2025 | 2026 | Rudolph keeps it for a better idea (24 Dec, [report](../results/2026-12-24_Gold_round1.md)) |
+| US oil | 2005 to 2025 | 2026, but not for Thursdays from 22 October | About 8 Thursdays were looked at ([plan](../results/plans/2026-12-24_Oil_Weekdays_v1_plan.md)) |
+| USDJPY | 2005 to 2025 | 2026 | Only the 2026 spread was read ([costs](../results/2026-12-24_Tokyo_real_costs.md)) |
+| US bonds and S&P 500, daily, month end | 1998 to 2025 | 2026 | [Plan](../results/plans/2026-12-24_MonthEnd_v1_plan.md) |
+| Nasdaq 100, daily | 1985 to 2025 | 2026 | [Plan](../results/plans/2026-12-23_Nasdaq3x_Trend_v1_plan.md) |
+| Germany 30, US 30, US tech, daily | 2018 to 2025 | 2026 | [Niche tests](../results/2026-12-15_Niche_v1.md) |
+| 28 futures markets, daily | 2000 to 2023 | From April 2024, for slow trend ideas | [Plan](../results/plans/2026-12-23_MultiMarketTrend_v1_plan.md) |
+| US stocks | 2016 to 2025 | 2026, not downloaded | [Stock picker](../results/2026-12-23_StockPicker_Test1.md), [stock trend](../results/2026-12-23_StockTrend_v1.md) |
+| **Being used now:** other metals, energy, farm goods, indices, currencies, bonds, newer coins, 140 stocks | Up to 2022 for picking, 2023 to 2025 for one check, trend ideas only | 2026, not downloaded | [Plan](https://github.com/rudolphkritzinger/tradingbot1.0/blob/claude/project-thread-2bizbr/results/plans/2026-12-25_Transfer_v1_plan.md), to update when it reports |
+
+## Rules
+1. An idea opens a sealed set once, with its settings locked. No second look, whatever the result.
+2. "Same kind" means the same reason to work: trend and breakout, time of day or calendar, bounce after a drop, or market mood. A trend idea spoils a market's sealed year
+   for other trend ideas, not for calendar ideas.
+3. After three ideas have opened the same sealed year on a market, it counts as used for everything.
+4. Markets that move together share their luck. A check on Germany 30 is not a separate proof after US500.
+5. Warming up averages on sealed prices is fine if nothing is scored there. Reading spreads is fine too.
+6. On 1 January 2027 a new sealed stretch starts to fill. It goes to the shadow race first.
