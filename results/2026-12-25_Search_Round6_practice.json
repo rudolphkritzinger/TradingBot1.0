@@ -5,7 +5,44 @@
  "teams": 14352,
  "as_strong": 239,
  "over_the_bar": 16,
- "locked": [],
+ "locked": [
+  {
+   "team": [
+    "bot",
+    "bonds",
+    "bondtrend",
+    "altfees",
+    "coinhold",
+    "volprem",
+    "fivefunds"
+   ],
+   "name": "Bitcoin bot + month-end bonds + bond trend + other coins' fees + coins in uptrends + fear premium + five funds in uptrends",
+   "group": 1,
+   "reshuffled": 84.5,
+   "with_bot": 0.5780737719210162,
+   "with_bitcoin": 0.30224357337148006,
+   "most_alike": 0.682166302023993,
+   "growth_pct": 55.47923242825033,
+   "drop_pct": 19.999998926030905,
+   "total_pct": 629.873011420879,
+   "years": {
+    "2018": 8.7,
+    "2019": 74.8,
+    "2020": 99.8,
+    "2021": 133.3,
+    "2022": -17.6
+   },
+   "bot": 32.47388856006704,
+   "hold": 7.877059128360459,
+   "double": 46.75165272732353,
+   "half_fee": 47.266958375428956,
+   "near": 0.5714285714285714,
+   "entries": 120.34376899696049,
+   "without_bot": 26.084438815859578,
+   "without_bot_drop": 19.999999485109033,
+   "with_eth_bot": 0.34685105151137474
+  }
+ ],
  "fastest_300": [
   [
    "eth+bonds+goldtrend+bondtrend+altfees+sectors+fivefunds",
