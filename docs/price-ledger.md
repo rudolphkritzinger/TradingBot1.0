@@ -14,6 +14,7 @@ used it for trend ideas.** From 1 January 2027 every new week is fresh.
 | Market | Used | Sealed | Notes |
 |---|---|---|---|
 | Bitcoin | 2018 to 2025 | 2026, but not for trend ideas | 2026 used once by the demo bot's rules ([log](../results/holdout_log.json)) |
+| Bitcoin before our Exness prices (Bitstamp) | 2012, warm-up only | 2013 to March 2018, for every kind of idea | Downloaded 2026-12-25 for the bot, hold or cash exam and not scored, because nothing was locked ([result](../results/2026-12-25_BTC_Chooser_v1.md)) |
 | ETH, XRP, TRX, ADA, ETC, NEO, BNB | 2018 to 2025 | 2026, but not for trend or calm-market ideas | 2026 used twice ([log](../results/holdout_log.json)) |
 | LTC, QTUM, IOTA, XLM, ICX, ONT, VET, LINK | 2018 to 2025 | 2026, but not for trend or calm-market ideas | 2026 used once, for calm markets with the trend rules ([log](../results/holdout_log.json)) |
 | EOS | 2018 to 2025 | 2026 | In [stage 1](../results/2026-12-23_Coins_TrendH4_stage1.md) and [Mondays](../results/2026-12-24_BTC_Mondays_v2.md), in no 2026 check |
