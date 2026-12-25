@@ -81,8 +81,7 @@ class Holders(G.Markets):
                         now = -1
                     s[i] = now
                 s = pd.Series(-s if player == "small" else s, x.index)
-            out[m] = s.reindex(N.index).ffill().fillna(0)
-            out.loc[out.index > x.index[-1] + pd.Timedelta(days=45), m] = 0.0     # the reports on this future stopped
+            out[m] = s.reindex(N.index).ffill(limit=6).fillna(0)      # no new report on this future for six weeks: out
         return out
 
     def held(self, player, n):
