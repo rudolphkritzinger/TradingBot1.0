@@ -51,3 +51,6 @@ The bar of rounds 21 and 24 to 27, unchanged. Teams of 1 to 4 players that earn 
 - **Borrowed money:** about $3 to $6 of futures per $1 of account at normal size.
 - **Platform:** a futures broker such as Interactive Brokers, and a large account. A small one could follow perhaps 10 of these markets.
 - **At 10 to 100 times the size:** palladium, young cattle and canola break first.
+
+## Added after the search and before the check
+Three teams were locked, and all three met both bars. The plan didn't say which exam such a team sits. I decided this before opening any year from 2010: **they sit both, and both answers are reported.** Passing as a star can count towards the 5 to 10 teams. Passing only as a partner makes it a helper for other teams, as in [round 12](../2026-12-25_Search_Round12.md), and doesn't count.
