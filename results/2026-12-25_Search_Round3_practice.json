@@ -1,0 +1,403 @@
+{
+ "plan": "results/plans/2026-12-25_Search_Round3_plan.md",
+ "years": "2018-07-01 to 2022",
+ "rows": [
+  {
+   "version": "team / bot + Nasdaq / equal risk",
+   "growth_pct": 21.59,
+   "drop_pct": 20.0,
+   "scale": 0.02,
+   "years": {
+    "2018": 6.3,
+    "2019": 40.2,
+    "2020": 52.0,
+    "2021": 27.4,
+    "2022": -16.5
+   },
+   "double": 17.28,
+   "half_fee": 21.59,
+   "bot": {
+    "main": 32.47,
+    "double": 26.6,
+    "half_fee": 32.47
+   },
+   "hold": {
+    "hold Bitcoin": 7.88,
+    "hold Nasdaq": 6.82
+   },
+   "beats_bot_pct": 32.95,
+   "entries_per_year": 55.95,
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": true,
+    "double_costs": false,
+    "half_the_fee": false,
+    "resampled": false,
+    "neighbours": true,
+    "trades_50": true
+   }
+  },
+  {
+   "version": "team / bot + Nasdaq + bonds + gold / equal risk",
+   "growth_pct": 30.87,
+   "drop_pct": 20.0,
+   "scale": 0.05,
+   "years": {
+    "2018": 17.4,
+    "2019": 51.0,
+    "2020": 71.5,
+    "2021": 16.8,
+    "2022": -5.5
+   },
+   "double": 23.5,
+   "half_fee": 30.87,
+   "bot": {
+    "main": 32.47,
+    "double": 26.6,
+    "half_fee": 32.47
+   },
+   "hold": {
+    "hold Bitcoin": 7.88,
+    "hold Nasdaq": 6.82
+   },
+   "beats_bot_pct": 64.0,
+   "entries_per_year": 116.79,
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": true,
+    "double_costs": false,
+    "half_the_fee": false,
+    "resampled": false,
+    "neighbours": true,
+    "trades_50": true
+   }
+  },
+  {
+   "version": "team / bot + Nasdaq + bonds + gold / half bot",
+   "growth_pct": 30.87,
+   "drop_pct": 20.0,
+   "scale": 0.02,
+   "years": {
+    "2018": 17.4,
+    "2019": 51.0,
+    "2020": 71.5,
+    "2021": 16.8,
+    "2022": -5.5
+   },
+   "double": 23.5,
+   "half_fee": 30.87,
+   "bot": {
+    "main": 32.47,
+    "double": 26.6,
+    "half_fee": 32.47
+   },
+   "hold": {
+    "hold Bitcoin": 7.88,
+    "hold Nasdaq": 6.82
+   },
+   "beats_bot_pct": 64.65,
+   "entries_per_year": 116.79,
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": true,
+    "double_costs": false,
+    "half_the_fee": false,
+    "resampled": false,
+    "neighbours": true,
+    "trades_50": true
+   }
+  },
+  {
+   "version": "team / bot + funding fees / equal risk",
+   "growth_pct": 44.32,
+   "drop_pct": 20.0,
+   "scale": 0.02,
+   "years": {
+    "2018": 29.0,
+    "2019": 62.4,
+    "2020": 82.6,
+    "2021": 35.5,
+    "2022": 0.6
+   },
+   "double": 38.25,
+   "half_fee": 39.18,
+   "bot": {
+    "main": 32.47,
+    "double": 26.6,
+    "half_fee": 32.47
+   },
+   "hold": {
+    "hold Bitcoin": 7.88,
+    "hold Nasdaq": 6.82
+   },
+   "beats_bot_pct": 92.8,
+   "entries_per_year": 53.07,
+   "checks": {
+    "better_than_bot": true,
+    "better_than_holding": true,
+    "double_costs": true,
+    "half_the_fee": true,
+    "resampled": true,
+    "neighbours": false,
+    "trades_50": true
+   }
+  },
+  {
+   "version": "team / all five / equal risk",
+   "growth_pct": 44.63,
+   "drop_pct": 20.0,
+   "scale": 0.06,
+   "years": {
+    "2018": 21.5,
+    "2019": 61.3,
+    "2020": 95.8,
+    "2021": 43.1,
+    "2022": -4.1
+   },
+   "double": 35.76,
+   "half_fee": 39.12,
+   "bot": {
+    "main": 32.47,
+    "double": 26.6,
+    "half_fee": 32.47
+   },
+   "hold": {
+    "hold Bitcoin": 7.88,
+    "hold Nasdaq": 6.82
+   },
+   "beats_bot_pct": 95.5,
+   "entries_per_year": 117.01,
+   "checks": {
+    "better_than_bot": true,
+    "better_than_holding": true,
+    "double_costs": true,
+    "half_the_fee": true,
+    "resampled": true,
+    "neighbours": true,
+    "trades_50": true
+   }
+  },
+  {
+   "version": "team / all five / half bot",
+   "growth_pct": 39.93,
+   "drop_pct": 20.0,
+   "scale": 0.02,
+   "years": {
+    "2018": 17.4,
+    "2019": 51.0,
+    "2020": 86.8,
+    "2021": 43.1,
+    "2022": -4.2
+   },
+   "double": 32.06,
+   "half_fee": 34.63,
+   "bot": {
+    "main": 32.47,
+    "double": 26.6,
+    "half_fee": 32.47
+   },
+   "hold": {
+    "hold Bitcoin": 7.88,
+    "hold Nasdaq": 6.82
+   },
+   "beats_bot_pct": 93.85,
+   "entries_per_year": 117.01,
+   "checks": {
+    "better_than_bot": true,
+    "better_than_holding": true,
+    "double_costs": true,
+    "half_the_fee": true,
+    "resampled": true,
+    "neighbours": true,
+    "trades_50": true
+   }
+  },
+  {
+   "version": "fees / Bitcoin / always",
+   "growth_pct": 13.52,
+   "drop_pct": 1.73,
+   "scale": 131072.0,
+   "years": {
+    "2020": 11.6,
+    "2021": 25.8,
+    "2022": 3.1
+   },
+   "double": 13.48,
+   "half_fee": 5.91,
+   "bot": {
+    "main": 20.81,
+    "double": 16.21,
+    "half_fee": 20.81
+   },
+   "hold": {
+    "hold Bitcoin": 7.93,
+    "hold Nasdaq": 5.29
+   },
+   "beats_bot_pct": 35.3,
+   "entries_per_year": 0.0,
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": true,
+    "double_costs": false,
+    "half_the_fee": false,
+    "resampled": false,
+    "neighbours": false,
+    "trades_50": true
+   }
+  },
+  {
+   "version": "fees / Bitcoin / only when paid",
+   "growth_pct": 12.42,
+   "drop_pct": 1.76,
+   "scale": 131072.0,
+   "years": {
+    "2020": 11.0,
+    "2021": 24.8,
+    "2022": 1.5
+   },
+   "double": 10.82,
+   "half_fee": 5.03,
+   "bot": {
+    "main": 20.81,
+    "double": 16.21,
+    "half_fee": 20.81
+   },
+   "hold": {
+    "hold Bitcoin": 7.93,
+    "hold Nasdaq": 5.29
+   },
+   "beats_bot_pct": 31.8,
+   "entries_per_year": 6.17,
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": true,
+    "double_costs": false,
+    "half_the_fee": false,
+    "resampled": false,
+    "neighbours": false,
+    "trades_50": true
+   }
+  },
+  {
+   "version": "fees / Bitcoin and ETH / always",
+   "growth_pct": 15.39,
+   "drop_pct": 1.26,
+   "scale": 131072.0,
+   "years": {
+    "2020": 15.6,
+    "2021": 29.0,
+    "2022": 1.8
+   },
+   "double": 15.35,
+   "half_fee": 6.7,
+   "bot": {
+    "main": 20.81,
+    "double": 16.21,
+    "half_fee": 20.81
+   },
+   "hold": {
+    "hold Bitcoin": 7.93,
+    "hold Nasdaq": 5.29
+   },
+   "beats_bot_pct": 40.65,
+   "entries_per_year": 0.0,
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": true,
+    "double_costs": false,
+    "half_the_fee": false,
+    "resampled": false,
+    "neighbours": false,
+    "trades_50": true
+   }
+  },
+  {
+   "version": "fees / Bitcoin and ETH / only when paid",
+   "growth_pct": 14.5,
+   "drop_pct": 1.52,
+   "scale": 131072.0,
+   "years": {
+    "2020": 15.2,
+    "2021": 28.0,
+    "2022": 0.6
+   },
+   "double": 13.22,
+   "half_fee": 6.02,
+   "bot": {
+    "main": 20.81,
+    "double": 16.21,
+    "half_fee": 20.81
+   },
+   "hold": {
+    "hold Bitcoin": 7.93,
+    "hold Nasdaq": 5.29
+   },
+   "beats_bot_pct": 37.8,
+   "entries_per_year": 4.8,
+   "checks": {
+    "better_than_bot": false,
+    "better_than_holding": true,
+    "double_costs": false,
+    "half_the_fee": false,
+    "resampled": false,
+    "neighbours": false,
+    "trades_50": true
+   }
+  },
+  {
+   "version": "bot",
+   "growth_pct": 32.47,
+   "drop_pct": 20.0,
+   "scale": 6.85,
+   "years": {
+    "2018": 19.8,
+    "2019": 48.9,
+    "2020": 75.4,
+    "2021": 14.7,
+    "2022": -1.2
+   },
+   "double": 26.6,
+   "half_fee": 32.47,
+   "checks": null
+  },
+  {
+   "version": "hold Bitcoin",
+   "growth_pct": 7.88,
+   "drop_pct": 20.0,
+   "scale": 0.18,
+   "years": {
+    "2018": -7.8,
+    "2019": 16.3,
+    "2020": 33.9,
+    "2021": 13.9,
+    "2022": -14.0
+   },
+   "double": 7.88,
+   "half_fee": 7.88,
+   "checks": null
+  },
+  {
+   "version": "hold Nasdaq",
+   "growth_pct": 6.82,
+   "drop_pct": 20.0,
+   "scale": 0.54,
+   "years": {
+    "2018": -5.0,
+    "2019": 20.0,
+    "2020": 26.0,
+    "2021": 14.5,
+    "2022": -18.2
+   },
+   "double": 6.82,
+   "half_fee": 6.82,
+   "checks": null
+  }
+ ],
+ "locked": [
+  [
+   "team",
+   "all five",
+   "equal risk"
+  ]
+ ]
+}

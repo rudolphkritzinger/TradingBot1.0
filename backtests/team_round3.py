@@ -26,7 +26,8 @@ TEAMS = {"bot + Nasdaq": ("bot", "nasdaq"), "bot + Nasdaq + bonds + gold": ("bot
          "all five": ("bot", "nasdaq", "bonds", "gold", "carry")}
 WEIGHTS = ("equal risk", "half bot")
 ALONE = [(c, w) for c in ("Bitcoin", "Bitcoin and ETH") for w in ("always", "only when paid")]
-VERSIONS = [("team", t, w) for t in TEAMS for w in WEIGHTS] + [("fees", c, w) for c, w in ALONE]
+# with two members both weightings are the same thing, so those teams have one version each (corrected after the first practice run)
+VERSIONS = [("team", t, w) for t in TEAMS for w in WEIGHTS if len(TEAMS[t]) > 2 or w == "equal risk"] + [("fees", c, w) for c, w in ALONE]
 day = lambda s: int(pd.Timestamp(s).timestamp()) // 86400  # noqa: E731
 
 

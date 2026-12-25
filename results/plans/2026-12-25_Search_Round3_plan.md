@@ -47,3 +47,6 @@ The bot: recorded Exness spread plus slippage, no overnight fee (swap-free accou
 - Funding fees cannot be earned on Exness, and holding a coin against a future has no ordinary hard stop. A bot would need its own exit rule first.
 - Luck: these 12 make 66 versions over all search rounds.
 - At 10 to 100 times the size, the fees shrink first, because more sellers of the future push them down.
+
+## Correction, made after the old-price run and before the check years were opened
+With only two members, "equal risk" and "half the risk to the bot" are the same thing. The plan counted those teams twice, and each twin then helped the other pass the neighbour rule. The twins are removed, which leaves **10 versions** (64 over all rounds). Every other rule is unchanged. This changes which team is locked: "bot + funding fees" no longer has half of its neighbours ahead of the bot, so "all five, equal risk" is locked instead.
