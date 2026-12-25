@@ -119,6 +119,50 @@ def main():
     doc["test_f_luck"] = dict(flat=r2(flat2[0], 1), calm=r2(same(base / base.mean()), 1), shifted_median=r2(np.median(luck), 1),
                               shifted_pass_pct=r2((luck >= flat2[0] + 1).mean() * 100, 1),
                               calm_beats_pct=r2((same(base / base.mean()) > luck).mean() * 100, 1))
+    # ---- O: between 2.5% and 5%
+    fit = lambda w_, lim: np.minimum(w_, lim / acc.size_x * 100)  # noqa: E731
+    modes = {"3x refuse": (3.0, False), "3x shrink": (3.0, True), "5x shrink": (5.0, True)}
+    lab = {"calmest third": (z <= 1 / 3, z > 2 / 3), "calmest tenth": (z <= .1, z > 2 / 3), "calm score": (w == 1.5, w == .5)}
+    doc["middle_flat"], doc["middle"] = {}, []
+    for nm, (lim, shrink) in modes.items():
+        flat = fit(np.full(427, 2.5), lim) if shrink else np.full(427, 2.5)
+        doc["middle_flat"][nm] = acc.safe(1.0, flat, lim + 1e-6)
+        for calm, (c, v) in lab.items():
+            for top in (2.5, 3.0, 3.5, 4.0, 5.0):
+                for wild in WILD:
+                    if top == 2.5 and (wild == 2.5 or calm == "calmest tenth"):
+                        continue
+                    want = np.where(c, top, np.where(v, wild, 2.5))
+                    risk = fit(want, lim) if shrink else want
+                    g = acc.safe(1.0, risk, lim + 1e-6)
+                    x = dict(certain=calm, certain_risk=top, wild_risk=wild, limit=nm, avg_risk=r2(risk.mean(), 2), avg_certain_risk=r2(risk[c].mean(), 2),
+                             n_certain=int(c.sum()), **g, gain_on_flat=r2(g["weak"]["growth"] - doc["middle_flat"][nm]["weak"]["growth"], 1))
+                    x["checks"] = {"1 safe": g["safe"], "2 beats flat 2.5%": x["gain_on_flat"] >= 1}
+                    if all(x["checks"].values()):
+                        sh = C.shifted(want, k)
+                        s = np.array([quick(acc, "weak", fit(q_, lim) if shrink else q_, lim + 1e-6) for q_ in sh])
+                        x["worthless"] = dict(growth=r2(np.median(s[:, 0]), 1), half_pct=r2(np.median(s[:, 1]), 1), drop_p95=r2(np.median(s[:, 2]), 1))
+                        x["beats_shifted"] = r2((quick(acc, "weak", risk, lim + 1e-6)[0] > s[:, 0]).mean() * 100, 1)
+                        x["checks"].update({"3 safe if worthless": x["worthless"]["half_pct"] <= W.MAX_HALF, "4 beats luck": x["beats_shifted"] >= 95})
+                    x["worth_it"] = len(x["checks"]) == 4 and all(x["checks"].values())
+                    doc["middle"].append(x)
+
+    # ---- P: the win rate a flat 5% needs
+    rng = np.random.default_rng(C.SEED)
+    u = rng.random((10_000, 158))
+    doc["win_rate_needed"] = {}
+    for avg in (P.EDGE_WEAK, float(r.mean())):
+        found = None
+        for wr in np.arange(.30, .96, .01):
+            win = (avg + (1 - wr) * 1.02) / wr
+            eq = np.cumprod(1 + .05 * np.where(u < wr, win, -1.02), axis=1)
+            dd = 1 - eq / np.maximum.accumulate(np.c_[np.ones(len(eq)), eq], axis=1)[:, 1:]
+            half = (dd.max(axis=1) >= .5).mean() * 100
+            if half <= W.MAX_HALF:
+                found = dict(win_rate_pct=round(wr * 100), avg_win_r=r2(win, 2), half_pct=r2(half, 1))
+                break
+        doc["win_rate_needed"][f"{avg:+.2f}R"] = found
+    doc["win_rate_now_pct"] = r2((r > 0).mean() * 100, 1)
     OUT.write_text(json.dumps(doc, indent=1, default=lambda x: x.item()) + "\n")
     for nm, v in doc["flat"].items():
         for x, g in v.items():
@@ -128,7 +172,14 @@ def main():
         print(f"{x['calm']:<14} wild {x['wild_risk']:<5}{x['limit']:<4} avg {x['avg_risk']:<5} n5 {x['n_5pct']}(-{x['refused_5pct']}) big {x['biggest_trade_x']}x grow {w_['growth']:>5} "
               f"({x['gain_on_flat']:+}) half {w_['half_pct']:>5} drop {w_['drop_p95']} late {x['weak_late']['growth']} bt {x['backtest']['growth']}/{x['backtest']['drop_p95']} | "
               f"worthless {x['worthless']} luck {x['beats_shifted']} | {[c[0] for c, v in x['checks'].items() if v]} {'WORTH IT' if x['worth_it'] else ''}")
-    for s in ("calm_score", "by_tenth", "calm_against_wild", "test_f_luck"):
+    print("== flat 2.5% by limit", {n: (g["weak"], g["backtest"]["growth"]) for n, g in doc["middle_flat"].items()})
+    for x in sorted(doc["middle"], key=lambda x: (-x["worth_it"], -x["safe"], -x["weak"]["growth"]))[:60]:
+        w_ = x["weak"]
+        print(f"{x['certain']:<14} {x['certain_risk']}/2.5/{x['wild_risk']:<5}{x['limit']:<10} real {x['avg_certain_risk']} avg {x['avg_risk']} grow {w_['growth']} ({x['gain_on_flat']:+}) half {w_['half_pct']} "
+              f"drop {w_['drop_p95']} bt {x['backtest']['growth']}/{x['backtest']['drop_p95']} {x.get('worthless')} {x.get('beats_shifted')} {'safe' if x['safe'] else x['why']} {'WORTH IT' if x['worth_it'] else ''}")
+    print(len(doc["middle"]), "middle ladders, safe:", sum(x["safe"] for x in doc["middle"]), "worth it:", sum(x["worth_it"] for x in doc["middle"]))
+    print("5% safe:", [x for x in doc["middle"] if x["certain_risk"] == 5 and x["safe"]][:3])
+    for s in ("win_rate_needed", "win_rate_now_pct", "calm_score", "by_tenth", "calm_against_wild", "test_f_luck"):
         print("==", s, json.dumps(doc[s], default=float))
 
 
