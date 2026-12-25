@@ -236,7 +236,7 @@ def search(a):
             print("best by", o, [("+".join(x["team"]), round(x["growth"], 1), round(x["drop"], 1), round(x["hold"], 1), round(x["risk_pay"], 2), round(x["double_pay"], 2)) for x in q.sort_values(o, ascending=False).head(4).to_dict("records")])
     for x in locked:
         print("LOCKED", x["group"], x["name"], O.show(x))
-    FOUND.write_text(dump(dict(plan=PLAN, years="April 2020 to 2022", players=single, holding={k: dict(growth=O.fit(O.held(x), days)[1], risk_pay=pay(x)) for k, x in H.items()}, locked=locked, teams=q.sort_values("risk_pay", ascending=False).to_dict("records") if len(q) else [])))
+    FOUND.write_text(dump(dict(plan=PLAN, years=f"{OLD[0]} to {OLD[1]}", players=single, holding={k: dict(growth=O.fit(O.held(x), days)[1], risk_pay=pay(x)) for k, x in H.items()}, locked=locked, teams=q.sort_values("risk_pay", ascending=False).to_dict("records") if len(q) else [])))
 
 
 def check(a):
@@ -263,9 +263,9 @@ def check(a):
         up = sum(v > 0 for v in years.values())
         if q["group"] == "good":
             out["reshuffled"] = O.reshuffled(f, H, days)
-            ok = dict(better_than_holding=g >= 1.1 * out["hold"], double_costs=g2 > out["double_hold"], reshuffled=out["reshuffled"] >= 90, years=up == 3)
+            ok = dict(better_than_holding=g >= 1.1 * out["hold"], double_costs=g2 > out["double_hold"], reshuffled=out["reshuffled"] >= 90, years=up == len(years))
         else:
-            ok = dict(risk_pay=out["risk_pay"] >= .7, double_costs=out["double_pay"] >= .5, own_way=abs(out["with_bitcoin"]) <= .3 and c <= .3, helps_the_bot=out["half_bot_half_this_pay"] > out["bot_risk_pay"], years=up >= 2)
+            ok = dict(risk_pay=out["risk_pay"] >= .7, double_costs=out["double_pay"] >= .5, own_way=abs(out["with_bitcoin"]) <= .3 and c <= .3, helps_the_bot=out["half_bot_half_this_pay"] > out["bot_risk_pay"], years=up >= len(years) - 1)
         ok = {k: bool(v) for k, v in ok.items()}
         win = all(ok.values())
         rows.append(dict(out, team=q["team"], name=q["name"], group=q["group"], checks=ok, passed=win, counts=bool(q["group"] == "good" and win and g >= 1.1 * bg and c <= .6)))
@@ -273,7 +273,7 @@ def check(a):
     print("holding:", {k: round(O.fit(O.held(x), days)[1], 1) for k, x in H.items()})
     singles = {p: dict(facts[p], risk_pay=pay(L[p, 0]), plain=O.grow(L[p, 0].to_numpy(), days)[0], years=by_year(L[p, 0])) for p in facts}
     print(json.dumps(singles, indent=0))
-    CHECKED.write_text(dump(dict(years="2023 to 2025", opened="2026-12-25", rows=rows, players=singles)))
+    CHECKED.write_text(dump(dict(years=f"{NEW[0]} to {NEW[1]}", opened="2026-12-25", rows=rows, players=singles)))
 
 
 def luck(a, seeds):
