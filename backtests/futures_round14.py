@@ -25,6 +25,7 @@ PLAYERS = dict(scarce=("scarce against plentiful materials", RAW, (250, 120, 375
                calm=("calm-tailed against lottery-like materials", RAW, (250, 120, 375)), cheap=("cheap against expensive materials", RAW, (5, 4, 6)), rates=("high against low interest currencies", MONEY, (60, 20, 120)),
                fxcheap=("cheap against expensive currencies", MONEY, (5, 4, 6)))
 YEAR, LEAST, TOP = 261, 6, 20.0
+STAR, PARTNER, CHECK = 0.0, (.7, .5, .5), (.5, .35)                    # gain for the risk: a star; a partner, at double costs, middle neighbour; the check, at double costs
 
 
 def months(c):
@@ -135,8 +136,8 @@ def judge(L, L2, sp):
             r = dict(team=list(t), growth=g, drop=d, size=k, double=fit(x2)[0], pay=pay(x), pay_double=pay(x2), near=float(np.median([pay(z) for z in near])), near_growth=[fit(z)[0] for z in near],
                      with_sp=float(np.corrcoef(x, sp)[0, 1]), good_years=100 * np.mean([v > 0 for v in y.values()]), years=y)
             h = fit(sp)[0]
-            r["star"] = bool(g >= 1.1 * h and r["double"] > h and np.mean([v > h for v in r["near_growth"]]) >= .5)
-            r["partner"] = bool(r["pay"] >= .7 and r["pay_double"] >= .5 and r["near"] >= .5 and r["with_sp"] <= .3 and r["good_years"] >= 60)
+            r["star"] = bool(r["pay"] >= STAR and g >= 1.1 * h and r["double"] > h and np.mean([v > h for v in r["near_growth"]]) >= .5)
+            r["partner"] = bool(r["pay"] >= PARTNER[0] and r["pay_double"] >= PARTNER[1] and r["near"] >= PARTNER[2] and r["with_sp"] <= .3 and r["good_years"] >= 60)
             rows.append(r)
     rows.sort(key=lambda r: -r["near"])
     locked = []
@@ -226,7 +227,7 @@ def check(a):
         if q["star"]:
             r["checks"] = dict(growth=g >= 1.1 * h, double=r["double"] > h)
         else:
-            r["checks"] = dict(pay=r["pay"] >= .5, double=r["pay_double"] >= .35, own_way=max(r["with_sp"], r["with_bot"]) <= .3, helps_the_bot=r["both_pay"] > r["bot_pay"], years=r["good_years"] >= 60)
+            r["checks"] = dict(pay=r["pay"] >= CHECK[0], double=r["pay_double"] >= CHECK[1], own_way=max(r["with_sp"], r["with_bot"]) <= .3, helps_the_bot=r["both_pay"] > r["bot_pay"], years=r["good_years"] >= 60)
         r["checks"] = {k: bool(v) for k, v in r["checks"].items()}
         r["passed"] = all(r["checks"].values())
         print("PASS" if r["passed"] else "miss", short(r))

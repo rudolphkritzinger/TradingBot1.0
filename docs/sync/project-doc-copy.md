@@ -65,6 +65,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Search round 1: seven bounce and time-of-day ideas | Stopped at step 4: 0 of 26 versions were locked on 25 Dec 2026. One is graded Potential but not worth a round, six are dropped | Failed | None |
 | Team of five (Bitcoin bot, Nasdaq trend, bonds at month end, gold into the weekend, funding fees) | Step 4: found in search round 3 on 25 Dec 2026. It beat the Bitcoin bot and holding at the same worst drop, but on years most members had already seen | Potential | Flagged for 2026, only if no better team turns up |
 | Three more teams (search round 4) | Step 4: three of seven locked teams passed on 2023 to 2025. All of them lean on the Bitcoin and ETH bots and need funding fees | Potential | Flagged behind the first team for 2026 |
+| Bonds and share indices against each other (search round 21) | Step 4: bonds and share indices of different countries on 1990 to 2009, nothing locked | Drop | Nothing |
 | Special moments of companies (search round 20) | Step 4: takeovers, share splits and new listings on July 2016 to 2020, nothing locked | Drop | Nothing |
 | Selling coins for a later date (search round 19) | Step 4: earned a little above cash on 2020 to 2025, too little for the risk, nothing locked | Drop | Nothing |
 | Following company news (search round 18) | Step 4: all six players lost on July 2016 to 2020, nothing locked | Drop | Nothing |
@@ -278,7 +279,7 @@ Each strategy’s status is in the track table under Roadmap. First US500 round:
 
 ### Strategy search workflow (official from 25 Dec 2026)
 
-Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Twenty rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
+Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Twenty-one rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
 
 | Step | What happens | Moves on if |
 | --- | --- | --- |
@@ -694,6 +695,7 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 
 | Date | Idea | Result | Lesson |
 | --- | --- | --- | --- |
+| 2026-12-25 | Strategy search round 21: government bonds and share indices of different countries against each other. Six players, 18 versions, 1990 to 2009. results/2026-12-25\_Search\_Round21.md | Failed, graded Drop. The best, strong against weak bonds, had a gain for the risk of 0.29 after costs and 0.51 without any costs, and 1.0 was needed. | Costs are a guess, but even without them it fails. 2010 to March 2024 stays unopened for these ideas. 2026 not used. |
 | 2026-12-25 | Strategy search round 20: US companies at special moments: takeovers, share splits, reverse splits and new listings. Six players, 18 versions, July 2016 to 2020. results/2026-12-25\_Search\_Round20.md | Failed, graded Drop. The best, owning companies that are being taken over, grew 3.7% a year with a gain for the risk of 0.48, and 1.0 was needed. The bet against new listings lost 24.3% in 2020. | One player was corrected in the plan before a second run, with the same bar. 2021 to 2025 stays unopened for these ideas. 2026 not used. |
 | 2026-12-25 | Strategy search round 19: own Bitcoin or ETH and sell the future that ends on a fixed date, on real traded prices from Deribit. Five players, 15 versions, 2020 to 2025. results/2026-12-25\_Search\_Round19.md | Failed, graded Drop. The best player grew 4.5% a year above cash with a 5.2% worst drop, but its gain for the risk was 0.63, and 1.0 was needed. Since 2022 it earned about 2.5% a year. | The same kind of income as the funding fees. The daily measurement was too harsh here, but the bar was not changed afterwards. September 2017 to 2019 stays unopened. 2026 not used. |
 | 2026-12-25 | Strategy search round 18: following company news in US companies, with index funds against it. Bosses buying their own shares, and results days. Six players, 18 versions, July 2016 to 2020. results/2026-12-25\_Search\_Round18.md | Failed, graded Drop. The players earned between -2.0% and 3.8% a year before costs and stops, and lost between 4.2% and 11.0% a year after them. | Confirms the studies that made us set both ideas aside on 23 December. 2021 to 2025 stays unopened for company news. 2026 not used. |
