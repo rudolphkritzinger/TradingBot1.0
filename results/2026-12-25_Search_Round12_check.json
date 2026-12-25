@@ -1,0 +1,79 @@
+{
+ "years": "2023 to 2025",
+ "opened": "2026-12-25",
+ "rows": [
+  {
+   "growth": 10.156392886298615,
+   "drop": 19.999999995236028,
+   "hold": 37.26451055002897,
+   "double": 6.128955948692472,
+   "double_hold": 37.26451052451396,
+   "risk_pay": 0.9810927156767244,
+   "double_pay": 0.6515572319447416,
+   "with_bitcoin": 0.015323921809859595,
+   "with_bot": 0.02061921029388621,
+   "bot_at_same_drop": 42.65250504931688,
+   "bot_risk_pay": 1.2137523383705788,
+   "half_bot_half_this_pay": 1.5362326795490058,
+   "years": {
+    "2023": 15.0,
+    "2024": 27.3,
+    "2025": -8.7
+   },
+   "team": [
+    "newbtc",
+    "newold",
+    "fee"
+   ],
+   "name": "new coins against Bitcoin and ETH + new coins against older coins + low-fee against high-fee coins",
+   "group": "partner",
+   "checks": {
+    "risk_pay": true,
+    "double_costs": true,
+    "own_way": true,
+    "helps_the_bot": true,
+    "years": true
+   },
+   "passed": true,
+   "counts": false
+  }
+ ],
+ "players": {
+  "fee": {
+   "trades": 7228,
+   "stops": 446,
+   "turnover_a_day": 0.3439877817707926,
+   "risk_pay": 0.5846873652745894,
+   "plain": 12.201497843418663,
+   "years": {
+    "2023": 14.2,
+    "2024": 47.0,
+    "2025": -15.9
+   }
+  },
+  "newbtc": {
+   "trades": 545,
+   "stops": 215,
+   "turnover_a_day": 0.08081833157379596,
+   "risk_pay": 1.1421418693095455,
+   "plain": 44.482106969610705,
+   "years": {
+    "2023": 53.6,
+    "2024": 103.1,
+    "2025": -3.4
+   }
+  },
+  "newold": {
+   "trades": 1375,
+   "stops": 540,
+   "turnover_a_day": 0.09969368707029062,
+   "risk_pay": 0.5103703398267451,
+   "plain": 11.102481034953682,
+   "years": {
+    "2023": 34.0,
+    "2024": 66.6,
+    "2025": -38.6
+   }
+  }
+ }
+}

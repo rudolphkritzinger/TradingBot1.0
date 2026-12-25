@@ -40,6 +40,7 @@ used it for trend ideas.** From 1 January 2027 every new week is fresh.
 | SPY options, daily closing quotes | 2010 to 2019 | 2020 to 2025, and 2026 | Nothing locked, so nothing opened ([round 9](../results/2026-12-25_Search_Round9.md)) |
 | The 100 most traded US funds of each month, switching to the strongest | April 2006 to 2015 | 2016 to 2025 for this rule (many of the funds were scored there in rounds 4 to 7 for other rules), and 2026 | Nothing locked, so nothing opened ([round 10](../results/2026-12-25_Search_Round10.md)) |
 | The 500 most traded US stocks, bought and sold short against each other | 2017 to 2020 | 2021 to 2025 for this kind (strong stocks and trends were scored there in other tests), and 2026 | Nothing locked, so nothing opened ([round 11](../results/2026-12-25_Search_Round11.md)) |
+| All Binance dollar-futures coins: new listings, pumps, wild, high-fee, forgotten, near the high | April 2020 to 2022; new listings and fees also 2023 to 2025 | 2023 to 2025 for the others, and 2026 | Opened once on 2026-12-25 for one team: new coins against Bitcoin and ETH, new against older coins, low-fee against high-fee ([round 12](../results/2026-12-25_Search_Round12.md)) |
 
 ## Rules
 1. An idea opens a sealed set once, with its settings locked. No second look, whatever the result.

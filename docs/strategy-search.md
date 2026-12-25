@@ -7,11 +7,11 @@ unless it links to a source.
 **In plain words:** we hold auditions. Lots of ideas try out on old prices. The best three sing once for judges who have never heard them. The survivors
 then perform live every week, on paper. The ones that keep doing well join one band.
 
-**Status:** eleven search rounds ran on 2026-12-25. Rounds [1](../results/2026-12-25_Search_Round1.md) and [2](../results/2026-12-25_Search_Round2.md) found nothing, and the raw
+**Status:** twelve search rounds ran on 2026-12-25. Rounds [1](../results/2026-12-25_Search_Round1.md) and [2](../results/2026-12-25_Search_Round2.md) found nothing, and the raw
 materials idea was refined once and dropped ([result](../results/2026-12-25_Raw_Materials_v2.md)). [Round 3](../results/2026-12-25_Search_Round3.md) found a **team of five** that beats the Bitcoin
 bot and holding at the same worst drop. It is flagged for 2026, to be used only if no better team turns up (Rudolph,
 2026-12-25). Rudolph wants 5 to 10 teams as good or better. [Round 4](../results/2026-12-25_Search_Round4.md) tried 957 teams, locked 7, and 3 passed. Rudolph then asked
-for teams that don't lean too heavily on the Bitcoin bot, on any platform: [round 5](../results/2026-12-25_Search_Round5.md) and [round 6](../results/2026-12-25_Search_Round6.md) locked none; one near miss took its check with Rudolph's yes, and missed. [Round 7](../results/2026-12-25_Search_Round7.md) locked five, and all five missed. [Round 8](../results/2026-12-25_Search_Round8.md) used strong company groups on 1990 to 2025, without coins: one locked, and it missed. [Round 9](../results/2026-12-25_Search_Round9.md) (selling stock market insurance) and [round 10](../results/2026-12-25_Search_Round10.md) (strongest funds each month) locked nothing, and neither did [round 11](../results/2026-12-25_Search_Round11.md) (US stocks against each other). Nobody races yet.
+for teams that don't lean too heavily on the Bitcoin bot, on any platform: [round 5](../results/2026-12-25_Search_Round5.md) and [round 6](../results/2026-12-25_Search_Round6.md) locked none; one near miss took its check with Rudolph's yes, and missed. [Round 7](../results/2026-12-25_Search_Round7.md) locked five, and all five missed. [Round 8](../results/2026-12-25_Search_Round8.md) used strong company groups on 1990 to 2025, without coins: one locked, and it missed. [Round 9](../results/2026-12-25_Search_Round9.md) (selling stock market insurance) and [round 10](../results/2026-12-25_Search_Round10.md) (strongest funds each month) locked nothing, and neither did [round 11](../results/2026-12-25_Search_Round11.md) (US stocks against each other). [Round 12](../results/2026-12-25_Search_Round12.md) found the first partner that does not lean on the bot. The first racer is the partner of round 12, on paper, scored from 1 January 2027 with the locked settings; Its look-backs fill up from January 2027 prices onward, so 2026 prices stay closed.
 
 **Leaning on the bot** (Claude's limits, since round 6): daily results move together at 0.60 or less with either coin bot, and without its bot a team keeps at least half its growth.
 
@@ -24,6 +24,8 @@ for teams that don't lean too heavily on the Bitcoin bot, on any platform: [roun
 **Learned in rounds 9 and 10:** insurance with a limited loss is mostly ordinary stock market risk, and switching to the latest winners among funds did hardly better than picking at random. Ideas that own the stock market in another form keep losing to holding it, so round 11 bought and sold short in equal amounts.
 
 **Learned in round 11:** well-known patterns between big US companies were too weak to pay for the trading on 2017 to 2020. Round 12 goes where prices are less efficient: newly listed coins.
+
+**Learned in round 12:** newly listed coins do sink against Bitcoin and older coins, and that moves on its own. But the bet lost heavily in late 2025, and it does not soften the worst drop. Betting against pumps loses.
 
 **The search doesn't stop until there is an edge** (Rudolph, 2026-12-25): "Edge must be better than my bitcoin bot, and must be better than simply holding". Claude's reading, fixed
 before round 3: **sized to the same 20% worst drop, it grows at least 1.1 times as fast as the Bitcoin bot and faster than holding Bitcoin or the Nasdaq.** The plain total return is
