@@ -32,18 +32,6 @@
    [
     "Open a second Exness demo account for the ETH bot and install a second MT5 in its own folder."
    ]
-  ],
-  [
-   [
-    "Decide whether the team of five may open the 2026 prices once ("
-   ],
-   [
-    "plan",
-    "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Team_2026_check_plan.md"
-   ],
-   [
-    ")."
-   ]
   ]
  ],
  "tries": 576,
@@ -329,6 +317,20 @@
     [
      "2026-12-25_Search_Round3.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round3.md"
+    ]
+   ]
+  },
+  {
+   "id": "three-more-teams-from-round-4",
+   "name": "Three more teams from round 4",
+   "market": "Many markets",
+   "grade": "potential",
+   "step": 4,
+   "text": "3 of 7 locked teams passed on 2023-2025. All of them lean on the Bitcoin and ETH bots and need funding fees.",
+   "src": [
+    [
+     "2026-12-25_Search_Round4.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round4.md"
     ]
    ]
   },
@@ -4387,6 +4389,62 @@
    "tags": "transfer stocks sectors health care medical energy metals currencies indices bonds recent years improving S&P 500"
   },
   {
+   "id": "search-round4",
+   "branch": "ideas",
+   "idea": [
+    "three-more-teams-from-round-4"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "potential",
+   "title": "Search round 4: three more teams passed",
+   "text": "957 teams from 14 players. Seven were good and different enough on old prices, and three passed their one check on 2023 to 2025. The best one: Bitcoin bot, ETH bot, Nasdaq trend, Bitcoin and ETH fees, and coins in uptrends, 60.0% a year with the size fixed beforehand. All four teams so far need the Bitcoin bot and funding fees, so they are close to one bet. The first team moves almost exactly like the Bitcoin bot.",
+   "src": [
+    [
+     "2026-12-25_Search_Round4.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round4.md"
+    ],
+    [
+     "2026-12-25_Search_Round4_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round4_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round3",
+    "search-workflow",
+    "luck"
+   ],
+   "tags": "teams combine portfolio ETH bot coins uptrend funding fees gold trend index dips correlation"
+  },
+  {
+   "id": "teams-5-to-10",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-25",
+   "title": "Keep 2026 locked and find 5 to 10 teams",
+   "text": "You said not to test on 2026 yet. The first team stays flagged for it, in case we don't find a better one. The search goes on until there are 5 to 10 teams that do as well or better.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "strategy-search.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/strategy-search.md"
+    ]
+   ],
+   "rel": [
+    "search-round3",
+    "search-round4",
+    "search-dont-stop"
+   ],
+   "tags": "2026 sealed flagged team"
+  },
+  {
    "id": "search-round3",
    "branch": "ideas",
    "idea": [
@@ -4397,7 +4455,7 @@
    "date": "2026-12-25",
    "verdict": "potential",
    "title": "Search round 3: a team of five beat the Bitcoin bot",
-   "text": "The Bitcoin bot, the Nasdaq trend, month-end bonds, weekend gold and funding fees share the risk equally. Sized to the same 20% worst drop, the team grew 44.6% a year on July 2018 to 2022 (bot 32.5%) and passed its one check on 2023 to 2025. With the size fixed beforehand it made 61.6% a year there, against 37.9% for the bot. Not proof yet: four of the five members were picked with those years in view, and the fees can't be earned on Exness. 2026 needs your yes.",
+   "text": "The Bitcoin bot, the Nasdaq trend, month-end bonds, weekend gold and funding fees share the risk equally. Sized to the same 20% worst drop, the team grew 44.6% a year on July 2018 to 2022 (bot 32.5%) and passed its one check on 2023 to 2025. With the size fixed beforehand it made 61.6% a year there, against 37.9% for the bot. Not proof yet: four of the five members were picked with those years in view, and the fees can't be earned on Exness. You flagged it for 2026.",
    "src": [
     [
      "2026-12-25_Search_Round3.md",
@@ -4561,7 +4619,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Three rounds ran on 25 December; round 3 found a team that waits for its 2026 check. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Four rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",

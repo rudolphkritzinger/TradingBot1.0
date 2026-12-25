@@ -577,6 +577,18 @@
     "search-round3"
    ],
    "seen": "907c85f2ba6e"
+  },
+  "2026-12-25 | Keep 2026 locked for now": {
+   "map": [
+    "teams-5-to-10"
+   ],
+   "seen": "7ccd972ede6b"
+  },
+  "2026-12-25 | Strategy search round 4": {
+   "map": [
+    "search-round4"
+   ],
+   "seen": "288cac99c62f"
   }
  },
  "elsewhere": []
