@@ -58,6 +58,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Post-earnings drift | Step 2: idea only | Parked | Needs daily data for 20 to 30 Exness stocks |
 | Stock trend | Stopped at step 4: none of 3 versions passed on 23 Dec 2026; a small-company fund made more | Failed | None |
 | Trend following across many markets | Stopped at step 4: none of 6 versions passed on 23 Dec 2026; it has paid almost nothing since 2012 | Failed | None |
+| Bitcoin bot’s rules on other markets | Stopped at step 4: none of 21 groups of markets passed on 25 Dec 2026 | Failed | None |
 | 3x Nasdaq above its 200-day average | Stopped at step 4: passed 5 of 8 checks, worst drop 88%; the same rule without leverage is graded Potential | Failed | None |
 
 Find anything, including why ideas were picked or dropped: [Project map](https://claude.ai/artifact/AsSBgVf5vT5aJky3Agf33d).
@@ -253,6 +254,25 @@ Each strategy’s status is in the track table under Roadmap. First US500 round:
 - Plan and pass bar committed before any results are seen
 - Run with full costs; results file in results/runs/; tries counted
 - Graded Potential or Candidate (Step 6), using the build period only
+
+### Strategy search workflow (official from 25 Dec 2026)
+
+Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. The first round starts after the test on other markets has reported.
+
+| Step | What happens | Moves on if |
+| --- | --- | --- |
+| **1. Search widely** | Many ideas on practice years, starting with ideas that have a reason to work. Rudolph is sent each round’s plan before it runs. | Graded Potential, then the best 3 at most are locked |
+| **2. Sealed check** | Each locked idea is run once on prices kept aside. No changes afterwards. | Reaches the Candidate grade (Step 6) |
+| **3. Shadow race** | On paper, every week, on new prices, next to the demo bot. At most 5 ideas at a time. | After 100 trades and at least 6 months: profit factor 1.2 or more after costs, and better than 95% of random versions |
+| **4. Combine** | Edges that pass, even small ones, join one bot where feasible. Tested on paper first, then on a new demo account. | The team earns more for its worst drop than the best single edge, and the edges earn at different times |
+
+- **30 race trades can only throw out clear losers.** With trades like the Bitcoin bot’s, an idea with no edge still reaches profit factor 1.2 in 34% of 30-trade stretches ([race odds](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Shadow_Race_odds.md)).
+- **No sealed prices left?** The idea may race without step 2, marked “unchecked”. What is still sealed: [price ledger](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/price-ledger.md).
+- **A race winner still needs its own build and demo test** (Steps 8 and 9). It never replaces a running bot directly.
+- **Brakes for a combined bot are not decided yet.** PROPOSED: each edge keeps its own losing-streak pause and trade count, with one daily cap, one weekly cap and one kill switch over the whole account. This changes a risk rule and bot code, so it needs Rudolph’s OK.
+- **Unchanged:** the risk limits, the running Bitcoin demo, the demo pass bar and the block on the live account.
+
+Working details: [strategy search workflow](https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/strategy-search.md).
 
 ### Strategy stress tester
 
@@ -588,6 +608,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-25 | Strategy search workflow made official: search widely, check the locked best once on sealed prices, race the survivors on new prices on paper, and combine edges that hold up into one bot where feasible. It starts after the test on other markets. Definitions are in Step 4. | Rudolph: “All the steps you mentioned should be part of our official workflow”, and edges that work, “even they are small, we should combine them into one bot where feasible”. Claude chose the numbers, such as 3 locked ideas a round and a race verdict at 100 trades (results/2026-12-25\_Shadow\_Race\_odds.md). |
 | 2026-12-25 | Extreme (2.5%) risk profile approved for the Bitcoin bot, demo only, as the highest normal risk. Kill switch 60%, and the 3x trade-size limit stays. The running demo bot stays on Safe (0.25%). | Rudolph: “i want the highest normal risk to be 2.5%”, then tapped “Approve and merge”. In a sweep of 1% to 12% risk, 2.5% was the highest that passed the four rules set before the run. At 3% with a 5x limit, weak-edge growth was the same but twice as many runs fell by half: results/2026-12-24\_BTC\_risk\_limits\_sweep.md. |
 | 2026-12-24 | Balanced (0.5%), Bold (1%) and Extra Bold (2%) risk profiles approved for the Bitcoin bot, demo only, each with its own caps and kill switch. The running demo bot stays on Safe (0.25%). Extra Bold stops at a 50% drop. | Rudolph: “I want bold and also extra bold, along with balanced”. They want bigger returns and accept bigger drops, and chose “Stop at a 50% drop” for Extra Bold over 40%. Claude advised Bold as the top setting. Limits and simulated drops: results/2026-12-24\_BTC\_risk\_profiles.md. |
 | 2026-12-24 | Leave gold here for now. Gold into the weekend stays on the shelf as Potential, and gold’s 2026 prices stay locked for a better idea. | Rudolph chose it on the decision card, over running the once-only 2026 check (results/2026-12-24\_Gold\_round1.md). |
@@ -646,6 +667,7 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 
 | Date | Idea | Result | Lesson |
 | --- | --- | --- | --- |
+| 2026-12-25 | The Bitcoin bot’s exact rules on 204 other markets in 21 groups (metals, energy, crops, indices, currencies, bonds, newer coins, 10 stock sectors), 2005 to 2025, plus 21 similar versions for the 3 groups that looked good up to 2022. Judged once on 2023 to 2025. Rudolph’s idea. results/2026-12-25\_Transfer\_v1.md | Failed, graded Drop: 0 of 21 groups passed. Closest: consumer discretionary stocks, buy only with a wide trailing stop: 248 trades, PF 1.23, but it beat only 70% of random (needed 95%) and 2 of 3 years were profitable. Health care stocks: PF 0.90. | The edge does not travel. Markets that were improving up to 2022 did no better afterwards than the rest: energy stocks went from PF 1.46 to 0.67. It is a small warning that part of the Bitcoin backtest may be luck; the demo decides. These markets’ 2023 to 2025 prices are now used for trend breakouts. 2026 not used. Tries so far: 522. |
 | 2026-12-25 | Calm markets, the one 2026 check: the Bitcoin bot’s rules on 15 other coins, January to November 2026, calm trades against wild ones. Approved by Rudolph the same day. results/2026-12-25\_Calm\_2026\_check.md | Missed one of three checks, graded Drop. Calm trades averaged +0.09R (437 trades) and wild ones -0.16R (137). Calm was better on 10 of 15 coins (needed 10), but the gap beat only 74% of luck (needed 90%). | The direction held, but too weakly to bet 5% on. The bot keeps one risk level. A real effect would also miss in about half of single years, so this is a weak no, not proof that calm means nothing. The 2026 prices of these coins are now used for this question. Tries so far: 480. |
 | 2026-12-25 | When is it safe to bet 5% on the Bitcoin bot? 20 signals known before a trade, tested on its 427 trades and on 6,765 trades of 16 other coins, then 198 ways to bet more in certain times and less in uncertain ones. Rudolph’s idea, with 2.5% as the highest normal bet. results/2026-12-25\_BTC\_Certainty\_Dial.md | No signal passed all six tests. Calm markets came closest: certain trades averaged +0.55R against -0.05R in wild markets, and it held on 15 of 16 coins, but it beat only 89% of luck on Bitcoin (needed 95%). 5% on every trade is never safe. 5% in the calmest tenth passes the safety rules only if the bet drops to 0.5% or less in wild markets and calm really matters; if not, 33% of runs lose half the account. | Betting less in wild markets helps more safely than betting more in calm ones. The signals that looked best on Bitcoin did nothing on other coins. About 65% of trades lose even in calm markets, so 5% stays dangerous. No bot change. 2026 not used. Tries so far: 480. |
 | 2026-12-24 | Gold ideas, round 1: gold trend, Asia hours and London breakout got their one refining round on 2017 to 2025 and one check on unseen 2006 to 2016 prices; two new ideas (buy into the weekend, sell in Western hours) were scored on both periods. 20 versions, 16 new. No overnight fee. Rudolph asked for the gold tests. results/2026-12-24\_Gold\_round1.md | One Potential, four Drop. Gold into the weekend: 527 trades, PF 1.24, +28.1R, worst drop 12.4R, 8 of 11 years on 2006 to 2016; PF 1.32, 8 of 9 years on 2017 to 2025; score 67 of 100. Dropped on unseen prices: gold trend PF 0.97, Asia hours 0.89, London breakout 1.06 (needed 1.2). Selling in Western hours: PF 0.82 since 2017. | Repairs made gold trend look excellent on the practice years (PF 1.73), then it lost on unseen ones. Part of the weekend trade is simply gold rising: since 2017 other days made almost as much. 2026 not used. Tries so far: 480. |

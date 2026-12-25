@@ -156,6 +156,11 @@ Still open:
 3. **Gold (24 Dec):** Rudolph asked to start testing the gold ideas. Five ideas ran ([result](results/2026-12-24_Gold_round1.md)); one is left, gold into the weekend. He chose to leave gold here for now, so the once-only 2026 check was not run. Unknown: whether swap-free covers gold.
 4. **When is 5% safe? (25 Dec, Rudolph's question): answered, not proven safe.** Calm markets were the best of 20 signals ([result](results/2026-12-25_BTC_Certainty_Dial.md)), but missed their one 2026 check ([check](results/2026-12-25_Calm_2026_check.md)). The bot keeps one risk level; 2.5% stays the highest normal risk.
 
+**Decided 2026-12-25, the strategy search workflow** (Rudolph: "All the steps you mentioned should be part of our official workflow"): search widely, check
+the locked best once on sealed prices, race the survivors on new prices on paper, and combine edges that hold up into one bot where feasible.
+The rule is in the project doc, Step 4; working details in [strategy-search.md](docs/strategy-search.md). **Designed, not started:** the test on
+other markets has now reported ([result](results/2026-12-25_Transfer_v1.md), no group passed), so search round 1 can be planned. Rudolph still decides, when it comes to building: the brakes of a combined bot (proposal in the same file, part 4).
+
 ---
 
 ## 3b. Step 9 demo pass bar (BTC trend bot), approved 2026-12-20
@@ -191,7 +196,7 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 
 ---
 
-## 4. Rules in force (2026-12-24)
+## 4. Rules in force (2026-12-25)
 
 - **Three grades for research ideas** (since 2026-12-23; the rule is in the project doc, Step 6). **Drop:** closed. **Potential:** makes money after
   costs, beats 80% or more of random versions, at least half of its neighbours make money, 30+ trades; it gets one round of refining, with a reason
@@ -199,6 +204,8 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
   24 Drop ([grades](results/2026-12-23_Three_Grades_regrade.md), updated after the [gap fade](results/2026-12-23_US500_GapFade_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md) and [Bitcoin Mondays](results/2026-12-24_BTC_Mondays_v2.md) checks, the [pattern ideas](results/2026-12-24_Pattern_round1.md), [Tokyo v2](results/2026-12-24_TokyoFix_v2.md), the [gold round](results/2026-12-24_Gold_round1.md) and the [other markets](results/2026-12-25_Transfer_v1.md)). The demo pass bar, risk limits and live block are unchanged.
 - **Research pause:** ended 2026-12-22, when the BTC bot started on demo. Research carries on during the demo test. No test runs
   until Rudolph has seen its plan.
+- **Strategy search workflow** (since 2026-12-25; the rule is in the project doc, Step 4): search, sealed check, shadow race, combine. At most 3 ideas locked
+  per round and 5 in the race; verdict after 100 race trades and at least 6 months ([why](results/2026-12-25_Shadow_Race_odds.md)). Prices still sealed: [price ledger](docs/price-ledger.md).
 - **Soft block per strategy** (section 2); each strategy has its own track. **Hard block:** nothing touches live until step 9 passes.
 - **Merging:** research PRs (backtests, results, data, dashboard, docs) merge once checks pass; bot code
   (`mql5/`, `.set` files, risk rules) needs Rudolph's explicit OK.
@@ -301,5 +308,7 @@ results files (18+18+18+12+12+12+12+12+1+6+12). 285 is right; the report line is
 2. Compare the MT5 trades log with the backtest every Monday (demo running since 2026-12-22). With the same log, run
    `python backtests/demo_calm_labels.py --mt5-log <trades csv>` and commit `results/demo_calm_labels.json`: it notes whether each trade opened
    in a calm, middle or wild market. Information only, since 25 Dec: the bot never sees it, and it plays no part in the step 9 grade.
+3. The test on other markets has reported and the [price ledger](docs/price-ledger.md) is updated. Next: send Rudolph the plan for search round 1 and the
+   first shadow race line-up ([workflow](docs/strategy-search.md)).
 
 **Also open:** [PR 1](https://github.com/rudolphkritzinger/tradingbot1.0/pull/1) (US500 data check and loader, a research PR) has been open since 2026-12-14.

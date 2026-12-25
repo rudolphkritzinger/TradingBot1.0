@@ -1,0 +1,105 @@
+# Strategy search workflow
+
+Official since 2026-12-25, on Rudolph's request ("All the steps you mentioned should be part of our official workflow"). The rule itself lives in the
+[project doc](https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB), Step 4. This page holds the working details. Every number here is Claude's choice
+unless it links to a source.
+
+**In plain words:** we hold auditions. Lots of ideas try out on old prices. The best three sing once for judges who have never heard them. The survivors
+then perform live every week, on paper. The ones that keep doing well join one band.
+
+**Status:** design only. The test on other markets has reported: none of 21 groups passed, so it adds no idea to the race
+([result](../results/2026-12-25_Transfer_v1.md)).
+
+| Step | Prices | What comes out |
+|---|---|---|
+| 1. Search widely | Practice years | At most 3 locked ideas per round |
+| 2. Sealed check | Kept aside, opened once per idea | Survivors, usually none or one |
+| 3. Shadow race | New prices, arriving after the lock | Edges that keep working |
+| 4. Combine | The race's own trades | One bot on its own demo account |
+
+How it fits the roadmap: steps 1 and 2 are roadmap steps 4 and 6. The race comes between roadmap steps 6 and 8. A race never replaces the demo test (step 9).
+
+## 1. Search widely
+- One **round** at a time. The plan lists every idea, its reason to work, every version, the practice years and the sealed prices. It is committed before
+  the run, and Rudolph is sent it first.
+- Ideas with a reason come first: someone is forced to trade, people react slowly, or we get paid for a risk others avoid. No blind mixing of indicators.
+- First looks use the [three grades](../results/plans/2026-12-23_Three_Grades_plan.md). The bar doesn't rise with the number of tries, as decided on 2026-12-14.
+- Each report also says **how many winners luck alone would give**: the same search is repeated on shuffled trades.
+- **Favour ideas that trade often:** about 100 trades a year, over all their markets together. Slow ideas can't be proven in a race (below).
+- **Lock at most 3**, picked by the middle score of a version and its neighbours. Ideas that are really the same bet count as one.
+- Locked means the settings, costs and script are committed to the repo. Changing anything makes it a new idea.
+
+## 2. Sealed check, once
+- Which prices are still sealed: [price ledger](price-ledger.md). Update it in the same PR as the check.
+- The bar is the Candidate grade that already exists, including the one 2026 check. No retuning after the look. A miss is a Drop.
+- An idea can't use prices on which the same kind of idea was already scored.
+- **No sealed prices left** (Bitcoin trend ideas, for example)? The idea may enter the race without this check, marked "unchecked". It then has only the race and
+  the demo as proof.
+
+## 3. Shadow race
+**Why it exists:** a sealed check is weak on its own. With trades like the Bitcoin bot's, a strategy with no edge at all still passes a one-year check
+(62 trades, profit factor 1.1) **36%** of the time. A real edge passes 80% of the time ([odds](../results/2026-12-25_Shadow_Race_odds.md)).
+
+- An idea starts on the day after its lock. Earlier prices may only warm up its averages.
+- Once a week Claude works out what each idea would have traded, with real costs, next to the demo bot's own trades. The log only grows: old lines are
+  never changed, and the weekly commit shows when each one was written.
+- Same costs, same clock and the same 1R per trade for everyone. A bug fix is allowed, but the idea's race starts again.
+- **At most 5 in the race.** More runners means more lucky ones.
+
+| When | Rule |
+|---|---|
+| 30 trades, first look | Out if the result is worse than the worst 5% of its own backtest's 30-trade stretches (the demo's red line). **Nobody wins here** |
+| 100 trades and at least 6 months, verdict | Pass: profit factor 1.2 or more after costs, and better than 95% of random versions. Miss: out |
+| No verdict after 2 years | Rudolph decides whether it stays |
+
+- **Why not decide at 30 trades?** A strategy with no edge shows a profit factor of 1.2 or more in 34% of 30-trade stretches, and a real edge only in 64%
+  ([odds](../results/2026-12-25_Shadow_Race_odds.md)).
+- **100 trades is still not proof.** One no-edge idea passes the profit-factor line 26% of the time, and with 3 in the race the chance of at least one lucky pass is 59%.
+  The random comparison and the demo test after it are there for that.
+- **A pass doesn't replace the demo bot.** The winner goes to build and its own demo test, with its own pass bar. Bot code needs Rudolph's OK.
+
+## 4. Combine edges into one bot
+Small edges are welcome, but each must make money after costs on its own. Adding ideas that earn nothing only adds costs.
+
+**An edge joins only if all of these hold:**
+
+| Check | Bar |
+|---|---|
+| It works alone | Passed the race verdict |
+| It earns at other times | Monthly results move together at 0.5 or less (correlation: 0 = unrelated, 1 = identical) with each edge already in |
+| The team is better | Yearly profit divided by worst drop beats the best single edge, and still does if the new edge earns only half as much |
+| It fits the shared brakes | Replayed through the real brakes, no edge loses more than 10% of its trades |
+| It can be traded in one place | Same MT5 account, and the smallest lot fits the risk |
+
+Equal risk for every edge. Weights are never tuned.
+
+**The open problem: shared brakes.** The kill switch, the loss caps and the losing-streak pause belong to the MT5 account, not to a bot
+([PortfolioGuard.mqh](../mql5/Include/TradingBot/Guard/PortfolioGuard.mqh)). On one account, a bad day for one edge silences the others, and today's rules allow 2 open
+trades in total, and only 1 across Bitcoin and US500 (project doc, Step 1). ETH got its own account for this reason.
+
+| Option | Good | Bad |
+|---|---|---|
+| A. One account per edge (today) | Clean results, simple | Not one bot; nobody guards the total loss |
+| B. One account, today's brakes unchanged | No new code for the brakes | Edges block each other, so trades stop matching the tests |
+| **C. One account, two layers of brakes (recommended)** | Each edge has its own losing-streak pause and trade count. The account keeps one daily cap, one weekly cap and one kill switch over everything | Changes bot code and a risk rule, so it needs Rudolph's OK |
+
+- First on paper: replay the edges' trades through B and C and compare. Bot code only after that, on a **new** demo account with its own pass bar.
+- The total risk doesn't grow. Two edges at 0.25% are already the most that today's rules allow open at once (2 trades). A third edge means less risk each, or a rule change.
+- Less risk each needs a bigger account. The Bitcoin bot needs about $8,000 for its smallest trade at 0.25% ([STATUS.md](../STATUS.md), section 1), so about $16,000 at 0.125%.
+- The Bitcoin demo bot stays on its own account, untouched, until its verdict.
+
+## Who could race first
+The test on other markets added no candidate. Expected time to 100 trades is the main problem:
+
+| Idea | Trades a year | Years to 100 trades | Before it can race |
+|---|---|---|---|
+| Bitcoin breakout, 30 bars, enter after the close ([result](../results/2026-12-23_BTC_TrendH4_v2.md)) | 37 (294 in 8 years) | 2.7 | Nothing sealed left, so "unchecked". It was one of 41 versions, and it is close to the demo bot, so it is a possible replacement, not a teammate |
+| Gold into the weekend ([result](../results/2026-12-24_Gold_round1.md)) | about 50, one a week | 2 | Its 2026 check. Rudolph kept those prices for a better idea on 24 Dec, so that is their call |
+| US bonds at month end ([result](../results/2026-12-24_Pattern_round1.md)) | 12, one a month | 8 | Its 2026 check, and a place to trade US bonds |
+
+None of these reaches a verdict within a year. So the first search round should look for ideas that trade more often.
+
+## What would break first at 10 to 100 times the size
+- **More ideas:** lucky winners. That is why locks and race places are capped.
+- **More money:** ideas that trade often lose their small edge to spread and slippage first.
+- **More edges on one account:** bad days that hit all of them at once, which the account-wide caps must catch.

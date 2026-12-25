@@ -1,6 +1,18 @@
 {
  "about": "Links every row of the project doc's decision log and results log to the map entries that tell it. 'rows': start of the row -> map ids, plus a fingerprint of the row when it was last checked against them. 'elsewhere': map decisions or results that need no row in the doc's logs.",
  "rows": {
+  "2026-12-25 | Strategy search workflow made official": {
+   "map": [
+    "search-workflow"
+   ],
+   "seen": "f32e6c3d5a0a"
+  },
+  "2026-12-25 | The Bitcoin bot's exact rules on 204": {
+   "map": [
+    "transfer"
+   ],
+   "seen": "513a7e60d2c7"
+  },
   "2026-12-25 | Calm markets, the one 2026 check": {
    "map": [
     "calm-2026"

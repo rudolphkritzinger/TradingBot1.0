@@ -4191,6 +4191,64 @@
     "btc-demo-bar"
    ],
    "tags": "transfer stocks sectors health care medical energy metals currencies indices bonds recent years improving S&P 500"
+  },
+  {
+   "id": "search-workflow",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-25",
+   "title": "How we search for new strategies",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. It starts after the test on other markets. You chose the steps, Claude chose the numbers.",
+   "src": [
+    [
+     "Your message",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3PZwB1azVP3KMkn4BxZqREt"
+    ],
+    [
+     "Project doc, Step 4",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "strategy-search.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/strategy-search.md"
+    ],
+    [
+     "price-ledger.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/price-ledger.md"
+    ]
+   ],
+   "rel": [
+    "race-odds",
+    "grades-ok",
+    "luck",
+    "rule-bar"
+   ],
+   "tags": "shadow race sealed prices combine edges mass testing simulations workflow portfolio"
+  },
+  {
+   "id": "race-odds",
+   "branch": "faq",
+   "faq": "testing",
+   "type": "topic",
+   "date": "2026-12-25",
+   "title": "How long must a shadow race run before we trust the winner?",
+   "text": "About 100 trades. In a simulation with the Bitcoin bot's own trades, a strategy with no edge still looked good after 30 trades 34% of the time. After 100 trades that falls to 26%, while a real edge passes 80% of the time. So 30 trades can only throw out clear losers, and a race winner still needs its own demo test. Ideas that trade often get there much sooner.",
+   "src": [
+    [
+     "2026-12-25_Shadow_Race_odds.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Shadow_Race_odds.md"
+    ],
+    [
+     "strategy-search.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/strategy-search.md"
+    ]
+   ],
+   "rel": [
+    "search-workflow",
+    "luck"
+   ],
+   "tags": "shadow race 30 trades 100 trades luck challenger replace bot",
+   "watch": "a new race pass bar, or real race results."
   }
  ]
 }
