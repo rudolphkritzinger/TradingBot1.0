@@ -65,7 +65,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Search round 1: seven bounce and time-of-day ideas | Stopped at step 4: 0 of 26 versions were locked on 25 Dec 2026. One is graded Potential but not worth a round, six are dropped | Failed | None |
 | Team of five (Bitcoin bot, Nasdaq trend, bonds at month end, gold into the weekend, funding fees) | Step 4: found in search round 3 on 25 Dec 2026. It beat the Bitcoin bot and holding at the same worst drop, but on years most members had already seen | Potential | Flagged for 2026, only if no better team turns up |
 | Three more teams (search round 4) | Step 4: three of seven locked teams passed on 2023 to 2025. All of them lean on the Bitcoin and ETH bots and need funding fees | Potential | Flagged behind the first team for 2026 |
-| Get paid for waiting, in 48 futures markets (search round 28) | Step 4: three teams locked on 1990 to 2009, all missed on 2010 to March 2024 | Drop | Nothing |
+| Get paid for waiting (search round 28) | Step 4: three teams locked on 1990 to 2009, all missed on 2010 to March 2024 | Drop | Nothing |
 | Raw materials that are linked in real life (search round 27) | Step 4: 17 pairs on 1990 to 2009, nothing locked | Drop | Nothing |
 | The same raw material for two delivery months (search round 26) | Step 4: 21 raw materials on 1990 to 2009, nothing locked | Drop | Nothing |
 | What producers and big funds hold (search round 25) | Step 4: 40 futures markets on 1990 to 2009, nothing locked | Drop | Nothing |
