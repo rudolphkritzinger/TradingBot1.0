@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "the-same-raw-material-for-two-delivery-months",
+   "name": "The same raw material for two delivery months",
+   "market": "21 raw materials as futures",
+   "grade": "drop",
+   "step": 4,
+   "text": "The difference between two delivery months pays a little before costs, and costs eat all of it.",
+   "src": [
+    [
+     "2026-12-25_Search_Round26.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round26.md"
+    ]
+   ]
+  },
+  {
    "id": "what-producers-and-big-funds-hold",
    "name": "What producers and big funds hold",
    "market": "40 futures markets",
@@ -4779,6 +4793,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round26",
+   "branch": "ideas",
+   "idea": [
+    "the-same-raw-material-for-two-delivery-months"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 26: one delivery month against another",
+   "text": "Own the same raw material for one delivery month and sell it for another, in 21 markets from 1990 to 2009. All 15 versions lost after costs. The best reached 0.72 for its risk without costs, and 1.0 was needed. Nothing locked, and 2010 to March 2024 stays unopened for this kind of bet.",
+   "src": [
+    [
+     "2026-12-25_Search_Round26.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round26.md"
+    ],
+    [
+     "2026-12-25_Search_Round26_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round26_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round25",
+    "search-workflow"
+   ],
+   "tags": "calendar spread curve carry roll contango backwardation commodity futures term structure seasonality"
+  },
+  {
    "id": "search-round25",
    "branch": "ideas",
    "idea": [
@@ -5695,7 +5740,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-five rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Twenty-six rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
