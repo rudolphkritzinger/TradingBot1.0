@@ -282,6 +282,30 @@
    "idea": "Search round 1. Buy a big US stock after a sharp 3-day fall. 136 stocks, 2016 to 2022.",
    "grade": "Drop",
    "grade_note": "They kept falling on average (best PF 0.77)"
+  },
+  "2026-12-25_INDICES_SEARCH2H_v1": {
+   "order": 45,
+   "idea": "Search round 2. Buy Japan, Euro and US small-company indices the morning after the fear gauge jumps. 2005 to 2022.",
+   "grade": "Potential",
+   "grade_note": "PF 1.12 and beats 97% of random, but the later half loses"
+  },
+  "2026-12-25_COINS_SEARCH2I_v1": {
+   "order": 46,
+   "idea": "Search round 2. Trade coins that have not followed a big Bitcoin move yet. These rows are 2018 to 2022; one version was checked once on 2023 to 2025.",
+   "grade": "Potential",
+   "grade_note": "Missed its check on 2023-2025: PF 1.02, needed 1.2"
+  },
+  "2026-12-25_COINS_SEARCH2J_v1": {
+   "order": 47,
+   "idea": "Search round 2. Bet against coin traders who pay an unusually high fee to stay in. 2020 to 2022.",
+   "grade": "Drop",
+   "grade_note": "The crowd was more often right (best PF 0.92)"
+  },
+  "2026-12-25_FX_SEARCH2K_v1": {
+   "order": 48,
+   "idea": "Search round 2. Trade the Australian, New Zealand and Canadian dollars when they lag behind raw materials. 2005 to 2022.",
+   "grade": "Potential",
+   "grade_note": "PF up to 1.21, but it trades too rarely for the bar. 2023-2025 not opened"
   }
  }
 }

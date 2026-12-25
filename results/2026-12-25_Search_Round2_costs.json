@@ -1,0 +1,16 @@
+{
+ "2018 to 2022": {
+  "trades": 724,
+  "pf": 1.19,
+  "pf_without_costs": 1.29,
+  "average_move_pct": 0.36,
+  "cost_pct": 0.15
+ },
+ "2023 to 2025, opened once by the check": {
+  "trades": 542,
+  "pf": 1.02,
+  "pf_without_costs": 1.18,
+  "average_move_pct": 0.06,
+  "cost_pct": 0.15
+ }
+}

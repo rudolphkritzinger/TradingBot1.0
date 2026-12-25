@@ -30,6 +30,7 @@ from results_format import compute_stats  # noqa: E402
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 FOUND, CHECKED = RESULTS / "2026-12-25_Search_Round1_practice.json", RESULTS / "2026-12-25_Search_Round1_check.json"
 RUNS, H, DAY = 300, 3600, 86400
+ROUND, PLAN = 1, "results/plans/2026-12-25_Search_Round1_plan.md"          # round 2 (search_round2.py) reuses this engine with its own settings
 sec = lambda s: int(pd.Timestamp(s).timestamp())  # noqa: E731
 CUT, END = sec("2023-01-01"), sec("2026-01-01")
 
@@ -75,6 +76,7 @@ def daily_bar(t, tz, hour, late=3):
     """First bar at or after this local hour on each weekday (at most `late` hours after)."""
     h, d = local(t, tz)
     k = np.flatnonzero((h >= hour) & (h <= hour + late) & ((d + 3) % 7 < 5))
+    k = k[k > 0]                                          # the first bar of a file has no bar before it
     return k[np.unique(d[k], return_index=True)[1]]
 
 
@@ -378,10 +380,10 @@ def search(data, pool):
             pct = [100 * np.mean([m["mean"] < rows[i]["mean"] for m in res[a, i][1]]) for i in range(n)]
             hit += any(all(gate(a, rows, i, pct[i]).values()) for i in range(n))
         luck[a] = round(100 * hit / R, 1)
-    doc = dict(plan="results/plans/2026-12-25_Search_Round1_plan.md", practice="up to 2022", ideas={a: dict(name=NAMES[a], versions=out[a]) for a in GRID},
+    doc = dict(plan=PLAN, practice="up to 2022", ideas={a: dict(name=NAMES[a], versions=out[a]) for a in GRID},
                locked=lock, luck_pct_per_idea=luck, luck_ideas_expected=round(sum(luck.values()) / 100, 2))
     FOUND.write_text(json.dumps(doc, indent=1) + "\n")
-    (data / "practice_trades.json").write_text(json.dumps({f"{a}{i}": res[a, i][3] for a, i in res}))
+    (data / f"practice_trades_{ROUND}.json").write_text(json.dumps({f"{a}{i}": res[a, i][3] for a, i in res}))
     show(out)
     print("LOCKED", lock, "\nLUCK", luck, doc["luck_ideas_expected"])
 
@@ -411,6 +413,7 @@ def check(data, pool):
         print({k: v for k, v in x.items() if k != "trades"})
 
 
+MARKET = dict(A=("INDICES", "13 stock indices"), B=("FX", "5 dollar pairs"), C=("FX", "6 dollar pairs"), D=("FX", "3 linked pairs"), E=("COMMODITIES", "9 raw materials"), F=("COINS", "25 coins"), G=("STOCKS", "136 US stocks"))
 CHECKS = dict(profitable="Profit factor above 1 after costs", double_costs="At least 1 at double costs", beats_80="Beats 80% of random versions", neighbours="Half of its neighbours make money",
               later_half="The later half of the years makes money too", trades_50="50 trades a year")
 
@@ -418,8 +421,8 @@ CHECKS = dict(profitable="Profit factor above 1 after costs", double_costs="At l
 def export(data):
     """Standard results files for the dashboard: one per idea, one row per version, practice years only."""
     from results_format import make_variation, write_results
-    doc, listed = json.loads(FOUND.read_text()), json.loads((data / "practice_trades.json").read_text())
-    market = dict(A=("INDICES", "13 stock indices"), B=("FX", "5 dollar pairs"), C=("FX", "6 dollar pairs"), D=("FX", "3 linked pairs"), E=("COMMODITIES", "9 raw materials"), F=("COINS", "25 coins"), G=("STOCKS", "136 US stocks"))
+    doc, listed = json.loads(FOUND.read_text()), json.loads((data / f"practice_trades_{ROUND}.json").read_text())
+    market = MARKET
     for a, x in doc["ideas"].items():
         vs = []
         for i, v in enumerate(x["versions"]):
@@ -428,10 +431,10 @@ def export(data):
                                      dict(kind="harder of: other dates or hours, coin flip per month", runs=RUNS if a not in "BC" else 23, beats_pct=min(v["beats"].values())),
                                      dict(pf_cost_2x=v["pf2"], pf_later_half=v["late"], trades_per_year=round(v["per_year"]))))
         first = str(pd.Timestamp(START[a], unit="s"))[:10]
-        write_results(dict(schema="tradingbot-results/1", test_id=f"2026-12-25_{market[a][0]}_SEARCH1{a}_v1", run_date="2026-12-25", kind="backtest", market=market[a][0], symbol=market[a][1], strategy=NAMES[a], strategy_id=f"SEARCH1{a}",
+        write_results(dict(schema="tradingbot-results/1", test_id=f"2026-12-25_{market[a][0]}_SEARCH{ROUND}{a}_v1", run_date="2026-12-25", kind="backtest", market=market[a][0], symbol=market[a][1], strategy=NAMES[a], strategy_id=f"SEARCH{ROUND}{a}",
                            version="v1", period="in_sample", data={"file": "Oanda (Hugging Face), Binance, Alpaca", "from": first, "to": "2022-12-31"}, costs=dict(note="Assumed round trip, see the plan. No overnight fee"),
-                           script="backtests/search_round1.py", pass_bar=dict(text=["To be locked: " + "; ".join(CHECKS.values())], checks=CHECKS), fixed_settings={}, grid=dict(versions=len(vs)),
-                           verdict="fail", summary="No version was locked. See results/2026-12-25_Search_Round1.md", next="2023 to 2026 not opened for this idea", variations=vs))
+                           script=f"backtests/search_round{ROUND}.py", pass_bar=dict(text=["To be locked: " + "; ".join(CHECKS.values())], checks=CHECKS), fixed_settings={}, grid=dict(versions=len(vs)),
+                           verdict="fail", summary=f"See results/2026-12-25_Search_Round{ROUND}.md", next="Locked, then checked once on 2023 to 2025: see the report" if a in [x["idea"] for x in doc["locked"]] else "2023 to 2026 not opened for this idea", variations=vs))
 
 
 def test():
