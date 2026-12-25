@@ -25,8 +25,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coin_data as CD  # noqa: E402
 import transfer_data as TD  # noqa: E402
 
+YEARS = {str(y) for y in range(2004, 2026)}
 CUT, END = pd.Timestamp("2023-01-01"), pd.Timestamp("2026-01-01")
-SKIP = {"Government bonds", "Gold (known)"}
+NEED = """UK100GBP FR40EUR EU50EUR CH20CHF NL25EUR ESPIXEUR JP225USD HK33HKD AU200AUD CN50USD SG30SGD CHINAHHKD US2000USD EURUSD GBPUSD USDCHF AUDUSD NZDUSD
+USDCAD EURGBP EURCHF AUDNZD XAGUSD XPTUSD XPDUSD XCUUSD NATGASUSD CORNUSD WHEATUSD SOYBNUSD SUGARUSD""".split()
 COINS = "ETH XRP TRX ADA ETC NEO BNB LTC QTUM IOTA XLM ICX ONT VET LINK".split()
 H4 = "/mnt/project-files/transfer-h4/h4_bars_209_markets.tar"
 
@@ -42,18 +44,16 @@ def save(out, name, meta, d):
 
 def cfd(out, pool):
     for group, names in TD.GROUPS.items():
-        if group in SKIP:
-            continue
         for name in names.split():
             short = name.split("_")[0]
-            if (out / "sealed" / f"{short}.npz").exists():
+            if short not in NEED or (out / "sealed" / f"{short}.npz").exists():
                 continue
             url, files = f"{TD.HF}/api/datasets/bunqi/OANDA_{name}/tree/main/60?limit=1000", []
             while url:
                 r = TD.get(url)
                 files += [x["path"] for x in r.json()]
                 url = r.links.get("next", {}).get("url")
-            files = [f for f in files if f.endswith(".parquet") and re.search(r"_(\d{4})-\d\d-\d\d_to", f)[1] < "2026"]
+            files = [f for f in files if f.endswith(".parquet") and re.search(r"_(\d{4})-\d\d-\d\d_to", f)[1] in YEARS]
             d = pd.concat(pool.map(lambda f: pd.read_parquet(io.BytesIO(TD.get(f"{TD.HF}/datasets/bunqi/OANDA_{name}/resolve/main/{f}").content)), files))
             save(out, short, group, pd.DataFrame(dict(t=pd.to_datetime(d.time.to_numpy(), unit="s"), o=d.open.to_numpy(), h=d.high.to_numpy(), l=d.low.to_numpy(), c=d.close.to_numpy())))
 
