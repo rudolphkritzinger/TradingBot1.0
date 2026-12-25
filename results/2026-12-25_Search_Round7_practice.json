@@ -1,0 +1,2797 @@
+{
+ "plan": "results/plans/2026-12-25_Search_Round7_plan.md",
+ "years": "2018-07-01 to 2022",
+ "team_of_five": 44.6290391452922,
+ "teams": 99302,
+ "teams_without_bot": 65478,
+ "as_strong": 15982,
+ "over_the_bar": 15347,
+ "players": {
+  "bot": {
+   "total": 22.898842178041658,
+   "total_double_costs": 20.11411512348053,
+   "entries": 52.84468085106383,
+   "growth_at_limit": 23.370338678081538,
+   "drop_at_limit": 19.999998679130403,
+   "with_bot": 0.9895183682392427
+  },
+  "eth": {
+   "total": 31.82084693631265,
+   "total_double_costs": 29.376387264227315,
+   "entries": 49.95820668693009,
+   "growth_at_limit": 43.494462273092,
+   "drop_at_limit": 19.999999540485447,
+   "with_bot": 0.5331085391905905
+  },
+  "nasdaq": {
+   "total": 57.127575740074455,
+   "total_double_costs": 57.127575740074455,
+   "entries": 3.108510638297872,
+   "growth_at_limit": 5.213360558968372,
+   "drop_at_limit": 19.99999863972326,
+   "with_bot": -0.09596457008928978
+  },
+  "bonds": {
+   "total": 12.590957429760236,
+   "total_double_costs": 10.23107137756416,
+   "entries": 11.767933130699088,
+   "growth_at_limit": 5.144022214740418,
+   "drop_at_limit": 18.843860020556523,
+   "with_bot": 0.017575356480339734
+  },
+  "goldtrend": {
+   "total": 8.366370292529462,
+   "total_double_costs": 8.366370292529462,
+   "entries": 5.772948328267477,
+   "growth_at_limit": 4.050805241576572,
+   "drop_at_limit": 19.99999827531205,
+   "with_bot": 0.011218257428179248
+  },
+  "bondtrend": {
+   "total": 16.550331732390877,
+   "total_double_costs": 16.550331732390877,
+   "entries": 2.8864741641337384,
+   "growth_at_limit": 7.144094516095745,
+   "drop_at_limit": 19.999999104349996,
+   "with_bot": 0.04125716879379046
+  },
+  "rotation": {
+   "total": 12.709498693228907,
+   "total_double_costs": 11.53081333990155,
+   "entries": 2.2203647416413372,
+   "growth_at_limit": 0.7592751376606977,
+   "drop_at_limit": 19.99999976597583,
+   "with_bot": 0.022780373445992166
+  },
+  "dips": {
+   "total": 13.97461215056669,
+   "total_double_costs": 11.208815655476434,
+   "entries": 27.31048632218845,
+   "growth_at_limit": 5.623126144639978,
+   "drop_at_limit": 13.099766854289463,
+   "with_bot": -0.010484966272713354
+  },
+  "carry": {
+   "total": 77.92586867475639,
+   "total_double_costs": 77.92586867475639,
+   "entries": 0.22203647416413375,
+   "growth_at_limit": 6.981006154483227,
+   "drop_at_limit": 0.48446170680771505,
+   "with_bot": -0.004554515067735256
+  },
+  "altfees": {
+   "total": 71.2761380207029,
+   "total_double_costs": 61.25496136171864,
+   "entries": 35.08176291793313,
+   "growth_at_limit": 7.506653781611261,
+   "drop_at_limit": 0.905945302226141,
+   "with_bot": 0.022433282614585052
+  },
+  "coinhold": {
+   "total": 590.0842500052056,
+   "total_double_costs": 573.0424737407028,
+   "entries": 5.550911854103344,
+   "growth_at_limit": 16.42076853584511,
+   "drop_at_limit": 19.99999789364397,
+   "with_bot": 0.08711062661863819
+  },
+  "volprem": {
+   "total": 17.123083768517517,
+   "total_double_costs": 16.353610768583888,
+   "entries": 7.327203647416413,
+   "growth_at_limit": 1.1594943581513917,
+   "drop_at_limit": 19.999998003858398,
+   "with_bot": -0.08463355071713621
+  },
+  "sectors": {
+   "total": 51.16970716761148,
+   "total_double_costs": 50.56643785664,
+   "entries": 6.661094224924012,
+   "growth_at_limit": 1.9109178544106653,
+   "drop_at_limit": 19.999997999465712,
+   "with_bot": -0.15242692192198054
+  },
+  "fivefunds": {
+   "total": 18.493931355294542,
+   "total_double_costs": 18.28586754168783,
+   "entries": 4.884802431610942,
+   "growth_at_limit": 7.290859311510944,
+   "drop_at_limit": 15.419256865033471,
+   "with_bot": -0.029986930044935085
+  },
+  "credit": {
+   "total": 6.022341932688568,
+   "total_double_costs": 5.70486891292238,
+   "entries": 3.330547112462006,
+   "growth_at_limit": 2.437380726972882,
+   "drop_at_limit": 13.61081252824925,
+   "with_bot": 0.011776048996213425
+  },
+  "lowbeta": {
+   "total": -11.68387482736008,
+   "total_double_costs": -11.706347564094854,
+   "entries": 0.0,
+   "growth_at_limit": 0.5842378593724717,
+   "drop_at_limit": 19.999999549087388,
+   "with_bot": -0.07284207037223552
+  },
+  "overnight": {
+   "total": 16.804880502299866,
+   "total_double_costs": 4.283157616331288,
+   "entries": 251.78936170212765,
+   "growth_at_limit": -1.1515134260088322,
+   "drop_at_limit": 19.999997644218183,
+   "with_bot": -0.09355266534476017
+  },
+  "balanced": {
+   "total": 21.63659081422654,
+   "total_double_costs": 21.522509355772147,
+   "entries": 0.0,
+   "growth_at_limit": 4.7442239860134405,
+   "drop_at_limit": 19.999997503783874,
+   "with_bot": -0.06090613443887905
+  },
+  "fearcurve": {
+   "total": 89.24918449643313,
+   "total_double_costs": 89.05892440187657,
+   "entries": 0.0,
+   "growth_at_limit": 16.525672726961883,
+   "drop_at_limit": 19.999999715578532,
+   "with_bot": 0.03979594905602834
+  },
+  "oilcurve": {
+   "total": 23.06258641148727,
+   "total_double_costs": 20.43034968775384,
+   "entries": 7.993313069908814,
+   "growth_at_limit": 8.050463263890496,
+   "drop_at_limit": 19.999999896878904,
+   "with_bot": 0.04275243016492382
+  },
+  "twins": {
+   "total": 0.8463806112148484,
+   "total_double_costs": 0.009473534248302433,
+   "entries": 56.39726443768997,
+   "growth_at_limit": 0.34467854690258815,
+   "drop_at_limit": 5.919313674128346,
+   "with_bot": -0.022746867780399242
+  },
+  "monthturn": {
+   "total": 20.990983746181293,
+   "total_double_costs": 19.712313627935416,
+   "entries": 11.767933130699088,
+   "growth_at_limit": 7.987256464947334,
+   "drop_at_limit": 16.990842999534962,
+   "with_bot": -0.024955711672286888
+  },
+  "calmsp": {
+   "total": 20.40030928794198,
+   "total_double_costs": 20.16331179191117,
+   "entries": 0.0,
+   "growth_at_limit": 3.0522581790095593,
+   "drop_at_limit": 19.999998064430358,
+   "with_bot": -0.09089321385857266
+  },
+  "countries": {
+   "total": -5.616228264880083,
+   "total_double_costs": -6.158114673783113,
+   "entries": 31.973252279635258,
+   "growth_at_limit": -2.059161375510965,
+   "drop_at_limit": 19.99999956914906,
+   "with_bot": 0.007912567910767644
+  },
+  "mergers": {
+   "total": 0.8776446080381648,
+   "total_double_costs": 0.8776446080381648,
+   "entries": 0.0,
+   "growth_at_limit": -1.9239882534666464,
+   "drop_at_limit": 19.99999913804087,
+   "with_bot": -0.13382330486034683
+  },
+  "trendfunds": {
+   "total": 4.984716020058662,
+   "total_double_costs": 4.9146795183775005,
+   "entries": 0.22203647416413375,
+   "growth_at_limit": 0.2551447831692588,
+   "drop_at_limit": 19.999998061374747,
+   "with_bot": -0.021893889506941742
+  }
+ },
+ "locked": [
+  {
+   "team": [
+    "eth",
+    "bonds",
+    "altfees",
+    "coinhold",
+    "fearcurve",
+    "monthturn"
+   ],
+   "name": "ETH bot + month-end bonds + other coins' fees + coins in uptrends + near against far fear + S&P 500 around month end",
+   "group": 1,
+   "reshuffled": 98.4,
+   "with_bot": 0.2828143328119921,
+   "with_bitcoin": 0.19854644397139323,
+   "most_alike": 0.6041910942151751,
+   "growth_pct": 79.17004542236366,
+   "drop_pct": 19.99999801257172,
+   "total_pct": 1282.4446305245142,
+   "years": {
+    "2018": 15.7,
+    "2019": 108.0,
+    "2020": 205.3,
+    "2021": 70.1,
+    "2022": 10.6
+   },
+   "bot": 32.47388694392368,
+   "hold": 7.877058766034668,
+   "double": 74.38730351003716,
+   "half_fee": 71.2590735090126,
+   "near": 0.9879518072289156,
+   "entries": 114.12674772036475,
+   "without_bot": 52.243170670577975,
+   "without_bot_drop": 19.999999715578543,
+   "with_eth_bot": 0.4971008008857283
+  },
+  {
+   "team": [
+    "eth",
+    "dips",
+    "altfees",
+    "sectors",
+    "fearcurve",
+    "monthturn"
+   ],
+   "name": "ETH bot + index dips + other coins' fees + strongest sectors + near against far fear + S&P 500 around month end",
+   "group": 1,
+   "reshuffled": 91.2,
+   "with_bot": 0.2677968429504858,
+   "with_bitcoin": 0.07345446655313623,
+   "most_alike": 0.6879426317749198,
+   "growth_pct": 69.2224586715471,
+   "drop_pct": 19.999999937823855,
+   "total_pct": 968.8605387200605,
+   "years": {
+    "2018": 14.2,
+    "2019": 76.5,
+    "2020": 173.0,
+    "2021": 84.2,
+    "2022": 5.4
+   },
+   "bot": 32.47389035018803,
+   "hold": 7.877059529690576,
+   "double": 63.358212538586336,
+   "half_fee": 61.74853777445814,
+   "near": 0.8674698795180723,
+   "entries": 130.77948328267476,
+   "without_bot": 41.385846788391255,
+   "without_bot_drop": 15.303106329191252,
+   "with_eth_bot": 0.5832440986748355
+  },
+  {
+   "team": [
+    "eth",
+    "altfees",
+    "coinhold",
+    "sectors",
+    "fearcurve",
+    "mergers"
+   ],
+   "name": "ETH bot + other coins' fees + coins in uptrends + strongest sectors + near against far fear + takeover fund",
+   "group": 1,
+   "reshuffled": 83.2,
+   "with_bot": 0.26037210389283644,
+   "with_bitcoin": 0.3519926758325967,
+   "most_alike": 0.7658776277377451,
+   "growth_pct": 52.14994290718846,
+   "drop_pct": 19.999999998839336,
+   "total_pct": 562.0781296534236,
+   "years": {
+    "2018": 12.1,
+    "2019": 54.3,
+    "2020": 124.8,
+    "2021": 64.4,
+    "2022": 3.6
+   },
+   "bot": 32.47389045814005,
+   "hold": 7.877059553892514,
+   "double": 45.89358029718768,
+   "half_fee": 45.43163842420679,
+   "near": 0.7108433734939759,
+   "entries": 97.25197568389058,
+   "without_bot": 37.43130434997861,
+   "without_bot_drop": 19.34268772875192,
+   "with_eth_bot": 0.5718660974314494
+  },
+  {
+   "team": [
+    "eth",
+    "goldtrend",
+    "dips",
+    "carry",
+    "fearcurve",
+    "monthturn"
+   ],
+   "name": "ETH bot + gold trend + index dips + Bitcoin and ETH fees + near against far fear + S&P 500 around month end",
+   "group": 1,
+   "reshuffled": 90.5,
+   "with_bot": 0.28825900231231705,
+   "with_bitcoin": -0.00842372546784997,
+   "most_alike": 0.775024009797655,
+   "growth_pct": 54.61851653001047,
+   "drop_pct": 19.99999801257172,
+   "total_pct": 611.8512355154711,
+   "years": {
+    "2018": 21.3,
+    "2019": 67.0,
+    "2020": 135.4,
+    "2021": 50.0,
+    "2022": -0.4
+   },
+   "bot": 32.47388694392368,
+   "hold": 7.877058766034668,
+   "double": 50.83363960623948,
+   "half_fee": 49.110638013476816,
+   "near": 0.891566265060241,
+   "entries": 95.03161094224923,
+   "without_bot": 31.643834365075584,
+   "without_bot_drop": 19.999999715578532,
+   "with_eth_bot": 0.5312743621677886
+  },
+  {
+   "team": [
+    "bot",
+    "coinhold",
+    "sectors",
+    "fearcurve",
+    "monthturn"
+   ],
+   "name": "Bitcoin bot + coins in uptrends + strongest sectors + near against far fear + S&P 500 around month end",
+   "group": 1,
+   "reshuffled": 93.7,
+   "with_bot": 0.5895427847659985,
+   "with_bitcoin": 0.33583793688752095,
+   "most_alike": 0.7448602833716268,
+   "growth_pct": 74.33061735786156,
+   "drop_pct": 19.999997966583727,
+   "total_pct": 1122.053357561729,
+   "years": {
+    "2018": 7.2,
+    "2019": 106.2,
+    "2020": 239.9,
+    "2021": 59.8,
+    "2022": 1.8
+   },
+   "bot": 32.47388686255914,
+   "hold": 7.87705874779342,
+   "double": 67.144144969466,
+   "half_fee": 74.33061735786156,
+   "near": 0.872093023255814,
+   "entries": 76.82462006079028,
+   "without_bot": 50.95215181159376,
+   "without_bot_drop": 16.631860671463016,
+   "with_eth_bot": 0.37361354746745357
+  }
+ ],
+ "fastest_200_and_100_without_bot": [
+  [
+   "eth+altfees+coinhold+fearcurve+oilcurve+monthturn",
+   123.5,
+   20.0,
+   32.5,
+   110,
+   true
+  ],
+  [
+   "eth+carry+coinhold+fearcurve+oilcurve+monthturn",
+   123.1,
+   20.0,
+   32.5,
+   75,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+oilcurve+monthturn",
+   121.3,
+   20.0,
+   32.5,
+   110,
+   true
+  ],
+  [
+   "eth+dips+carry+coinhold+oilcurve+monthturn",
+   120.9,
+   20.0,
+   32.5,
+   103,
+   true
+  ],
+  [
+   "eth+dips+altfees+coinhold+oilcurve+monthturn",
+   120.8,
+   20.0,
+   32.5,
+   138,
+   true
+  ],
+  [
+   "eth+carry+coinhold+oilcurve+monthturn",
+   120.3,
+   20.0,
+   32.5,
+   75,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+sectors+fearcurve+monthturn",
+   120.0,
+   20.0,
+   32.5,
+   86,
+   true
+  ],
+  [
+   "eth+nasdaq+altfees+coinhold+oilcurve+monthturn",
+   119.4,
+   20.0,
+   32.5,
+   113,
+   true
+  ],
+  [
+   "eth+nasdaq+carry+coinhold+oilcurve+monthturn",
+   119.2,
+   20.0,
+   32.5,
+   79,
+   true
+  ],
+  [
+   "eth+carry+altfees+coinhold+fearcurve+oilcurve",
+   119.0,
+   20.0,
+   32.5,
+   99,
+   true
+  ],
+  [
+   "eth+bonds+altfees+coinhold+oilcurve+monthturn",
+   118.4,
+   20.0,
+   32.5,
+   122,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+fearcurve+oilcurve",
+   116.9,
+   20.0,
+   32.5,
+   99,
+   true
+  ],
+  [
+   "eth+bonds+altfees+coinhold+fearcurve+calmsp",
+   116.8,
+   20.0,
+   32.5,
+   102,
+   true
+  ],
+  [
+   "eth+carry+coinhold+fearcurve+oilcurve",
+   116.6,
+   20.0,
+   32.5,
+   64,
+   true
+  ],
+  [
+   "eth+bonds+carry+coinhold+fearcurve+calmsp",
+   115.8,
+   20.0,
+   32.5,
+   67,
+   true
+  ],
+  [
+   "eth+bonds+altfees+coinhold+fearcurve+mergers",
+   115.0,
+   20.0,
+   32.5,
+   102,
+   true
+  ],
+  [
+   "eth+bonds+carry+coinhold+fearcurve+mergers",
+   114.0,
+   20.0,
+   32.5,
+   67,
+   true
+  ],
+  [
+   "eth+bonds+altfees+coinhold+fearcurve+oilcurve",
+   113.6,
+   20.0,
+   32.5,
+   110,
+   true
+  ],
+  [
+   "eth+nasdaq+altfees+coinhold+fearcurve+oilcurve",
+   113.5,
+   20.0,
+   32.5,
+   102,
+   true
+  ],
+  [
+   "eth+bonds+carry+coinhold+fearcurve+oilcurve",
+   113.3,
+   20.0,
+   32.5,
+   75,
+   true
+  ],
+  [
+   "eth+bonds+altfees+sectors+fearcurve+monthturn",
+   112.8,
+   20.0,
+   32.5,
+   115,
+   true
+  ],
+  [
+   "eth+bondtrend+altfees+coinhold+oilcurve+monthturn",
+   112.6,
+   20.0,
+   32.5,
+   113,
+   true
+  ],
+  [
+   "eth+bondtrend+carry+coinhold+oilcurve+monthturn",
+   112.5,
+   20.0,
+   32.5,
+   78,
+   true
+  ],
+  [
+   "eth+nasdaq+carry+coinhold+fearcurve+oilcurve",
+   112.5,
+   20.0,
+   32.5,
+   67,
+   true
+  ],
+  [
+   "eth+dips+altfees+coinhold+fearcurve+oilcurve",
+   112.4,
+   20.0,
+   32.5,
+   126,
+   true
+  ],
+  [
+   "eth+bonds+carry+sectors+fearcurve+monthturn",
+   111.8,
+   20.0,
+   32.5,
+   80,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+volprem+oilcurve+monthturn",
+   111.6,
+   20.0,
+   32.5,
+   118,
+   true
+  ],
+  [
+   "eth+dips+carry+coinhold+fearcurve+oilcurve",
+   111.4,
+   20.0,
+   32.5,
+   91,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+sectors+oilcurve+monthturn",
+   110.8,
+   20.0,
+   32.5,
+   117,
+   true
+  ],
+  [
+   "eth+carry+coinhold+volprem+oilcurve+monthturn",
+   110.6,
+   20.0,
+   32.5,
+   83,
+   true
+  ],
+  [
+   "eth+bonds+altfees+overnight+fearcurve+monthturn",
+   110.5,
+   20.0,
+   32.5,
+   360,
+   true
+  ],
+  [
+   "eth+bonds+carry+overnight+fearcurve+monthturn",
+   110.3,
+   20.0,
+   32.5,
+   326,
+   true
+  ],
+  [
+   "eth+carry+coinhold+sectors+oilcurve+monthturn",
+   109.8,
+   20.0,
+   32.5,
+   82,
+   true
+  ],
+  [
+   "eth+bondtrend+altfees+coinhold+fearcurve+oilcurve",
+   109.7,
+   20.0,
+   32.5,
+   101,
+   true
+  ],
+  [
+   "eth+carry+altfees+coinhold+oilcurve+monthturn",
+   109.5,
+   20.0,
+   32.5,
+   111,
+   true
+  ],
+  [
+   "eth+bondtrend+carry+coinhold+fearcurve+oilcurve",
+   109.4,
+   20.0,
+   32.5,
+   67,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+sectors+fearcurve+oilcurve",
+   108.7,
+   20.0,
+   32.5,
+   105,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+overnight+fearcurve+monthturn",
+   108.2,
+   20.0,
+   32.5,
+   331,
+   true
+  ],
+  [
+   "eth+carry+coinhold+sectors+fearcurve+oilcurve",
+   107.7,
+   20.0,
+   32.5,
+   70,
+   true
+  ],
+  [
+   "eth+rotation+carry+coinhold+oilcurve+monthturn",
+   107.3,
+   20.0,
+   32.5,
+   78,
+   true
+  ],
+  [
+   "eth+rotation+altfees+coinhold+oilcurve+monthturn",
+   107.2,
+   20.0,
+   32.5,
+   113,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+overnight+oilcurve+monthturn",
+   107.1,
+   20.0,
+   32.5,
+   362,
+   true
+  ],
+  [
+   "eth+carry+coinhold+overnight+oilcurve+monthturn",
+   107.0,
+   20.0,
+   32.5,
+   327,
+   true
+  ],
+  [
+   "eth+carry+altfees+fearcurve+oilcurve+monthturn",
+   106.7,
+   20.0,
+   32.5,
+   105,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+volprem+fearcurve+oilcurve",
+   106.4,
+   20.0,
+   32.5,
+   106,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+fearcurve+calmsp",
+   106.0,
+   20.0,
+   32.5,
+   67,
+   true
+  ],
+  [
+   "eth+goldtrend+altfees+coinhold+oilcurve+monthturn",
+   106.0,
+   20.0,
+   32.5,
+   116,
+   true
+  ],
+  [
+   "eth+carry+coinhold+volprem+fearcurve+oilcurve",
+   105.4,
+   20.0,
+   32.5,
+   71,
+   true
+  ],
+  [
+   "eth+goldtrend+carry+coinhold+oilcurve+monthturn",
+   105.3,
+   20.0,
+   32.5,
+   81,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+volprem+oilcurve+monthturn",
+   105.0,
+   20.0,
+   32.5,
+   94,
+   true
+  ],
+  [
+   "eth+bonds+altfees+fearcurve+monthturn+calmsp",
+   103.4,
+   20.0,
+   32.5,
+   109,
+   true
+  ],
+  [
+   "eth+bonds+sectors+fearcurve+monthturn",
+   103.0,
+   20.0,
+   32.5,
+   80,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+overnight+fearcurve+oilcurve",
+   102.9,
+   20.0,
+   32.5,
+   350,
+   true
+  ],
+  [
+   "eth+rotation+altfees+coinhold+fearcurve+oilcurve",
+   102.9,
+   20.0,
+   32.5,
+   101,
+   true
+  ],
+  [
+   "eth+goldtrend+altfees+coinhold+fearcurve+oilcurve",
+   102.5,
+   20.0,
+   32.5,
+   104,
+   true
+  ],
+  [
+   "eth+bonds+carry+fearcurve+monthturn+calmsp",
+   102.4,
+   20.0,
+   32.5,
+   74,
+   true
+  ],
+  [
+   "eth+goldtrend+carry+coinhold+fearcurve+oilcurve",
+   102.2,
+   20.0,
+   32.5,
+   69,
+   true
+  ],
+  [
+   "eth+carry+coinhold+overnight+fearcurve+oilcurve",
+   102.0,
+   20.0,
+   32.5,
+   316,
+   true
+  ],
+  [
+   "eth+rotation+carry+coinhold+fearcurve+oilcurve",
+   101.9,
+   20.0,
+   32.5,
+   66,
+   true
+  ],
+  [
+   "eth+bonds+carry+coinhold+oilcurve+monthturn",
+   101.8,
+   20.0,
+   32.5,
+   87,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+oilcurve+monthturn+calmsp",
+   101.5,
+   20.0,
+   32.5,
+   110,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+fearcurve+oilcurve+monthturn",
+   101.1,
+   20.0,
+   32.5,
+   87,
+   true
+  ],
+  [
+   "eth+carry+coinhold+fearcurve+mergers",
+   100.6,
+   20.0,
+   32.5,
+   56,
+   true
+  ],
+  [
+   "eth+carry+coinhold+oilcurve+monthturn+calmsp",
+   100.5,
+   20.0,
+   32.5,
+   75,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+fearcurve+oilcurve+calmsp",
+   100.1,
+   20.0,
+   32.5,
+   99,
+   true
+  ],
+  [
+   "eth+dips+altfees+fearcurve+oilcurve+monthturn",
+   99.9,
+   20.0,
+   32.5,
+   132,
+   true
+  ],
+  [
+   "eth+bonds+goldtrend+altfees+fearcurve+calmsp",
+   99.9,
+   20.0,
+   32.5,
+   103,
+   true
+  ],
+  [
+   "eth+dips+coinhold+fearcurve+oilcurve+monthturn",
+   99.8,
+   20.0,
+   32.5,
+   103,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+fearcurve+mergers",
+   99.8,
+   20.0,
+   32.5,
+   91,
+   true
+  ],
+  [
+   "eth+dips+carry+fearcurve+oilcurve+monthturn",
+   99.5,
+   20.0,
+   32.5,
+   97,
+   true
+  ],
+  [
+   "eth+bonds+goldtrend+carry+fearcurve+calmsp",
+   99.5,
+   20.0,
+   32.5,
+   68,
+   true
+  ],
+  [
+   "eth+altfees+volprem+fearcurve+oilcurve+monthturn",
+   99.3,
+   20.0,
+   32.5,
+   112,
+   true
+  ],
+  [
+   "eth+carry+coinhold+fearcurve+oilcurve+calmsp",
+   99.1,
+   20.0,
+   32.5,
+   64,
+   true
+  ],
+  [
+   "eth+bonds+altfees+fearcurve+oilcurve+monthturn",
+   99.0,
+   20.0,
+   32.5,
+   117,
+   true
+  ],
+  [
+   "eth+nasdaq+altfees+fearcurve+oilcurve+monthturn",
+   98.7,
+   20.0,
+   32.5,
+   108,
+   true
+  ],
+  [
+   "eth+bonds+carry+fearcurve+oilcurve+monthturn",
+   98.6,
+   20.0,
+   32.5,
+   82,
+   true
+  ],
+  [
+   "eth+nasdaq+carry+fearcurve+oilcurve+monthturn",
+   98.4,
+   20.0,
+   32.5,
+   73,
+   true
+  ],
+  [
+   "eth+carry+volprem+fearcurve+oilcurve+monthturn",
+   98.4,
+   20.0,
+   32.5,
+   77,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+sectors+oilcurve+monthturn",
+   98.3,
+   20.0,
+   32.5,
+   94,
+   true
+  ],
+  [
+   "eth+altfees+fearcurve+oilcurve+monthturn",
+   97.9,
+   20.0,
+   32.5,
+   105,
+   true
+  ],
+  [
+   "eth+bonds+dips+coinhold+oilcurve+monthturn",
+   97.8,
+   20.0,
+   32.5,
+   114,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+fearcurve+monthturn+calmsp",
+   97.6,
+   20.0,
+   32.5,
+   79,
+   true
+  ],
+  [
+   "eth+altfees+sectors+fearcurve+oilcurve+monthturn",
+   97.6,
+   20.0,
+   32.5,
+   111,
+   true
+  ],
+  [
+   "eth+carry+fearcurve+oilcurve+monthturn",
+   97.5,
+   20.0,
+   32.5,
+   70,
+   true
+  ],
+  [
+   "eth+bonds+carry+coinhold+fearcurve+trendfunds",
+   97.4,
+   20.0,
+   32.5,
+   68,
+   true
+  ],
+  [
+   "eth+carry+altfees+coinhold+fearcurve+mergers",
+   97.3,
+   20.0,
+   32.5,
+   91,
+   true
+  ],
+  [
+   "eth+bonds+altfees+fearcurve+calmsp",
+   97.3,
+   20.0,
+   32.5,
+   97,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+volprem+fearcurve+oilcurve",
+   97.2,
+   20.0,
+   32.5,
+   83,
+   true
+  ],
+  [
+   "eth+bonds+altfees+coinhold+fearcurve+trendfunds",
+   97.1,
+   20.0,
+   32.5,
+   103,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+fearcurve+oilcurve+mergers",
+   97.0,
+   20.0,
+   32.5,
+   99,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+oilcurve+monthturn",
+   96.8,
+   20.0,
+   32.5,
+   87,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+balanced+fearcurve+oilcurve",
+   96.7,
+   20.0,
+   32.5,
+   99,
+   true
+  ],
+  [
+   "eth+carry+coinhold+fearcurve+oilcurve+mergers",
+   96.7,
+   20.0,
+   32.5,
+   64,
+   true
+  ],
+  [
+   "eth+carry+sectors+fearcurve+oilcurve+monthturn",
+   96.6,
+   20.0,
+   32.5,
+   77,
+   true
+  ],
+  [
+   "eth+coinhold+fearcurve+oilcurve+monthturn",
+   96.5,
+   20.0,
+   32.5,
+   75,
+   true
+  ],
+  [
+   "eth+carry+coinhold+balanced+fearcurve+oilcurve",
+   96.4,
+   20.0,
+   32.5,
+   64,
+   true
+  ],
+  [
+   "eth+bonds+carry+fearcurve+calmsp",
+   96.4,
+   20.0,
+   32.5,
+   62,
+   true
+  ],
+  [
+   "eth+bonds+goldtrend+coinhold+fearcurve+calmsp",
+   96.1,
+   20.0,
+   32.5,
+   73,
+   true
+  ],
+  [
+   "eth+bonds+altfees+volprem+fearcurve+oilcurve",
+   95.6,
+   20.0,
+   32.5,
+   112,
+   true
+  ],
+  [
+   "eth+nasdaq+bonds+coinhold+oilcurve+monthturn",
+   95.5,
+   20.0,
+   32.5,
+   90,
+   true
+  ],
+  [
+   "eth+carry+coinhold+oilcurve+monthturn+mergers",
+   95.5,
+   20.0,
+   32.5,
+   75,
+   true
+  ],
+  [
+   "eth+carry+coinhold+balanced+oilcurve+monthturn",
+   95.5,
+   20.0,
+   32.5,
+   75,
+   true
+  ],
+  [
+   "eth+bonds+dips+coinhold+fearcurve+mergers",
+   95.4,
+   20.0,
+   32.5,
+   95,
+   true
+  ],
+  [
+   "eth+dips+coinhold+oilcurve+monthturn",
+   95.3,
+   20.0,
+   32.5,
+   103,
+   true
+  ],
+  [
+   "eth+bonds+carry+volprem+fearcurve+oilcurve",
+   95.2,
+   20.0,
+   32.5,
+   77,
+   true
+  ],
+  [
+   "eth+bonds+goldtrend+sectors+fearcurve+monthturn",
+   95.1,
+   20.0,
+   32.5,
+   86,
+   true
+  ],
+  [
+   "eth+coinhold+sectors+fearcurve+oilcurve+monthturn",
+   95.0,
+   20.0,
+   32.5,
+   82,
+   true
+  ],
+  [
+   "eth+bondtrend+altfees+coinhold+oilcurve+calmsp",
+   95.0,
+   20.0,
+   32.5,
+   101,
+   true
+  ],
+  [
+   "eth+bonds+altfees+coinhold+oilcurve+calmsp",
+   94.9,
+   20.0,
+   32.5,
+   110,
+   true
+  ],
+  [
+   "eth+bonds+carry+altfees+fearcurve+oilcurve",
+   94.6,
+   20.0,
+   32.5,
+   105,
+   true
+  ],
+  [
+   "eth+bondtrend+carry+coinhold+oilcurve+calmsp",
+   94.6,
+   20.0,
+   32.5,
+   67,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+oilcurve+monthturn+mergers",
+   94.6,
+   20.0,
+   32.5,
+   110,
+   true
+  ],
+  [
+   "eth+bonds+carry+coinhold+oilcurve+calmsp",
+   94.5,
+   20.0,
+   32.5,
+   75,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+balanced+oilcurve+monthturn",
+   94.5,
+   20.0,
+   32.5,
+   110,
+   true
+  ],
+  [
+   "eth+bonds+carry+fivefunds+fearcurve+monthturn",
+   94.3,
+   20.0,
+   32.5,
+   79,
+   true
+  ],
+  [
+   "eth+bonds+dips+coinhold+fearcurve+oilcurve",
+   94.1,
+   20.0,
+   32.5,
+   103,
+   true
+  ],
+  [
+   "eth+bonds+altfees+fivefunds+fearcurve+monthturn",
+   94.1,
+   20.0,
+   32.5,
+   113,
+   true
+  ],
+  [
+   "eth+coinhold+oilcurve+monthturn",
+   94.0,
+   20.0,
+   32.5,
+   75,
+   true
+  ],
+  [
+   "eth+bonds+dips+coinhold+fearcurve+calmsp",
+   94.0,
+   20.0,
+   32.5,
+   95,
+   true
+  ],
+  [
+   "eth+bonds+bondtrend+carry+fearcurve+calmsp",
+   93.9,
+   20.0,
+   32.5,
+   65,
+   true
+  ],
+  [
+   "eth+bonds+carry+fearcurve+monthturn+mergers",
+   93.6,
+   20.0,
+   32.5,
+   74,
+   true
+  ],
+  [
+   "eth+dips+coinhold+fearcurve+oilcurve",
+   93.6,
+   20.0,
+   32.5,
+   91,
+   true
+  ],
+  [
+   "eth+bonds+altfees+volprem+oilcurve+monthturn",
+   93.6,
+   20.0,
+   32.5,
+   124,
+   true
+  ],
+  [
+   "eth+bonds+altfees+fearcurve+monthturn+mergers",
+   93.5,
+   20.0,
+   32.5,
+   109,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+sectors+fearcurve+oilcurve",
+   93.5,
+   20.0,
+   32.5,
+   82,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+oilcurve+calmsp",
+   93.4,
+   20.0,
+   32.5,
+   99,
+   true
+  ],
+  [
+   "eth+rotation+altfees+fearcurve+oilcurve+monthturn",
+   93.3,
+   20.0,
+   32.5,
+   107,
+   true
+  ],
+  [
+   "eth+coinhold+sectors+oilcurve+monthturn",
+   93.3,
+   20.0,
+   32.5,
+   82,
+   true
+  ],
+  [
+   "eth+bonds+carry+altfees+fearcurve+calmsp",
+   93.0,
+   20.0,
+   32.5,
+   97,
+   true
+  ],
+  [
+   "eth+nasdaq+carry+altfees+oilcurve+monthturn",
+   93.0,
+   20.0,
+   32.5,
+   108,
+   true
+  ],
+  [
+   "eth+rotation+carry+fearcurve+oilcurve+monthturn",
+   93.0,
+   20.0,
+   32.5,
+   72,
+   true
+  ],
+  [
+   "eth+bonds+altfees+sectors+fearcurve+oilcurve",
+   92.6,
+   20.0,
+   32.5,
+   111,
+   true
+  ],
+  [
+   "eth+carry+altfees+coinhold+fearcurve+trendfunds",
+   92.5,
+   20.0,
+   32.5,
+   91,
+   true
+  ],
+  [
+   "eth+bondtrend+carry+coinhold+fearcurve+mergers",
+   92.5,
+   20.0,
+   32.5,
+   59,
+   true
+  ],
+  [
+   "eth+carry+coinhold+oilcurve+calmsp",
+   92.4,
+   20.0,
+   32.5,
+   64,
+   true
+  ],
+  [
+   "eth+bonds+carry+sectors+fearcurve+oilcurve",
+   92.3,
+   20.0,
+   32.5,
+   77,
+   true
+  ],
+  [
+   "eth+coinhold+sectors+fearcurve+oilcurve",
+   92.2,
+   20.0,
+   32.5,
+   70,
+   true
+  ],
+  [
+   "eth+coinhold+volprem+fearcurve+oilcurve+monthturn",
+   92.1,
+   20.0,
+   32.5,
+   83,
+   true
+  ],
+  [
+   "eth+dips+carry+altfees+oilcurve+monthturn",
+   92.0,
+   20.0,
+   32.5,
+   132,
+   true
+  ],
+  [
+   "eth+bonds+bondtrend+altfees+fearcurve+calmsp",
+   92.0,
+   20.0,
+   32.5,
+   100,
+   true
+  ],
+  [
+   "eth+bondtrend+altfees+fearcurve+oilcurve+monthturn",
+   91.9,
+   20.0,
+   32.5,
+   108,
+   true
+  ],
+  [
+   "eth+bonds+altfees+sectors+oilcurve+monthturn",
+   91.9,
+   20.0,
+   32.5,
+   123,
+   true
+  ],
+  [
+   "bot+altfees+coinhold+sectors+fearcurve+monthturn",
+   91.8,
+   20.0,
+   32.5,
+   112,
+   true
+  ],
+  [
+   "eth+bonds+carry+sectors+oilcurve+monthturn",
+   91.8,
+   20.0,
+   32.5,
+   88,
+   true
+  ],
+  [
+   "eth+nasdaq+altfees+oilcurve+monthturn",
+   91.8,
+   20.0,
+   32.5,
+   108,
+   true
+  ],
+  [
+   "eth+altfees+coinhold+oilcurve+mergers",
+   91.8,
+   20.0,
+   32.5,
+   99,
+   true
+  ],
+  [
+   "eth+coinhold+fearcurve+oilcurve",
+   91.8,
+   20.0,
+   32.5,
+   64,
+   true
+  ],
+  [
+   "eth+bonds+altfees+balanced+fearcurve+monthturn",
+   91.7,
+   20.0,
+   32.5,
+   109,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+fearcurve+oilcurve",
+   91.7,
+   20.0,
+   32.5,
+   75,
+   true
+  ],
+  [
+   "eth+nasdaq+carry+oilcurve+monthturn",
+   91.6,
+   20.0,
+   32.5,
+   73,
+   true
+  ],
+  [
+   "eth+bondtrend+carry+fearcurve+oilcurve+monthturn",
+   91.6,
+   20.0,
+   32.5,
+   73,
+   true
+  ],
+  [
+   "eth+coinhold+volprem+fearcurve+oilcurve",
+   91.5,
+   20.0,
+   32.5,
+   71,
+   true
+  ],
+  [
+   "eth+dips+altfees+coinhold+fearcurve+mergers",
+   91.4,
+   20.0,
+   32.5,
+   118,
+   true
+  ],
+  [
+   "eth+bonds+dips+altfees+fearcurve+oilcurve",
+   91.3,
+   20.0,
+   32.5,
+   132,
+   true
+  ],
+  [
+   "eth+bonds+dips+sectors+fearcurve+monthturn",
+   91.2,
+   20.0,
+   32.5,
+   107,
+   true
+  ],
+  [
+   "eth+goldtrend+altfees+coinhold+oilcurve+calmsp",
+   91.2,
+   20.0,
+   32.5,
+   104,
+   true
+  ],
+  [
+   "eth+bonds+altfees+fearcurve+mergers",
+   91.2,
+   20.0,
+   32.5,
+   97,
+   true
+  ],
+  [
+   "eth+nasdaq+altfees+fearcurve+oilcurve",
+   91.2,
+   20.0,
+   32.5,
+   96,
+   true
+  ],
+  [
+   "bot+carry+altfees+coinhold+fearcurve+calmsp",
+   91.2,
+   20.0,
+   32.5,
+   94,
+   true
+  ],
+  [
+   "eth+bonds+dips+carry+fearcurve+oilcurve",
+   91.0,
+   20.0,
+   32.5,
+   97,
+   true
+  ],
+  [
+   "eth+bondtrend+carry+altfees+fearcurve+oilcurve",
+   90.9,
+   20.0,
+   32.5,
+   96,
+   true
+  ],
+  [
+   "eth+nasdaq+carry+fearcurve+oilcurve",
+   90.9,
+   20.0,
+   32.5,
+   61,
+   true
+  ],
+  [
+   "eth+carry+coinhold+oilcurve+mergers",
+   90.9,
+   20.0,
+   32.5,
+   64,
+   true
+  ],
+  [
+   "eth+goldtrend+carry+coinhold+oilcurve+calmsp",
+   90.8,
+   20.0,
+   32.5,
+   69,
+   true
+  ],
+  [
+   "eth+dips+altfees+coinhold+fearcurve+trendfunds",
+   90.8,
+   20.0,
+   32.5,
+   118,
+   true
+  ],
+  [
+   "eth+bonds+carry+fearcurve+mergers",
+   90.8,
+   20.0,
+   32.5,
+   62,
+   true
+  ],
+  [
+   "eth+bonds+dips+altfees+fearcurve+mergers",
+   90.8,
+   20.0,
+   32.5,
+   124,
+   true
+  ],
+  [
+   "eth+nasdaq+bonds+coinhold+fearcurve+oilcurve",
+   90.7,
+   20.0,
+   32.5,
+   78,
+   true
+  ],
+  [
+   "eth+bonds+carry+balanced+fearcurve+monthturn",
+   90.7,
+   20.0,
+   32.5,
+   74,
+   true
+  ],
+  [
+   "bot+bonds+altfees+coinhold+fearcurve+calmsp",
+   90.5,
+   20.0,
+   32.5,
+   105,
+   true
+  ],
+  [
+   "eth+goldtrend+altfees+coinhold+fearcurve+calmsp",
+   90.5,
+   20.0,
+   32.5,
+   96,
+   true
+  ],
+  [
+   "eth+dips+carry+coinhold+fearcurve+mergers",
+   90.4,
+   20.0,
+   32.5,
+   83,
+   true
+  ],
+  [
+   "eth+goldtrend+carry+altfees+fearcurve+oilcurve",
+   90.4,
+   20.0,
+   32.5,
+   99,
+   true
+  ],
+  [
+   "eth+nasdaq+bonds+altfees+fearcurve+oilcurve",
+   90.2,
+   20.0,
+   32.5,
+   108,
+   true
+  ],
+  [
+   "eth+bondtrend+altfees+coinhold+fearcurve+mergers",
+   90.2,
+   20.0,
+   32.5,
+   93,
+   true
+  ],
+  [
+   "eth+goldtrend+altfees+fearcurve+oilcurve+monthturn",
+   90.2,
+   20.0,
+   32.5,
+   111,
+   true
+  ],
+  [
+   "eth+carry+altfees+fearcurve+oilcurve",
+   90.1,
+   20.0,
+   32.5,
+   93,
+   true
+  ],
+  [
+   "eth+nasdaq+bonds+altfees+oilcurve+monthturn",
+   90.0,
+   20.0,
+   32.5,
+   120,
+   true
+  ],
+  [
+   "eth+carry+coinhold+fearcurve+trendfunds",
+   90.0,
+   20.0,
+   32.5,
+   56,
+   true
+  ],
+  [
+   "eth+bondtrend+altfees+sectors+fearcurve+oilcurve",
+   90.0,
+   20.0,
+   32.5,
+   103,
+   true
+  ],
+  [
+   "eth+nasdaq+bonds+carry+fearcurve+oilcurve",
+   89.9,
+   20.0,
+   32.5,
+   73,
+   true
+  ],
+  [
+   "eth+dips+carry+coinhold+fearcurve+trendfunds",
+   89.9,
+   20.0,
+   32.5,
+   83,
+   true
+  ],
+  [
+   "eth+nasdaq+carry+altfees+fearcurve+oilcurve",
+   89.9,
+   20.0,
+   32.5,
+   96,
+   true
+  ],
+  [
+   "eth+nasdaq+coinhold+fearcurve+oilcurve+monthturn",
+   89.9,
+   20.0,
+   32.5,
+   78,
+   true
+  ],
+  [
+   "eth+bonds+fearcurve+monthturn+calmsp",
+   89.9,
+   20.0,
+   32.5,
+   73,
+   true
+  ],
+  [
+   "eth+bonds+dips+overnight+fearcurve+monthturn",
+   89.9,
+   20.0,
+   32.5,
+   353,
+   true
+  ],
+  [
+   "eth+bonds+coinhold+sectors+fearcurve+mergers",
+   89.9,
+   20.0,
+   32.5,
+   74,
+   true
+  ],
+  [
+   "eth+bonds+dips+carry+fearcurve+mergers",
+   89.9,
+   20.0,
+   32.5,
+   89,
+   true
+  ],
+  [
+   "eth+carry+coinhold+fearcurve+monthturn+mergers",
+   89.9,
+   20.0,
+   32.5,
+   67,
+   true
+  ],
+  [
+   "eth+goldtrend+carry+fearcurve+oilcurve+monthturn",
+   89.8,
+   20.0,
+   32.5,
+   76,
+   true
+  ],
+  [
+   "bot+carry+coinhold+sectors+fearcurve+monthturn",
+   89.8,
+   20.0,
+   32.5,
+   77,
+   true
+  ],
+  [
+   "eth+altfees+overnight+fearcurve+oilcurve+monthturn",
+   89.8,
+   20.0,
+   32.5,
+   357,
+   true
+  ],
+  [
+   "eth+carry+overnight+fearcurve+oilcurve+monthturn",
+   89.7,
+   20.0,
+   32.5,
+   322,
+   true
+  ],
+  [
+   "eth+bondtrend+carry+coinhold+oilcurve+mergers",
+   89.7,
+   20.0,
+   32.5,
+   67,
+   true
+  ],
+  [
+   "eth+bondtrend+carry+sectors+fearcurve+oilcurve",
+   89.6,
+   20.0,
+   32.5,
+   68,
+   true
+  ],
+  [
+   "eth+carry+altfees+coinhold+oilcurve+calmsp",
+   89.6,
+   20.0,
+   32.5,
+   99,
+   true
+  ],
+  [
+   "eth+bondtrend+altfees+volprem+fearcurve+oilcurve",
+   89.6,
+   20.0,
+   32.5,
+   103,
+   true
+  ],
+  [
+   "eth+goldtrend+carry+coinhold+fearcurve+calmsp",
+   89.6,
+   20.0,
+   32.5,
+   62,
+   true
+  ],
+  [
+   "eth+bondtrend+altfees+sectors+oilcurve+monthturn",
+   89.4,
+   20.0,
+   32.5,
+   114,
+   true
+  ],
+  [
+   "eth+bonds+dips+altfees+oilcurve+monthturn",
+   89.4,
+   20.0,
+   32.5,
+   144,
+   true
+  ],
+  [
+   "bonds+altfees+coinhold+sectors+fearcurve+monthturn",
+   67.0,
+   17.1,
+   27.5,
+   71,
+   true
+  ],
+  [
+   "bonds+bondtrend+altfees+coinhold+fearcurve+monthturn",
+   66.8,
+   19.6,
+   31.8,
+   67,
+   true
+  ],
+  [
+   "bonds+carry+coinhold+sectors+fearcurve+monthturn",
+   66.2,
+   17.1,
+   27.5,
+   36,
+   false
+  ],
+  [
+   "bonds+rotation+altfees+coinhold+fearcurve+monthturn",
+   66.2,
+   19.5,
+   31.5,
+   66,
+   true
+  ],
+  [
+   "bonds+bondtrend+carry+coinhold+fearcurve+monthturn",
+   66.0,
+   19.4,
+   31.3,
+   32,
+   false
+  ],
+  [
+   "bonds+rotation+carry+coinhold+fearcurve+monthturn",
+   65.4,
+   18.9,
+   30.5,
+   32,
+   false
+  ],
+  [
+   "bondtrend+dips+altfees+coinhold+fearcurve+monthturn",
+   62.8,
+   19.7,
+   31.9,
+   83,
+   true
+  ],
+  [
+   "altfees+coinhold+sectors+fearcurve+monthturn",
+   62.2,
+   16.6,
+   26.6,
+   59,
+   true
+  ],
+  [
+   "bondtrend+dips+carry+coinhold+fearcurve+monthturn",
+   62.0,
+   19.1,
+   30.9,
+   48,
+   false
+  ],
+  [
+   "carry+altfees+coinhold+sectors+fearcurve+monthturn",
+   62.0,
+   16.2,
+   25.9,
+   59,
+   true
+  ],
+  [
+   "carry+coinhold+sectors+fearcurve+monthturn",
+   61.5,
+   15.9,
+   25.4,
+   24,
+   false
+  ],
+  [
+   "altfees+coinhold+oilcurve+monthturn",
+   61.4,
+   16.9,
+   27.0,
+   60,
+   true
+  ],
+  [
+   "carry+altfees+coinhold+oilcurve+monthturn",
+   61.2,
+   16.9,
+   27.1,
+   61,
+   true
+  ],
+  [
+   "carry+coinhold+oilcurve+monthturn",
+   60.6,
+   17.0,
+   27.2,
+   26,
+   false
+  ],
+  [
+   "dips+altfees+coinhold+sectors+fearcurve+monthturn",
+   59.9,
+   15.8,
+   25.2,
+   86,
+   true
+  ],
+  [
+   "bonds+altfees+coinhold+volprem+oilcurve+monthturn",
+   59.9,
+   19.2,
+   31.1,
+   79,
+   true
+  ],
+  [
+   "dips+altfees+coinhold+oilcurve+monthturn",
+   59.6,
+   16.9,
+   27.0,
+   88,
+   true
+  ],
+  [
+   "dips+carry+altfees+coinhold+oilcurve+monthturn",
+   59.3,
+   16.9,
+   27.1,
+   88,
+   true
+  ],
+  [
+   "dips+carry+coinhold+sectors+fearcurve+monthturn",
+   59.1,
+   15.8,
+   25.2,
+   52,
+   true
+  ],
+  [
+   "bonds+dips+altfees+coinhold+oilcurve+monthturn",
+   59.1,
+   19.2,
+   31.1,
+   99,
+   true
+  ],
+  [
+   "bonds+carry+coinhold+volprem+oilcurve+monthturn",
+   59.1,
+   19.4,
+   31.3,
+   45,
+   false
+  ],
+  [
+   "bonds+altfees+coinhold+oilcurve+monthturn",
+   59.0,
+   19.2,
+   31.1,
+   72,
+   true
+  ],
+  [
+   "dips+carry+coinhold+oilcurve+monthturn",
+   58.8,
+   17.0,
+   27.2,
+   53,
+   true
+  ],
+  [
+   "bonds+carry+altfees+coinhold+oilcurve+monthturn",
+   58.7,
+   19.3,
+   31.2,
+   72,
+   true
+  ],
+  [
+   "bonds+dips+altfees+coinhold+fearcurve+monthturn",
+   58.5,
+   20.0,
+   32.5,
+   91,
+   true
+  ],
+  [
+   "bonds+dips+carry+coinhold+oilcurve+monthturn",
+   58.3,
+   19.4,
+   31.3,
+   65,
+   true
+  ],
+  [
+   "altfees+coinhold+volprem+oilcurve+monthturn",
+   58.3,
+   16.9,
+   27.0,
+   68,
+   true
+  ],
+  [
+   "bonds+carry+coinhold+oilcurve+monthturn",
+   58.2,
+   19.4,
+   31.3,
+   37,
+   false
+  ],
+  [
+   "carry+altfees+coinhold+volprem+oilcurve+monthturn",
+   58.0,
+   16.9,
+   27.1,
+   68,
+   true
+  ],
+  [
+   "bonds+dips+carry+coinhold+fearcurve+monthturn",
+   57.7,
+   20.0,
+   32.5,
+   57,
+   true
+  ],
+  [
+   "carry+coinhold+volprem+oilcurve+monthturn",
+   57.5,
+   17.0,
+   27.2,
+   33,
+   false
+  ],
+  [
+   "bonds+altfees+coinhold+overnight+fearcurve+monthturn",
+   56.8,
+   15.6,
+   24.8,
+   316,
+   true
+  ],
+  [
+   "bonds+bondtrend+dips+coinhold+fearcurve+monthturn",
+   56.7,
+   16.3,
+   26.1,
+   59,
+   true
+  ],
+  [
+   "bonds+carry+coinhold+overnight+fearcurve+monthturn",
+   56.1,
+   15.1,
+   23.9,
+   281,
+   true
+  ],
+  [
+   "bonds+altfees+coinhold+fearcurve+monthturn+calmsp",
+   55.7,
+   16.0,
+   25.6,
+   64,
+   true
+  ],
+  [
+   "bonds+altfees+coinhold+fearcurve+calmsp",
+   55.6,
+   16.7,
+   26.7,
+   52,
+   true
+  ],
+  [
+   "bonds+coinhold+sectors+fearcurve+monthturn",
+   55.4,
+   17.1,
+   27.5,
+   36,
+   false
+  ],
+  [
+   "bonds+carry+altfees+coinhold+fearcurve+calmsp",
+   55.4,
+   16.7,
+   26.7,
+   53,
+   true
+  ],
+  [
+   "bonds+carry+coinhold+fearcurve+monthturn+calmsp",
+   55.0,
+   16.0,
+   25.6,
+   29,
+   false
+  ],
+  [
+   "bonds+carry+coinhold+fearcurve+calmsp",
+   54.9,
+   16.7,
+   26.7,
+   18,
+   false
+  ],
+  [
+   "bonds+rotation+coinhold+fearcurve+monthturn",
+   54.6,
+   19.6,
+   31.8,
+   31,
+   false
+  ],
+  [
+   "bonds+altfees+coinhold+volprem+fearcurve+calmsp",
+   54.5,
+   19.8,
+   32.1,
+   60,
+   true
+  ],
+  [
+   "nasdaq+altfees+coinhold+oilcurve+monthturn",
+   54.3,
+   16.9,
+   27.0,
+   64,
+   true
+  ],
+  [
+   "bonds+dips+altfees+coinhold+fearcurve+calmsp",
+   54.1,
+   16.5,
+   26.3,
+   80,
+   true
+  ],
+  [
+   "nasdaq+carry+altfees+coinhold+oilcurve+monthturn",
+   54.0,
+   16.9,
+   27.1,
+   64,
+   true
+  ],
+  [
+   "nasdaq+bonds+altfees+coinhold+fearcurve+monthturn",
+   53.8,
+   20.0,
+   32.5,
+   67,
+   true
+  ],
+  [
+   "bonds+carry+coinhold+volprem+fearcurve+calmsp",
+   53.8,
+   19.8,
+   32.1,
+   25,
+   false
+  ],
+  [
+   "dips+altfees+coinhold+volprem+oilcurve+monthturn",
+   53.7,
+   16.9,
+   27.0,
+   95,
+   true
+  ],
+  [
+   "bondtrend+altfees+coinhold+sectors+fearcurve+monthturn",
+   53.6,
+   16.0,
+   25.6,
+   62,
+   true
+  ],
+  [
+   "bonds+altfees+coinhold+volprem+fearcurve+monthturn",
+   53.6,
+   20.0,
+   32.5,
+   71,
+   true
+  ],
+  [
+   "nasdaq+carry+coinhold+oilcurve+monthturn",
+   53.5,
+   17.0,
+   27.2,
+   29,
+   false
+  ],
+  [
+   "nasdaq+bonds+altfees+coinhold+oilcurve+monthturn",
+   53.4,
+   19.2,
+   31.1,
+   75,
+   true
+  ],
+  [
+   "bonds+dips+carry+coinhold+fearcurve+calmsp",
+   53.3,
+   16.5,
+   26.3,
+   45,
+   false
+  ],
+  [
+   "bonds+altfees+coinhold+fearcurve+oilcurve+monthturn",
+   53.2,
+   13.2,
+   20.7,
+   72,
+   true
+  ],
+  [
+   "dips+altfees+coinhold+fearcurve+oilcurve+monthturn",
+   53.1,
+   11.3,
+   17.6,
+   88,
+   true
+  ],
+  [
+   "nasdaq+bonds+carry+coinhold+fearcurve+monthturn",
+   53.1,
+   20.0,
+   32.5,
+   32,
+   false
+  ],
+  [
+   "dips+carry+coinhold+volprem+oilcurve+monthturn",
+   53.0,
+   17.0,
+   27.2,
+   60,
+   true
+  ],
+  [
+   "bondtrend+carry+coinhold+sectors+fearcurve+monthturn",
+   52.9,
+   15.4,
+   24.5,
+   27,
+   false
+  ],
+  [
+   "bonds+carry+coinhold+volprem+fearcurve+monthturn",
+   52.9,
+   20.0,
+   32.5,
+   37,
+   false
+  ],
+  [
+   "altfees+coinhold+fearcurve+oilcurve+monthturn",
+   52.8,
+   11.3,
+   17.6,
+   60,
+   true
+  ],
+  [
+   "nasdaq+bonds+carry+coinhold+oilcurve+monthturn",
+   52.7,
+   19.4,
+   31.3,
+   40,
+   false
+  ],
+  [
+   "carry+altfees+coinhold+overnight+fearcurve+monthturn",
+   52.6,
+   19.1,
+   31.0,
+   304,
+   false
+  ],
+  [
+   "carry+altfees+coinhold+fearcurve+oilcurve+monthturn",
+   52.5,
+   11.3,
+   17.6,
+   61,
+   true
+  ],
+  [
+   "altfees+coinhold+fearcurve+calmsp",
+   52.5,
+   15.0,
+   23.7,
+   41,
+   false
+  ],
+  [
+   "bonds+carry+coinhold+fearcurve+oilcurve+monthturn",
+   52.5,
+   13.3,
+   20.9,
+   37,
+   false
+  ],
+  [
+   "dips+carry+coinhold+fearcurve+oilcurve+monthturn",
+   52.4,
+   11.4,
+   17.8,
+   53,
+   true
+  ],
+  [
+   "nasdaq+bonds+altfees+coinhold+fearcurve+calmsp",
+   52.4,
+   19.0,
+   30.7,
+   56,
+   true
+  ],
+  [
+   "nasdaq+altfees+coinhold+volprem+oilcurve+monthturn",
+   52.4,
+   16.9,
+   27.0,
+   71,
+   true
+  ],
+  [
+   "bonds+altfees+coinhold+fearcurve+monthturn",
+   52.2,
+   20.0,
+   32.5,
+   64,
+   true
+  ],
+  [
+   "carry+altfees+coinhold+fearcurve+calmsp",
+   52.2,
+   15.0,
+   23.7,
+   41,
+   false
+  ],
+  [
+   "bondtrend+altfees+coinhold+oilcurve+monthturn",
+   52.2,
+   13.0,
+   20.4,
+   63,
+   true
+  ],
+  [
+   "carry+coinhold+overnight+fearcurve+monthturn",
+   52.1,
+   18.6,
+   30.1,
+   269,
+   true
+  ],
+  [
+   "bonds+bondtrend+coinhold+volprem+fearcurve+monthturn",
+   52.1,
+   16.7,
+   26.7,
+   39,
+   false
+  ],
+  [
+   "carry+coinhold+fearcurve+oilcurve+monthturn",
+   52.0,
+   11.4,
+   17.8,
+   26,
+   false
+  ],
+  [
+   "altfees+coinhold+volprem+fearcurve+oilcurve+monthturn",
+   52.0,
+   11.3,
+   17.6,
+   68,
+   true
+  ],
+  [
+   "bonds+dips+coinhold+sectors+fearcurve+monthturn",
+   52.0,
+   17.4,
+   27.9,
+   63,
+   true
+  ],
+  [
+   "bondtrend+carry+altfees+coinhold+oilcurve+monthturn",
+   51.9,
+   13.0,
+   20.5,
+   64,
+   true
+  ],
+  [
+   "carry+coinhold+fearcurve+calmsp",
+   51.8,
+   15.0,
+   23.7,
+   6,
+   false
+  ],
+  [
+   "nasdaq+bonds+carry+coinhold+fearcurve+calmsp",
+   51.6,
+   19.0,
+   30.7,
+   21,
+   false
+  ],
+  [
+   "nasdaq+carry+coinhold+volprem+oilcurve+monthturn",
+   51.6,
+   17.0,
+   27.2,
+   36,
+   false
+  ],
+  [
+   "bonds+carry+coinhold+fearcurve+monthturn",
+   51.5,
+   20.0,
+   32.5,
+   29,
+   false
+  ],
+  [
+   "bondtrend+carry+coinhold+oilcurve+monthturn",
+   51.5,
+   13.1,
+   20.6,
+   28,
+   false
+  ],
+  [
+   "bondtrend+carry+altfees+coinhold+fearcurve+monthturn",
+   51.3,
+   20.0,
+   32.5,
+   56,
+   true
+  ],
+  [
+   "bondtrend+altfees+coinhold+fearcurve+monthturn",
+   51.2,
+   20.0,
+   32.5,
+   55,
+   true
+  ],
+  [
+   "carry+coinhold+volprem+fearcurve+oilcurve+monthturn",
+   51.2,
+   11.4,
+   17.8,
+   33,
+   false
+  ],
+  [
+   "bondtrend+dips+altfees+coinhold+oilcurve+monthturn",
+   51.0,
+   13.0,
+   20.4,
+   91,
+   true
+  ],
+  [
+   "bondtrend+carry+coinhold+fearcurve+monthturn",
+   51.0,
+   20.0,
+   32.5,
+   20,
+   false
+  ],
+  [
+   "coinhold+sectors+fearcurve+monthturn",
+   51.0,
+   16.6,
+   26.6,
+   24,
+   false
+  ],
+  [
+   "dips+altfees+coinhold+fearcurve+calmsp",
+   51.0,
+   15.4,
+   24.5,
+   68,
+   true
+  ],
+  [
+   "altfees+coinhold+fearcurve+monthturn+calmsp",
+   50.9,
+   16.1,
+   25.6,
+   52,
+   true
+  ],
+  [
+   "dips+altfees+coinhold+fearcurve+monthturn",
+   50.9,
+   20.0,
+   32.5,
+   80,
+   true
+  ],
+  [
+   "nasdaq+dips+altfees+coinhold+oilcurve+monthturn",
+   50.8,
+   18.0,
+   28.9,
+   91,
+   true
+  ],
+  [
+   "bonds+dips+coinhold+fearcurve+monthturn",
+   50.7,
+   20.0,
+   32.5,
+   56,
+   true
+  ],
+  [
+   "dips+carry+altfees+coinhold+fearcurve+calmsp",
+   50.7,
+   15.3,
+   24.3,
+   68,
+   true
+  ],
+  [
+   "carry+altfees+coinhold+fearcurve+monthturn+calmsp",
+   50.7,
+   15.2,
+   24.0,
+   53,
+   true
+  ],
+  [
+   "bonds+altfees+coinhold+balanced+fearcurve+monthturn",
+   50.4,
+   19.6,
+   31.7,
+   64,
+   true
+  ],
+  [
+   "bondtrend+dips+carry+coinhold+oilcurve+monthturn",
+   50.3,
+   13.1,
+   20.6,
+   56,
+   true
+  ],
+  [
+   "bonds+bondtrend+altfees+coinhold+oilcurve+monthturn",
+   50.3,
+   13.4,
+   21.1,
+   75,
+   true
+  ],
+  [
+   "dips+carry+coinhold+fearcurve+calmsp",
+   50.2,
+   15.3,
+   24.3,
+   33,
+   false
+  ],
+  [
+   "nasdaq+altfees+coinhold+fearcurve+oilcurve+monthturn",
+   50.2,
+   11.3,
+   17.6,
+   64,
+   true
+  ]
+ ]
+}
