@@ -43,14 +43,14 @@ def gold(out, pool):
         r = TD.get(url)
         files += [x["path"] for x in r.json()]
         url = r.links.get("next", {}).get("url")
-    files = [f for f in files if f.endswith(".parquet") and "2015" <= re.search(r"_(\d{4})-\d\d-\d\d_to", f)[1] <= "2025"]
+    files = [f for f in files if f.endswith(".parquet") and "2015-01-01" <= re.search(r"_(\d{4}-\d\d-\d\d)_to", f)[1] < str(SD.END.date())]
     d = pd.concat(pool.map(lambda f: pd.read_parquet(io.BytesIO(TD.get(f"{TD.HF}/datasets/bunqi/OANDA_XAUUSD_Gold/resolve/main/{f}").content)), files))
     SD.save(out, "XAUUSD", "Gold", pd.DataFrame(dict(t=pd.to_datetime(d.time.to_numpy(), unit="s"), o=d.open.to_numpy(), h=d.high.to_numpy(), l=d.low.to_numpy(), c=d.close.to_numpy())))
 
 
 def funds(out):
     for s in FUNDS:
-        j = TD.get(TD.ALPACA, params=dict(symbols=s, timeframe="1Day", start="2016-01-01", end="2025-12-31", limit=10000, adjustment="all", feed="sip"), headers=TD.KEYS).json()
+        j = TD.get(TD.ALPACA, params=dict(symbols=s, timeframe="1Day", start="2016-01-01", end=str((SD.END - pd.Timedelta(days=1)).date()), limit=10000, adjustment="all", feed="sip"), headers=TD.KEYS).json()
         d = pd.DataFrame(j["bars"][s])
         assert not j.get("next_page_token")
         d["t"] = pd.to_datetime(d.t).dt.tz_localize(None).dt.normalize()

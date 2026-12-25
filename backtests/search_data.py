@@ -58,9 +58,8 @@ def cfd(out, pool):
             save(out, short, group, pd.DataFrame(dict(t=pd.to_datetime(d.time.to_numpy(), unit="s"), o=d.open.to_numpy(), h=d.high.to_numpy(), l=d.low.to_numpy(), c=d.close.to_numpy())))
 
 
-def coins(out, pool):
-    new = [Path(n).stem for n in tarfile.open(H4).getnames() if "coin" in n and n.endswith(".npz")]
-    for coin in COINS + new:
+def coins(out, pool, names=None):
+    for coin in names or COINS + [Path(n).stem for n in tarfile.open(H4).getnames() if "coin" in n and n.endswith(".npz")]:
         if (out / "sealed" / f"{coin}.npz").exists() or coin == "BTC":
             continue
         x = CD.get(f"{CD.BASE}?prefix=data/spot/monthly/klines/{coin}USDT/1h/").decode()

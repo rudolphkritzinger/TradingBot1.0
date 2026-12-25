@@ -57,10 +57,8 @@ def one(sym):
     return sym, d.drop_duplicates("t").set_index("t"), r
 
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True, type=Path)
-    out = ap.parse_args().out
+def fetch(out):
+    """Every coin up to the month LAST."""
     out.mkdir(parents=True, exist_ok=True)
     syms = [s for s in (p.split("/")[-2] for p in listing(f"{ROOT}/klines/")) if re.fullmatch(r"[A-Z0-9]+USDT", s)]
     print(len(syms), "contracts", flush=True)
@@ -70,3 +68,9 @@ if __name__ == "__main__":
         pd.DataFrame({s: d[k] for s, d, _ in got}).sort_index()[:LAST].to_pickle(out / f"{k}.pkl")
     pd.DataFrame({s: r for s, _, r in got if r is not None}).sort_index()[:LAST].to_pickle(out / "fee.pkl")
     print(len(got), "coins with prices,", sum(r is not None for *_, r in got), "with fees")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True, type=Path)
+    fetch(ap.parse_args().out)
