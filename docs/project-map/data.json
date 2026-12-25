@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "teams-of-strong-company-groups-without-coins",
+   "name": "Teams of strong company groups, without coins",
+   "market": "Many markets",
+   "grade": "drop",
+   "step": 4,
+   "text": "Missed its one check on 2013-2025: 5.4% a year above cash, against 9.8% for holding at the same drop.",
+   "src": [
+    [
+     "2026-12-25_Search_Round8.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round8.md"
+    ]
+   ]
+  },
+  {
    "id": "tokyo-payday-dollars",
    "name": "Tokyo payday dollars",
    "market": "Currencies",
@@ -4426,6 +4440,57 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round8",
+   "branch": "ideas",
+   "idea": [
+    "teams-of-strong-company-groups-without-coins"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 8: strong companies and 35 years of prices",
+   "text": "You asked for a bot around strong funds, such as one with the fastest-growing companies. We tested nine such ideas on groups of US companies as they were known at the time, without coins. One team beat holding easily on 1990 to 2012, then missed its one check on 2013 to 2025: 5.4% a year above cash, against 9.8% for holding at the same worst drop.",
+   "src": [
+    [
+     "2026-12-25_Search_Round8.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round8.md"
+    ],
+    [
+     "2026-12-25_Search_Round8_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round8_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round7",
+    "search-workflow",
+    "faq-best-funds"
+   ],
+   "tags": "ETF growth momentum quality SPMO QQQ industries Fed FOMC Fama French long history"
+  },
+  {
+   "id": "faq-best-funds",
+   "branch": "faq",
+   "faq": "other",
+   "type": "topic",
+   "date": "2026-12-25",
+   "title": "Which kinds of funds did best, and can we build a bot around them?",
+   "text": "It keeps swapping. From 1990 to 2012 the strongest small stocks did best and the fastest-growing companies did worst. From 2013 to 2025 the Nasdaq did best, and the strongest small stocks fell to last. So picking the last winner is not an edge. Holding only in uptrends helped in the long crashes of 2000 and 2008, but it lost to simply holding after 2012.",
+   "src": [
+    [
+     "2026-12-25_Search_Round8.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round8.md"
+    ]
+   ],
+   "rel": [
+    "search-round8"
+   ],
+   "tags": "ETF growth stocks momentum Nasdaq SPMO hindsight"
+  },
+  {
    "id": "search-round7",
    "branch": "ideas",
    "idea": [
@@ -4751,7 +4816,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Seven rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Eight rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
