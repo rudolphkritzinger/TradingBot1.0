@@ -234,6 +234,12 @@
    "idea": "Sell gold in the London morning, buy back at the 15:00 price-setting. These rows are 2017 to 2025; 2006 to 2016 was scored too.",
    "grade": "Drop",
    "grade_note": "Lost in 8 of 9 years since 2017"
+  },
+  "2026-12-25_MULTI_TRANSFER_v1": {
+   "order": 37,
+   "idea": "Does the Bitcoin bot's strategy work elsewhere? Its exact rules on 204 markets in 21 groups, plus 7 similar versions for the 3 groups that looked good up to 2022. Judged on 2023 to 2025.",
+   "grade": "Drop",
+   "grade_note": "No group passed on 2023-2025, and markets that were improving did not stay better"
   }
  }
 }

@@ -7,8 +7,8 @@ unless it links to a source.
 **In plain words:** we hold auditions. Lots of ideas try out on old prices. The best three sing once for judges who have never heard them. The survivors
 then perform live every week, on paper. The ones that keep doing well join one band.
 
-**Status:** design only. Nothing runs until the test on other markets has reported
-([plan](https://github.com/rudolphkritzinger/tradingbot1.0/blob/claude/project-thread-2bizbr/results/plans/2026-12-25_Transfer_v1_plan.md)).
+**Status:** design only. The test on other markets has reported: none of 21 groups passed, so it adds no idea to the race
+([result](../results/2026-12-25_Transfer_v1.md)).
 
 | Step | Prices | What comes out |
 |---|---|---|
@@ -89,7 +89,7 @@ trades in total, and only 1 across Bitcoin and US500 (project doc, Step 1). ETH 
 - The Bitcoin demo bot stays on its own account, untouched, until its verdict.
 
 ## Who could race first
-Decided after the test on other markets reports. Expected time to 100 trades is the main problem:
+The test on other markets added no candidate. Expected time to 100 trades is the main problem:
 
 | Idea | Trades a year | Years to 100 trades | Before it can race |
 |---|---|---|---|

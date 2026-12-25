@@ -7,6 +7,12 @@
    ],
    "seen": "f32e6c3d5a0a"
   },
+  "2026-12-25 | The Bitcoin bot's exact rules on 204": {
+   "map": [
+    "transfer"
+   ],
+   "seen": "513a7e60d2c7"
+  },
   "2026-12-25 | Calm markets, the one 2026 check": {
    "map": [
     "calm-2026"

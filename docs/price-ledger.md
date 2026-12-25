@@ -26,7 +26,7 @@ used it for trend ideas.** From 1 January 2027 every new week is fresh.
 | Germany 30, US 30, US tech, daily | 2018 to 2025 | 2026 | [Niche tests](../results/2026-12-15_Niche_v1.md) |
 | 28 futures markets, daily | 2000 to 2023 | From April 2024, for slow trend ideas | [Plan](../results/plans/2026-12-23_MultiMarketTrend_v1_plan.md) |
 | US stocks | 2016 to 2025 | 2026, not downloaded | [Stock picker](../results/2026-12-23_StockPicker_Test1.md), [stock trend](../results/2026-12-23_StockTrend_v1.md) |
-| **Being used now:** other metals, energy, farm goods, indices, currencies, bonds, newer coins, 140 stocks | Up to 2022 for picking, 2023 to 2025 for one check, trend ideas only | 2026, not downloaded | [Plan](https://github.com/rudolphkritzinger/tradingbot1.0/blob/claude/project-thread-2bizbr/results/plans/2026-12-25_Transfer_v1_plan.md), to update when it reports |
+| Other metals, energy, farm goods, indices, currencies, bonds, 10 newer coins, 140 US stocks (4-hour bars) | 2005 to 2025 (coins 2019 on, stocks 2016 on), trend ideas only | 2026, not downloaded | The Bitcoin rules on 21 groups; 2023 to 2025 opened once on 2026-12-25 ([result](../results/2026-12-25_Transfer_v1.md), [plan](../results/plans/2026-12-25_Transfer_v1_plan.md)) |
 
 ## Rules
 1. An idea opens a sealed set once, with its settings locked. No second look, whatever the result.
