@@ -224,7 +224,11 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 
 - **Three grades for research ideas** (since 2026-12-23; the rule is in the project doc, Step 6). **Drop:** closed. **Potential:** makes money after
   costs, beats 80% or more of random versions, at least half of its neighbours make money, 30+ trades; it gets one round of refining, with a reason
+<<<<<<< HEAD
   for each change. **Candidate:** passes the strict bar on prices it was not refined on, then demo. All past tests: 0 Candidate, 17 Potential,
+=======
+  for each change. **Candidate:** passes the strict bar on prices it was not refined on, then demo. All past tests: 0 Candidate, 16 Potential,
+>>>>>>> 2a8eb4bb5089ab12218c15f440c3dd529e32ef88
   34 Drop ([grades](results/2026-12-23_Three_Grades_regrade.md), updated after the [gap fade](results/2026-12-23_US500_GapFade_v2.md), [noise band](results/2026-12-24_US500_NoiseBand_v2.md) and [Bitcoin Mondays](results/2026-12-24_BTC_Mondays_v2.md) checks, the [pattern ideas](results/2026-12-24_Pattern_round1.md), [Tokyo v2](results/2026-12-24_TokyoFix_v2.md), the [gold round](results/2026-12-24_Gold_round1.md) the [other markets](results/2026-12-25_Transfer_v1.md) [search round 1](results/2026-12-25_Search_Round1.md) [round 2](results/2026-12-25_Search_Round2.md), the [raw materials round](results/2026-12-25_Raw_Materials_v2.md), [round 3](results/2026-12-25_Search_Round3.md), [round 4](results/2026-12-25_Search_Round4.md), [round 5](results/2026-12-25_Search_Round5.md), [round 6](results/2026-12-25_Search_Round6.md), [round 7](results/2026-12-25_Search_Round7.md) and [round 8](results/2026-12-25_Search_Round8.md)). The demo pass bar, risk limits and live block are unchanged.
 - **Research pause:** ended 2026-12-22, when the BTC bot started on demo. Research carries on during the demo test. No test runs
   until Rudolph has seen its plan.

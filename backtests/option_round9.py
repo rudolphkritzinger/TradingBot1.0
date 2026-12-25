@@ -36,7 +36,11 @@ class Market:
     def __init__(self, a, span):
         years = range(int(str(np.datetime64(span[0], "D"))[:4]), int(str(np.datetime64(span[1] - 1, "D"))[:4]) + 1)
         q = pd.concat([pd.read_parquet(a.opt / f"spy_{'a' if y < 2020 else 'b'}_{y}.parquet") for y in years])
-        q = q[(q.day >= span[0]) & (q.day < span[1])]
+        # plain (unadjusted) price for pay-outs, total return for the yardstick and the signals
+        p = pd.concat([pd.read_pickle(f) for f in sorted(a.opt.glob("spot_a_*.pkl"))])
+        r = pd.read_pickle(a.opt / "spy_raw.pkl")
+        self.spot = pd.concat([p[p.index < r.index[0]], r])
+        q = q[(q.day >= span[0]) & (q.day < span[1]) & q.day.isin(self.spot.index)]      # one file has quotes on a day the market was closed
         self.days = np.unique(q.day)
         self.by_day = {d: g for d, g in q.groupby("day")}
         k = q.exp.to_numpy(np.int64) * 10 ** 8 + np.round(q.strike.to_numpy(float) * 100).astype(np.int64) * 10 + q.put.to_numpy(np.int64)
@@ -47,10 +51,6 @@ class Market:
         for i, j in zip(cut[:-1], cut[1:]):
             o = np.argsort(k[i:j])
             self.mid[day[i]] = (k[i:j][o], mid[i:j][o])
-        # plain (unadjusted) price for pay-outs, total return for the yardstick and the signals
-        p = pd.concat([pd.read_pickle(f) for f in sorted(a.opt.glob("spot_a_*.pkl"))])
-        r = pd.read_pickle(a.opt / "spy_raw.pkl")
-        self.spot = pd.concat([p[p.index < r.index[0]], r])
         m = pd.read_pickle(a.long / "market.pkl").RF
         self.cash = pd.Series(m.to_numpy(), m.index.to_numpy().astype("datetime64[D]").astype(int))
         z = np.load(a.data / "sealed" / "VIX.npz") if (a.data / "sealed" / "VIX.npz").exists() else np.load(a.data / "sealed" / "extra" / "VIX.npz")
