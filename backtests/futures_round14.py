@@ -25,6 +25,7 @@ PLAYERS = dict(scarce=("scarce against plentiful materials", RAW, (250, 120, 375
                calm=("calm-tailed against lottery-like materials", RAW, (250, 120, 375)), cheap=("cheap against expensive materials", RAW, (5, 4, 6)), rates=("high against low interest currencies", MONEY, (60, 20, 120)),
                fxcheap=("cheap against expensive currencies", MONEY, (5, 4, 6)))
 YEAR, LEAST, TOP = 261, 6, 20.0
+OPENED, EXTRA = "2026-12-25", None                                  # EXTRA: more lines for the check of a partner, given by a later round
 STAR, PARTNER, CHECK = 0.0, (.7, .5, .5), (.5, .35)                    # gain for the risk: a star; a partner, at double costs, middle neighbour; the check, at double costs
 
 
@@ -190,7 +191,7 @@ def main():
             print("  best by neighbours", short(r))
         for r in locked:
             print("LOCKED", short(r))
-        FOUND.write_text(json.dumps(dict(plan=PLAN, years="1990 to 2009", hold_sp500=dict(zip(("growth", "drop", "size"), fit(sp)), pay=pay(sp)), players={f"{p} {s}": dict(pay=pay(x), pay_double=pay(L2[p, s]), growth=fit(x)[0], traded_a_year=turn[p, s], years=years(x)) for (p, s), x in L.items()},
+        FOUND.write_text(json.dumps(dict(plan=PLAN, years=" to ".join(OLD), hold_sp500=dict(zip(("growth", "drop", "size"), fit(sp)), pay=pay(sp)), players={f"{p} {s}": dict(pay=pay(x), pay_double=pay(L2[p, s]), growth=fit(x)[0], traded_a_year=turn[p, s], years=years(x)) for (p, s), x in L.items()},
                                          locked=locked, teams=rows), indent=1, default=float) + "\n")
     if a.luck:
         n = []
@@ -230,11 +231,14 @@ def check(a):
             r["star_checks"] = {k: bool(v) for k, v in r["checks"].items()}
         if q["partner"]:
             r["checks"] = dict(pay=r["pay"] >= CHECK[0], double=r["pay_double"] >= CHECK[1], own_way=max(r["with_sp"], r["with_bot"]) <= .3, helps_the_bot=r["both_pay"] > r["bot_pay"], years=r["good_years"] >= 60)
+            if EXTRA:
+                r["extra"], more = EXTRA(M, q["team"])
+                r["checks"].update(more)
         r["checks"] = {k: bool(v) for k, v in r["checks"].items()}
         r["passed"] = all(r["checks"].values())
         print("PASS" if r["passed"] else "miss", short(r))
         out.append(r)
-    CHECKED.write_text(json.dumps(dict(years="2010 to March 2024", opened="2026-12-25", rows=out), indent=1, default=float) + "\n")
+    CHECKED.write_text(json.dumps(dict(years=" to ".join(NEW), opened=OPENED, rows=out), indent=1, default=float) + "\n")
 
 
 if __name__ == "__main__":
