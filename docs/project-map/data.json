@@ -32,18 +32,6 @@
    [
     "Open a second Exness demo account for the ETH bot and install a second MT5 in its own folder."
    ]
-  ],
-  [
-   [
-    "Decide whether the near-miss team of round 6 may have its one check on 2023 to 2025 ("
-   ],
-   [
-    "result",
-    "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round6.md"
-   ],
-   [
-    ")."
-   ]
   ]
  ],
  "tries": 576,
@@ -347,20 +335,6 @@
    ]
   },
   {
-   "id": "teams-that-lean-less-on-the-bitcoin-bot",
-   "name": "Teams that lean less on the Bitcoin bot",
-   "market": "Many markets",
-   "grade": "potential",
-   "step": 4,
-   "text": "Nothing locked in rounds 5 and 6. The near miss grew 55.5% a year on 2018-2022, but keeps 47% of that without its bot (needed 50%).",
-   "src": [
-    [
-     "2026-12-25_Search_Round6.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round6.md"
-    ]
-   ]
-  },
-  {
    "id": "earn-bitcoin-and-eth-funding-fees",
    "name": "Earn Bitcoin and ETH funding fees",
    "market": "Bitcoin and coins",
@@ -371,6 +345,20 @@
     [
      "2026-12-25_Search_Round3.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round3.md"
+    ]
+   ]
+  },
+  {
+   "id": "teams-that-lean-less-on-the-bitcoin-bot",
+   "name": "Teams that lean less on the Bitcoin bot",
+   "market": "Many markets",
+   "grade": "drop",
+   "step": 4,
+   "text": "The best one missed its one check on 2023-2025: 20.1% a year against 42.1% for the bot at the same drop.",
+   "src": [
+    [
+     "2026-12-25_Search_Round6.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round6.md"
     ]
    ]
   },
@@ -4415,6 +4403,29 @@
    "tags": "transfer stocks sectors health care medical energy metals currencies indices bonds recent years improving S&P 500"
   },
   {
+   "id": "near-miss-check",
+   "branch": "how",
+   "type": "decision",
+   "date": "2026-12-25",
+   "title": "Let the near-miss team take its one check",
+   "text": "A team kept 47% of its growth without your bot, and Claude's limit was 50%. You chose to let it take its one check on 2023 to 2025. It missed and is dropped.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "2026-12-25_Search_Round6.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round6.md"
+    ]
+   ],
+   "rel": [
+    "search-round6",
+    "lean-less"
+   ],
+   "tags": "lean limit exception check once"
+  },
+  {
    "id": "search-round6",
    "branch": "ideas",
    "idea": [
@@ -4422,9 +4433,9 @@
    ],
    "type": "result",
    "date": "2026-12-25",
-   "verdict": "near",
+   "verdict": "fail",
    "title": "Search rounds 5 and 6: teams that lean less on your bot",
-   "text": "You asked for teams that don't lean too heavily on your bot, on any platform. Without any coin bot, the best team grew 37.3% a year on old prices, but its lead over your bot could be luck. With one coin bot in a bigger team, 239 teams were as strong as the first one, but none met all the rules set beforehand. One near miss grew 55.5% a year and keeps 47% of that without its bot; 50% was needed. 2023 to 2025 was not opened.",
+   "text": "You asked for teams that don't lean too heavily on your bot, on any platform. Without any coin bot, the best team grew 37.3% a year on old prices, but its lead could be luck. With one coin bot in a bigger team, one near miss came close to the rules, and you let it take its one check. It missed: 20.1% a year in 2023 to 2025, against 42.1% for your bot at the same worst drop. Bond trend lost money and the coin fees shrank.",
    "src": [
     [
      "2026-12-25_Search_Round6.md",
