@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "closed-end-funds-that-sell-too-cheaply",
+   "name": "Closed-end funds that sell too cheaply",
+   "market": "US funds",
+   "grade": "drop",
+   "step": 4,
+   "text": "Funds sold for tax in December recover in January, but the gain is small and most of it came from two winters.",
+   "src": [
+    [
+     "2026-12-26_Search_Round31.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round31.md"
+    ]
+   ]
+  },
+  {
    "id": "trading-around-forced-rebalancing",
    "name": "Trading around forced rebalancing",
    "market": "Many markets",
@@ -4849,6 +4863,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round31",
+   "branch": "ideas",
+   "idea": [
+    "closed-end-funds-that-sell-too-cheaply"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 31: closed-end funds that sell too cheaply",
+   "text": "Closed-end funds are boxes of shares or bonds that trade on the exchange, often too cheaply. Only the funds people sell for tax in December earned, in January: 0.64 for the risk on July 2006 to 2016, and 0.67 after one refining round, where 0.70 was needed. Nothing was locked, and 2017 to 2025 is unopened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round31.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round31.md"
+    ],
+    [
+     "2026-12-26_Search_Round31_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round31_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round30",
+    "search-workflow"
+   ],
+   "tags": "closed-end funds CEF discount january effect tax loss selling december"
+  },
+  {
    "id": "search-round30",
    "branch": "ideas",
    "idea": [
@@ -5920,7 +5965,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-one rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
