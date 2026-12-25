@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "steps": [
   "Ground rules",
   "Idea",
@@ -119,6 +119,14 @@
    "short": "Rules",
    "tiny": "Rules",
    "line": "Risk limits, pass bars and the live lock."
+  },
+  {
+   "id": "faq",
+   "kind": "faq",
+   "name": "Your questions",
+   "short": "FAQ",
+   "tiny": "FAQ",
+   "line": "Questions you asked, answered in a few sentences. Claude adds new ones."
   },
   {
    "id": "how",
@@ -597,6 +605,8 @@
   {
    "id": "btc-rules",
    "branch": "btc",
+   "faq": "bots",
+   "q": "What does the Bitcoin bot do?",
    "type": "topic",
    "date": "2026-12-15",
    "title": "What the bot does, in plain words",
@@ -770,6 +780,8 @@
   {
    "id": "btc-small-account",
    "branch": "btc",
+   "faq": "money",
+   "q": "How much money does the Bitcoin bot need?",
    "type": "topic",
    "date": "2026-12-16",
    "title": "How much money does it need?",
@@ -840,6 +852,7 @@
   {
    "id": "what-is-wf",
    "branch": "btc",
+   "faq": "testing",
    "type": "topic",
    "date": "2026-12-20",
    "title": "What are walk-forward and Monte Carlo?",
@@ -904,6 +917,8 @@
   {
    "id": "btc-demo-bar",
    "branch": "btc",
+   "faq": "bots",
+   "q": "What counts as passing the demo test?",
    "type": "decision",
    "date": "2026-12-20",
    "title": "What counts as passing the demo test",
@@ -1210,6 +1225,8 @@
   {
    "id": "trend-spikes",
    "branch": "ideas",
+   "faq": "bots",
+   "q": "Why did the BTC and ETH versions spike at different times?",
    "idea": [
     "trend-breakout-eth-version",
     "trend-breakout-on-eight-coins"
@@ -1457,6 +1474,7 @@
   {
    "id": "qulla-who",
    "branch": "ideas",
+   "faq": "other",
    "idea": [
     "qullamaggie-stock-picker"
    ],
@@ -2194,6 +2212,8 @@
   {
    "id": "why-us500",
    "branch": "ideas",
+   "faq": "testing",
+   "q": "Why did the five US500 ideas fail?",
    "idea": [
     "us500-opening-range-breakout",
     "us500-gap-fade",
@@ -2368,6 +2388,8 @@
   {
    "id": "brent",
    "branch": "ideas",
+   "faq": "other",
+   "q": "What strategy did the old Brent oil bot use?",
    "idea": [],
    "type": "result",
    "date": "2026-12-14",
@@ -2389,6 +2411,7 @@
   {
    "id": "tries",
    "branch": "ideas",
+   "faq": "testing",
    "type": "topic",
    "date": "2026-12-20",
    "title": "How many settings have we tried?",
@@ -2408,6 +2431,8 @@
   {
    "id": "pead",
    "branch": "ideas",
+   "faq": "other",
+   "q": "Can we trade stocks around earnings and other events?",
    "idea": [
     "post-earnings-drift"
    ],
@@ -2434,6 +2459,8 @@
   {
    "id": "event-lists",
    "branch": "ideas",
+   "faq": "other",
+   "q": "Where can I find stocks with events coming up?",
    "idea": [
     "post-earnings-drift"
    ],
@@ -2459,6 +2486,8 @@
   {
    "id": "wheel",
    "branch": "ideas",
+   "faq": "other",
+   "q": "What about covered calls and the Wheel?",
    "type": "topic",
    "date": "2026-12-20",
    "title": "Covered calls and the Wheel",
@@ -2551,6 +2580,7 @@
   {
    "id": "less-traded",
    "branch": "ideas",
+   "faq": "other",
    "type": "topic",
    "date": "2026-12-15",
    "title": "Would a less popular market be easier?",
@@ -2654,6 +2684,7 @@
   {
    "id": "rule-trades",
    "branch": "rules",
+   "faq": "bots",
    "type": "topic",
    "date": "2026-12-14",
    "title": "Why only 3 trades a day?",
@@ -2695,6 +2726,8 @@
   {
    "id": "grades-ok",
    "branch": "rules",
+   "faq": "testing",
+   "q": "Are the pass requirements too strict?",
    "type": "decision",
    "date": "2026-12-23",
    "title": "Three grades instead of pass or fail",
@@ -2769,6 +2802,8 @@
   {
    "id": "luck",
    "branch": "rules",
+   "faq": "testing",
+   "q": "Why can testing many ideas fool us?",
    "type": "topic",
    "date": "2026-12-14",
    "title": "Why testing many ideas can fool us",
@@ -2792,10 +2827,11 @@
   {
    "id": "leverage",
    "branch": "rules",
+   "faq": "money",
    "type": "topic",
    "date": "2026-12-14",
    "title": "Would more leverage help?",
-   "text": "No. It magnifies wins, losses and costs by the same amount, so a losing strategy stays a losing one, only faster.",
+   "text": "It works like a volume knob: wins, losses and costs all get louder by the same amount. It can't turn a losing strategy into a winning one, and too much can ruin a winning one. The 1:100 setting on the account only decides how much cash is set aside for a trade. The risk per trade is the knob that matters.",
    "src": [
     [
      "Chat, 14 Dec",
@@ -2811,6 +2847,7 @@
   {
    "id": "rule-r",
    "branch": "rules",
+   "faq": "money",
    "type": "topic",
    "date": "2026-12-15",
    "title": "What does R mean?",
@@ -3220,6 +3257,8 @@
   {
    "id": "how-prs",
    "branch": "how",
+   "faq": "work",
+   "q": "What is a PR, and do I need to merge them?",
    "type": "decision",
    "date": "2026-12-20",
    "title": "Research merges itself, bot code waits for you",
@@ -3287,6 +3326,8 @@
   {
    "id": "how-sync",
    "branch": "how",
+   "faq": "work",
+   "q": "Are the project doc, the map and the dashboard in sync?",
    "type": "decision",
    "date": "2026-12-23",
    "title": "One home per fact, checked for mismatches",
@@ -3316,6 +3357,8 @@
   {
    "id": "how-data",
    "branch": "how",
+   "faq": "work",
+   "q": "Where is everything stored?",
    "type": "topic",
    "date": "2026-12-14",
    "title": "Where everything is stored",
@@ -3650,14 +3693,20 @@
   {
    "id": "cent-account",
    "branch": "rules",
+   "faq": "money",
+   "q": "What is the small Exness account for Bitcoin?",
    "type": "topic",
    "date": "2026-12-24",
    "title": "Starting live with a small account",
-   "text": "More leverage lowers the deposit for a trade, not the loss when the stop is hit. An Exness Standard Cent account makes trades about 100 times smaller, so a small account can follow the risk rules. It is real money only, so it waits until the demo test passes. The contract details still need checking.",
+   "text": "More leverage lowers the deposit for a trade, not the loss when the stop is hit. An Exness Standard Cent account makes trades about 100 times smaller, so a small account can follow the risk rules: at 0.125% risk, about $175 instead of about $17,400 (Claude's sums from the smallest account in the risk report). It is real money only, so it waits until the demo test passes. The contract details still need checking.",
    "src": [
     [
      "The answer",
      "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M32Grs4Xbqwe4GDQZY1XUNtk"
+    ],
+    [
+     "2026-12-24_BTC_risk_profiles.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_BTC_risk_profiles.md"
     ],
     [
      "Exness help page",
@@ -3757,6 +3806,195 @@
     "tries"
    ],
    "tags": "XAU XAUUSD breakout asia london swap-free fix"
+  },
+  {
+   "id": "faq-5-percent",
+   "branch": "faq",
+   "faq": "money",
+   "type": "topic",
+   "date": "2026-12-25",
+   "title": "Why was the worst drop 69% at 5% risk, if the bot breaks above 2.5%?",
+   "text": "They are two different tests. The 69% assumed the bot stays as good as it was in 2018 to 2025. The 2.5% test also tried a weaker bot, like 2026, and called it broken if more than 1 run in 4 lost half the account. \"Breaks\" means it failed that safety rule, not that the money was gone. You then chose 2.5% as the highest normal risk.",
+   "watch": "the tests on when 5% could be safe are still running.",
+   "src": [
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M37VdqnwsbRBRAELAxFcHwve"
+    ],
+    [
+     "Your choice of 2.5%",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3GgzpeET26omGXvqYQzueZ1"
+    ],
+    [
+     "2026-12-24_BTC_risk_limits_sweep.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_BTC_risk_limits_sweep.md"
+    ]
+   ],
+   "rel": [
+    "risk-profiles",
+    "adapt-map"
+   ],
+   "tags": "increase risk 3% 4% 5% drawdown safe extreme"
+  },
+  {
+   "id": "faq-hold",
+   "branch": "faq",
+   "faq": "money",
+   "type": "topic",
+   "date": "2026-12-24",
+   "title": "Is the bot better than just holding Bitcoin?",
+   "text": "It depends on the risk you give it. From February 2018 to the end of 2025, $10,000 held in Bitcoin became about $106,000, with a 77.6% drop on the way. The bot made about $14,600 on Safe (worst drop 3.5%), $40,500 on Bold (12.8%) and $129,100 on Extra Bold (25.5%). So holding beat the lower settings on profit, with far bigger falls. This is the backtest, which flatters the bot.",
+   "watch": "only the demo test can show whether the bot is still this good on new prices.",
+   "src": [
+    [
+     "2026-12-24_BTC_profiles_vs_hold.json",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_BTC_profiles_vs_hold.json"
+    ],
+    [
+     "2026-12-24_BTC_risk_profiles.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_BTC_risk_profiles.md"
+    ],
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M38ZPSffHafPT4Tbm1ewwiP4"
+    ]
+   ],
+   "rel": [
+    "risk-profiles",
+    "btc-demo-bar"
+   ],
+   "tags": "buy and hold compare holding hodl foundation"
+  },
+  {
+   "id": "faq-eth",
+   "branch": "faq",
+   "faq": "bots",
+   "type": "topic",
+   "date": "2026-12-24",
+   "title": "Why build an ETH bot, and why not another market?",
+   "text": "It's a second test of the same rules. In the backtest, Bitcoin and ETH together made money in every year from 2018 to 2025, which Bitcoin alone didn't. ETH was also the best of the eight coins we tried first, though that is partly luck. The two often move together, so it is less of a safety net than it looks.",
+   "watch": "ETH's own demo test hasn't started yet.",
+   "src": [
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3TtsF96bX7DGA5fXp2wNZ4N"
+    ],
+    [
+     "2026-12-23_Trend_Repairs_v3.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Trend_Repairs_v3.md"
+    ],
+    [
+     "2026-12-24_ETH_TrendH4_demo_prep.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_ETH_TrendH4_demo_prep.md"
+    ]
+   ],
+   "rel": [
+    "eth-demo"
+   ],
+   "tags": "ethereum gold second market"
+  },
+  {
+   "id": "faq-cloud",
+   "branch": "faq",
+   "faq": "bots",
+   "type": "topic",
+   "date": "2026-12-25",
+   "title": "Can the bot run free in the cloud when my laptop is off?",
+   "text": "Claude found nothing that is free forever. The free way is to keep the laptop plugged in, with sleep turned off and the lid set to do nothing. MetaTrader's own hosting costs $15 a month, and Amazon's cloud is free for up to 6 months. If the laptop goes off, an open trade keeps its last stop-loss, but the bot can't move it or use its other brakes. Don't move the bot while a trade is open, and never run it in two places.",
+   "watch": "prices and free offers were looked up on 25 December 2026.",
+   "src": [
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M33pxRM13JucJFc96U4Abdny"
+    ],
+    [
+     "MetaTrader hosting prices",
+     "https://www.mql5.com/en/vps/free-forex-vps"
+    ],
+    [
+     "Amazon free plan",
+     "https://aws.amazon.com/free/faqs/"
+    ]
+   ],
+   "rel": [
+    "btc-leave"
+   ],
+   "tags": "vps hosting server aws always on pc sleep"
+  },
+  {
+   "id": "faq-adaptive",
+   "branch": "faq",
+   "faq": "bots",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Could the bot switch strategy when the market changes?",
+   "text": "A sound idea, but we don't have a second strategy that earns when the trend bot struggles. We looked for one: 23 of 24 versions lost money. Spotting the change in time is also hard, because markets that looked sideways when a trade started turned out to be some of the best.",
+   "src": [
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3TQsn8ErWs56D7AGWpeNv5U"
+    ],
+    [
+     "2026-12-23_BTC_Defender_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_Defender_v1.md"
+    ],
+    [
+     "2026-12-23_BTC_Condition_Map.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_BTC_Condition_Map.md"
+    ]
+   ],
+   "rel": [
+    "adapt-go",
+    "adapt-map"
+   ],
+   "tags": "adaptive market conditions regime defender"
+  },
+  {
+   "id": "faq-profit-factor",
+   "branch": "faq",
+   "faq": "testing",
+   "type": "topic",
+   "date": "2026-12-23",
+   "title": "Why can a test have a higher profit factor but a lower total return?",
+   "text": "Profit factor shows how much is won for every $1 lost. Total return also depends on how often the strategy trades. A picky version of our trend rules scored 3.01 but took only 235 trades, for +148R. The demo bot's rules scored 1.69 over 833 trades, for +163R. Look at both, plus the worst drop and the number of trades.",
+   "src": [
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M38mTMpDvK7EKVfUV2mRRFeJ"
+    ],
+    [
+     "Results dashboard",
+     "https://claude.ai/artifact/CRKvkdVXC7cb9s2x6qNb7M"
+    ]
+   ],
+   "rel": [
+    "rule-r"
+   ],
+   "tags": "PF efficiency returns"
+  },
+  {
+   "id": "faq-grid",
+   "branch": "faq",
+   "faq": "other",
+   "type": "topic",
+   "date": "2026-12-24",
+   "title": "Is there a way to make grid trading work?",
+   "text": "Only in a market that keeps coming back to the same price range, with every trade the same size, a limited number of trades and one hard stop for the whole grid. AUDNZD (Australian against New Zealand dollar) would be the best candidate. Bitcoin and oil are poor fits. Our rules ban adding to losing trades, so a grid would need a rule change first. Claude rates it a low-odds idea.",
+   "src": [
+    [
+     "Answer in chat",
+     "https://claude.ai/code/project/chan_01NdA4BeSFYfLwJrahp326M3?thread=cmsg_01NdA4BeSFYfLwJrahp326M3JsZviP9BDrgZRKk3iPxDiS"
+    ],
+    [
+     "Project doc, Step 1",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "brent",
+    "rule-never"
+   ],
+   "tags": "martingale range AUDNZD"
   }
  ]
 }

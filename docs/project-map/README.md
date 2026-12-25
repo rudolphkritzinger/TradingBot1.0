@@ -27,6 +27,19 @@ Their names and grades come from STATUS.md section 1b. An idea only gets its own
 5. Merge the docs PR, then publish `data.json` to the page: `publish_files` with the slug above, `base_version` from
    `get_artifact`, and one file, `{"as": "data.json", "path": "<repo>/docs/project-map/data.json"}`.
 
+## Add a question to the FAQ bubble
+
+Rudolph asked for this bubble on 2026-12-25. When they ask something they may want to look up again (how something works, why we did it, whether it
+is possible), add it in the same piece of work as the answer. Skip "what's next", approvals and one-off setup steps.
+
+1. **Is there already an entry that answers it?** Add `"faq": "<theme>"` to that entry, and `"q": "<the question>"` if its title isn't a question.
+   It then shows in the FAQ and in its own section, from one text. Don't write a second copy.
+2. **If not,** add an entry with `"branch": "faq"`, `"type": "topic"`, a `faq` theme, the question as `title`, two to five plain sentences as `text`,
+   and `src` (the chat answer plus the file behind every number).
+3. Themes: `money`, `bots`, `testing`, `other` (other strategies), `work` (how the project works).
+4. If the answer can go out of date, add `"watch": "what would change it."`. The page shows it as "Could change", and `build_map.py` lists every such
+   answer. Reread that list whenever a decision or result changes, and at the Monday check-in. Update the text and the `date` when the answer changes.
+
 ## Entry fields
 
 `id` (short, unique, also the page address: `#btc-rollover`), `branch`, `type` (`decision`, `result`, `doc`, `topic`), `date`,
@@ -39,5 +52,7 @@ Anything about a tested or parked idea goes in branch `ideas` with `"idea": ["us
 lowercase with dashes (more than one is fine). Leave `idea` out for lists and general notes; a result must have it.
 A strategy past step 4 gets its own branch with `"kind": "track"` and a `status_row` that matches the start of its row in STATUS.md
 section 1; take it out of section 1b then.
+
+A new bubble also needs a place in `PLACE`, an `ICON` and a colour in `index.html`; without a place, all bubbles are spread evenly, which gets crowded above six on a phone.
 
 Each branch also has a `short` name (its bubble) and a `tiny` name (the mini map).
