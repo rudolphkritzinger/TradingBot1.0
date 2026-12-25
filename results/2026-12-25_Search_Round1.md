@@ -13,7 +13,7 @@ The best version of each idea by profit factor:
 
 | Idea | Best version | Trades | PF | PF at double costs | PF, later half | Beats random | Total | Grade |
 |---|---|---|---|---|---|---|---|---|
-| A. Index closes near its low, buy | lowest 10%, out at the first close in the top half | 2,482 | 1.07 | 0.999 | 0.95 | 99% | +29.6R | **Potential** |
+| A. Index closes near its low, buy | lowest 10%, out at the first close in the top half | 2,484 | 1.07 | 1.00 | 0.95 | 99% | +30.6R | **Potential** |
 | B. Currencies in their own hours | own hours | 4,656 | 0.96 | 0.83 | 0.95 | 87% | -19.2R | Drop |
 | C. Dollar around the London rate | after | 4,649 | 0.89 | 0.71 | 0.81 | 91% | -40.2R | Drop |
 | D. Linked currencies snap back | 1.5 ATR away, out after 5 days | 1,290 | 0.92 | 0.85 | 0.95 | 57% | -30.2R | Drop |
@@ -21,10 +21,10 @@ The best version of each idea by profit factor:
 | F. Coins bounce after a crash | 4-hour crash, hold 12 hours | 1,086 | 0.66 | 0.58 | 0.67 | 0% | -74.8R | Drop |
 | G. Stocks bounce after a sharp fall | 2 times normal, hold 3 days | 969 | 0.77 | 0.72 | 0.83 | 0% | -76.7R | Drop |
 
-ATR = the average daily range. To be locked, a version needed all six lines of the plan's bar. **0 of 26 did.** All 26 failed "at least 1 at double costs" and "the later half makes money".
+ATR = the average daily range. To be locked, a version needed all six lines of the plan's bar. **0 of 26 did.** All 26 failed "the later half makes money", and 25 also failed "at least 1 at double costs".
 
 **Idea A is graded Potential, but I would not refine it.** It meets the four lines of the first-look grade (profitable, beats 80% of random, half of its neighbours profitable, 30+ trades).
-But the profit is old: +41.7R from 2005 to 2013 and -12.2R from 2014 to 2022.
+But the profit is old: +42.8R from 2005 to 2013 and -12.2R from 2014 to 2022.
 
 ## Why they failed
 1. **Costs ate three real-looking patterns.** Without any costs, A makes PF 1.14, B 1.16 and C 1.11. B is the clearest: currencies do tend to fall in their own working hours,
@@ -41,10 +41,13 @@ But the profit is old: +41.7R from 2005 to 2013 and -12.2R from 2014 to 2022.
 - The made-up price tests pass, and no practice file contains a price from 2023 or later.
 
 ## What luck alone would give
-The same bar on randomly moved signals would have locked 0.51 ideas in a round like this. We locked none, so there is nothing here that could be a lucky winner.
+The same bar on randomly moved signals would have locked 0.52 ideas in a round like this. We locked none, so there is nothing here that could be a lucky winner.
+
+## Corrected later the same day
+A market's very first bar could read the last price in the file. It is fixed, and the round was run again. Only idea A changed, by about 1R, and nothing is locked. The numbers above are the new ones.
 
 ## Limits
-- Costs are assumptions, not Exness quotes. For A it matters: with half the assumed costs it makes PF 1.10, still with the profit in the older years.
+- Costs are assumptions, not Exness quotes. For A it matters: with half the assumed costs it makes PF 1.11, still with the profit in the older years.
 - Coins were charged double the usual cost, but F and G lose even without costs.
 - The comparison without a stop explains the result. It is not a new strategy, it was not picked, and it isn't counted as a try.
 - At most 2 trades were open at once, as in our risk rules. That makes F depend on which coin is bought first in a crash.

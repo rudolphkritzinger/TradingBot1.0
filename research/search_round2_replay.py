@@ -50,3 +50,15 @@ for when, name, side, r in json.loads((data / "practice_trades_2.json").read_tex
     wrong_result.append(abs((side * (out / entry - 1) - COST) / risk - r))
 e = np.array(wrong_result)
 print(n, "trades;", wrong_signal, "without a signal;", int((e > .001).sum()), "with a different result; biggest difference", round(float(e.max()), 4), "R")
+
+import sys                                                         # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backtests"))
+import search_round2 as R                                          # noqa: E402
+S, facts = R.S, {}
+for years, part, a, b in (("2018 to 2022", "practice", S.START["I"], S.CUT), ("2023 to 2025, opened once by the check", "sealed", S.CUT, S.END)):
+    if part == "sealed" and not S.CHECKED.exists():
+        continue
+    g, c = S.make("I", S.GRID["I"][2], data / part, a, b).run()[1:3]
+    facts[years] = dict(trades=len(g), pf=round(S.pf(g - c), 2), pf_without_costs=round(S.pf(g), 2), average_move_pct=round(float(np.mean(g * COST / c)) * 100, 2), cost_pct=COST * 100)
+(S.RESULTS / "2026-12-25_Search_Round2_costs.json").write_text(json.dumps(facts, indent=1) + "\n")
+print(facts)

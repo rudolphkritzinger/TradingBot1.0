@@ -434,7 +434,7 @@ def export(data):
         write_results(dict(schema="tradingbot-results/1", test_id=f"2026-12-25_{market[a][0]}_SEARCH{ROUND}{a}_v1", run_date="2026-12-25", kind="backtest", market=market[a][0], symbol=market[a][1], strategy=NAMES[a], strategy_id=f"SEARCH{ROUND}{a}",
                            version="v1", period="in_sample", data={"file": "Oanda (Hugging Face), Binance, Alpaca", "from": first, "to": "2022-12-31"}, costs=dict(note="Assumed round trip, see the plan. No overnight fee"),
                            script=f"backtests/search_round{ROUND}.py", pass_bar=dict(text=["To be locked: " + "; ".join(CHECKS.values())], checks=CHECKS), fixed_settings={}, grid=dict(versions=len(vs)),
-                           verdict="fail", summary=f"See results/2026-12-25_Search_Round{ROUND}.md", next="2023 to 2026 not opened for this idea", variations=vs))
+                           verdict="fail", summary=f"See results/2026-12-25_Search_Round{ROUND}.md", next="Locked, then checked once on 2023 to 2025: see the report" if a in [x["idea"] for x in doc["locked"]] else "2023 to 2026 not opened for this idea", variations=vs))
 
 
 def test():

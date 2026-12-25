@@ -73,7 +73,7 @@
   },
   "A: lowest 10%, out at first close in the top half": {
    "no_cost": 1.14,
-   "half_cost": 1.1,
+   "half_cost": 1.11,
    "no_cost_later_half": 1.02
   },
   "A: lowest 20%, out after 1 day": {
