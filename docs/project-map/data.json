@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "buying-tickets-on-big-moves",
+   "name": "Buying tickets on big moves",
+   "market": "Bitcoin and ETH options",
+   "grade": "drop",
+   "step": 4,
+   "text": "Paid when Bitcoin rose, so mostly another way of owning it.",
+   "src": [
+    [
+     "2026-12-25_Search_Round17.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round17.md"
+    ]
+   ]
+  },
+  {
    "id": "selling-bitcoin-insurance",
    "name": "Selling Bitcoin insurance",
    "market": "Bitcoin and ETH options",
@@ -4653,6 +4667,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round17",
+   "branch": "ideas",
+   "idea": [
+    "buying-tickets-on-big-moves"
+   ],
+   "type": "result",
+   "date": "2026-12-25",
+   "verdict": "fail",
+   "title": "Search round 17: buying tickets on Bitcoin's big moves",
+   "text": "Buy options on Bitcoin and ETH and hold them to the end, September 2017 to 2021. Tickets on a big rise grew 21.7% a year at a 20% worst drop, but beat holding in only 54.8% of reshuffled histories. Nothing locked, and 2022 to 2025 stays unopened. Also corrects the luck counts of rounds 14 to 16.",
+   "src": [
+    [
+     "2026-12-25_Search_Round17.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round17.md"
+    ],
+    [
+     "2026-12-25_Search_Round17_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-25_Search_Round17_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round16",
+    "search-workflow"
+   ],
+   "tags": "options calls straddle long volatility Deribit luck count correction"
+  },
+  {
    "id": "search-round16",
    "branch": "ideas",
    "idea": [
@@ -5286,7 +5331,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Sixteen rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Seventeen rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",

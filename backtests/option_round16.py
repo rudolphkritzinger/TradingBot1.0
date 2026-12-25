@@ -195,7 +195,7 @@ def check_years(x):
     return sum(v > 0 for v in x.values())
 
 
-def test(a):
+def test(a, most=-.06):
     full, cut = Options(a, C.OLD), Options(a, C.OLD, "2020-12-31")
     for p, (_, sets) in C.PLAYERS.items():
         A, B = (o.chosen(p, sets[0]) for o in (full, cut))
@@ -206,7 +206,7 @@ def test(a):
         assert np.allclose(u.loc[:last], v.loc[:last], atol=1e-12), f"{p} changes when the future is hidden"
         lost = u.min()
         print(p, dict(sales=[len(s) for s in A], first=[str(s[0][0].date()) if s else None for s in A], money_in=round(f["money_in_pct_of_worst"], 1)), "example", A[0][len(A[0]) // 2][2], flush=True)
-        assert lost > -.06
+        assert most is None or lost > most
     v = implied(price(100, 90, .1, .8, True), 100, 90, .1, True)
     assert abs(v - .8) < 1e-6
     print("Options with a trade on the start day:", {c.cur: len(c.quotes) for c in full.coins}, "typical swings:", {c.cur: round(float(c.quotes.iv.median()), 2) for c in full.coins})

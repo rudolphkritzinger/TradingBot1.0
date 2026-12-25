@@ -33,7 +33,7 @@ Four of 15 teams cleared the first lines for a star. None was locked as one, bec
 
 ## What was checked
 - Hiding the future changes nothing in the past, and no coin gets more than 5% of the account.
-- 0 of 40 searches with players that earn nothing locked a team. As in round 7, that count can't warn about an edge that fades.
+- 0 of 40 searches with players that earn nothing locked a team. As in round 7, that count can't warn about an edge that fades. _Counted again the same day after a mistake, with the same outcome, see [round 17](2026-12-25_Search_Round17.md)._
 - It didn't pass, so the extra looks for a pass (without the 25 coins already seen, and against the helper) weren't needed.
 
 ## What it means
