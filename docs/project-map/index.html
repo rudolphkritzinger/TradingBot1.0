@@ -13,6 +13,7 @@
 .btc{--c:light-dark(#23734f,#2f8560);--t:light-dark(#e5f4ec,#173528)}
 .eth{--c:light-dark(#2f5fa6,#4674bd);--t:light-dark(#e6eefa,#1a2940)}
 .faq{--c:light-dark(#a2386f,#bf5088);--t:light-dark(#fae8f1,#3a1c2b)}
+.teams{--c:light-dark(#0b6a7c,#1d8599);--t:light-dark(#e0f2f5,#12303a)}
 .ideas{--c:light-dark(#6a4aa5,#8161c0);--t:light-dark(#efe9f9,#2a2142)}
 .testing{--c:light-dark(#17688a,#2b7a9e)}.potential{--c:light-dark(#0f766e,#2a8d84)}.drop{--c:light-dark(#b0414c,#c5545f)}.parked{--c:light-dark(#8a6410,#a07720)}
 .rules{--c:light-dark(#4c5b69,#6d7d8e);--t:light-dark(#eaeef2,#222c35)}
@@ -109,6 +110,23 @@ footer{padding-block:18px 32px;color:var(--soft);font-size:15px;border-top:1px s
 .body .src{font-size:15px;color:var(--soft)}
 .rel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--soft)}
 .rel button,.chips button{border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:20px;padding:7px 14px;min-height:42px;font-size:15px;line-height:1.3}
+/* teams */
+.runner{display:flex;gap:10px;align-items:flex-start}.runner>span:first-child{flex:1}
+.runner .tag{flex:none;margin-top:1px;font-size:13.5px}
+.tag.good{background:var(--c);color:#fff}.tag.off{border-color:var(--rule);color:var(--soft)}
+.pills{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0}
+.g .pills{padding:0;margin:0 0 14px}.g .pills li{border:0;background:var(--t);border-radius:14px;padding:4px 11px;font-size:15px}
+.meter{display:block;height:10px;border-radius:5px;background:color-mix(in srgb,var(--c) 18%,transparent);margin:6px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--c)}
+.who{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 10px}
+.who th{font-weight:600;text-align:start;padding:9px 0;line-height:1.3;vertical-align:top}
+.who thead th{vertical-align:bottom;font-size:14px;color:var(--soft)}
+.who thead th+th,.who td{text-align:center;width:42px}
+.who tr+tr>*,.who tbody tr>*{border-top:1px solid var(--rule)}
+.who small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.who td b{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--c);margin-top:11px}
+.body ul.say{padding:0 0 0 20px;list-style:disc;margin:0 0 10px}.g .say li{border:0;margin-bottom:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* search */
 .hits{max-width:760px}
 .hits>h2{font-size:20px;margin:0}
@@ -119,9 +137,9 @@ footer{padding-block:18px 32px;color:var(--soft);font-size:15px;border-top:1px s
 .where{color:var(--soft);font-size:15px;margin:2px 0 8px}
 .hit .show{background:var(--c);color:#fff;border-color:var(--c);font-weight:600}
 mark{background:var(--gold);color:#1d1600;border-radius:3px;padding-inline:1px}
-.full{height:560px}
+.full{height:600px}
 @media(max-width:560px){
- .full{height:530px}
+ .full{height:575px}
  .full>.bub{width:124px;height:124px;font-size:15.5px}
  .full>.bub.sm{width:86px;height:86px}
  .full>.hub{width:96px;height:96px;font-size:16px}
@@ -152,12 +170,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const GRADES={testing:['Being tested','M7 4l12 8-12 8z'],potential:['Worth another try','M12 19V5M5 12l7-7 7 7'],drop:['Dropped','M5 5l14 14M19 5L5 19'],parked:['Parked','M8 5v14M16 5v14']};
 const GROUPS=[['decision','Decisions'],['result','Results'],['doc','Documents and pages'],['topic','Explained']];
 const THEMES=[['money','Risk and money'],['bots','The bots'],['testing','Testing ideas'],['other','Other strategies'],['work','How the project works']];
-const ONE={decision:'Decision',result:'Result',doc:'Document',topic:'Explained',idea:'Idea'};
+const ONE={decision:'Decision',result:'Result',doc:'Document',topic:'Explained',idea:'Idea',runner:'Team'};
+const STATE={out:'Out',passed:'Passed',missed:'Missed',racing:'Racing'};
 const VERDICT={pass:'Passed',near:'Near miss',potential:'Potential',fail:'Failed'};
 const COMMON=new Set('a an and are about at be can could decide decided did do does for from how i in is it me my of on or our should that the this to was we were what when where which why with would you your'.split(' '));
-const ICON={btc:'M3 17l6-6 4 4 8-9M15 6h6v6',eth:'M12 3l6 9-6 9-6-9zM6 12l6 3 6-3',faq:'M4 5h16v11h-8l-5 4v-4H4zM10 9a2 2 0 1 1 2.6 1.9c-.5.2-.6.4-.6.9M12 13.6v.1',ideas:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z',rules:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',how:'M4 6h16M4 12h16M4 18h10'};
+const ICON={teams:'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v6M8 20h8',btc:'M3 17l6-6 4 4 8-9M15 6h6v6',eth:'M12 3l6 9-6 9-6-9zM6 12l6 3 6-3',faq:'M4 5h16v11h-8l-5 4v-4H4zM10 9a2 2 0 1 1 2.6 1.9c-.5.2-.6.4-.6.9M12 13.6v.1',ideas:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z',rules:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',how:'M4 6h16M4 12h16M4 18h10'};
 /* where each bubble sits, in % of the map: [full map, small map] */
-const PLACE={btc:[[26,17],[24,13]],eth:[[74,17],[76,13]],rules:[[15,50],[13,46]],how:[[85,50],[87,46]],ideas:[[28,82],[24,79]],faq:[[74,83],[76,79]]};
+const PLACE={faq:[[50,8],[50,10]],btc:[[26,25],[21,17]],eth:[[74,25],[79,17]],rules:[[14,52],[12,49]],how:[[86,52],[88,49]],ideas:[[27,81],[23,81]],teams:[[73,81],[77,81]]};
 const wide=matchMedia('(min-width:900px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 let D,byId={},byBranch={},sel=null,grp=null,idea=null,leaf=null,ovOpen=null,filter='all',edges=[];
 
@@ -207,10 +226,31 @@ const group=(id,name,n,rows)=>n?`<section class="g"><button id="g-${id}" data-gr
 const ideaGroups=()=>Object.entries(GRADES).map(([g,[name]])=>{const l=D.ideas.filter(x=>x.grade===g);return group(g,gd(g)+name,l.length,()=>l.map(ideaRow).join(''))}).join('')+
   (l=>group('about','Lists and notes',l.length,()=>entries(l)))(byBranch.ideas.filter(i=>!i.idea?.length));
 const faqGroups=()=>THEMES.map(([t,name])=>{const l=asked().filter(i=>i.faq===t);return group(t,name,l.length,()=>l.map(i=>`<li><button class="leaf" id="i-${i.id}" data-leaf="${i.id}" aria-expanded="${leaf===i.id}">${esc(i.q||i.title)}<small>Answered ${when(i)}</small></button>${leaf===i.id?detail(i):''}</li>`).join(''))}).join('');
+/* inside the Teams bubble: who races and where each stands, who plays for whom, the rules, then our history */
+const pct=n=>(n<0?'−':'+')+Math.abs(n).toFixed(1)+'%';
+const standing=()=>[...D.race.runners].sort((a,b)=>(a.state==='out')-(b.state==='out')||(b.score?.total??0)-(a.score?.total??0));   // the lock order until there are scores
+const begun=()=>new Date()>=new Date(D.race.start+'T00:00');
+const raceNow=()=>D.race.to?`Scores up to ${day(D.race.to,true)}`:`${begun()?'Started':'Starts'} ${day(D.race.start,true)}`;
+const runnerTag=r=>r.score?`<span class="tag ${r.state==='passed'?'good':r.state==='racing'?'':'off'}">${STATE[r.state]}</span>`
+  :r.test?`<span class="tag ${r.test.passed?'good':'off'}">${r.test.passed?'Passed':'Missed'} 2026</span>`:'';
+const runnerLine=r=>r.score?`${pct(r.score.total)} so far · worst drop ${r.score.drop.toFixed(1)}%`:r.test?`${pct(r.test.total)} in the 2026 test · worst drop ${r.test.drop.toFixed(1)}%`:'Not in the 2026 test';
+const runnerBody=(r,words=[])=>`<div class="body"><p>${marked(r.text,words)}</p><ul class="pills" aria-label="Players">${r.players.map(p=>`<li>${esc(D.race.players[p].name)}</li>`).join('')}</ul>${
+  r.score?`<p><b>In the race:</b> ${pct(r.score.total)} since ${day(D.race.start)}, and ${pct(r.score.month)} in the last four weeks.</p><p>Worst drop ${r.score.drop.toFixed(1)}%. Past ${r.out_drop}% it's out.<span class="meter" aria-hidden="true"><i style="width:${Math.min(100,100*r.score.drop/r.out_drop)}%"></i></span></p>`:''}${
+  r.test?`<p><b>2026 test:</b> ${r.test.passed?'passed':'missed'}. It made ${pct(r.test.total)} with a worst drop of ${r.test.drop.toFixed(1)}%. Sized to the same 20% drop, it grew ${r.test.growth}% a year and your Bitcoin bot ${r.test.bot}%.</p>`:''}<p><b>Out of the race if</b> it drops more than ${r.out_drop}% from its peak, or is below ${pct(r.out_half)} after 6 months.</p><p><b>Chance to pass by luck alone:</b> ${r.luck}%.</p><p class="src">Source: ${r.src.map(link).join(', ')}</p></div>`;
+const runnerRow=r=>`<li><button class="leaf runner" id="r-${r.id}" data-run="${r.id}" aria-expanded="${leaf===r.id}"><span>${esc(r.name)}<small>${runnerLine(r)}</small></span>${runnerTag(r)}</button>${leaf===r.id?runnerBody(r):''}</li>`;
+const who=()=>{
+  const teams=D.race.teams.map(id=>D.race.runners.find(r=>r.id===id)),head=t=>t.name.replace(/^Team | team/g,'').replace(' + helper','');
+  const rows=Object.entries(D.race.players).map(([p,x])=>({p,x,n:teams.filter(t=>t.players.includes(p)).length})).filter(r=>r.n).sort((a,b)=>b.n-a.n);
+  return`<li><table class="who"><caption class="vh">Which player is in which team</caption><thead><tr><th>Player</th>${teams.map(t=>`<th scope="col">${esc(head(t))}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(({p,x})=>`<tr><th scope="row">${esc(x.name)}<small>${esc(x.text)}</small></th>${teams.map(t=>`<td>${t.players.includes(p)?'<b></b><span class="vh">Yes</span>':''}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="body"><p>The four teams share many players, so they often win and lose together.</p></div></li>`};
+const rules=()=>`<li><div class="body"><ul class="say"><li>Everyone trades on paper from ${day(D.race.start,true)}. Their rules and sizes are locked, so nobody can be tuned on the way.</li><li>First scores: ${day(D.race.first_scores,true)}, then once a month.</li><li>A team is out if it falls too far, or if it's too low after 6 months.</li><li>To pass after 12 months, a team needs a good gain for the risk it took. It must also beat your Bitcoin bot, holding Bitcoin and holding the Nasdaq at the same worst drop. The helper and the fund with the bot have easier bars.</li><li>A pass leads to a build and a demo test, never straight to real money.</li></ul><p class="src">Source: ${D.race.src.map(link).join(', ')}</p></div></li>`;
+const raceGroups=()=>{const l=D.items.filter(i=>i.teams).sort((a,b)=>b.date.localeCompare(a.date));
+  return`<div class="now"><strong>${raceNow()}</strong><p>${D.race.to?`Week ${Math.ceil(D.race.runners[0].score.days/7)} of 52. New scores come once a month.`:`${D.race.runners.length} are entered. First scores: ${day(D.race.first_scores,true)}. Until then, the list shows how they did in the 2026 test.`}</p></div>`+
+  group('race',D.race.to?'Standings':'Who is racing',D.race.runners.length,()=>standing().map(runnerRow).join(''))+group('who','Who plays for which team',D.race.teams.length,who)+group('rules','How to win or lose',5,rules)+group('past','Results and decisions',l.length,()=>entries(l))};
 const card=b=>`<div class="card ${b.id}" data-k="${b.id}"><button ${toggle(b)}><span class="ic">${icon(b.id)}</span>${esc(b.name)}<span class="x">Close</span></button><p class="ln">${esc(b.line)}</p>${tag(b)}${
-  b.kind==='track'?`<div class="now"><strong>${step(b)}</strong>${bar(b)}<p>${rich(b.state)}</p><p><b>Waiting for:</b> ${rich(b.blocking)}</p></div>`:''}${b.kind==='ideas'?ideaGroups():b.kind==='faq'?faqGroups():groups(b)}</div>`;
+  b.kind==='track'?`<div class="now"><strong>${step(b)}</strong>${bar(b)}<p>${rich(b.state)}</p><p><b>Waiting for:</b> ${rich(b.blocking)}</p></div>`:''}${b.kind==='ideas'?ideaGroups():b.kind==='faq'?faqGroups():b.kind==='race'?raceGroups():groups(b)}</div>`;
 const bubble=b=>`<button class="bub ${b.id} ${b.kind==='side'||b.kind==='faq'?'sm':''}" data-k="${b.id}" ${toggle(b)} style="${at(b)}">${icon(b.id)}${esc(b.short||b.name)}${
-  b.kind==='track'?`<small>Step ${b.step}</small>${bar(b)}${tag(b)}`:b.kind==='ideas'?`<small>${D.ideas.length} ideas</small>${mix()}`:b.kind==='faq'?`<small>${asked().length}</small>`:''}</button>`;
+  b.kind==='track'?`<small>Step ${b.step}</small>${bar(b)}${tag(b)}`:b.kind==='ideas'?`<small>${D.ideas.length} ideas</small>${mix()}`:b.kind==='race'?`<small>${D.race.runners.length} in the race</small><span class="tag">${begun()?'Racing':'Starts '+day(D.race.start)}</span>`:b.kind==='faq'?`<small>${asked().length}</small>`:''}</button>`;
 const dot=b=>{const on=b.id===sel;   // the open section's small bubble closes it; its card carries the main button
   return`<div class="dot ${on?'on':''}" style="${at(b,true)}"><button class="bub xs ${b.id}" data-k="${on?'open':b.id}" ${on?`data-sel="${b.id}"`:toggle(b)} aria-label="${on?'Close ':''}${esc(b.name)}">${icon(b.id)}</button><em aria-hidden="true">${esc(b.tiny||b.short||b.name)}</em></div>`};
 function stage(){
@@ -274,11 +314,13 @@ function draw(focus,move){
 }
 const setHash=h=>{try{history.replaceState(null,'','#'+h)}catch{}};
 function go(id){
+  const r=D.race.runners.find(r=>r.id===id);
+  if(r){if($('q').value){$('q').value='';search()}sel='teams';grp='race';idea=null;leaf=id;if(!wide.matches)ovOpen=false;setHash(id);return draw('r-'+id,'r-'+id)}
   const i=byId[id],x=D.ideas.find(x=>x.id===id||(i?.idea?.includes(x.id)&&(x.id===idea||!i.idea.includes(idea))));
   if(!i&&!x&&!byBranch[id])return;
   if($('q').value){$('q').value='';search()}
   sel=i?i.branch:x?'ideas':id;idea=x?x.id:null;leaf=i?id:null;
-  grp=x?x.grade:!i?null:i.branch==='ideas'?'about':i.branch==='faq'?i.faq:i.type;
+  grp=x?x.grade:!i?(id==='teams'?'race':null):i.branch==='ideas'?'about':i.branch==='faq'?i.faq:i.type;
   if(!wide.matches)ovOpen=false;
   setHash(id);
   const at=i?'i-'+id:x&&'x-'+id;
@@ -290,7 +332,7 @@ function search(){
   const key=all.filter(w=>!COMMON.has(w)),words=key.length?key:all;
   $('clear').hidden=!on;$('view').hidden=on;$('hits').hidden=!on;
   if(!on){lines();return}
-  const scored=[...D.ideas.map(x=>({...x,title:x.name,type:'idea',branch:'ideas',date:D.updated,tags:x.market+' '+GRADES[x.grade][0]})),...D.items].map(i=>{
+  const scored=[...D.ideas.map(x=>({...x,title:x.name,type:'idea',branch:'ideas',date:D.updated,tags:x.market+' '+GRADES[x.grade][0]})),...D.race.runners.map(r=>({...r,title:r.name,type:'runner',branch:'teams',date:D.updated,tags:'team paper race '+r.players.map(p=>D.race.players[p].name).join(' ')})),...D.items].map(i=>{
     const t=(i.title+' '+(i.q||'')).toLowerCase(),x=(i.text+' '+(i.watch||'')+' '+(i.tags||'')).toLowerCase(),b=branch(i.branch).name.toLowerCase();
     let s=0,hit=0;for(const w of words){const n=(t.includes(w)?5:0)+(x.includes(w)?2:0)+(b.includes(w)?1:0);if(n)hit++;s+=n}
     if((t+' '+x).includes(words.join(' ')))s+=4;
@@ -298,20 +340,21 @@ function search(){
   const best=Math.max(...scored.map(r=>r.hit));
   const found=scored.filter(r=>r.hit&&r.hit===best).sort((a,b)=>b.s-a.s||b.i.date.localeCompare(a.i.date)).map(r=>r.i);
   $('hits').innerHTML=`<h2>${found.length?found.length+' found':'Nothing found'}</h2>`+(found.length?
-    `<div class="chips">${[['all','All'],['faq','Your questions'],['idea','Ideas'],...GROUPS].map(([t,n])=>`<button data-filter="${t}" aria-pressed="${filter===t}">${n} ${t==='all'?found.length:found.filter(i=>kind(i,t)).length}</button>`).join('')}</div>`:
+    `<div class="chips">${[['all','All'],['faq','Your questions'],['idea','Ideas'],['runner','Teams'],...GROUPS].map(([t,n])=>`<button data-filter="${t}" aria-pressed="${filter===t}">${n} ${t==='all'?found.length:found.filter(i=>kind(i,t)).length}</button>`).join('')}</div>`:
     '<p>Try fewer or simpler words, or ask Claude in the project chat.</p>')+
     found.filter(i=>kind(i,filter)).map(i=>`<article class="hit ${i.branch}"><h3>${marked(i.q||i.title,words)}</h3><p class="where">${
-      i.type==='idea'?`Idea · ${GRADES[i.grade][0]} · ${esc(i.market)}`:`${i.verdict?VERDICT[i.verdict]:ONE[i.type]} · ${esc(branch(i.branch).name)} · ${when(i)}`}</p>${detail(i,words)}<div class="rel body"><button class="show" data-go="${i.id}">Show on the map</button></div></article>`).join('');
+      i.type==='runner'?`Team · ${runnerLine(i)}`:i.type==='idea'?`Idea · ${GRADES[i.grade][0]} · ${esc(i.market)}`:`${i.verdict?VERDICT[i.verdict]:ONE[i.type]} · ${esc(branch(i.branch).name)} · ${when(i)}`}</p>${i.type==='runner'?runnerBody(i,words):detail(i,words)}<div class="rel body"><button class="show" data-go="${i.id}">Show on the map</button></div></article>`).join('');
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-sel],[data-grp],[data-idea],[data-leaf],[data-go],[data-filter]');
+  const b=e.target.closest('[data-sel],[data-grp],[data-idea],[data-leaf],[data-run],[data-go],[data-filter]');
   if(!b||!D)return;
   const d=b.dataset;
   if(d.go)go(d.go);
   else if(d.filter){filter=d.filter;search()}
-  else if(d.sel){sel=sel===d.sel?null:d.sel;grp=idea=leaf=null;setHash(sel||'map');draw('b-'+d.sel,'map')}
+  else if(d.sel){sel=sel===d.sel?null:d.sel;idea=leaf=null;grp=sel==='teams'?'race':null;setHash(sel||'map');draw('b-'+d.sel,'map')}
   else if(d.grp){grp=grp===d.grp?null:d.grp;idea=leaf=null;draw(b.id)}
   else if(d.idea){idea=idea===d.idea?null:d.idea;leaf=null;setHash(idea||sel);draw(b.id)}
+  else if(d.run){leaf=leaf===d.run?null:d.run;setHash(leaf||sel);draw(b.id)}
   else{leaf=leaf===d.leaf?null:d.leaf;setHash(leaf||idea||sel);draw(b.id)}
 });
 $('q').addEventListener('input',()=>{if(D){filter='all';search();if($('q').value)scrollTo(0,0)}});

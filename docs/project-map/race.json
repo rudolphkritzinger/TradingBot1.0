@@ -1,0 +1,33 @@
+{
+ "about": "Plain names and words for the Teams bubble. Sizes, members, limits, the 2026 test and the scores are NOT here: build_map.py reads them from the files below. See README.md, 'Teams bubble'.",
+ "start": "2027-01-01",
+ "first_scores": "2027-02-06",
+ "ends": "2027-12-31",
+ "locks": ["results/2026-12-25_Paper_race_lock.json", "results/2026-12-26_Paper_race_lock_added.json", "results/2026-12-26_Paper_race_lock_fund.json"],
+ "test_2026": "results/2026-12-26_Four_teams_2026.json",
+ "log": "results/paper-race-log.csv",
+ "teams": ["team C", "team A", "team B + helper", "first team + helper"],
+ "players": {
+  "bot": ["Bitcoin bot", "Your demo bot: follows Bitcoin's big moves."],
+  "eth": ["ETH bot", "The same rules on ETH."],
+  "carry": ["Bitcoin and ETH fees", "Owns the coin and bets against its future, to collect the fee other traders pay."],
+  "altfees": ["Other coins' fees", "The same with about 24 smaller coins."],
+  "coinhold": ["Coins in uptrends", "Holds Bitcoin and ETH only while each is above its 200-day average."],
+  "nasdaq": ["Nasdaq trend", "Holds the Nasdaq fund only while it's above its 200-day average."],
+  "helper": ["The helper", "Bets against new and high-fee coins, and owns Bitcoin, ETH and older coins."],
+  "dips": ["Index dips", "Buys the Nasdaq and S&P 500 after a short fall in an uptrend, with a stop."],
+  "bonds": ["Month-end bonds", "Owns US bonds around the end of each month."],
+  "gold": ["Weekend gold", "Buys gold going into the weekend."],
+  "goldtrend": ["Gold trend", "Holds gold only while it's above its 200-day average."],
+  "fund": ["Nasdaq fund", "The whole account stays in the fund and is never sold."]
+ },
+ "runners": {
+  "team C": {"name": "Team C", "text": "The only team that clearly beat your Bitcoin bot in the 2026 test, so it's first in line to be built. Nearly all of that came from the two trend bots, and one day brought 16%.", "src": ["file:results/2026-12-26_Four_teams_2026.md", "file:results/2026-12-25_Search_Round4.md"]},
+  "team A": {"name": "Team A", "text": "Missed the 2026 test by one line: it had to beat your Bitcoin bot by a tenth, and stayed just below it.", "src": ["file:results/2026-12-26_Four_teams_2026.md", "file:results/2026-12-25_Search_Round4.md"]},
+  "team B + helper": {"name": "Team B + helper", "text": "Missed the 2026 test on two lines: it stayed below your Bitcoin bot, and nearly all its gain disappeared with double costs.", "src": ["file:results/2026-12-26_Four_teams_2026.md", "file:results/2026-12-25_Search_Round13.md"]},
+  "first team + helper": {"name": "First team + helper", "text": "Missed the 2026 test on three lines: your Bitcoin bot, the Nasdaq and double costs. Its bonds, weekend gold and Nasdaq trend all lost money.", "src": ["file:results/2026-12-26_Four_teams_2026.md", "file:results/2026-12-25_Search_Round13.md"]},
+  "no coin bot": {"name": "No coin bot", "text": "The only team that doesn't use the Bitcoin or ETH bot. It missed one line of its earlier check, so it races to see if it can do without them.", "src": ["file:results/2026-12-25_Search_Round13.md"]},
+  "Nasdaq fund + bot": {"name": "Nasdaq fund + bot", "text": "From your idea to improve on a strong fund. The whole account stays in the Nasdaq fund and the Bitcoin bot trades beside it with a small risk. It only has to beat the fund, not the bot.", "players": ["fund", "bot"], "src": ["file:results/2026-12-26_Search_Round51.md"]},
+  "helper alone": {"name": "Helper alone", "text": "A partner for other teams, not a star. It hardly moves with Bitcoin, but it lost about 20% in each of the last two quarters of 2025.", "src": ["file:results/2026-12-25_Search_Round12.md"]}
+ }
+}
