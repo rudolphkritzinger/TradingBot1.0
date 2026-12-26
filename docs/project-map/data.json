@@ -363,6 +363,34 @@
    ]
   },
   {
+   "id": "follow-what-the-big-investors-report",
+   "name": "Follow what the big investors report",
+   "market": "500 most traded US companies",
+   "grade": "drop",
+   "step": 4,
+   "text": "One good year (2020) is not an edge.",
+   "src": [
+    [
+     "2026-12-26_Search_Round50.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round50.md"
+    ]
+   ]
+  },
+  {
+   "id": "shares-bonds-and-oil-that-warn-each-other",
+   "name": "Shares, bonds and oil that warn each other",
+   "market": "7 share and 7 bond futures",
+   "grade": "drop",
+   "step": 4,
+   "text": "Real for 25 years, then faded, with 2020 as the worst year.",
+   "src": [
+    [
+     "2026-12-26_Search_Round49.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round49.md"
+    ]
+   ]
+  },
+  {
    "id": "bitcoin-shares-that-open-late-to-bitcoin-s-news",
    "name": "Bitcoin shares that open late to Bitcoin's news",
    "market": "US shares of miners and coin exchanges",
@@ -5256,6 +5284,68 @@
    "tags": "january closed-end funds check"
   },
   {
+   "id": "search-round50",
+   "branch": "ideas",
+   "idea": [
+    "follow-what-the-big-investors-report"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 50: follow what the big investors report",
+   "text": "Owning companies that more big investors are buying, and betting against those they leave, scored 0.47 for its risk on August 2016 to 2020 (1.05 needed). Nearly all of it came from 2020. 2021 to 2025 was not opened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round50.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round50.md"
+    ],
+    [
+     "2026-12-26_Search_Round50_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round50_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round49",
+    "search-workflow"
+   ],
+   "tags": "13F institutions hedge funds holders big investors crowding"
+  },
+  {
+   "id": "search-round49",
+   "branch": "ideas",
+   "idea": [
+    "shares-bonds-and-oil-that-warn-each-other"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 49: shares and bonds that warn each other",
+   "text": "Trading shares by what bonds and oil did, and bonds by what shares did, earned 0.72 for its risk on 1990 to 2014. On its one check, 2015 to March 2024, it earned nothing (0.01, 0.70 needed).",
+   "src": [
+    [
+     "2026-12-26_Search_Round49.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round49.md"
+    ],
+    [
+     "2026-12-26_Search_Round49_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round49_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round48",
+    "search-workflow"
+   ],
+   "tags": "bonds shares oil interest cross asset futures warning"
+  },
+  {
    "id": "search-round48",
    "branch": "ideas",
    "idea": [
@@ -6885,7 +6975,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Forty-eight rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",

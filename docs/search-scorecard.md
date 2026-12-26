@@ -47,7 +47,7 @@ Also counted: 32 teams took a first check on unseen years, and 5 passed. All fiv
 | Date | Change | Made-up prices | Real scores since |
 |---|---|---|---|
 | 26 December 2026 | Start | see above | see above |
-| 26 December 2026, from round 47 on | **Old years are judged as one long stretch** | finds more, see below | first review after round 54 |
+| 26 December 2026, from round 47 on | **Old years are judged as one long stretch** | finds more, see below | first review after round 54. So far two locked teams, both missed: round 47 kept a high score but lost to holding, round 49 fell from 0.72 to 0.01 |
 
 ## Change 1: judge the old years together
 **Before:** an idea had to clear the full line in each of two short old stretches by itself. **Now:** the two are judged as one long stretch, with only a floor under each half.
@@ -69,3 +69,15 @@ Before → after, 1,000 rounds each (short history: 6,000 extra rounds with noth
 - **What it doesn't do:** the check on unseen years is exactly as strict as before. Old rounds are not judged again.
 - **It doesn't cure fading edges.** It passes more of them too. That is the subject for change 2.
 - I tried four versions of this change on the made-up prices. The first two found more, but were fooled too often on short history (3% to 4%), and a third with 2.0 instead of 2.2 stood at about the 2% limit.
+
+## Tried and not used: give the later years more weight
+**The idea:** edges fade, so trust the second half of the old years more. Three versions, tested on 26 December 2026 on made-up prices, with a new case in which an edge shrinks slowly from 1.5 to 0 (700 to 1,500 rounds each, half of that for medium history):
+
+| Short history | Lasting edge found | Fading edge still passes | Fooled |
+|---|---|---|---|
+| As it is now (change 1) | **37%** | 14% | 1.5% |
+| Later half counts double | 33% | 12% | 1.2% |
+| Later half must reach the full line | 34% | 12% | 1.3% |
+| Later half at least 60% of the first | 32% | 12% | 1.3% |
+
+Every version threw out about as many good edges as fading ones, and medium history showed the same. **So none is used.** From a few years of prices, a fading edge and an unlucky second half look the same. The answer to fading has to come from where we look: ideas with somebody who has to keep paying, and history that ends close to today.

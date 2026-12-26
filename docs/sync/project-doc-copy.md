@@ -77,6 +77,8 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Seasons in 48 futures markets (search round 39) | Step 4: good until 2014, gone on the check from 2015 to March 2024 | Drop | Nothing |
 | Shares, unless the economy turns down too (search round 40) | Step 4: a little better than holding shares, far from the bar | Drop | Nothing |
 | Good companies abroad against their markets (search round 41) | Step 4: independent of the stock market, but almost nothing to earn | Drop | Nothing |
+| Follow what the big investors report (search round 50) | Step 4: 9 versions, only 2020 paid | Drop | Nothing |
+| Shares, bonds and oil that warn each other (search round 49) | Step 4: 9 versions, one locked, missed its check on 2015 to March 2024 | Drop | Nothing |
 | Bitcoin shares that open late to Bitcoin’s news (search round 48) | Step 4: 9 versions, all lost after costs on 2018 to 2022 | Drop | Nothing |
 | Mix of shares, bonds, gold and a little Bitcoin (search round 47) | Step 4: 9 versions, one locked, missed its check on 2023 to 2025 | Drop | Nothing |
 | Country funds while their own market sleeps (search round 46) | Step 4: 9 versions, real before costs, lost after them on 2005 to 2017 | Drop | Nothing |
@@ -306,7 +308,7 @@ Each strategy’s status is in the track table under Roadmap. First US500 round:
 
 ### Strategy search workflow (official from 25 Dec 2026)
 
-Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Forty-eight rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
+Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Fifty rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
 
 | Step | What happens | Moves on if |
 | --- | --- | --- |
@@ -738,6 +740,8 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 | 2026-12-26 | Strategy search round 39: seasons in 48 futures markets, results/2026-12-26\_Search\_Round39.md | Failed, graded Drop: one team locked, 0.24 for its risk on the check (0.70 needed) | It scored 1.04 on 1990 to 2014. 2015 to March 2024 is now used for seasons. |
 | 2026-12-26 | Strategy search round 40: news about the economy decides when to hold shares, results/2026-12-26\_Search\_Round40.md | Failed, graded Drop: at best 0.49 for its risk (0.70 needed) | Holding shares had 0.35. 2005 to August 2025 stays unopened. |
 | 2026-12-26 | Strategy search round 41: good companies abroad against their markets, results/2026-12-26\_Search\_Round41.md | Failed, graded Drop: 0.19 for its risk at best among the main settings (0.70 to 1.0 needed) | Even without costs at most 0.39. 2013 to August 2025 stays unopened. |
+| 2026-12-26 | Strategy search round 50: follow what the big investors report, results/2026-12-26\_Search\_Round50.md | Best team 0.47 for its risk on August 2016 to 2020 (1.05 needed). Nothing locked, 2021 to 2025 not opened | Nearly all the profit came from 2020. One good year is not an edge. |
+| 2026-12-26 | Strategy search round 49: shares, bonds and oil that warn each other, results/2026-12-26\_Search\_Round49.md | 0.72 for its risk on 1990 to 2014, locked, then 0.01 on its one check of 2015 to March 2024 (0.70 needed) | Probably real once, then faded. 2020 was the worst year. |
 | 2026-12-26 | The four teams on 2026, opened once with Rudolph’s yes, results/2026-12-26\_Four\_teams\_2026.md | Team C passed: 19.6% a year at a 20% worst drop, the Bitcoin bot 10.3%. Team A (9.3%), team B with the helper (8.9%) and the first team with the helper (6.8%) missed | All four made money while Bitcoin fell 30%. Team C is mostly the Bitcoin and ETH bots together, and one day brought 16%. |
 | 2026-12-26 | Strategy search round 48: Bitcoin shares that open late to Bitcoin’s news, results/2026-12-26\_Search\_Round48.md | Failed, graded Drop: best player -0.41 and -0.72 for its risk after costs (0.98 needed over both stretches) | 27 shares of miners and coin exchanges. 2023 to 2025 was not downloaded. |
 | 2026-12-26 | Strategy search round 47: a mix that predicts nothing, results/2026-12-26\_Search\_Round47.md | Failed, graded Drop: one mix locked, 32.4% a year on the check against 37.3% for holding | Both at a 20% worst drop, 2023 to 2025. It beat only 17% of random mixes of the same four things. |
