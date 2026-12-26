@@ -1,0 +1,31 @@
+{
+ "locked": "2026-12-26",
+ "scored_from": "2027-01-01",
+ "size_from": "written in the plan of round 53 before its test",
+ "runners": {
+  "Nasdaq fund + four": {
+   "members": [
+    "QQQ, whole account, never sold",
+    "Bitcoin bot",
+    "ETH bot",
+    "Bitcoin and ETH funding fees",
+    "new-coins helper"
+   ],
+   "sizes": {
+    "bot": 1.7083169658423776,
+    "eth": 1.7083169658423776,
+    "carry": 0.5,
+    "helper": 0.5
+   },
+   "loan_a_year": 0.01,
+   "beats": "Nasdaq fund + bot",
+   "out_at_six_months_below_pct": -8.591090049663169,
+   "out_at_any_time_drop_pct": 27.405026979968003,
+   "passes_pct": {
+    "as_good_as_backtest": 95.69,
+    "half_as_good": 75.045,
+    "no_edge": 37.625
+   }
+  }
+ }
+}
