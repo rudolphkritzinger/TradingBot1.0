@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "seasons-in-48-futures-markets",
+   "name": "Seasons in 48 futures markets",
+   "market": "Futures",
+   "grade": "drop",
+   "step": 4,
+   "text": "The winter rule stopped mattering: since 2015 every starting month did about the same. Patterns anybody can read from a calendar seem used up.",
+   "src": [
+    [
+     "2026-12-26_Search_Round39.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round39.md"
+    ]
+   ]
+  },
+  {
    "id": "us-companies-that-are-suddenly-busy-same-day",
    "name": "US companies that are suddenly busy, same day",
    "market": "US stocks, minute prices",
@@ -4961,6 +4975,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round39",
+   "branch": "ideas",
+   "idea": [
+    "seasons-in-48-futures-markets"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 39: seasons in futures markets",
+   "text": "Owning what usually rises in the same weeks of earlier years gave almost nothing on its own. Combined with the trend and with the winter rule it scored 1.04 for its risk on 1990 to 2014, and only 0.24 on its one check, 2015 to March 2024.",
+   "src": [
+    [
+     "2026-12-26_Search_Round39.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round39.md"
+    ],
+    [
+     "2026-12-26_Search_Round39_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round39_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round38",
+    "search-workflow"
+   ],
+   "tags": "seasonality Halloween sell in May calendar month harvest futures"
+  },
+  {
    "id": "search-round38",
    "branch": "ideas",
    "idea": [
@@ -6280,7 +6325,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-eight rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-nine rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
