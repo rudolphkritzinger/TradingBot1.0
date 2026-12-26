@@ -99,6 +99,8 @@ for teams that don't lean too heavily on the Bitcoin bot, on any platform: [roun
 
 **Learned in round 48:** a market that sleeps while another trades is not enough of a reason: rounds 46 and 48 both lost it to costs. The next ideas must hold for days or weeks.
 
+**The search is scored too.** How much of an old score survives, how often a hidden edge is found, and every change to the method: [scorecard](search-scorecard.md).
+
 **The search doesn't stop until there is an edge** (Rudolph, 2026-12-25): "Edge must be better than my bitcoin bot, and must be better than simply holding". Claude's reading, fixed
 before round 3: **sized to the same 20% worst drop, it grows at least 1.1 times as fast as the Bitcoin bot and faster than holding Bitcoin or the Nasdaq.** The plain total return is
 reported beside it. From round 3 on, a team's trades are counted together: 50 or more entries a year.

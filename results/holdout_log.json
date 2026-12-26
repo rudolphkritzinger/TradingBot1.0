@@ -56,6 +56,58 @@
    "tot_r": 38.279,
    "passed": false,
    "note": "Formal, once. Numbers are the calm trades, 1R each, no overnight fee, Binance prices, assumed costs. Bar: calm beats wild, better than 90% of shifted labels, on two thirds of the coins. Approved by Rudolph 2026-12-25 13:45 UTC."
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "formal",
+   "strategy_id": "TEAMS",
+   "market": "BTC, ETH, coins, US funds, gold",
+   "test_id": "2026-12-26_FOUR_TEAMS_FIRST_TEAM",
+   "settings": "first team + helper, locked rules and size of the paper race, 1 January to 23 November 2026",
+   "n": null,
+   "pf": null,
+   "tot_r": null,
+   "passed": false,
+   "note": "Formal, once, four teams together. Judged by daily results, not trades: 5.4% at the locked size, drop 19.0%; 6.8% a year at a 20% drop, bot 10.3%. Approved by Rudolph 2026-12-26 07:45 UTC."
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "formal",
+   "strategy_id": "TEAMS",
+   "market": "BTC, ETH, coins, US funds, gold",
+   "test_id": "2026-12-26_FOUR_TEAMS_TEAM_A",
+   "settings": "team A, locked rules and size of the paper race, 1 January to 23 November 2026",
+   "n": null,
+   "pf": null,
+   "tot_r": null,
+   "passed": false,
+   "note": "Formal, once, four teams together. Judged by daily results, not trades: 8.3% at the locked size, drop 20.1%; 9.3% a year at a 20% drop, bot 10.3%. Approved by Rudolph 2026-12-26 07:45 UTC."
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "formal",
+   "strategy_id": "TEAMS",
+   "market": "BTC, ETH, coins, US funds, gold",
+   "test_id": "2026-12-26_FOUR_TEAMS_TEAM_B",
+   "settings": "team B + helper, locked rules and size of the paper race, 1 January to 23 November 2026",
+   "n": null,
+   "pf": null,
+   "tot_r": null,
+   "passed": false,
+   "note": "Formal, once, four teams together. Judged by daily results, not trades: 8.8% at the locked size, drop 22.7%; 8.9% a year at a 20% drop, bot 10.3%. Approved by Rudolph 2026-12-26 07:45 UTC."
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "formal",
+   "strategy_id": "TEAMS",
+   "market": "BTC, ETH, coins, US funds, gold",
+   "test_id": "2026-12-26_FOUR_TEAMS_TEAM_C",
+   "settings": "team C, locked rules and size of the paper race, 1 January to 23 November 2026",
+   "n": null,
+   "pf": null,
+   "tot_r": null,
+   "passed": true,
+   "note": "Formal, once, four teams together. Judged by daily results, not trades: 20.0% at the locked size, drop 25.0%; 19.6% a year at a 20% drop, bot 10.3%. Approved by Rudolph 2026-12-26 07:45 UTC."
   }
  ]
 }

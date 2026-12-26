@@ -1,5 +1,4 @@
 <!-- COPY of the project doc, for checking only. Never edit this file: change the doc, then run check_sync.py --doc. -->
-<!-- COPY of the project doc, for checking only. Never edit this file: change the doc, then run check_sync.py --doc. -->
 # Algo trading bot: project doc (source of truth)
 
 Dec 14, 2026 · @Rudolph Kritzinger
@@ -78,6 +77,8 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Seasons in 48 futures markets (search round 39) | Step 4: good until 2014, gone on the check from 2015 to March 2024 | Drop | Nothing |
 | Shares, unless the economy turns down too (search round 40) | Step 4: a little better than holding shares, far from the bar | Drop | Nothing |
 | Good companies abroad against their markets (search round 41) | Step 4: independent of the stock market, but almost nothing to earn | Drop | Nothing |
+| Bitcoin shares that open late to Bitcoin’s news (search round 48) | Step 4: 9 versions, all lost after costs on 2018 to 2022 | Drop | Nothing |
+| Mix of shares, bonds, gold and a little Bitcoin (search round 47) | Step 4: 9 versions, one locked, missed its check on 2023 to 2025 | Drop | Nothing |
 | Country funds while their own market sleeps (search round 46) | Step 4: 9 versions, real before costs, lost after them on 2005 to 2017 | Drop | Nothing |
 | Coins measured in Bitcoin (search round 45) | Step 4: three teams passed on 2018 to 2022, then all three missed their one check | Drop | Nothing |
 | Bitcoin trades within one day (search round 44) | Step 4: 15 versions, a small push that costs eat, none good enough on 2013 to 2022 | Drop | Nothing |
@@ -305,7 +306,7 @@ Each strategy’s status is in the track table under Roadmap. First US500 round:
 
 ### Strategy search workflow (official from 25 Dec 2026)
 
-Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Forty-six rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
+Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Forty-eight rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
 
 | Step | What happens | Moves on if |
 | --- | --- | --- |
@@ -656,6 +657,8 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-26 | Test the four teams on 2026 now, once. It replaces the choice of 25 December to keep 2026 closed for them. 2026 stays closed for everything else. | Rudolph chose “Test on 2026 now” on the decision card. 2026 was the only fair test that could run before the paper race starts. |
+| 2026-12-26 | Score the search method itself, and change it when it finds nothing (docs/search-scorecard.md). A change may touch where and how we look, never the check on unseen years. | Rudolph worried that the search would never find new teams. First change, from round 47: the old years are judged as one stretch, tested on made-up prices first. |
 | 2026-12-26 | Let the paper race read 2026 prices to warm up, without scoring them. It then runs every month, with the first result on 6 February 2027. | Rudolph chose “Yes, warm up only” on the decision card. A cold start would waste most of 2027, and 2026 stays usable for a later check. |
 | 2026-12-26 | Check once if owning all small US funds every January works on 2017 to 2025, although the round it came from was dropped. | Rudolph chose “Yes, check it once” on the decision card. The idea was found by looking afterwards, so only unseen years could judge it. |
 | 2026-12-25 | Let the near-miss chooser (bot, hold or cash) take one exam on Bitcoin 2013 to March 2018, although it passed only 4 of 6 lines and the plan said to keep those prices sealed. | Rudolph chose it on a decision card. Claude recommended it: only unseen prices could settle the near miss, and it also tests the Bitcoin bot’s rules on five more years. |
@@ -735,6 +738,9 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 | 2026-12-26 | Strategy search round 39: seasons in 48 futures markets, results/2026-12-26\_Search\_Round39.md | Failed, graded Drop: one team locked, 0.24 for its risk on the check (0.70 needed) | It scored 1.04 on 1990 to 2014. 2015 to March 2024 is now used for seasons. |
 | 2026-12-26 | Strategy search round 40: news about the economy decides when to hold shares, results/2026-12-26\_Search\_Round40.md | Failed, graded Drop: at best 0.49 for its risk (0.70 needed) | Holding shares had 0.35. 2005 to August 2025 stays unopened. |
 | 2026-12-26 | Strategy search round 41: good companies abroad against their markets, results/2026-12-26\_Search\_Round41.md | Failed, graded Drop: 0.19 for its risk at best among the main settings (0.70 to 1.0 needed) | Even without costs at most 0.39. 2013 to August 2025 stays unopened. |
+| 2026-12-26 | The four teams on 2026, opened once with Rudolph’s yes, results/2026-12-26\_Four\_teams\_2026.md | Team C passed: 19.6% a year at a 20% worst drop, the Bitcoin bot 10.3%. Team A (9.3%), team B with the helper (8.9%) and the first team with the helper (6.8%) missed | All four made money while Bitcoin fell 30%. Team C is mostly the Bitcoin and ETH bots together, and one day brought 16%. |
+| 2026-12-26 | Strategy search round 48: Bitcoin shares that open late to Bitcoin’s news, results/2026-12-26\_Search\_Round48.md | Failed, graded Drop: best player -0.41 and -0.72 for its risk after costs (0.98 needed over both stretches) | 27 shares of miners and coin exchanges. 2023 to 2025 was not downloaded. |
+| 2026-12-26 | Strategy search round 47: a mix that predicts nothing, results/2026-12-26\_Search\_Round47.md | Failed, graded Drop: one mix locked, 32.4% a year on the check against 37.3% for holding | Both at a 20% worst drop, 2023 to 2025. It beat only 17% of random mixes of the same four things. |
 | 2026-12-26 | Strategy search round 46: country funds while their own market sleeps, results/2026-12-26\_Search\_Round46.md | Failed, graded Drop: best 0.29 and -0.99 for its risk after costs (0.70 needed on both stretches) | Before costs 1.58 and 0.53. 2018 to 2025 was not downloaded. |
 | 2026-12-26 | Strategy search round 45: coins measured in Bitcoin, results/2026-12-26\_Search\_Round45.md | Failed, graded Drop: three teams locked, -0.19 to 0.32 for their risk on the check (0.70 needed) | Every version earned on 2018 to 2022, and nothing was left on 2023 to 2025. |
 | 2026-12-26 | Strategy search round 44: Bitcoin trades within one day, results/2026-12-26\_Search\_Round44.md | Failed, graded Drop: best team 0.02 and 0.62 for its risk on two old stretches (0.70 needed on both) | The best earned 0.1 to 0.2% a trade before costs, about what a trade costs. 2023 to 2025 stays unopened. |
