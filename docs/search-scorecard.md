@@ -47,7 +47,7 @@ Also counted: 32 teams took a first check on unseen years, and 5 passed. All fiv
 | Date | Change | Made-up prices | Real scores since |
 |---|---|---|---|
 | 26 December 2026 | Start | see above | see above |
-| 26 December 2026, from round 47 on | **Old years are judged as one long stretch** | finds more, see below | first review after round 54 |
+| 26 December 2026, from round 47 on | **Old years are judged as one long stretch** | finds more, see below | first review after round 54. So far two locked teams, both missed: round 47 kept a high score but lost to holding, round 49 fell from 0.72 to 0.01 |
 
 ## Change 1: judge the old years together
 **Before:** an idea had to clear the full line in each of two short old stretches by itself. **Now:** the two are judged as one long stretch, with only a floor under each half.
