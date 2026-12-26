@@ -36,7 +36,7 @@ def look(b, way, fast=False):
     n = WAYS[way]
     f = lambda x: T.fit(x)[0]  # noqa: E731
     x = b.line((way, n[0]))
-    r = dict(growth=f(x), hold=f(b.x), double=f(b.line((way, n[0]), 2)), late=f(b.line((way, n[0]), late=True)), near=[f(b.line((way, k))) for k in n[1:]], pay=T.pay(x), hold_pay=T.pay(b.x),
+    r = dict(growth=f(x), hold=f(b.x), double=f(b.line((way, n[0]), times=2)), late=f(b.line((way, n[0]), late=True)), near=[f(b.line((way, k))) for k in n[1:]], pay=T.pay(x), hold_pay=T.pay(b.x),
              drop_full=100 * float(np.max(1 - np.cumprod(1 + x) / np.maximum.accumulate(np.cumprod(1 + x)))), hold_drop=100 * float(np.max(1 - np.cumprod(1 + b.x) / np.maximum.accumulate(np.cumprod(1 + b.x)))),
              plain=100 * float(np.prod(1 + x) ** (365.25 / len(x)) - 1), hold_plain=100 * float(np.prod(1 + b.x) ** (365.25 / len(x)) - 1), years=T.years(b.days, x), hold_years=T.years(b.days, b.x))
     if not fast:
