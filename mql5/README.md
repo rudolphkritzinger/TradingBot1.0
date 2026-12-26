@@ -7,6 +7,8 @@ The MetaTrader 5 bot code (roadmap step 8).
   See [`docs/btc-trend-bot.md`](../docs/btc-trend-bot.md).
 - `Experts/TradingBot/ETH_TrendH4.mq5`: the same rules on Ethereum, on its own demo account in its own MT5.
   See [`docs/eth-trend-bot.md`](../docs/eth-trend-bot.md).
+- `Experts/TradingBot/TeamC_H4.mq5`: both of these on one demo account, with one shared set of brakes.
+  See [`docs/team-c-bot.md`](../docs/team-c-bot.md).
 - `Experts/TradingBot/US500_Skeleton.mq5`: walking skeleton with a placeholder strategy that has **no tested
   edge**. See [`docs/skeleton-bot.md`](../docs/skeleton-bot.md).
 

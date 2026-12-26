@@ -70,6 +70,9 @@ private:
 public:
                      CBotEngine(void) : m_strategy(NULL), m_ready(false), m_lastHeartbeat(0), m_lastCloseAll(0), m_blockDay(0), m_holidayDay(0) {}
 
+   //--- several engines on one account: this one pauses only after its own losing streak
+   void              OwnStreakOnly(const long magic) { m_guard.SetPlayer(magic); }
+
    //--- returns INIT_SUCCEEDED or a failure code. Takes ownership of `strategy`.
    int               Init(const string symbol, const TBEngineSettings &e, const TBRiskSettings &r, CStrategyBase *strategy)
      {

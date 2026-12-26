@@ -1,0 +1,147 @@
+{
+ "alone": {
+  "BTC": {
+   "rules_replay": {
+    "trades": 403,
+    "pf": 1.85,
+    "total_r": 185.6
+   },
+   "bot": {
+    "trades": 408,
+    "pf": 1.89,
+    "total_r": 189.7
+   },
+   "same": 398,
+   "missing": 5,
+   "extra": 12
+  },
+  "ETH": {
+   "rules_replay": {
+    "trades": 389,
+    "pf": 1.95,
+    "total_r": 197.6
+   },
+   "bot": {
+    "trades": 391,
+    "pf": 1.95,
+    "total_r": 193.0
+   },
+   "same": 384,
+   "missing": 5,
+   "extra": 8
+  }
+ },
+ "together": {
+  "BTC": {
+   "bot": {
+    "trades": 402,
+    "pf": 1.91,
+    "total_r": 190.5
+   },
+   "same_as_alone": 402,
+   "lost_to_the_team": 8,
+   "new": 2,
+   "highest_risk_pct": 0.2498,
+   "without_stop": 0
+  },
+  "ETH": {
+   "bot": {
+    "trades": 388,
+    "pf": 1.97,
+    "total_r": 194.6
+   },
+   "same_as_alone": 388,
+   "lost_to_the_team": 4,
+   "new": 1,
+   "highest_risk_pct": 0.2503,
+   "without_stop": 0
+  }
+ },
+ "brakes": {
+  "BTC": {
+   "daily cap: loss #% + open risk #% + this trade #% > #%": 7485,
+   "# losses in a row: no new trades until tomorrow": 22,
+   "spread # pts > #x normal # pts": 7,
+   "losing-streak pause (# in a row)": 3
+  },
+  "ETH": {
+   "daily cap: loss #% + open risk #% + this trade #% > #%": 950,
+   "spread # pts > #x normal # pts": 159,
+   "# losses in a row: no new trades until tomorrow": 22,
+   "losing-streak pause (# in a row)": 4
+  }
+ },
+ "runs": {
+  "2018": {
+   "init": "0",
+   "balance": "32462.78",
+   "equity": "32461.83",
+   "worst_drop_pct": "3.450",
+   "worst_day_pct": "1.205",
+   "most_open": "2",
+   "gv TB_PeakEquity": "33465",
+   "gv TB_R_333": "80",
+   "gv TB_StreakPauseDay_2612310": "20191230",
+   "gv TB_StreakPauseDay_2612320": "20190506",
+   "gv TB_StreakResetTime_2612310": "1577718570",
+   "gv TB_StreakResetTime_2612320": "1557143550"
+  },
+  "2020": {
+   "init": "0",
+   "balance": "32843.40",
+   "equity": "33137.86",
+   "worst_drop_pct": "3.213",
+   "worst_day_pct": "1.229",
+   "most_open": "2",
+   "gv TB_PeakEquity": "33880",
+   "gv TB_R_387": "81",
+   "gv TB_R_388": "82",
+   "gv TB_StreakPauseDay_2612310": "20211228",
+   "gv TB_StreakPauseDay_2612320": "20211209",
+   "gv TB_StreakResetTime_2612310": "1640650035",
+   "gv TB_StreakResetTime_2612320": "1639062075"
+  },
+  "2022": {
+   "init": "0",
+   "balance": "29618.97",
+   "equity": "29618.97",
+   "worst_drop_pct": "6.474",
+   "worst_day_pct": "1.170",
+   "most_open": "2",
+   "gv TB_PeakEquity": "30162",
+   "gv TB_StreakPauseDay_2612310": "20231102",
+   "gv TB_StreakPauseDay_2612320": "20231229",
+   "gv TB_StreakResetTime_2612310": "1698932670",
+   "gv TB_StreakResetTime_2612320": "1703814135"
+  },
+  "2024": {
+   "init": "0",
+   "balance": "31004.76",
+   "equity": "31004.76",
+   "worst_drop_pct": "4.234",
+   "worst_day_pct": "1.004",
+   "most_open": "2",
+   "gv TB_PeakEquity": "32027",
+   "gv TB_StreakPauseDay_2612310": "20251229",
+   "gv TB_StreakPauseDay_2612320": "20251028",
+   "gv TB_StreakResetTime_2612310": "1767000855",
+   "gv TB_StreakResetTime_2612320": "1761679230"
+  }
+ },
+ "drills": {
+  "refuses to start: real": true,
+  "refuses to start: btc_account": true,
+  "refuses to start: eth_bot_account": true,
+  "never trades: leverage": true,
+  "never trades: calendar": true,
+  "never trades: killed": true,
+  "daily cap closes and blocks both coins": true,
+  "kill switch closes both coins and stays on": true,
+  "streak pause stops only the coin that lost": true,
+  "  pauses": 59,
+  "news pause blocks a trade the bot would have taken": true,
+  "plumbing drill: one buy per coin per day, at most 10 minutes": true,
+  "runs in the Strategy Tester's mode": true
+ },
+ "passed": true
+}

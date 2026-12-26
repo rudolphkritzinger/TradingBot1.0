@@ -1,0 +1,65 @@
+; ============================================================
+; Team C demo bot: Bitcoin and ETH trend breakout H4 on ONE account  -  DEMO ONLY until roadmap step 9 passes
+; For mql5/Experts/TradingBot/TeamC_H4.mq5, attached once to a BTCUSDm chart, in its own MT5 and its own demo account.
+; Risk values = the confirmed step 1 rules. Checked for two coins on one account in results/2026-12-26_TeamC_bot_checks.md
+; ============================================================
+;
+; 0 = the two trend strategies, 1 = plumbing drill on both coins
+InpMode=0
+; On/off switch per player
+InpRunBTC=true
+InpRunETH=true
+InpBTCSymbol=BTCUSDm
+InpETHSymbol=ETHUSDm
+; The Bitcoin bot's demo account: the team bot refuses to start there (and on any account where another TradingBot bot traded)
+InpBitcoinBotAccount=492047911
+;
+; --- Per trade (risk measured on the initial 2 ATR stop) ---
+InpRiskPerTradePct=0.25
+;
+; --- Loss brakes: the WHOLE account, both coins together ---
+InpDailyLossCapPct=1.0
+InpWeeklyLossCapPct=3.0
+InpKillSwitchDDPct=12.0
+;
+; --- Limits PER COIN ---
+InpMaxLossStreak=4
+InpMaxTradesPerSymbol=1
+InpMaxNewTradesPerDay=3
+;
+; --- Position limits ---
+InpMaxTradesTotal=2
+InpMaxExposureX=3.0
+InpMaxLeverage=100
+; Empty: Bitcoin and ETH may both be open. This is the one difference from the step 1 rules, where they count as ONE open trade.
+InpCorrelatedSymbols=
+;
+; --- Filters ---
+InpMaxSpreadMult=1.5
+; No NEW trades 30 min either side of rollover (21:00 UTC US summer, 22:00 winter). Open trades are held, as in the backtest.
+InpFlatBeforeRolloverMin=30
+InpRolloverFlatten=false
+InpUSNewsPauseMin=15
+InpBlockIfNoNewsData=true
+InpSpreadLookbackDays=20
+;
+; --- Strategy: frozen, the same as BTC_trend.set and ETH_trend.set. Changing any of these is a NEW test (back to step 6). ---
+InpTrendLookbackBars=20
+InpTrendSMABars=200
+InpTrendATRBars=20
+InpTrendInitStopATR=2.0
+InpTrendTrailATR=4.0
+InpTrendNoEntryHourUTC=20
+;
+; --- Drill (plumbing test only) ---
+InpDrillStopBTC=300.0
+InpDrillStopETH=15.0
+InpDrillHoldMin=10
+;
+; --- Technical ---
+InpMagicBTC=2612310
+InpMagicETH=2612320
+InpServerUTCOffsetHours=0
+InpMaxSlippagePointsBTC=2000
+InpMaxSlippagePointsETH=100
+InpHeartbeatMin=60
