@@ -6,6 +6,7 @@ The engine is round 31's (closed_round31.py), with its judge, its late line and 
 
 Usage:  python backtests/preferred_data.py --zip /tmp/long/funds.zip --out /tmp/pref
         python backtests/preferred_round33.py --futures /tmp/pref --bot /tmp/s1/bot_1.npz --test | --search | --luck 0 40 | --check
+        add --refined for the one refining round
 """
 import sys
 from pathlib import Path
@@ -13,8 +14,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import closed_round31 as C
-import futures_round14 as G
+REFINED = "--refined" in sys.argv                                      # taken out before round 31's engine reads it
+sys.argv = [x for x in sys.argv if x != "--refined"]
+
+import closed_round31 as C  # noqa: E402
+import futures_round14 as G  # noqa: E402
 
 HEDGE = C.HEDGE = "SPY TLT LQD HYG PFF".split()
 G.PLAN = "results/plans/2026-12-26_Search_Round33_plan.md"
@@ -23,6 +27,10 @@ G.OLD, G.NEW, G.OPENED = ("2017-01-01", "2020-12-31"), ("2021-01-01", "2025-12-3
 SECOND, EARLIER = ("2012-01-01", "2016-12-31"), .3                      # the second old stretch, and the gain for the risk it must show
 G.PLAYERS = dict(twin=("fell behind the other papers of the same company in the past weeks", HEDGE, (21, 10, 42)), rebound=("fell behind its ten nearest neighbours in the past weeks", HEDGE, (21, 10, 42)),
                  cheap=("fell behind its neighbours over the past year or so", HEDGE, (250, 125, 375)), january=("the year's losers, sold for tax in December", HEDGE, (10, 5, 15)))
+if REFINED:                                            # the one refining round, plan part 2
+    G.PLAYERS = dict(steady=("fell behind its neighbours over 10, 21 and 42 days together, calm papers get more money", HEDGE, (20, 10, 33)))
+    G.PLAN = "results/plans/2026-12-26_Search_Round33b_plan.md"
+    G.FOUND, G.CHECKED = (f.with_name(f.name.replace("Round33", "Round33b")) for f in (G.FOUND, G.CHECKED))
 UNTIL = .7                                                             # sold once it is among the best 30%, which saves trades
 C.COST, C.LEAST = .0015, 1e5                                           # per dollar traded; dollars traded a day
 
@@ -50,7 +58,22 @@ class Papers(C.Boxes):
     def kept(self, s, when):
         return super().kept(s, when, UNTIL)
 
+    def steady(self, share):
+        """Three windows averaged, and money by calmness: a paper that swings twice as much gets half the money. At most 5% in one."""
+        sd = self.gap.rolling(250, min_periods=150).std()
+        g = sum(self.gap.rolling(n, min_periods=int(n * .8)).sum() / sd / n ** .5 for n in (10, 21, 42))
+        q, calm = g.where(self.live).rank(axis=1, pct=True).to_numpy(), (1 / sd.clip(lower=.002)).fillna(0).to_numpy()
+        out, own, last = np.full(q.shape, np.nan), np.zeros(q.shape[1], bool), np.zeros(q.shape[1])
+        for i in np.flatnonzero(np.r_[np.diff(self.days.isocalendar().week.to_numpy()) != 0, False]):
+            own = (q[i] <= share) | (own & (q[i] <= UNTIL))
+            w = own * calm[i]
+            out[i] = np.minimum(w / max(w.sum(), 1e-9), C.SLOT)
+            last = out[i] = np.where((out[i] > 0) & (last > 0) & (np.abs(out[i] - last) < .2 * out[i]), last, out[i])      # sizes are left alone until a fifth off
+        return pd.DataFrame(out, self.days, self.gap.columns).ffill()
+
     def wanted(self, player, n):
+        if player == "steady":
+            return self.steady(n / 100)
         if player != "twin":
             return super().wanted(player, n)
         day, live = self.f.fillna(0).to_numpy(), self.live.to_numpy().astype(float)
