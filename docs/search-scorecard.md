@@ -15,7 +15,7 @@ Started 26 December 2026 on Rudolph's request: score the way we look for teams, 
 Also counted: 32 teams took a first check on unseen years, and 5 passed. All five come from rounds 3, 4 and 12. Since round 16 it's 0 of 13. Numbers: [scorecard](../results/2026-12-26_Search_Scorecard.json), script `backtests/search_score.py`.
 
 ## The detector on made-up prices
-`backtests/search_trial.py`, numbers in [this file](../results/2026-12-26_Search_Trial.json). Each trial is a full round by today's lines for a helper: five ideas, teams, two old stretches, one check. "Gain for the risk" is a year's average profit divided by its usual swing. Our Bitcoin bot had about 1.2 in 2023 to 2025.
+`backtests/search_trial.py`, numbers for the start in [this file](../results/2026-12-26_Search_Trial.json). Each trial is a full round by today's lines for a helper: five ideas, teams, two old stretches, one check. "Gain for the risk" is a year's average profit divided by its usual swing. Our Bitcoin bot had about 1.2 in 2023 to 2025.
 
 | Hidden in the prices | Short history: 5 years, then 3 (coins) | 10 years, then 7 | 20 years, then 14 |
 |---|---|---|---|
@@ -47,3 +47,25 @@ Also counted: 32 teams took a first check on unseen years, and 5 passed. All fiv
 | Date | Change | Made-up prices | Real scores since |
 |---|---|---|---|
 | 26 December 2026 | Start | see above | see above |
+| 26 December 2026, from round 47 on | **Old years are judged as one long stretch** | finds more, see below | first review after round 54 |
+
+## Change 1: judge the old years together
+**Before:** an idea had to clear the full line in each of two short old stretches by itself. **Now:** the two are judged as one long stretch, with only a floor under each half.
+
+**In plain words:** we used to ask a pupil for a high mark in both halves of the year. Even a good pupil has a weak half now and then. Now we look at the mark for the whole year, and neither half may be a fail.
+
+| Hidden in the prices | Short history (coins) | 10 years, then 7 | 20 years, then 14 |
+|---|---|---|---|
+| Nothing hidden: fooled | 1% → **2%** | 0% → **0%** | 0% → **0%** |
+| Small edge, 0.5 | 6% → **8%** | 2% → **8%** | 0% → **4%** |
+| Almost our bot, 1.0 | 28% → **37%** | 36% → **63%** | 42% → **78%** |
+| Strong, 1.5 | 68% → **78%** | 88% → **97%** | 96% → **100%** |
+| 1.0 that fades to 0.4 | 15% → **18%** | 11% → **18%** | 6% → **12%** |
+
+Before → after, 1,000 rounds each (short history: 6,000 extra rounds with nothing hidden gave 1.4% fooled).
+
+- **Exact lines** (`TOGETHER` in `backtests/two_stretch.py`): gain for the risk at least 0.7, and at least 2.2 divided by the root of the number of years; at least 0.3 in each half; 0.5 at double costs; 0.35 when late; neighbours at least 80% as good; 60% good years; better than 95% of random copies; at most two teams locked instead of three.
+- **What it costs:** with nothing hidden, more teams reach the check (about 11% of the rounds instead of 7% on short history), so unseen years get used up faster.
+- **What it doesn't do:** the check on unseen years is exactly as strict as before. Old rounds are not judged again.
+- **It doesn't cure fading edges.** It passes more of them too. That is the subject for change 2.
+- I tried four versions of this change on the made-up prices. The first two found more, but were fooled too often on short history (3% to 4%), and a third with 2.0 instead of 2.2 stood at about the 2% limit.

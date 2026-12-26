@@ -8,7 +8,7 @@ although no idea earns anything.
 Simplified: the days are independent with fat tails, neighbouring settings move together at 0.9, one step late keeps 80% of the edge, doubling the costs takes 0.15 off the gain for the
 risk, and "beats 90% of random copies" is worked out with a formula instead of 300 copies.
 
-Usage:  python backtests/search_trial.py
+Usage:  python backtests/search_trial.py --method together --shape 0
 """
 import argparse
 import itertools
@@ -53,10 +53,27 @@ def years_up(st, w):
     return 100 * float((st[2] @ w > 0).mean())
 
 
-def trial(rng, shape, real, kept, bar=T.HELPER, beats=1.2816):
-    """One round. `real` = gain for the risk of idea 0 on old prices, `kept` = share of it left in the check. Returns (locked anything, passed with the real idea, passed at all)."""
-    true = np.r_[real, np.zeros(IDEAS - 1)]
-    S = [stretch(rng, y, true) for y in shape[:2]]
+def lock_together(S, true):
+    """The first change: both old stretches judged as one, neither half poor, at most two locked."""
+    size = [s[3] for s in S]
+    av = lambda f: float(np.average([f(s) for s in S], weights=size))  # noqa: E731
+    b, rows, locked = T.TOGETHER, [], []
+    for t in TEAMS:
+        w = weights(t)
+        whole = av(lambda s: pay(s, w, true))
+        if whole < max(b["pay"], b["sure"] / sum(size) ** .5) or min(pay(s, w, true) for s in S) < b["each"] or av(lambda s: pay(s, w, true, cost=COST)) < b["double"] or av(lambda s: pay(s, w, true, late=True)) < b["late"]:
+            continue
+        if av(lambda s: np.median([pay(s, weights(t, (p, v)), true) for p in t for v in (1, 2)])) < b["near"] * whole:
+            continue
+        rows.append((whole, t))
+    for _, t in sorted(rows, reverse=True):
+        if len(locked) < b["most"] and all(len(set(t) ^ set(o)) >= 2 for o in locked):
+            locked.append(t)
+    return locked
+
+
+def lock_apart(S, true, bar=T.HELPER, beats=1.2816):
+    """Rounds 45 and 46: each old stretch must clear the lines by itself."""
     rows = []
     for t in TEAMS:
         w = weights(t)
@@ -72,6 +89,13 @@ def trial(rng, shape, real, kept, bar=T.HELPER, beats=1.2816):
     for _, t in sorted(rows, reverse=True):
         if len(locked) < 3 and all(len(set(t) ^ set(o)) >= 2 for o in locked):
             locked.append(t)
+    return locked
+
+
+def trial(rng, shape, real, kept, lock, beats=1.2816):
+    """One round. `real` = gain for the risk of idea 0 on old prices, `kept` = share of it left in the check. Returns (locked anything, passed with the real idea, passed at all)."""
+    true = np.r_[real, np.zeros(IDEAS - 1)]
+    locked = lock([stretch(rng, y, true) for y in shape[:2]], true)
     if not locked:
         return False, False, False
     now = true * kept
@@ -87,16 +111,19 @@ def trial(rng, shape, real, kept, bar=T.HELPER, beats=1.2816):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", type=int, default=500)
+    ap.add_argument("--runs", type=int, default=1000)
+    ap.add_argument("--method", choices=("apart", "together"), required=True, help="apart = rounds 45 and 46; together = from round 47 on")
+    ap.add_argument("--shape", type=int, required=True, help="0 short, 1 medium, 2 long")
     a = ap.parse_args()
+    lock, file = dict(apart=lock_apart, together=lock_together)[a.method], OUT.with_name(f"{OUT.stem}_{a.method}_{a.shape}.json")
     out = {}
-    for name, shape in SHAPES.items():
+    for name, shape in [list(SHAPES.items())[a.shape]]:
         for real, kept in ((0, 1), (.5, 1), (.7, 1), (1., 1), (1.5, 1), (1., .4), (1.5, .4)):
             rng = np.random.default_rng(int(100 * real + 10 * kept))
-            h = np.array([trial(rng, shape, real, kept) for _ in range(a.runs)])
+            h = np.array([trial(rng, shape, real, kept, lock) for _ in range(a.runs)])
             out[f"{name} | real {real} | kept {kept}"] = dict(locked_pct=100 * h[:, 0].mean(), found_pct=100 * h[:, 1].mean(), passed_pct=100 * h[:, 2].mean())
             print(f"{name:36s} real {real:.1f}  left in the check {100 * kept:.0f}%  locks {100 * h[:, 0].mean():5.1f}%  found {100 * h[:, 1].mean():5.1f}%  any pass {100 * h[:, 2].mean():5.1f}%", flush=True)
-    OUT.write_text(json.dumps(dict(runs=a.runs, results=out), indent=1) + "\n")
+    file.write_text(json.dumps(dict(runs=a.runs, results=out), indent=1) + "\n")
 
 
 if __name__ == "__main__":
