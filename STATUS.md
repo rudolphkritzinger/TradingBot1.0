@@ -360,6 +360,7 @@ that no longer matches. If two places disagree, the home wins.
 | Current step, blockers, to-do list | STATUS.md | Project doc (roadmap, to do now), map | Map copies it when built; check compares the doc |
 | Test numbers | `results/runs/`, `results/*.md`, `results/holdout_log.json` | Dashboard, STATUS.md, doc, map | Dashboard is built from them; check recounts the tries; every results report must be on the map |
 | Grade of each idea | STATUS.md section 1b | Map | Map copies it when built; check compares the number of Potential and Drop ideas with section 4 |
+| Paper race scores and limits | `results/paper-race-log.csv` and the race's lock files | Map (Teams bubble) | Map copies them when built |
 | Demo pass bar | Project doc, Step 9 | STATUS.md section 3b | Check compares the grades |
 | Explanations (why, what if) | Map (`docs/project-map/map.json`) | Nobody | Every entry must link to its source |
 

@@ -50,6 +50,8 @@ One line per runner per week, in `results/paper-race-log.csv`. Old lines are nev
 
 The lines are written once a month, because Binance's free archive publishes the fees by the month. The last week of a month follows a month later, because the month-end bond trade is only visible once the next month has begun.
 
+**After every run, refresh the project map** in the same PR: `python docs/project-map/build_map.py`, then update the live page. The Teams bubble reads the log by itself ([steps](project-map/README.md#teams-bubble)).
+
 ## The program
 `research/paper_race_run.py`, built on 25 December 2026, before the race.
 
