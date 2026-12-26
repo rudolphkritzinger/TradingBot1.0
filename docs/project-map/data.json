@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "preferred-shares-that-fall-behind-their-twins",
+   "name": "Preferred shares that fall behind their twins",
+   "market": "US preferred shares",
+   "grade": "drop",
+   "step": 4,
+   "text": "A pattern can be real and still belong to whoever trades cheapest. Costs took a third of the gain or more.",
+   "src": [
+    [
+     "2026-12-26_Search_Round33.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round33.md"
+    ]
+   ]
+  },
+  {
    "id": "blank-cheque-companies-below-their-cash",
    "name": "Blank-cheque companies below their cash",
    "market": "US stocks",
@@ -4877,6 +4891,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round33",
+   "branch": "ideas",
+   "idea": [
+    "preferred-shares-that-fall-behind-their-twins"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 33: preferred shares that fall behind their twins",
+   "text": "Preferred shares pay a fixed dividend and trade at about $25. Ones that fell behind papers like them did catch up, in eight of nine years, but after costs that scored 0.56 for the risk on 2017 to 2020, and 0.42 after one refining round, where 1.0 was needed. Nothing was locked, and 2021 to 2025 is unopened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round33.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round33.md"
+    ],
+    [
+     "2026-12-26_Search_Round33_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round33_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round32",
+    "search-workflow"
+   ],
+   "tags": "preferred shares baby bonds twins laggards rebound tax loss january"
+  },
+  {
    "id": "search-round32",
    "branch": "ideas",
    "idea": [
@@ -6010,7 +6055,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-two rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-three rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",

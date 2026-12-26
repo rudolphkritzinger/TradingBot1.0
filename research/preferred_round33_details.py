@@ -15,3 +15,6 @@ for name, span in (("2017 to 2020", R.G.OLD), ("2012 to 2016", R.SECOND)):
         x, free = S.line(p, n)[0], S.line(p, n, 0)[0]
         print(f"{name} {p:8s} gain for the risk {R.G.pay(x):5.2f}, without costs {R.G.pay(free):5.2f}, one day late {R.G.pay(S.line(p, n, 1, 3)[0]):5.2f}, a day early {R.G.pay(S.line(p, n, 1, 1)[0]):5.2f};",
               f"a year above cash {x.mean() * 25200:4.1f}%; by year", (100 * x.groupby(x.index.year).sum()).round(1).to_dict())
+    if name == "2017 to 2020":
+        x = S.line(next(iter(R.G.PLAYERS)) if R.REFINED else "rebound", 20 if R.REFINED else 21)[0]
+        print("  rebound without February to June 2020: gain for the risk %.2f" % R.G.pay(x[(x.index < "2020-02-01") | (x.index > "2020-06-30")]))
