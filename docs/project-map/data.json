@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "bitcoin-by-money-and-mood-in-the-wider-world",
+   "name": "Bitcoin by money and mood in the wider world",
+   "market": "Bitcoin",
+   "grade": "drop",
+   "step": 4,
+   "text": "Its moments were no better than random dates. Choosing when to own Bitcoin from outside signals has now failed twice on 2023 to 2025.",
+   "src": [
+    [
+     "2026-12-26_Search_Round42.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round42.md"
+    ]
+   ]
+  },
+  {
    "id": "good-companies-abroad-against-their-markets",
    "name": "Good companies abroad against their markets",
    "market": "Shares in Japan, Europe and Asia",
@@ -5003,6 +5017,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round42",
+   "branch": "ideas",
+   "idea": [
+    "bitcoin-by-money-and-mood-in-the-wider-world"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 42: Bitcoin by money and mood in the wider world",
+   "text": "Owning Bitcoin while the dollar is weak and the fear index is low passed on 2013 to March 2018 and on April 2018 to 2022. On its one check, 2023 to 2025, it grew 33.2% a year at a 20% worst drop, against 42.1% for simply holding, and its timing was no better than random dates.",
+   "src": [
+    [
+     "2026-12-26_Search_Round42.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round42.md"
+    ],
+    [
+     "2026-12-26_Search_Round42_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round42_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round41",
+    "search-workflow"
+   ],
+   "tags": "liquidity Fed balance sheet dollar DXY VIX interest rates macro Bitcoin timing"
+  },
+  {
    "id": "search-round41",
    "branch": "ideas",
    "idea": [
@@ -6415,7 +6460,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Forty-one rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Forty-two rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
