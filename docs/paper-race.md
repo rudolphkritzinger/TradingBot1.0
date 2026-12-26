@@ -46,8 +46,7 @@ The lines are written once a month, because Binance's free archive publishes the
 - **Rehearsal of the log on 2025:** the June lines stayed the same when December was added. In that rehearsal the helper alone would have been out on 25 October 2025, because its drop reached 28.6% and the line is 28.5%.
 - Repeat it with the commands at the top of the program.
 
-## Still open
-Players such as the Nasdaq trend need 200 trading days of earlier prices. Reading 2026 prices just to warm up needs Rudolph's yes.
+## Reading 2026 prices to warm up
+Players such as the Nasdaq trend need 200 trading days of earlier prices. **Rudolph said yes on 26 December 2026: 2026 prices may be read to warm up, never to be scored.** How the teams did in 2026 is not worked out, so 2026 stays usable for a later check.
 
-- **There is no rush.** The rules are locked and the price files stay online, so the race can be worked out later with the same lines.
-- **If the answer is no,** the players start cold and those with a 200-day average sit out until about October 2027. The program can't do a cold start yet.
+**It runs every month,** on the 6th at 07:48 South African time. The first scored month is January 2027, so the first result comes on 6 February 2027. If Binance has not published the month by then, it is tried again two days later.
