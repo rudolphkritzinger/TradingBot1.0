@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "funds-with-built-in-leverage-that-bleed",
+   "name": "Funds with built-in leverage that bleed",
+   "market": "US leveraged funds",
+   "grade": "drop",
+   "step": 4,
+   "text": "The profit goes to whoever lends the funds. It would need a borrowing fee of 2% a year or less.",
+   "src": [
+    [
+     "2026-12-26_Search_Round37.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round37.md"
+    ]
+   ]
+  },
+  {
    "id": "be-the-shop-on-a-prediction-market",
    "name": "Be the shop on a prediction market",
    "market": "Kalshi",
@@ -4933,6 +4947,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round37",
+   "branch": "ideas",
+   "idea": [
+    "funds-with-built-in-leverage-that-bleed"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 37: funds with built-in leverage that bleed",
+   "text": "Funds that promise two or three times the daily move lose value just from adjusting every day. Betting against both sides of 71 pairs paid well without a borrowing fee, but at 5% a year the best scored 0.62 for the risk on July 2009 to 2016, where 1.0 was needed. Nothing was locked, and 2017 to 2025 is unopened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round37.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round37.md"
+    ],
+    [
+     "2026-12-26_Search_Round37_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round37_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round36",
+    "search-workflow"
+   ],
+   "tags": "leveraged ETF decay short pairs TQQQ SQQQ volatility drag borrow fee"
+  },
+  {
    "id": "search-round36",
    "branch": "ideas",
    "idea": [
@@ -6190,7 +6235,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-six rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-seven rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
