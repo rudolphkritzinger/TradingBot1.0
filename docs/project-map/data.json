@@ -371,6 +371,20 @@
    ]
   },
   {
+   "id": "companies-thrown-out-of-an-index",
+   "name": "Companies thrown out of an index",
+   "market": "US companies against small companies",
+   "grade": "drop",
+   "step": 4,
+   "text": "Companies thrown out of an index keep falling behind.",
+   "src": [
+    [
+     "2026-12-26_Search_Round56.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round56.md"
+    ]
+   ]
+  },
+  {
    "id": "volume-knob-for-the-teams",
    "name": "Volume knob for the teams",
    "market": "All teams",
@@ -5731,6 +5745,37 @@
    "tags": "january closed-end funds check"
   },
   {
+   "id": "search-round56",
+   "branch": "ideas",
+   "idea": [
+    "companies-thrown-out-of-an-index"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 56: companies thrown out of an index",
+   "text": "Index funds must sell a company that leaves the S&P 500, so we bought a day later and waited. The companies kept falling behind: 4.2% after half a year. Betting against companies that join didn't pay either. 2021 to 2025 stays unopened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round56.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round56.md"
+    ],
+    [
+     "2026-12-26_Search_Round56_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round56_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round55",
+    "search-workflow"
+   ],
+   "tags": "S&P 500 index removal deletion added forced selling Wikipedia"
+  },
+  {
    "id": "search-round55",
    "teams": true,
    "branch": "ideas",
@@ -7586,7 +7631,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty-five rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty-six rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
