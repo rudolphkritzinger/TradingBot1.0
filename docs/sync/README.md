@@ -11,6 +11,14 @@ story. Which source is the home of which fact: [STATUS.md, section 4c](../../STA
 
 GitHub runs the check on every PR, but it can't open the project doc, so there it uses the copy. Claude has to refresh the copy.
 
+## Before every push
+
+**A failed check on GitHub sends Rudolph an email,** even if the next push fixes it a minute later. So never push to find out. In a fresh clone, run this once:
+
+`git config core.hooksPath .githooks`
+
+After that, git runs the check before each push and refuses the push if something doesn't match or isn't committed.
+
 ## Run it in full (Claude does this after every update and at the Monday check-in)
 
 1. Change a fact **in its home first**, then in the places that copy it.
