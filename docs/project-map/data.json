@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "mispriced-odds-on-a-prediction-market",
+   "name": "Mispriced odds on a prediction market",
+   "market": "Kalshi",
+   "grade": "drop",
+   "step": 4,
+   "text": "The crowd's odds on weather, indices and rates were about right. Hurrying to buy costs more than any mistake in the price.",
+   "src": [
+    [
+     "2026-12-26_Search_Round35.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round35.md"
+    ]
+   ]
+  },
+  {
    "id": "one-team-of-the-near-misses",
    "name": "One team of the near misses",
    "market": "US stocks, funds and futures",
@@ -4905,6 +4919,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round35",
+   "branch": "ideas",
+   "idea": [
+    "mispriced-odds-on-a-prediction-market"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 35: mispriced odds on a prediction market",
+   "text": "On Kalshi, a contract pays $1 if something happens. We bet against long shots, on near-certainties, against the middle and with yesterday's move, on weather, indices, rates and polls. The odds were fair, so all 20 versions lost after costs on July 2021 to 2023. Nothing was locked, and 2024 and 2025 are unopened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round35.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round35.md"
+    ],
+    [
+     "2026-12-26_Search_Round35_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round35_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round34",
+    "search-workflow"
+   ],
+   "tags": "kalshi prediction market odds long shot favourite bias weather"
+  },
+  {
    "id": "search-round34",
    "branch": "ideas",
    "idea": [
@@ -6100,7 +6145,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-four rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-five rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
