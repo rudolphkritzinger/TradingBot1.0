@@ -359,6 +359,7 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 |---|---|
 | [Project map](https://claude.ai/artifact/AsSBgVf5vT5aJky3Agf33d) | Start here: click a track, or search past decisions, results and topics |
 | [Project doc](https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB) | Source of truth: rules, roadmap with "done when" lists, specs, decision log, results log |
+| [Full review, 26 December 2026](https://claude.ai/artifact/XLQik5ci8RXV2StumG2k3M) | What works, what doesn't, how strict the demo test really is, and what to do next. Written so another AI can judge it ([copy](docs/project-review-2026-12-26.md)) |
 | [Risk profile tester](https://claude.ai/artifact/3myuuMv88zigGWcrPHiSen) | Try risk limits with sliders, simulate how often the brakes fire, export MT5 .set settings |
 | [Strategy stress tester](https://claude.ai/artifact/XRbJcY3pAyxqaoQnyzAivd) | Push the US500 opening range breakout with sliders against a random baseline (2026 locked) |
 | [Results dashboard](https://claude.ai/artifact/CRKvkdVXC7cb9s2x6qNb7M) | Compare every backtest, failures included: timeline, filters, trades per setting |
