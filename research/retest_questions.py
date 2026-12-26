@@ -3,7 +3,7 @@
 1. What is left of the teams when the Bitcoin and ETH rules are replaced by simply owning the coins, at the same worst drop?
 2. How likely is the best result by luck, given the number of tries?
 
-Usage:  python research/retest_questions.py --out /tmp/replay --exness /mnt/project-files        (2026 is not read)
+Usage:  python research/retest_questions.py --out /tmp/replay --exness /mnt/project-files --bitstamp <btcusd_bitstamp_1min_2012-2025.csv.gz>        (2026 is not read)
 """
 import argparse
 import json
@@ -22,6 +22,7 @@ START, UNTIL, SPLIT, BLOCK = "2020-07-01", "2025-12", "2023-01-01", 60
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", type=Path, required=True)
 ap.add_argument("--exness", type=Path, required=True)
+ap.add_argument("--bitstamp", type=Path, required=True)
 a = ap.parse_args()
 real_bot, real_eth, real_alone = T3.bot, U.second_bot, P.alone
 
@@ -47,8 +48,7 @@ def teams(mode):
         b = P.book(a.out, START, UNTIL)
         out = {}
         for n, r in P.LOCK["runners"].items():
-            g, _, _ = fitted = b_fit(b, r["members"])
-            out[n] = fitted
+            out[n] = b_fit(b, r["members"])
         return b, out
     finally:
         T3.bot, U.second_bot = real_bot, real_eth
@@ -91,16 +91,19 @@ def question2():
     L.BTC_SWAP_MODE = "real_pct"
     m = L.load_m1("BTC", a.exness / N.FILES["BTC"])
     tr = N.test_trend(m, N.Period(), False, only_ids={"n20_k4_sma200"})[0]["trades"]
+    d = pd.read_csv(a.bitstamp)                                       # 2013 to March 2018, opened for these rules on 25 December 2026
+    d = d[d.timestamp < L.to_min("2018-03-22") * 60]
+    c = d.close.to_numpy(float)
+    old = N.test_trend(L.M1("COIN", d.timestamp.to_numpy() // 60, *(d[q].to_numpy(float) for q in ("open", "high", "low")), c, c * L.COSTS["COIN"]["spread_pct"] / 100), N.Period(), False, only_ids={"n20_k4_sma200"})[0]["trades"]
     rng, out = np.random.default_rng(1), {}
-    for name, first in (("2018 to 2025", "2018"), ("2021 to 2025, not used for choosing", "2021")):
-        t = [q for q in tr if first <= q["date"][:4] <= "2025"]
+    for name, t in (("2018 to 2025", tr), ("2021 to 2025, not used for choosing", [q for q in tr if q["date"] >= "2021"]), ("2013 to March 2018, never used for choosing", [q for q in old if q["date"] >= "2013"])):
         r, flip = np.array([q["r"] for q in t]), np.array([q["r_flip"] for q in t])
         half, mid = (r - flip) / 2, (r + flip) / 2
         z = float(half.sum() / np.sqrt((half ** 2).sum()))              # random sides: each trade keeps or flips its side, half the time
         sims = np.concatenate([(np.where(rng.random((50000, len(r))) < .5, 1, -1).astype(np.int8) @ half) for _ in range(20)])
         p = float((sims >= half.sum()).mean())
         zero = float(r.mean() / r.std(ddof=1) * len(r) ** .5)
-        out[name] = dict(trades=len(r), total=float(r.sum()), random_side_middle=float(mid.sum()), z=z, p_one=p, against_zero_t=zero, by_luck={str(n): float(1 - (1 - max(p, 1e-6)) ** n) for n in (1, 18, 285, 576)})
+        out[name] = dict(trades=len(r), total=float(r.sum()), without_best_ten=float(np.sort(r)[:-10].sum()), random_side_middle=float(mid.sum()), always_long=float(sum(q["r"] if q["side"] > 0 else q["r_flip"] for q in t)), z=z, p_one=p, against_zero_t=zero, by_luck={str(n): float(1 - (1 - max(p, 1e-6)) ** n) for n in (1, 18, 285, 576)})
         print(name, out[name])
     return out
 
