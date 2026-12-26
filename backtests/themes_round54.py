@@ -15,7 +15,7 @@ import two_stretch as T
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 FOUND, CHECKED = RESULTS / "2026-12-26_Search_Round54_practice.json", RESULTS / "2026-12-26_Search_Round54_check.json"
-PLAYERS = dict(young=(24, 12, 48), against=(24, 12, 48), crowded=(33, 20, 50))      # up to this age in months; share of the list in %
+PLAYERS = dict(young=(36, 24, 48), against=(36, 24, 48), crowded=(33, 20, 50))      # up to this age in months; share of the list in %
 OLD, CHECK = (("2017-01-01", "2018-12-31"), ("2019-01-01", "2020-12-31")), ("2021-01-01", "2025-12-31")
 COST, HEDGE, BORROW, MONEY, OWN, LEAST, MOST = .001, .0002, .05 / 252, 1e6, .10, 5, .10
 
@@ -37,7 +37,7 @@ class Data:
         self.when = np.flatnonzero(months[1:] != months[:-1])          # the last trading day of a month; traded a day later
         self.names = list(c.columns)
         self.r, self.beta = r.fillna(0).to_numpy(), beta.fillna(1).to_numpy()
-        self.age = (age / 21).where(known, 999).to_numpy()
+        self.age = np.where(known.to_numpy()[None, :], age / 21, 999)
         self.theme, self.grown = theme.to_numpy(), (money / money.shift(250)).to_numpy()
 
 

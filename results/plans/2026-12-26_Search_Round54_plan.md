@@ -11,8 +11,8 @@ Written 26 December 2026, before any result was seen. Script: `backtests/themes_
 ## The players
 | Player | What it does | Settings (main first) |
 |---|---|---|
-| Young | Bet against all theme funds between 3 months and this age | 24 months; 12, 48 |
-| Young against old | The same, and own theme funds older than 4 years instead of only the S&P 500 | 24; 12, 48 |
+| Young | Bet against all theme funds between 3 months and this age | 36 months; 24, 48 |
+| Young against old | The same, and own theme funds older than 4 years instead of only the S&P 500 | 36; 24, 48 |
 | Crowded | Bet against theme funds, of any age, whose daily trading grew most in a year | top 33%; 20%, 50% |
 
 A theme fund: moves with the market (0.5 to 2.5 times), has at least 10% a year of swing of its own, and trades at least $1 million a day. Closed funds are included. At least 5 funds, at most 10% of the account each. Changed once a month, a day after month end. Costs 0.10% a side, borrowing 5% a year. 9 versions, 7 teams.
@@ -29,6 +29,7 @@ Old: 2017 to 2018 and 2019 to 2020. Kept aside: 2021 to 2025, only for a locked 
 **The one check, unchanged:** helper 0.7, 0.5 at double costs, 0.30 or less with market and bot, helps the bot; always 0.35 late, 60% good years, beats 90% of random draws.
 
 ## Traps
-- Few young funds at a time, often only 10 to 25.
+- Few young funds at a time: often only 5 to 15, and in some months too few to trade. A count of the funds, without any result, showed that a 24-month limit would leave most of 2019 empty, so the main setting is 36 months.
+- In wild months such as spring 2020 the list also lets in ordinary new funds that follow no theme.
 - Young funds can be hard or dear to borrow. 5% is my guess.
 - 2020 was the best year ever for theme funds, so this bet should have hurt then.
