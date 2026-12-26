@@ -48,7 +48,8 @@ Also counted: 32 teams took a first check on unseen years, and 5 passed. All fiv
 |---|---|---|---|
 | 26 December 2026 | Start | see above | see above |
 | 26 December 2026, from round 47 on | **Old years are judged as one long stretch** | finds more, see below | early review after round 51, see below |
-| 26 December 2026, from round 52 on | **Start from something that already works, and add to it** | can't be tested there | review after round 54, see below: two good mixes, on seen years only |
+| 26 December 2026, from round 52 on | **Start from something that already works, and add to it** | can't be tested there | review after round 54, see below: two good mixes, on seen years only; nothing more by round 62 |
+| 26 December 2026, from round 63 on | **Ask who pays and what it costs before writing a program** | can't be tested there | review after round 70 |
 
 ## Change 1: judge the old years together
 **Before:** an idea had to clear the full line in each of two short old stretches by itself. **Now:** the two are judged as one long stretch, with only a floor under each half.
@@ -109,6 +110,30 @@ Scores are gain for the risk. The share is growth against 1.1 times holding, or 
 - **The bottleneck has moved.** For the earners that work, no unseen old years are left. More mixes of them would only look good. New prices are now the scarce thing, and they come one day at a time.
 - **So the next rounds** may not remix the same four earners again. A round that starts from something that works must add an earner that is new to it.
 - Next review after round 62.
+
+## Review after round 62
+| | Start, rounds 1 to 46 | Rounds 47 to 54 | Rounds 55 to 62 |
+|---|---|---|---|
+| First checks on unseen years | 32 teams, 5 passed | 3 teams, 0 passed | **none: nothing got that far** |
+| What was left of the old score, middle round | 39% | 81% | no new number |
+| Share of the bar reached, middle round | 56% | 59% | no new number |
+
+**Verdict: the search isn't getting better.** Both changes have now had their chance, and neither has brought a team that passed on unseen years.
+
+- **Change 1** (old years judged together) finds more hidden edges on made-up prices. In 16 real rounds it hasn't led to a pass. It stays, because nothing speaks against it.
+- **Change 2** (start from what works) gave two good mixes, in rounds 51 and 53, on years already seen. In rounds 55, 57, 59 and 61 it gave nothing.
+- **The rule above now applies:** if two changes in a row don't help, say so and look at other data or other costs. Free price data for well-known markets seems to hold few lasting edges that survive costs. This can't be proven, because the detector still misses more than half of the edges about as good as our bot on short history.
+- **What is good about it:** no unseen years were spent in rounds 55 to 62, and we weren't fooled.
+
+## Change 3, from round 63 on: ask who pays and what it costs before writing a program
+**Before:** an idea needed a reason to work, and its costs came out in the test. **Now** an idea only becomes a round if all three hold, written in its plan:
+1. **Somebody has to pay us, and can't easily stop:** they are forced, or they buy comfort, and the gain isn't already in a public calendar or price list.
+2. **The costs are looked up first** and are at most a third of the gain a trade is expected to bring.
+3. **It is a market or a kind of data we haven't used,** not another look at the same prices.
+
+**In plain words:** before digging a hole, check that somebody buried something there, and that the spade costs less than the treasure.
+
+**What it can't do:** it can't be tried on made-up prices, because it is about where we look. It doesn't touch the pass bar. It will mean fewer rounds a day. Judged after round 70 on the same scores.
 
 ## Tried and not used: give the later years more weight
 **The idea:** edges fade, so trust the second half of the old years more. Three versions, tested on 26 December 2026 on made-up prices, with a new case in which an edge shrinks slowly from 1.5 to 0 (700 to 1,500 rounds each, half of that for medium history):
