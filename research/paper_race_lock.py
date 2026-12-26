@@ -15,11 +15,13 @@ import team_round13 as R  # noqa: E402
 import team_round4 as U  # noqa: E402
 
 RUNNERS = {"helper alone": ("helper",), "first team + helper": R.TEAMS["1 first team"] + ("helper",), "team B + helper": R.TEAMS["3 team B"] + ("helper",), "no coin bot": R.TEAMS["8 no bot, more players"] + ("helper",)}
+ADDED = {"team A": R.TEAMS["2 team A"], "team C": R.TEAMS["4 team C"]}      # entered on 26 December 2026, still before the race began; round 13 showed that the helper does not help them
 RUNS, BLOCK, YEAR = 20000, 20, 365
 
 ap = argparse.ArgumentParser()
 for k in ("perps", "long", "data", "coins", "exness"):
     ap.add_argument(f"--{k}", type=Path, required=True)
+ap.add_argument("--added", action="store_true", help="only the two runners entered on 26 December; the first lock file is never rewritten")
 a = ap.parse_args()
 B = {w: R.books(a, w)["main"] for w in R.SPANS}
 
@@ -46,7 +48,7 @@ def stretches(x, n, rng):
 
 
 lock = {}
-for name, t in RUNNERS.items():
+for name, t in (ADDED if a.added else RUNNERS).items():
     k = size(B["old"], t)
     x = np.concatenate([daily(B[w], t, k) for w in R.SPANS])
     pay = float(x.mean() / x.std() * YEAR ** .5)
@@ -58,4 +60,5 @@ for name, t in RUNNERS.items():
     lock[name] = dict(members=list(t), size=k, risk_pay_backtest=pay, out_at_six_months_below_pct=float(np.percentile(half[0], 5)), out_at_any_time_drop_pct=float(np.percentile(year[1], 95)), pass_risk_pay_after_a_year=line,
                       passes_pct=dict(as_good_as_backtest=float(100 * (year[2] >= line).mean()), half_as_good=float(100 * (weak[2] >= line).mean()), no_edge=float(100 * (none[2] >= line).mean())))
     print(name, json.dumps(lock[name], default=float))
-(ROOT / "results" / "2026-12-25_Paper_race_lock.json").write_text(json.dumps(dict(locked="2026-12-25", scored_from="2027-01-01", size_from="July 2020 to 2022, 20% worst drop", runners=lock), indent=1) + "\n")
+day = "2026-12-26" if a.added else "2026-12-25"
+(ROOT / "results" / f"{day}_Paper_race_lock{'_added' if a.added else ''}.json").write_text(json.dumps(dict(locked=day, scored_from="2027-01-01", size_from="July 2020 to 2022, 20% worst drop", runners=lock), indent=1) + "\n")

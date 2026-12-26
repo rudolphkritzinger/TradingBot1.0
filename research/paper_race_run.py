@@ -1,4 +1,4 @@
-"""The paper race: works out what the four locked runners did on new prices. No order is ever placed, on any account.
+"""The paper race: works out what the six locked runners did on new prices. No order is ever placed, on any account.
 
 Plain English: once a month, when the free price files of the past month are out, this downloads them, replays the locked rules and adds one line per runner per week to the
 log. Rules, costs and sizes come from the lock file and the scripts of the search rounds; nothing is chosen here. Terms: docs/paper-race.md.
@@ -28,11 +28,12 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backtests"))
 LOCK = json.loads((ROOT / "results" / "2026-12-25_Paper_race_lock.json").read_text())
+LOCK["runners"].update(json.loads((ROOT / "results" / "2026-12-26_Paper_race_lock_added.json").read_text())["runners"])      # teams A and C, entered before the race began
 LOG = ROOT / "results" / "paper-race-log.csv"
 START, OPEN_UNTIL = LOCK["scored_from"], "2025-12"
 # the coins of round 4's fee player, fixed
 COINS = "ADA ALGO ATOM BAND BCH BNB BTC ETC ETH ICX IOTA LINK LTC NEO OMG ONT QTUM TRX VET WAVES XLM XMR XRP XTZ ZEC ZIL".split()
-FUNDS = ("QQQ", "TLT", "BIL")
+FUNDS = ("QQQ", "TLT", "BIL", "SPY")                               # SPY for the index dips of team C
 HALF, YEAR = 182, 365
 HOLD_BACK = 7                                                       # days: the month-end bond trade is only seen once the next month has begun
 
@@ -82,7 +83,7 @@ def complete(out, until):
         raise SystemExit(f"The files of {until} are not complete yet: {sorted(set(late))}. Try again in a few days.")
 
 
-def book(out, start, until):
+def book(out, start, until, times=1):
     """The locked rules on the downloaded prices: every player's daily result, from `start` to the end of `until`."""
     import btc_hold_switch_v1 as B
     import team_round13 as R
@@ -92,11 +93,12 @@ def book(out, start, until):
     end = str(end_of(until).date())
     B.L.HOLDOUT = end
     folder, load, pool4 = out / "sealed", T.load, V.U_POOL
-    if not (out / "bot_1.npz").exists():
+    if not (out / f"bot_{times}.npz").exists():
         z = np.load(out / "coins" / "BTC.npz")
         mk = B.Market(B.X.load_coin(out / "coins", "BTC"), B.daily(z["t"], z["c"]))
+        mk.fee = mk.fee * times
         v, facts = B.yardsticks(mk, False)["bot"]
-        np.savez(out / "bot_1.npz", d=mk.days[mk.j0:], v=v, trades=np.array([mk.days[x[0]] for x in facts["bot"]]))
+        np.savez(out / f"bot_{times}.npz", d=mk.days[mk.j0:], v=v, trades=np.array([mk.days[x[0]] for x in facts["bot"]]))
 
     def stand_in(where, name):
         if (where / f"{name}.npz").exists():
@@ -117,7 +119,7 @@ def book(out, start, until):
     pd.DataFrame({"RF": 0.0}, pd.date_range("2019-01-01", end)).to_pickle(a.long / "market.pkl")      # only used for holding, never for the helper
     T.load, U.pool = stand_in, pool
     try:
-        return V.Book(a, folder, start, end, 1, 1.0)
+        return V.Book(a, folder, start, end, times, 1.0)
     finally:
         T.load, U.pool = load, pool4
 
