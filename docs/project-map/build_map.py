@@ -3,10 +3,12 @@
     python docs/project-map/build_map.py          check and write docs/project-map/data.json
     python docs/project-map/build_map.py --check  check only
 
+The Teams bubble comes from race.json, the race's lock files, the 2026 test and results/paper-race-log.csv, so new scores need no typing.
 "Now" (step, state, what blocks it, who has to act, tries) is read from STATUS.md, so it is never typed twice.
 History (decisions, results, documents, topics) comes from map.json.
 Stops with an error if an entry has no source or a broken link, or if a results file is missing from the map.
 """
+import csv
 import json
 import re
 import sys
@@ -22,6 +24,7 @@ TYPES = {"decision", "result", "doc", "topic"}
 FAQ_THEMES = {"money", "bots", "testing", "other", "work"}
 GRADES = {"testing", "potential", "drop", "parked"}
 VERDICTS = {"pass", "near", "potential", "fail"}
+RACE_LOG = ROOT / "results" / "paper-race-log.csv"
 STEPS = ["Ground rules", "Idea", "Data", "Research", "Strategy spec", "Backtest", "Stress test", "Build",
          "Demo test", "Small live test"]
 
@@ -114,6 +117,62 @@ def source(ref, date, problems, where):
     return [ref, DOC]
 
 
+def read_race(race, problems):
+    """The Teams bubble: who races, with which players and limits, and the newest score of each from the race log."""
+    load = lambda f: json.loads((ROOT / f).read_text(encoding="utf-8"))  # noqa: E731
+    locks = {k: v for f in race["locks"] for k, v in load(f)["runners"].items()}
+    test = load(race["test_2026"])["teams"]
+    log = {}
+    if RACE_LOG.exists():
+        with RACE_LOG.open(newline="") as f:
+            for row in csv.DictReader(f):
+                log.setdefault(row["runner"], []).append(row)
+    if set(locks) != set(race["runners"]):
+        problems.append(f"race.json: runners differ from the lock files: {sorted(set(locks) ^ set(race['runners']))}")
+    if log and set(log) != set(locks):
+        problems.append(f"race log: runners differ from the lock files: {sorted(set(log) ^ set(locks))}")
+    out = []
+    for key, words in race["runners"].items():
+        lock = locks.get(key)
+        if not lock:
+            continue
+        players = words.get("players") or lock["members"]
+        for p in players:
+            if p not in race["players"]:
+                problems.append(f"race.json: no plain name for player '{p}' of {key}")
+        r = {"id": "race-" + slug(key), "key": key, "name": words["name"], "text": words["text"], "players": players,
+             "out_half": round(lock["out_at_six_months_below_pct"], 1), "out_drop": round(lock["out_at_any_time_drop_pct"], 1),
+             "luck": int(lock["passes_pct"]["no_edge"] + .5),
+             "src": [source(s, "2026-12-26", problems, f"race.json, {key}") for s in words["src"]]
+             + [source("file:docs/paper-race.md", "2026-12-26", problems, "race.json")]}
+        if key in test:
+            t = test[key]
+            r["test"] = {"passed": t["passed"], "total": round(t["locked_size_total_pct"], 1), "drop": round(t["locked_size_drop_pct"], 1),
+                         "growth": round(t["growth_pct"], 1), "bot": round(t["bot"], 1)}
+        weeks = sorted(log.get(key, []), key=lambda w: w["week_to"])
+        state = "waiting"
+        if weeks:
+            now, gain = weeks[-1], [1 + float(w["total_pct"]) / 100 for w in weeks]
+            days = int(now["days"])
+            r["score"] = {"to": now["week_to"], "days": days, "total": round(float(now["total_pct"]), 1), "drop": round(float(now["worst_drop_pct"]), 1),
+                          "month": round(100 * (gain[-1] / (gain[-5] if len(gain) > 4 else 1) - 1), 1)}
+            state = "racing"
+            for day, field, good in ((182, "half", ("in", "out")), (365, "year", ("pass", "missed"))):      # only the race program can tell
+                if days >= day and state == "racing" and words.get("half") != "out" and words.get(field) not in good:
+                    problems.append(f"race.json: {key} is past day {day}, so it needs \"{field}\": one of {good}, from the verdict that paper_race_run.py prints")
+            if words.get("half") == "out" or float(now["worst_drop_pct"]) > lock["out_at_any_time_drop_pct"]:
+                state = "out"
+            elif words.get("year"):
+                state = {"pass": "passed", "missed": "missed"}[words["year"]]
+        r["state"] = state
+        out.append(r)
+    ids = {r["key"]: r["id"] for r in out}
+    names = {k: {"name": n, "text": t} for k, (n, t) in race["players"].items()}
+    return {"start": race["start"], "first_scores": race["first_scores"], "ends": race["ends"], "runners": out, "players": names,
+            "teams": [ids[k] for k in race["teams"] if k in ids], "to": max((r["score"]["to"] for r in out if "score" in r), default=None),
+            "src": [source(s, "2026-12-26", problems, "race.json") for s in ["file:docs/paper-race.md"] + (["file:" + race["log"]] if log and RACE_LOG == ROOT / race["log"] else [])]}
+
+
 def main():
     status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
     data = json.loads((HERE / "map.json").read_text(encoding="utf-8"))
@@ -122,8 +181,9 @@ def main():
     branch_ids = {b["id"] for b in data["branches"]}
     ideas = read_ideas(status, problems)
     idea_ids = [i["id"] for i in ideas]
+    race = read_race(json.loads((HERE / "race.json").read_text(encoding="utf-8")), problems)
     ids = [i["id"] for i in data["items"]]
-    every = ids + list(branch_ids) + idea_ids
+    every = ids + list(branch_ids) + idea_ids + [r["id"] for r in race["runners"]]
     for i in {x for x in every if every.count(x) > 1}:
         problems.append(f"id used twice: {i}")
 
@@ -179,9 +239,9 @@ def main():
 
     if problems:
         sys.exit("Project map NOT built:\n- " + "\n- ".join(problems))
-    newest = max([updated] + [i["date"] for i in data["items"]])
+    newest = max([updated] + [i["date"] for i in data["items"]] + [race["to"] or ""])
     out = {"updated": newest, "steps": STEPS, "todo": todo, "tries": tries, "branches": branches,
-           "ideas": ideas, "items": items}
+           "ideas": ideas, "race": race, "items": items}
     if "--check" not in sys.argv:
         (HERE / "data.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"OK: {len(branches)} branches, {len(ideas)} ideas, {len(items)} entries, updated {newest}")

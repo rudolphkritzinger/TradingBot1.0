@@ -6,6 +6,7 @@ The page Rudolph uses to find anything: https://claude.ai/artifact/AsSBgVf5vT5aJ
 | File | What it is |
 |---|---|
 | `map.json` | The history: one entry per decision, result, document or explained topic. **Edit this.** |
+| `race.json` | Plain names and words for the Teams bubble. Edit when a runner joins, or at the 6 and 12 month verdicts |
 | `build_map.py` | Joins `map.json` with STATUS.md and writes `data.json`. Refuses to build if something is missing |
 | `data.json` | What the page loads. Generated, don't edit |
 | `index.html` | The page. Only changes when the design changes |
@@ -39,6 +40,30 @@ is possible), add it in the same piece of work as the answer. Skip "what's next"
 3. Themes: `money`, `bots`, `testing`, `other` (other strategies), `work` (how the project works).
 4. If the answer can go out of date, add `"watch": "what would change it."`. The page shows it as "Could change", and `build_map.py` lists every such
    answer. Reread that list whenever a decision or result changes, and at the Monday check-in. Update the text and the `date` when the answer changes.
+
+## Teams bubble
+
+Rudolph asked for it on 2026-12-26: who races, who plays in which team, and where each stands. Nearly all of it is read from files, so nothing is typed twice:
+
+| Shown | Read from |
+|---|---|
+| Members, the lines for "out", the chance to pass by luck | The race's lock files in `results/` |
+| 2026 test | `results/2026-12-26_Four_teams_2026.json` |
+| Scores, worst drop, standings, who is out by its drop | `results/paper-race-log.csv` |
+| Plain names, one short text per runner, sources | `race.json` |
+
+**Every month, after `research/paper_race_run.py` has added its lines to the log:**
+1. Run `python docs/project-map/build_map.py`. The scores and the order fill in by themselves.
+2. Read each runner's `text` in `race.json`. Change it if it is no longer true.
+3. Merge `data.json` in the same PR as the log, then update the live page (step 5 above).
+
+**From day 182 and day 365** the build stops until each runner in `race.json` has `"half": "in"` or `"out"`, and later `"year": "pass"` or `"missed"`. Copy
+them from the verdict that `paper_race_run.py` prints. The map never works out these two itself.
+
+**A new runner** needs its lock file listed in `race.json` under `locks`, and a name, text and sources under `runners`. A new player needs a plain name under
+`players`. The build stops if something is missing.
+
+**History:** add `"teams": true` to any entry about the teams or the race. It then also shows under "Results and decisions" in this bubble.
 
 ## Entry fields
 
