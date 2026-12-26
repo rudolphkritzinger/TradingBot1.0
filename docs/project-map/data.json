@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "us-companies-that-are-suddenly-busy-same-day",
+   "name": "US companies that are suddenly busy, same day",
+   "market": "US stocks, minute prices",
+   "grade": "drop",
+   "step": 4,
+   "text": "The moves go on a little, but quick trades give away more than they win. A published result without the price gap in it is no evidence.",
+   "src": [
+    [
+     "2026-12-26_Search_Round38.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round38.md"
+    ]
+   ]
+  },
+  {
    "id": "funds-with-built-in-leverage-that-bleed",
    "name": "Funds with built-in leverage that bleed",
    "market": "US leveraged funds",
@@ -4947,6 +4961,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round38",
+   "branch": "ideas",
+   "idea": [
+    "us-companies-that-are-suddenly-busy-same-day"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 38: US companies that are suddenly busy",
+   "text": "Joining the first move of US companies that trade far more than usual, and being out the same day, lost in all 12 versions on February 2016 to 2020. The moves do go on a little, at most 0.067% a trade, but a trade costs about 0.2%. A published study found the opposite, without counting the gap between buying and selling prices.",
+   "src": [
+    [
+     "2026-12-26_Search_Round38.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round38.md"
+    ],
+    [
+     "2026-12-26_Search_Round38_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round38_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round37",
+    "search-workflow"
+   ],
+   "tags": "stocks in play opening range breakout ORB day trading relative volume intraday swap-free Exness"
+  },
+  {
    "id": "search-round37",
    "branch": "ideas",
    "idea": [
@@ -6235,7 +6280,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-seven rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-eight rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
