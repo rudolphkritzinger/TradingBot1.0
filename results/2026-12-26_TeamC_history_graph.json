@@ -1,0 +1,124 @@
+{
+ "sizes_risk_pct_a_trade": {
+  "Bitcoin bot": 1.79,
+  "ETH bot": 1.45
+ },
+ "demo_size_from_own_start": {
+  "Bitcoin bot": {
+   "start": "2018-03-23",
+   "end": "2026-11-23",
+   "thousand_became": 1512,
+   "growth_pct_a_year": 4.9,
+   "worst_drop_pct": 3.6
+  },
+  "ETH bot": {
+   "start": "2018-03-23",
+   "end": "2026-11-23",
+   "thousand_became": 1593,
+   "growth_pct_a_year": 5.5,
+   "worst_drop_pct": 4.7
+  }
+ },
+ "shared_start": {
+  "Team C": {
+   "start": "2020-07-01",
+   "end": "2026-11-23",
+   "thousand_became": 14982,
+   "growth_pct_a_year": 52.7,
+   "worst_drop_pct": 25.0
+  },
+  "Bitcoin bot": {
+   "start": "2020-07-01",
+   "end": "2026-11-23",
+   "thousand_became": 4532,
+   "growth_pct_a_year": 26.6,
+   "worst_drop_pct": 25.0
+  },
+  "ETH bot": {
+   "start": "2020-07-01",
+   "end": "2026-11-23",
+   "thousand_became": 4198,
+   "growth_pct_a_year": 25.1,
+   "worst_drop_pct": 25.0
+  },
+  "Hold Bitcoin": {
+   "start": "2020-07-01",
+   "end": "2026-11-23",
+   "thousand_became": 6705,
+   "growth_pct_a_year": 34.6,
+   "worst_drop_pct": 76.6
+  },
+  "Hold ETH": {
+   "start": "2020-07-01",
+   "end": "2026-11-23",
+   "thousand_became": 7583,
+   "growth_pct_a_year": 37.2,
+   "worst_drop_pct": 79.3
+  },
+  "Hold Nasdaq (QQQ)": {
+   "start": "2020-07-01",
+   "end": "2026-11-23",
+   "thousand_became": 2733,
+   "growth_pct_a_year": 17.0,
+   "worst_drop_pct": 35.0
+  },
+  "Hold S&P 500 (SPY)": {
+   "start": "2020-07-01",
+   "end": "2026-11-23",
+   "thousand_became": 2545,
+   "growth_pct_a_year": 15.7,
+   "worst_drop_pct": 24.5
+  }
+ },
+ "own_start": {
+  "Team C": {
+   "start": "2020-07-01",
+   "end": "2026-11-23",
+   "thousand_became": 14982,
+   "growth_pct_a_year": 52.7,
+   "worst_drop_pct": 25.0
+  },
+  "Bitcoin bot": {
+   "start": "2018-03-23",
+   "end": "2026-11-23",
+   "thousand_became": 13756,
+   "growth_pct_a_year": 35.3,
+   "worst_drop_pct": 25.0
+  },
+  "ETH bot": {
+   "start": "2018-03-23",
+   "end": "2026-11-23",
+   "thousand_became": 12106,
+   "growth_pct_a_year": 33.3,
+   "worst_drop_pct": 25.0
+  },
+  "Hold Bitcoin": {
+   "start": "2017-08-18",
+   "end": "2026-11-23",
+   "thousand_became": 14299,
+   "growth_pct_a_year": 33.2,
+   "worst_drop_pct": 83.2
+  },
+  "Hold ETH": {
+   "start": "2017-08-18",
+   "end": "2026-11-23",
+   "thousand_became": 5664,
+   "growth_pct_a_year": 20.6,
+   "worst_drop_pct": 94.0
+  },
+  "Hold Nasdaq (QQQ)": {
+   "start": "2016-11-25",
+   "end": "2026-11-23",
+   "thousand_became": 5902,
+   "growth_pct_a_year": 19.4,
+   "worst_drop_pct": 35.0
+  },
+  "Hold S&P 500 (SPY)": {
+   "start": "2016-11-25",
+   "end": "2026-11-23",
+   "thousand_became": 3815,
+   "growth_pct_a_year": 14.3,
+   "worst_drop_pct": 33.8
+  }
+ }
+}
