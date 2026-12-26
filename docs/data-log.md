@@ -47,3 +47,4 @@ One line per data file you export. This lets anyone redo a test with the same da
 | 2026-12-26 | not stored, download again (`backtests/ratio_data.py`, about 3 minutes) | 43 coins priced in Bitcoin, dead ones included | H4 | 2017-07 | 2025-12 | [Binance public archive](https://data.binance.vision) | Coins below 0.00001 Bitcoin left out ([test](../results/2026-12-26_Search_Round45.md)) |
 | 2026-12-26 | Quarterly share reports of all large US investors (13F), 2013 to 2020, Hugging Face `ZipLime/institutional-portfolio-13f` revision 990c70ab ([test](../results/2026-12-26_Search_Round50.md)) |
 | 2026-12-26 | Nasdaq-100 and S&P 500 daily with dividends from 1985, same sources as the 3x Nasdaq test ([test](../results/2026-12-26_Search_Round52.md)) |
+| 2026-12-26 | Changes in the S&P 500 and S&P 400 from Wikipedia, read on 26 December 2026 ([test](../results/2026-12-26_Search_Round56.md)) |
