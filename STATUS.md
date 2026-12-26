@@ -328,6 +328,7 @@ Any Part A failure is red too. Step 9 passes when Part A passes and Part B is gr
 - **Soft block per strategy** (section 2); each strategy has its own track. **Hard block:** nothing touches live until step 9 passes.
 - **Merging:** research PRs (backtests, results, data, dashboard, docs) merge once checks pass; bot code
   (`mql5/`, `.set` files, risk rules) needs Rudolph's explicit OK.
+- **Run the sync check before every push,** because a failed check on GitHub emails Rudolph. Once per clone: `git config core.hooksPath .githooks` ([why](docs/sync/README.md#before-every-push)).
 - **Weekly check-in:** Mondays at 07:36 Johannesburg time. Until the bot runs on demo it lists the open items in
   section 2; after that it asks for the MT5 trades log and grades it green, amber or red against the backtest. It also runs the full
   [sync check](docs/sync/README.md) against the live doc, map and dashboard, fixes what it finds and reports any mismatch.
