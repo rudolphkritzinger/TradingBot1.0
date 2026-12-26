@@ -110,24 +110,45 @@
    "name": "Team C demo bot",
    "short": "Team C bot",
    "tiny": "Team C",
-   "line": "Bitcoin and ETH rules on one account, with one shared set of brakes.",
+   "line": "One bot for several players, on Bybit's practice account. Bitcoin and ETH first, then the fees.",
    "step": 8,
    "stopped": false,
    "state": [
     [
-     "Asked for by Rudolph on 2026-12-26, logged as an override. Index dips failed its full backtest on 2000 to June 2018 and is graded Drop. The confirmed risk limits work unchanged for two coins on one account: 10.5% a year at 0.25% risk, kill switch in 0.25% of three-year runs ("
+     "On 2026-12-26 Rudolph chose the "
+    ],
+    [
+     "Bybit plan",
+     "https://claude.ai/artifact/JDQ9VYUpUqBxxttgxbRSj4"
+    ],
+    [
+     ". The MT5 version is shelved, unmerged ("
+    ],
+    [
+     "PR 136",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/pull/136"
+    ],
+    [
+     "). Players: the Bitcoin and ETH rules first, then the Bitcoin and ETH fees. The fee player passed its own full backtest and one short unseen exam, but in 2025 and 2026 it earned less than US Treasury bills ("
+    ],
+    [
+     "result",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Fee_player_v1.md"
+    ],
+    [
+     "). Index dips failed on 2000 to June 2018 and is graded Drop. The confirmed risk limits work unchanged for two coins on one account: 10.5% a year at 0.25% risk ("
     ],
     [
      "checks",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_TeamC_bot_checks.md"
     ],
     [
-     "). The funding fees stay out, because Exness doesn't offer them"
+     "). The bot isn't written yet"
     ]
    ],
    "blocking": [
     [
-     "Rudolph: choose what it runs. Claude: write the bot"
+     "Rudolph: check that Bybit opens Bitcoin and ETH contracts for a South African account. Claude: then write the bot"
     ]
    ]
   },
@@ -375,11 +396,11 @@
    "market": "Bitcoin and coins",
    "grade": "potential",
    "step": 4,
-   "text": "12% to 15% a year on 2020-2022 with tiny drops, but exchange risk is not in the test. Not possible on Exness.",
+   "text": "Passed its own full backtest, 10.5% a year on the money used with a 1.4% worst drop of the account. But the income is fading: less than US Treasury bills in 2025 and 2026. Not possible on Exness.",
    "src": [
     [
-     "2026-12-25_Search_Round3.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-25_Search_Round3.md"
+     "2026-12-26_Fee_player_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Fee_player_v1.md"
     ]
    ]
   },
@@ -5713,6 +5734,62 @@
    "tags": "january effect tax loss selling closed-end funds CEF december season"
   },
   {
+   "id": "fee-player",
+   "teams": true,
+   "branch": "teamc",
+   "idea": [
+    "earn-bitcoin-and-eth-funding-fees"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "potential",
+   "title": "The Bitcoin and ETH fee player by itself",
+   "text": "Own the coin, sell a contract on the same amount and collect the fee. It passed all six lines: 10.5% a year on the money used, with a worst drop of 1.4% of the account. But most of that came in 2020 and 2021. In 2025 and 2026 it earned less than US Treasury bills. It may join the Bybit bot on the practice account.",
+   "src": [
+    [
+     "2026-12-26_Fee_player_v1.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Fee_player_v1.md"
+    ],
+    [
+     "2026-12-26_Fee_player_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Fee_player_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "bybit-plan",
+    "teamc-checks"
+   ],
+   "tags": "funding fees carry perpetual Bybit emergency exit treasury bills"
+  },
+  {
+   "id": "bybit-plan",
+   "teams": true,
+   "branch": "teamc",
+   "type": "decision",
+   "date": "2026-12-26",
+   "title": "Build the team bot on Bybit, shelve the MT5 one",
+   "text": "You chose one Python bot on Bybit's practice account over a third MT5 bot. Bitcoin and ETH come first, then the fees. Index dips only join if new prices prove them. Real money stays blocked until the demo test passes.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "The plan",
+     "https://claude.ai/artifact/JDQ9VYUpUqBxxttgxbRSj4"
+    ]
+   ],
+   "rel": [
+    "fee-player",
+    "teamc-override"
+   ],
+   "tags": "Bybit Python platform exchange all players"
+  },
+  {
    "id": "teamc-checks",
    "teams": true,
    "branch": "teamc",
@@ -5753,7 +5830,7 @@
    "type": "decision",
    "date": "2026-12-26",
    "title": "Write the team C demo bot now",
-   "text": "You asked for a demo bot for the winning team, next to the Bitcoin and ETH bots. Index dips still had its spec, full backtest and stress tests open, so this is logged as an override. The code needs your OK before merging.",
+   "text": "You asked for a demo bot for the winning team, next to the Bitcoin and ETH bots. Index dips still had its spec, full backtest and stress tests open, so this is logged as an override. The code was written, then shelved the same day for the Bybit plan.",
    "src": [
     [
      "Project doc, Decision log",
