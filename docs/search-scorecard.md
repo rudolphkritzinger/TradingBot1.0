@@ -47,7 +47,8 @@ Also counted: 32 teams took a first check on unseen years, and 5 passed. All fiv
 | Date | Change | Made-up prices | Real scores since |
 |---|---|---|---|
 | 26 December 2026 | Start | see above | see above |
-| 26 December 2026, from round 47 on | **Old years are judged as one long stretch** | finds more, see below | first review after round 54. So far two locked teams, both missed: round 47 kept a high score but lost to holding, round 49 fell from 0.72 to 0.01 |
+| 26 December 2026, from round 47 on | **Old years are judged as one long stretch** | finds more, see below | early review after round 51, see below |
+| 26 December 2026, from round 52 on | **Start from something that already works, and add to it** | can't be tested there | review after round 54 |
 
 ## Change 1: judge the old years together
 **Before:** an idea had to clear the full line in each of two short old stretches by itself. **Now:** the two are judged as one long stretch, with only a floor under each half.
@@ -69,6 +70,29 @@ Before → after, 1,000 rounds each (short history: 6,000 extra rounds with noth
 - **What it doesn't do:** the check on unseen years is exactly as strict as before. Old rounds are not judged again.
 - **It doesn't cure fading edges.** It passes more of them too. That is the subject for change 2.
 - I tried four versions of this change on the made-up prices. The first two found more, but were fooled too often on short history (3% to 4%), and a third with 2.0 instead of 2.2 stood at about the 2% limit.
+
+## Early review after round 51: three locked teams in a row missed
+| Locked in | Score on old years | Score on the check | What was left | Share of the bar reached |
+|---|---|---|---|---|
+| Round 47, a mix that predicts nothing | 1.52 | 1.24 | 81% | 79% |
+| Round 49, shares and bonds that warn each other | 0.72 | 0.01 | 2% | 2% |
+| Round 51, a brake on strong funds | 0.40 | 0.38 | 96% | 59% |
+| **Middle** (start: 39% and 56%) | | | **81%** | **59%** |
+
+Scores are gain for the risk. The share is growth against 1.1 times holding, or gain for the risk against 0.7 ([47](../results/2026-12-26_Search_Round47_check.json), [49](../results/2026-12-26_Search_Round49_check.json), [51](../results/2026-12-26_Search_Round51_check.json)).
+
+- **Three rounds are too few to say that change 1 helped or hurt.** The middle is a bit better than the start, but one round can move it a lot.
+- Rounds 47 and 51 used a softer line of their own on old years. Both only spent unseen years. That stops.
+- **0 of 3 passed.** Together with rounds 16 to 46 that makes 0 of 16 since round 16.
+
+## Change 2: start from something that already works
+**Before:** nearly every round looked for a brand-new source of return. **Now:** at least one of every two rounds starts from something that already held up (the Bitcoin bot, the ETH bot, the funding fees, or a fund people hold anyway) and asks what can stand beside it.
+
+**In plain words:** instead of looking for a new star player each week, build the team around the players who already score.
+
+**Why:** all teams that passed so far were built this way, and so was part B of round 51. The brand-new ideas passed once in 46 rounds.
+
+**The danger:** everything then leans on the same bot. So each such round must show the result without the bot too, and it counts to the 5 to 10 teams only within the limits on leaning that already exist. The made-up prices can't test this change, because it is about where we look. The real scores have to.
 
 ## Tried and not used: give the later years more weight
 **The idea:** edges fade, so trust the second half of the old years more. Three versions, tested on 26 December 2026 on made-up prices, with a new case in which an edge shrinks slowly from 1.5 to 0 (700 to 1,500 rounds each, half of that for medium history):
