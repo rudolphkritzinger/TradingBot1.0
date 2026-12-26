@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "three-ways-to-improve-the-nasdaq-fund",
+   "name": "Three ways to improve the Nasdaq fund",
+   "market": "Nasdaq-100, S&P 500 as cross-check",
+   "grade": "drop",
+   "step": 4,
+   "text": "Stepping aside halves the crash and costs growth.",
+   "src": [
+    [
+     "2026-12-26_Search_Round52.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round52.md"
+    ]
+   ]
+  },
+  {
    "id": "nasdaq-fund-with-the-bitcoin-bot-beside-it",
    "name": "Nasdaq fund with the Bitcoin bot beside it",
    "market": "Nasdaq fund and Bitcoin",
@@ -5312,6 +5326,37 @@
    "tags": "january closed-end funds check"
   },
   {
+   "id": "search-round52",
+   "branch": "ideas",
+   "idea": [
+    "three-ways-to-improve-the-nasdaq-fund"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 52: three ways to improve the Nasdaq fund",
+   "text": "Stepping aside below the 200-day average grew 12.9% a year against 9.8% for holding on 2013 to 2025 at the same 20% worst drop, but a neighbouring setting and the S&P 500 disagreed, so it missed. Holding less in wild times added nothing. In plain money both stepping-aside versions made less than holding.",
+   "src": [
+    [
+     "2026-12-26_Search_Round52.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round52.md"
+    ],
+    [
+     "2026-12-26_Search_Round52_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round52_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round51",
+    "search-workflow"
+   ],
+   "tags": "Nasdaq QQQ brake calm wild volatility 200-day average improve fund ETF"
+  },
+  {
    "id": "search-round51",
    "branch": "ideas",
    "idea": [
@@ -7035,7 +7080,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty-one rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty-two rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
