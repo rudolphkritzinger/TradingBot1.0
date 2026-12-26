@@ -975,6 +975,18 @@
    ],
    "seen": "2f920497a93a"
   },
+  "2026-12-26 | Strategy search round 57": {
+   "map": [
+    "search-round57"
+   ],
+   "seen": "4ed305c7fde8"
+  },
+  "2026-12-26 | Strategy search round 58": {
+   "map": [
+    "search-round58"
+   ],
+   "seen": "47e4e2b83e1b"
+  },
   "2026-12-26 | Write the team C demo bot now": {
    "map": [
     "teamc-override"
@@ -986,6 +998,36 @@
     "teamc-checks"
    ],
    "seen": "23d14c5c4c81"
+  },
+  "2026-12-26 | Strategy search round 59": {
+   "map": [
+    "search-round59"
+   ],
+   "seen": "14a3541c512c"
+  },
+  "2026-12-26 | Strategy search round 60": {
+   "map": [
+    "search-round60"
+   ],
+   "seen": "bcc8cc82cbb0"
+  },
+  "2026-12-26 | Strategy search round 61": {
+   "map": [
+    "search-round61"
+   ],
+   "seen": "c7f74a952bf2"
+  },
+  "2026-12-26 | Strategy search round 62": {
+   "map": [
+    "search-round62"
+   ],
+   "seen": "757ad88109a1"
+  },
+  "2026-12-26 | Retest of six ideas graded Potential": {
+   "map": [
+    "retest-potential"
+   ],
+   "seen": "f93caf629aab"
   }
  },
  "elsewhere": []

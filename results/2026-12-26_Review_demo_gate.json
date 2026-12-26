@@ -1,0 +1,144 @@
+{
+ "source": "results/runs/2026-12-15_BTC_TRENDH4_v1b.json",
+ "draws": 40000,
+ "seed": 2,
+ "evidence": {
+  "all": {
+   "trades": 427,
+   "total_r": 149.3,
+   "pf": 1.61,
+   "avg_r": 0.35,
+   "t_stat": 2.63,
+   "avg_r_95pct_range": [
+    0.11,
+    0.63
+   ],
+   "best_10_trades_r": 122.3,
+   "pf_without_best_10": 1.11
+  },
+  "2018_2020": {
+   "trades": 144,
+   "total_r": 79.6,
+   "pf": 2.03,
+   "avg_r": 0.553,
+   "t_stat": 2.59,
+   "avg_r_95pct_range": [
+    0.16,
+    0.99
+   ],
+   "best_10_trades_r": 79.7,
+   "pf_without_best_10": 1.0
+  },
+  "2021_2025": {
+   "trades": 283,
+   "total_r": 69.8,
+   "pf": 1.42,
+   "avg_r": 0.246,
+   "t_stat": 1.46,
+   "avg_r_95pct_range": [
+    -0.05,
+    0.6
+   ],
+   "best_10_trades_r": 108.6,
+   "pf_without_best_10": 0.77
+  },
+  "buys": {
+   "trades": 225,
+   "total_r": 125.3,
+   "pf": 1.99,
+   "avg_r": 0.557,
+   "t_stat": 2.56,
+   "avg_r_95pct_range": [
+    0.17,
+    1.01
+   ],
+   "best_10_trades_r": 114.6,
+   "pf_without_best_10": 1.09
+  },
+  "sells": {
+   "trades": 202,
+   "total_r": 24.0,
+   "pf": 1.2,
+   "avg_r": 0.119,
+   "t_stat": 0.84,
+   "avg_r_95pct_range": [
+    -0.15,
+    0.41
+   ],
+   "best_10_trades_r": 66.7,
+   "pf_without_best_10": 0.64
+  },
+  "buys_2021_2025": {
+   "trades": 144,
+   "total_r": 71.9,
+   "pf": 1.86,
+   "avg_r": 0.499,
+   "t_stat": 1.67,
+   "avg_r_95pct_range": [
+    -0.02,
+    1.15
+   ],
+   "best_10_trades_r": 104.6,
+   "pf_without_best_10": 0.61
+  },
+  "sells_2021_2025": {
+   "trades": 139,
+   "total_r": -2.2,
+   "pf": 0.97,
+   "avg_r": -0.016,
+   "t_stat": -0.11,
+   "avg_r_95pct_range": [
+    -0.29,
+    0.29
+   ],
+   "best_10_trades_r": 51.3,
+   "pf_without_best_10": 0.37
+  }
+ },
+ "demo_gate": {
+  "backtest": {
+   "avg_r": 0.35,
+   "green_pct": 66,
+   "amber_pct": 27,
+   "red_pct": 7,
+   "green_at_30_or_60_pct": 77
+  },
+  "years_2021_2025": {
+   "avg_r": 0.247,
+   "green_pct": 61,
+   "amber_pct": 31,
+   "red_pct": 8,
+   "green_at_30_or_60_pct": 72
+  },
+  "like_2026": {
+   "avg_r": 0.132,
+   "green_pct": 53,
+   "amber_pct": 36,
+   "red_pct": 11,
+   "green_at_30_or_60_pct": 62
+  },
+  "no_edge": {
+   "avg_r": 0.0,
+   "green_pct": 41,
+   "amber_pct": 44,
+   "red_pct": 16,
+   "green_at_30_or_60_pct": 47
+  },
+  "loses_0.05R": {
+   "avg_r": -0.05,
+   "green_pct": 35,
+   "amber_pct": 46,
+   "red_pct": 19,
+   "green_at_30_or_60_pct": 40
+  }
+ },
+ "line_60": {
+  "total_r": 5.953975000000002,
+  "drop_r": 13.217799999999997
+ },
+ "trades_needed_80pct_power_5pct_one_sided": {
+  "0.35": 381,
+  "0.247": 764,
+  "0.132": 2676
+ }
+}
