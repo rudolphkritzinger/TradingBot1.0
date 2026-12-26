@@ -363,6 +363,34 @@
    ]
   },
   {
+   "id": "bitcoin-trades-within-one-day",
+   "name": "Bitcoin trades within one day",
+   "market": "Bitcoin",
+   "grade": "drop",
+   "step": 4,
+   "text": "Bitcoin does keep going the way it started the day, but only by about what a trade costs.",
+   "src": [
+    [
+     "2026-12-26_Search_Round44.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round44.md"
+    ]
+   ]
+  },
+  {
+   "id": "lending-dollars-to-coin-traders",
+   "name": "Lending dollars to coin traders",
+   "market": "US dollars on Bitfinex",
+   "grade": "drop",
+   "step": 4,
+   "text": "Good interest, but it is pay for a real danger: one hack cost more than three years of interest.",
+   "src": [
+    [
+     "2026-12-26_Search_Round43.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round43.md"
+    ]
+   ]
+  },
+  {
    "id": "bitcoin-by-money-and-mood-in-the-wider-world",
    "name": "Bitcoin by money and mood in the wider world",
    "market": "Bitcoin",
@@ -5096,6 +5124,68 @@
    "tags": "january closed-end funds check"
   },
   {
+   "id": "search-round44",
+   "branch": "ideas",
+   "idea": [
+    "bitcoin-trades-within-one-day"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 44: Bitcoin trades within one day",
+   "text": "Five players went long or short in Bitcoin early in the day and were always out by midnight. The best earned 0.1 to 0.2% a trade before costs on 2013 to 2022, about as much as a trade costs. The best team scored 0.02 and 0.62 for its risk on the two stretches, and 0.70 was needed on both. 2023 to 2025 was not opened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round44.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round44.md"
+    ],
+    [
+     "2026-12-26_Search_Round44_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round44_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round43",
+    "search-workflow"
+   ],
+   "tags": "intraday day trading Bitcoin opening range momentum US open costs scalping"
+  },
+  {
+   "id": "search-round43",
+   "branch": "ideas",
+   "idea": [
+    "lending-dollars-to-coin-traders"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 43: lending dollars to coin traders",
+   "text": "Lending dollars on Bitfinex paid about 10% a year above treasury bills on August 2016 to 2019, but the 2016 hack took 36% from every customer, more than the interest made good. On 2020 to 2022 no version reached 3% a year after a 5% charge for the danger of the exchange. 2023 to 2025 was not opened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round43.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round43.md"
+    ],
+    [
+     "2026-12-26_Search_Round43_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round43_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round42",
+    "search-workflow"
+   ],
+   "tags": "lending margin funding Bitfinex interest passive income exchange risk hack"
+  },
+  {
    "id": "search-round42",
    "branch": "ideas",
    "idea": [
@@ -6539,7 +6629,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Forty-two rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Forty-four rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
