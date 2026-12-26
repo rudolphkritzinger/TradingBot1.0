@@ -1,0 +1,50 @@
+{
+ "first_day": "2012-04-02",
+ "pay": 0.8368865225370967,
+ "double": 0.6900746736782577,
+ "late": 0.7342047332099013,
+ "with_sp": 0.2070529071052543,
+ "years": {
+  "2012": -0.5,
+  "2013": 0.8,
+  "2014": 0.6,
+  "2015": 0.0,
+  "2016": 0.0,
+  "2017": -0.2,
+  "2018": 0.2,
+  "2019": 3.3,
+  "2020": 5.5
+ },
+ "members": {
+  "rebalance": -0.031631114669378055,
+  "shells": 1.4903412721060143,
+  "preferred": 0.4085588112810171
+ },
+ "alike": {
+  "rebalance": {
+   "rebalance": 1.0,
+   "shells": null,
+   "preferred": -0.2
+  },
+  "shells": {
+   "rebalance": null,
+   "shells": 1.0,
+   "preferred": 0.22
+  },
+  "preferred": {
+   "rebalance": -0.2,
+   "shells": 0.22,
+   "preferred": 1.0
+  }
+ },
+ "good_years": 55.55555555555556,
+ "checks": {
+  "pay": false,
+  "double": false,
+  "late": true,
+  "years": false,
+  "own_way": true
+ },
+ "locked": false,
+ "lucky_in_400": 0
+}
