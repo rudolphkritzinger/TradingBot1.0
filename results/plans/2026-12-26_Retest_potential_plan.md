@@ -55,3 +55,8 @@ R1 0.0146% of price (the Exness spread and slippage of the first test, as a shar
 2. **How likely is the best result by luck, given the number of tries?** The Bitcoin bot against random sides with the same exits, then corrected for the tries. And team C's pass on 2026: how often would at least one of four teams pass if none were better than the bot?
 
 Run: `python backtests/retest_potential.py --test`, then `--exam`; `python research/retest_questions.py`
+
+## Changed before the exams were run
+- **R3's random comparison.** On made-up noise the first version "beat" 95% to 100% of random trades every time, so it was unfair: a month is only traded when the gap has grown large, so earlier days of that month are bad days by selection. Now the whole rule is run on months that end 5 to 15 trading days later. On 14 sets of noise it then beat 1% to 100%, spread out as it should be.
+- **The first test of this idea (24 December) had the same flaw.** With the fair comparison its US result still beats 99% to 100%, so its grade doesn't change.
+- Every exam also shows its result without the best five trades. That is information, not a line of the bar.

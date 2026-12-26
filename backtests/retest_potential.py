@@ -47,7 +47,7 @@ def judge(dates, r, r2, beat, late=None):
         boot.append((q.mean(), pf(q)))
     lo, hi = np.percentile(np.array(boot), [5, 95], axis=0)
     s = dict(trades=len(r), first=str(min(dates))[:10], last=str(max(dates))[:10], pf=pf(r), total=float(r.sum()), average=float(r.mean()), average_range=[float(lo[0]), float(hi[0])], pf_range=[float(lo[1]), float(hi[1])],
-             good_years=float(good), years={k: round(float(v.sum()), 2) for k, v in by.items()}, drop=drop(r), beats=beat, pf_double=pf(r2), pf_later=pf(last), later_from=int(ys[-max(1, round(len(ys) / 3))]))
+             good_years=float(good), years={k: round(float(v.sum()), 2) for k, v in by.items()}, drop=drop(r), beats=beat, pf_double=pf(r2), pf_without_best_five=pf(np.sort(r)[:-5]), total_without_best_five=float(np.sort(r)[:-5].sum()), pf_later=pf(last), later_from=int(ys[-max(1, round(len(ys) / 3))]))
     lines = {"profit factor 1.2": s["pf"] >= 1.2, "150 trades": len(r) >= 150, "75% good years": good >= 75, "worst drop 15R": s["drop"] <= 15, "beats 95% random": beat >= 95, "double costs": s["pf_double"] > 1, "later part 1.1": s["pf_later"] >= 1.1}
     if late is not None:
         s["pf_one_day_late"] = pf(late)
@@ -106,6 +106,24 @@ def hold(r, i, n, cost):
     return ((path[hit[0]] if len(hit) else path[-1]) - 2 * cost) / stop
 
 
+def shifted(x, m, ends, n, smallest):
+    """The whole laggard rule on made-up months that end 5 to 15 trading days after the real ones. Other days inside the same month would be unfair: a month is only
+    picked when its gap has grown large, so the laggard must have kept falling before (found on noise, 26 December 2026; the first test of this idea had that flaw)."""
+    out = {}
+    for s in range(5, 16):
+        e = ends + s
+        for a, b in zip(e[:-1], e[1:]):
+            i = b - n
+            if a < 20 or b >= len(x):
+                continue
+            g = np.prod(1 + x[a + 1:i + 1], axis=0)
+            if abs(g[0] - g[1]) >= smallest:
+                v = hold(x[:, 1 if g[0] > g[1] else 0], i, n, MONTH_COST)
+                if np.isfinite(v):
+                    out.setdefault(m[b], []).append(v)
+    return out
+
+
 def month_end(sets, n, smallest=None):
     """sets: name -> daily changes (one column), or with `smallest` two columns, shares and bonds. One result per calendar month: the average over the countries."""
     real, dear, late, other, by = {}, {}, {}, {}, {}
@@ -113,18 +131,19 @@ def month_end(sets, n, smallest=None):
         d = d.dropna()
         x, m = d.to_numpy(), d.index.to_period("M")
         ends = np.flatnonzero(np.r_[m[1:] != m[:-1], False])
+        moved = shifted(x, m, ends, n, smallest) if smallest is not None else {}
         for a, b in zip(ends[:-1], ends[1:]):
             i = b - n
             if a < 20 or i <= a:
                 continue
 
-            def one(k, cost=MONTH_COST, side=None, least=smallest):
+            def one(k, cost=MONTH_COST, side=None):
                 """The trade from the close of day k. The laggard is known at that close, or at the real one's close when it is traded a day late."""
                 if smallest is None:
                     return hold(x[:, 0], k, n, cost)
                 g = np.prod(1 + x[a + 1:(side if side is not None else k) + 1], axis=0) - 1
                 g = g[0] - g[1]
-                return np.nan if abs(g) < least else hold(x[:, 1 if g > 0 else 0], k, n, cost)
+                return np.nan if abs(g) < smallest else hold(x[:, 1 if g > 0 else 0], k, n, cost)
             v = one(i)
             if np.isnan(v):
                 continue
@@ -134,12 +153,13 @@ def month_end(sets, n, smallest=None):
             dear.setdefault(key, []).append(one(i, 2 * MONTH_COST))
             if i + 1 + n < len(x):
                 late.setdefault(key, []).append(one(i + 1, side=i))
-            days = range(a + 1, i - n + 1)
-            o = [one(k, least=0) for k in days]             # as in the first test: the laggard of that moment, however small the gap
-            o = [q for q in o if np.isfinite(q)]
-            other.setdefault(key, []).append(o or [v])
+            if smallest is None:
+                o = [q for q in (one(k) for k in range(a + 1, i - n + 1)) if np.isfinite(q)]
+            else:
+                o = moved.get(key, [])
+            other.setdefault(key, []).append(o or [np.nan])
     rng, keys = np.random.default_rng(1), sorted(real)
-    rand = np.mean([np.mean([rng.choice(o, RUNS) for o in other[k]], axis=0) for k in keys], axis=0)
+    rand = np.nanmean([np.nanmean([rng.choice(o, RUNS) for o in other[k]], axis=0) for k in keys], axis=0)
     mean = lambda q: [float(np.nanmean(q[k])) for k in keys if k in q]  # noqa: E731
     out = judge([k.to_timestamp() for k in keys], mean(real), mean(dear), beats(np.mean(mean(real)), rand), mean(late))
     out["countries"] = {k: dict(trades=len(v), pf=pf(v), average=float(np.mean(v))) for k, v in by.items()}
@@ -233,7 +253,7 @@ def average_rule(prices, changes):
 def show(name, s):
     if "pf" in s:
         print(f"\n{name}: {'PASS' if s['passed'] else 'MISS'}  {s['first']} to {s['last']}  n {s['trades']}  PF {s['pf']:.2f} [{s['pf_range'][0]:.2f} to {s['pf_range'][1]:.2f}]  avg {s['average']:+.3f}R [{s['average_range'][0]:+.3f} to {s['average_range'][1]:+.3f}]  total {s['total']:+.1f}R  drop {s['drop']:.1f}R  "
-              f"good years {s['good_years']:.0f}%  beats {s['beats']:.1f}%  double {s['pf_double']:.2f}  from {s['later_from']} {s['pf_later']:.2f}  late {s.get('pf_one_day_late', 0):.2f}")
+              f"good years {s['good_years']:.0f}%  beats {s['beats']:.1f}%  double {s['pf_double']:.2f}  from {s['later_from']} {s['pf_later']:.2f}  late {s.get('pf_one_day_late', 0):.2f}  without best five {s['pf_without_best_five']:.2f}")
     else:
         print(f"\n{name}: {'PASS' if s['passed'] else 'MISS'}", {k: (round(v, 2) if isinstance(v, float) else v) for k, v in s.items() if k not in ("lines", "countries")})
     print("   missed:", [k for k, v in s["lines"].items() if not v], {k: s[k] for k in ("countries", "markets", "average_move_pct", "pf_2015_on") if k in s})
