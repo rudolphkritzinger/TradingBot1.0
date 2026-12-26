@@ -77,6 +77,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Seasons in 48 futures markets (search round 39) | Step 4: good until 2014, gone on the check from 2015 to March 2024 | Drop | Nothing |
 | Shares, unless the economy turns down too (search round 40) | Step 4: a little better than holding shares, far from the bar | Drop | Nothing |
 | Good companies abroad against their markets (search round 41) | Step 4: independent of the stock market, but almost nothing to earn | Drop | Nothing |
+| Three ways to improve the Nasdaq fund (search round 52) | Step 4: 9 versions, none cleared every line | Drop | Nothing |
 | Nasdaq fund with the Bitcoin bot beside it (search round 51, part B) | Step 4: passed on years already seen, joins the paper race on 1 January 2027 | Potential | New prices |
 | Hold the strongest funds more cleverly (search round 51, part A) | Step 4: 9 versions, one locked, missed its check on 2013 to 2025 | Drop | Nothing |
 | Follow what the big investors report (search round 50) | Step 4: 9 versions, only 2020 paid | Drop | Nothing |
@@ -310,7 +311,7 @@ Each strategy’s status is in the track table under Roadmap. First US500 round:
 
 ### Strategy search workflow (official from 25 Dec 2026)
 
-Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Fifty-one rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
+Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Fifty-two rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
 
 | Step | What happens | Moves on if |
 | --- | --- | --- |
@@ -742,6 +743,7 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 | 2026-12-26 | Strategy search round 39: seasons in 48 futures markets, results/2026-12-26\_Search\_Round39.md | Failed, graded Drop: one team locked, 0.24 for its risk on the check (0.70 needed) | It scored 1.04 on 1990 to 2014. 2015 to March 2024 is now used for seasons. |
 | 2026-12-26 | Strategy search round 40: news about the economy decides when to hold shares, results/2026-12-26\_Search\_Round40.md | Failed, graded Drop: at best 0.49 for its risk (0.70 needed) | Holding shares had 0.35. 2005 to August 2025 stays unopened. |
 | 2026-12-26 | Strategy search round 41: good companies abroad against their markets, results/2026-12-26\_Search\_Round41.md | Failed, graded Drop: 0.19 for its risk at best among the main settings (0.70 to 1.0 needed) | Even without costs at most 0.39. 2013 to August 2025 stays unopened. |
+| 2026-12-26 | Strategy search round 52: three ways to improve the Nasdaq fund (Rudolph’s idea), results/2026-12-26\_Search\_Round52.md | Stepping aside in downtrends: 12.9% a year against 9.8% for holding on 2013 to 2025 at the same 20% worst drop, but a nearby setting fell behind holding, so it missed. Holding less in wild times added nothing | Stepping aside is a calmer ride for less money: 14.5% a year and a 22% worst drop, holding 18.1% and 36%. |
 | 2026-12-26 | Strategy search round 51: improve on a strong fund (Rudolph’s idea), results/2026-12-26\_Search\_Round51.md | Timing the strongest funds missed its check on 2013 to 2025. The Nasdaq fund with the Bitcoin bot beside it passed on seen years: 45.4% a year in 2023 to 2025, the fund alone 33.0%, about the same worst drop | Don’t time a good fund, add a second earner beside it. It is Potential and runs in the paper race from 1 January 2027. |
 | 2026-12-26 | Strategy search round 50: follow what the big investors report, results/2026-12-26\_Search\_Round50.md | Best team 0.47 for its risk on August 2016 to 2020 (1.05 needed). Nothing locked, 2021 to 2025 not opened | Nearly all the profit came from 2020. One good year is not an edge. |
 | 2026-12-26 | Strategy search round 49: shares, bonds and oil that warn each other, results/2026-12-26\_Search\_Round49.md | 0.72 for its risk on 1990 to 2014, locked, then 0.01 on its one check of 2015 to March 2024 (0.70 needed) | Probably real once, then faded. 2020 was the worst year. |
