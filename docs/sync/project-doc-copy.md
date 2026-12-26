@@ -73,6 +73,7 @@ Each strategy has its own track through these steps, so one strategy’s open st
 | Mispriced odds on a prediction market (search round 35) | Step 4: the odds were fair, so every version lost after costs | Drop | Nothing |
 | Be the shop on a prediction market (search round 36) | Step 4: standing orders were filled mostly when they were wrong | Drop | Nothing |
 | Funds with built-in leverage that bleed (search round 37) | Step 4: they lose value, but the borrowing fee takes most of the profit | Drop | Nothing |
+| US companies that are suddenly busy, same day (search round 38) | Step 4: the moves go on a little, but costs are about three times larger | Drop | Nothing |
 | What Bitcoin owners do (search round 29) | Step 4: two teams locked on 2013 to 2022, both missed on 2023 to 2025 | Drop | Nothing |
 | Get paid for waiting (search round 28) | Step 4: three teams locked on 1990 to 2009, all missed on 2010 to March 2024 | Drop | Nothing |
 | Raw materials that are linked in real life (search round 27) | Step 4: 17 pairs on 1990 to 2009, nothing locked | Drop | Nothing |
@@ -295,7 +296,7 @@ Each strategy’s status is in the track table under Roadmap. First US500 round:
 
 ### Strategy search workflow (official from 25 Dec 2026)
 
-Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Thirty-seven rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
+Every search for new edges follows these four steps. Lots of ideas audition on old prices, but only prices nobody has seen can pick a winner. Rudolph chose the four steps; Claude chose the numbers. Thirty-eight rounds ran on 25 Dec 2026. Rounds 3 and 4 found four teams that passed their check on 2023 to 2025 (results log). 2026 stays locked, and the search goes on until there are 5 to 10 good teams.
 
 | Step | What happens | Moves on if |
 | --- | --- | --- |
@@ -719,6 +720,7 @@ Every test, pass or fail. Failed ideas stay here so we don't repeat them.
 | 2026-12-26 | Strategy search round 35: mispriced odds on a prediction market, results/2026-12-26\_Search\_Round35.md | Failed, graded Drop: all 20 versions lost after costs | Prices on Kalshi were about right, July 2021 to 2023. 2024 and 2025 stay unopened. |
 | 2026-12-26 | Strategy search round 36: be the shop on a prediction market, results/2026-12-26\_Search\_Round36.md | Failed, graded Drop: all 15 versions lost | Even the kindest count of filled orders lost, July 2021 to 2023. 2024 and 2025 stay unopened. |
 | 2026-12-26 | Strategy search round 37: funds with built-in leverage that bleed, results/2026-12-26\_Search\_Round37.md | Failed, graded Drop: 0.62 for its risk (1.0 needed) | Would need a borrowing fee of 2% a year or less. 2017 to 2025 stays unopened. |
+| 2026-12-26 | Strategy search round 38: US companies that are suddenly busy, results/2026-12-26\_Search\_Round38.md | Failed, graded Drop: all 12 versions lost every year | At most 0.067% a trade before costs, against about 0.2% in costs. 2021 to 2025 stays unopened. |
 | 2026-12-25 | Strategy search round 29: own Bitcoin or cash, going by the public records of its network. Four players, 12 versions, 2013 to March 2018 and April 2018 to 2022, then one check on 2023 to 2025. results/2026-12-25\_Search\_Round29.md | Failed, graded Drop. Two teams locked. On the check they grew 25.7% and 26.5% a year at a 20% worst drop, and holding Bitcoin 42.0%. | Their timing was no better than random dates. 2026 not used. |
 | 2026-12-25 | Strategy search round 28: own what pays for waiting in 48 futures markets, six groups. Five players, 15 versions, 1990 to 2009, then one check on 2010 to March 2024. results/2026-12-25\_Search\_Round28.md | Failed, graded Drop. Three teams locked. The best had a gain for the risk of 1.23 before 2010 and 0.35 on the check, and 0.70 was needed. | The income faded after 2014. 2010 to March 2024 is used for these ideas. 2026 not used. |
 | 2026-12-25 | Strategy search round 27: bet on the gap between linked raw materials, such as beans and soy oil, on 17 pairs. Four players, 12 versions, 1990 to 2009. results/2026-12-25\_Search\_Round27.md | Failed, graded Drop. The best main setting, time of year, had a gain for the risk of 0.21 after costs and 0.64 without, and 1.0 was needed. Betting that a gap closes lost even without costs. | 2010 to March 2024 stays unopened for these bets. 2026 not used. |

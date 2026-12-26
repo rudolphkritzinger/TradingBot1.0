@@ -112,27 +112,26 @@ def month(args):
 class Busy:
     def __init__(self, folder, span, hide=None):
         years = (int(span[0][:4]), int(span[1][:4]))
-        M = D.morning(folder, years)
-        if hide:
-            M = M[M.date <= hide]
-        files = [(f, M[M.date.dt.strftime("%Y-%m") == f.stem[4:]]) for f in sorted(folder.glob("day_*.parquet")) if years[0] <= int(f.stem[4:8]) <= years[1] and f.stem[4:] <= (hide or span[1])[:7]]
         kept = folder / f"trades_{years[0]}.parquet"                    # working them out takes minutes, so they are kept
         if kept.exists() and not hide:
             self.t = pd.read_parquet(kept)
         else:
+            M = D.morning(folder, years)
+            if hide:
+                M = M[M.date <= hide]
+            files = [(f, M[M.date.dt.strftime("%Y-%m") == f.stem[4:]]) for f in sorted(folder.glob("day_*.parquet")) if years[0] <= int(f.stem[4:8]) <= years[1] and f.stem[4:] <= (hide or span[1])[:7]]
             with ProcessPoolExecutor(4) as pool:
                 self.t = pd.concat(pool.map(month, files), ignore_index=True)
             if not hide:
                 self.t.to_parquet(kept)
-        self.t = self.t[self.t.date >= span[0]]
+        self.t = dict(list(self.t[self.t.date >= span[0]].groupby(["player", "n", "wait", "kind"])))
         F = pd.read_pickle(folder / "holding.pkl")[span[0]:hide or span[1]]
         self.days, self.lo, self.r = F.index, 0, pd.DataFrame({"SP500": F.SPY - F.BIL})
         NOW["S"] = self
 
     def trades(self, player, n, times=1, wait=0, kind="harsh"):
         """Each trade with its share of our money and what it made of that share. Every order costs half the gap between the prices, on top of its level."""
-        t = self.t
-        t = t[(t.player == player) & (t.n == n) & (t.wait == wait) & (t.kind == kind)].copy()
+        t = self.t[player, n, wait, kind].copy()
         t["share"] = np.minimum(RISK / STOCKS / (t.room / t.entry), MOST / STOCKS)
         half = SPREAD * t["size"] / t.entry / 2
         t["cost"] = 2 * (half + FEE / t.entry) * times
