@@ -3,7 +3,7 @@
 Plain English: we hold the S&P 500 fund all the time and buy insurance (put options) that pays when the fund falls a lot. The question is if the smaller falls are worth the yearly bill.
 Real closing prices of the options: we buy at the price sellers ask and sell at the price buyers offer.
 
-Usage:  data first: python backtests/option_data.py (all years)
+Usage:  data first: python backtests/option_data.py (all years), nasdaq3x_trend_v1.py --data /tmp/n3 --fetch
         python backtests/floor_round59.py --test | --search | --luck 0 40 | --check
 """
 import argparse
@@ -13,6 +13,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
+import nasdaq3x_trend_v1 as N
 import option_round9 as O
 import two_stretch as T
 
@@ -28,7 +29,9 @@ class Market(O.Market):
     def __init__(self, folder, span):
         a = SimpleNamespace(opt=folder / "opt", long=folder / "long", data=folder / "s1")
         super().__init__(a, tuple(O.D(s) for s in span))
-        self.fund = O.hold_lines(a, self)["SPY"]
+        t = N.load(folder / "n3")[1]                                              # S&P 500 with dividends, above the cash rate
+        x = t.tr - t.ff * t.days / 365
+        self.fund = pd.Series(x.to_numpy(), x.index.to_numpy().astype("datetime64[D]").astype(int)).reindex(self.days).fillna(0)
 
 
 class Book:
@@ -112,7 +115,7 @@ def show(b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--folder", type=Path, default="/tmp", help="holds opt, long and s1")
+    ap.add_argument("--folder", type=Path, default="/tmp", help="holds opt, long, s1 and n3")
     for f in ("test", "search", "check"):
         ap.add_argument(f"--{f}", action="store_true")
     ap.add_argument("--luck", nargs=2, type=int)
