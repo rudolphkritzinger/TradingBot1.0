@@ -1,0 +1,374 @@
+{
+ "summary": {
+  "all": {
+   "teams": 32,
+   "rounds_with_a_check": 17,
+   "passed": 5,
+   "rounds_with_a_pass": 3,
+   "kept_median_pct": 38.83470447234269,
+   "kept_range": [
+    23.21348302079058,
+    55.06032322799209
+   ],
+   "bar_reached_pct": 56.36473433692476,
+   "still_positive": 28
+  },
+  "rounds_1_to_15": {
+   "teams": 19,
+   "rounds_with_a_check": 9,
+   "passed": 5,
+   "rounds_with_a_pass": 3,
+   "kept_median_pct": 56.770491460397864,
+   "kept_range": [
+    27.83080663985173,
+    87.76841901828672
+   ],
+   "bar_reached_pct": 69.39741961060636,
+   "still_positive": 18
+  },
+  "rounds_16_to_46": {
+   "teams": 13,
+   "rounds_with_a_check": 8,
+   "passed": 0,
+   "rounds_with_a_pass": 0,
+   "kept_median_pct": 28.923902799711243,
+   "kept_range": [
+    9.282963386479473,
+    40.16750296257352
+   ],
+   "bar_reached_pct": 45.3913092245151,
+   "still_positive": 10
+  },
+  "sources": {
+   "rounds": 46,
+   "different": 35,
+   "names": [
+    "Bitcoin timing from outside",
+    "Bitcoin within a day",
+    "US funds",
+    "US stocks against each other",
+    "blank-cheque companies",
+    "bond auctions",
+    "busy stocks",
+    "buying insurance",
+    "closed-end funds",
+    "coin order flow",
+    "coin trends",
+    "coins follow late",
+    "company events",
+    "company groups",
+    "company news",
+    "countries against each other",
+    "delivery months",
+    "economic news",
+    "forced rebalancing",
+    "lending",
+    "leveraged fund pairs",
+    "linked raw materials",
+    "mixed old ideas",
+    "new coins",
+    "paid for waiting",
+    "prediction market",
+    "preferred shares",
+    "raw materials and currencies",
+    "seasons",
+    "selling insurance",
+    "sleeping markets",
+    "spot against future",
+    "strongest funds",
+    "two prices, same thing",
+    "who holds what"
+   ]
+  }
+ },
+ "checks": [
+  {
+   "round": 2,
+   "team": "Coins follow Bitcoin late",
+   "unit": "pf",
+   "old": 0.9499999999999997,
+   "check": 0.1100000000000001,
+   "kept_pct": 11.578947368421066,
+   "passed": false
+  },
+  {
+   "round": 3,
+   "team": "team of five",
+   "unit": "lead",
+   "old": 1.2495450345773722,
+   "check": 2.0350114120838896,
+   "kept_pct": 162.860189570693,
+   "passed": true
+  },
+  {
+   "round": 4,
+   "team": "eth+bonds+carry+altfees+coinhold",
+   "unit": "lead",
+   "old": 1.8727001511485046,
+   "check": 1.175104121429882,
+   "kept_pct": 62.74918708738314,
+   "passed": false
+  },
+  {
+   "round": 4,
+   "team": "bot+eth+carry+altfees+dips",
+   "unit": "lead",
+   "old": 1.2177167482443538,
+   "check": 1.464230657023892,
+   "kept_pct": 120.24394500075246,
+   "passed": true
+  },
+  {
+   "round": 4,
+   "team": "bot+eth+altfees+coinhold+goldtrend",
+   "unit": "lead",
+   "old": 1.587195022225397,
+   "check": 1.5885196821260326,
+   "kept_pct": 100.08345917685517,
+   "passed": true
+  },
+  {
+   "round": 4,
+   "team": "eth+altfees+coinhold+bondtrend+dips",
+   "unit": "lead",
+   "old": 1.1362956882810729,
+   "check": 0.5915851972272621,
+   "kept_pct": 52.06261040400324,
+   "passed": false
+  },
+  {
+   "round": 4,
+   "team": "bot+eth+nasdaq+carry+coinhold",
+   "unit": "lead",
+   "old": 1.1505922971147353,
+   "check": 2.5442351595420405,
+   "kept_pct": 221.12395206556238,
+   "passed": true
+  },
+  {
+   "round": 4,
+   "team": "bot+carry+altfees+coinhold+bondtrend",
+   "unit": "lead",
+   "old": 1.0150348053084717,
+   "check": 0.2992508046569248,
+   "kept_pct": 29.481826937548384,
+   "passed": false
+  },
+  {
+   "round": 4,
+   "team": "bot+eth+nasdaq+altfees+bondtrend",
+   "unit": "lead",
+   "old": 1.047867154319189,
+   "check": 1.0367315216138706,
+   "kept_pct": 98.93730491890898,
+   "passed": false
+  },
+  {
+   "round": 6,
+   "team": "bot+bonds+bondtrend+altfees+coinhold+volprem+fivefunds",
+   "unit": "lead",
+   "old": 1.5531144584232017,
+   "check": 0.43224428181934166,
+   "kept_pct": 27.83080663985173,
+   "passed": false
+  },
+  {
+   "round": 7,
+   "team": "eth+bonds+altfees+coinhold+fearcurve+monthturn",
+   "unit": "lead",
+   "old": 2.216327496922947,
+   "check": 0.5822348958553877,
+   "kept_pct": 26.270255486327603,
+   "passed": false
+  },
+  {
+   "round": 7,
+   "team": "eth+dips+altfees+sectors+fearcurve+monthturn",
+   "unit": "lead",
+   "old": 1.9378493677416837,
+   "check": 0.8219364122508017,
+   "kept_pct": 42.414876302210416,
+   "passed": false
+  },
+  {
+   "round": 7,
+   "team": "eth+altfees+coinhold+sectors+fearcurve+mergers",
+   "unit": "lead",
+   "old": 1.4599125124119892,
+   "check": 0.768682941599884,
+   "kept_pct": 52.6526716542697,
+   "passed": false
+  },
+  {
+   "round": 7,
+   "team": "eth+goldtrend+dips+carry+fearcurve+monthturn",
+   "unit": "lead",
+   "old": 1.52901920645366,
+   "check": 1.10610529160434,
+   "kept_pct": 72.34083698463094,
+   "passed": false
+  },
+  {
+   "round": 7,
+   "team": "bot+coinhold+sectors+fearcurve+monthturn",
+   "unit": "lead",
+   "old": 2.08085003169287,
+   "check": 0.6208492648892485,
+   "kept_pct": 29.83632916516133,
+   "passed": false
+  },
+  {
+   "round": 8,
+   "team": "growing+smallstrong+industries+fedday+monthend",
+   "unit": "pay",
+   "old": 1.2224206242607012,
+   "check": 0.6939741961060636,
+   "kept_pct": 56.770491460397864,
+   "passed": false
+  },
+  {
+   "round": 12,
+   "team": "newbtc+newold+fee",
+   "unit": "pay",
+   "old": 1.596885346770691,
+   "check": 1.4015610223953208,
+   "kept_pct": 87.76841901828672,
+   "passed": true
+  },
+  {
+   "round": 14,
+   "team": "rates",
+   "unit": "pay",
+   "old": 0.43328015246848817,
+   "check": 0.29630577573709,
+   "kept_pct": 68.3866486957627,
+   "passed": false
+  },
+  {
+   "round": 15,
+   "team": "both+up+relup",
+   "unit": "pay",
+   "old": 1.4320112423823121,
+   "check": -0.060181458285873714,
+   "kept_pct": -4.2025828083413,
+   "passed": false
+  },
+  {
+   "round": 24,
+   "team": "after",
+   "unit": "pay",
+   "old": 1.6038961955439301,
+   "check": 0.31081828008075796,
+   "kept_pct": 19.378952387585784,
+   "passed": false
+  },
+  {
+   "round": 28,
+   "team": "paid+kept+all",
+   "unit": "pay",
+   "old": 1.7563112290773926,
+   "check": 0.4950650448827382,
+   "kept_pct": 28.18777427863971,
+   "passed": false
+  },
+  {
+   "round": 28,
+   "team": "kept",
+   "unit": "pay",
+   "old": 1.6974487533097025,
+   "check": 0.5878998768282481,
+   "kept_pct": 34.6343225786319,
+   "passed": false
+  },
+  {
+   "round": 28,
+   "team": "paid+all+calm",
+   "unit": "pay",
+   "old": 1.5038380449384414,
+   "check": 0.5673252965715484,
+   "kept_pct": 37.7251592005555,
+   "passed": false
+  },
+  {
+   "round": 39,
+   "team": "agree+winter",
+   "unit": "pay",
+   "old": 1.4826678134117106,
+   "check": 0.3441788411210544,
+   "kept_pct": 23.21348302079058,
+   "passed": false
+  },
+  {
+   "round": 22,
+   "team": "fee gap, refined",
+   "unit": "pay",
+   "old": 3.685714285714286,
+   "check": -1.6606563371104843,
+   "kept_pct": -45.05656728594337,
+   "passed": false
+  },
+  {
+   "round": 29,
+   "team": "crowd+whales",
+   "unit": "lead",
+   "old": 1.3352618653308377,
+   "check": 0.5549630709505174,
+   "kept_pct": 41.56211491990856,
+   "passed": false
+  },
+  {
+   "round": 29,
+   "team": "miners+whales",
+   "unit": "lead",
+   "old": 1.3811595055917134,
+   "check": 0.5723316157879778,
+   "kept_pct": 41.43848798570015,
+   "passed": false
+  },
+  {
+   "round": 42,
+   "team": "dollar+calm",
+   "unit": "lead",
+   "old": 1.8477536064672808,
+   "check": 0.7175696524486226,
+   "kept_pct": 38.83470447234269,
+   "passed": false
+  },
+  {
+   "round": 45,
+   "team": "breakout+average",
+   "unit": "pay",
+   "old": 1.46831256545645,
+   "check": -0.011937757259945414,
+   "kept_pct": -0.8130256146268394,
+   "passed": false
+  },
+  {
+   "round": 45,
+   "team": "breakout+push",
+   "unit": "pay",
+   "old": 1.2433273311001964,
+   "check": -0.2693903080202974,
+   "kept_pct": -21.666885403534007,
+   "passed": false
+  },
+  {
+   "round": 45,
+   "team": "average+push",
+   "unit": "pay",
+   "old": 1.12226405508064,
+   "check": 0.4612513515961663,
+   "kept_pct": 41.100073508370826,
+   "passed": false
+  },
+  {
+   "round": "January",
+   "team": "all small funds in January",
+   "unit": "pay",
+   "old": 1.2857142857142858,
+   "check": 0.7079184415027555,
+   "kept_pct": 55.06032322799209,
+   "passed": false
+  }
+ ]
+}

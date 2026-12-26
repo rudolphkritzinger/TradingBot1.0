@@ -1,0 +1,40 @@
+{
+ "runs": 1000,
+ "results": {
+  "medium: 5 + 5 years, check 7 | real 0 | kept 1": {
+   "locked_pct": 10.9,
+   "found_pct": 0.0,
+   "passed_pct": 0.3
+  },
+  "medium: 5 + 5 years, check 7 | real 0.5 | kept 1": {
+   "locked_pct": 36.1,
+   "found_pct": 8.1,
+   "passed_pct": 8.200000000000001
+  },
+  "medium: 5 + 5 years, check 7 | real 0.7 | kept 1": {
+   "locked_pct": 58.099999999999994,
+   "found_pct": 22.8,
+   "passed_pct": 22.8
+  },
+  "medium: 5 + 5 years, check 7 | real 1.0 | kept 1": {
+   "locked_pct": 87.6,
+   "found_pct": 63.3,
+   "passed_pct": 63.3
+  },
+  "medium: 5 + 5 years, check 7 | real 1.5 | kept 1": {
+   "locked_pct": 99.5,
+   "found_pct": 96.8,
+   "passed_pct": 96.8
+  },
+  "medium: 5 + 5 years, check 7 | real 1.0 | kept 0.4": {
+   "locked_pct": 85.6,
+   "found_pct": 17.7,
+   "passed_pct": 17.7
+  },
+  "medium: 5 + 5 years, check 7 | real 1.5 | kept 0.4": {
+   "locked_pct": 99.2,
+   "found_pct": 39.2,
+   "passed_pct": 39.2
+  }
+ }
+}

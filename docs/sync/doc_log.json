@@ -890,6 +890,36 @@
     "search-round46"
    ],
    "seen": "9d2c186ad03a"
+  },
+  "2026-12-26 | Strategy search round 47": {
+   "map": [
+    "search-round47"
+   ],
+   "seen": "6f80f9ca2628"
+  },
+  "2026-12-26 | Strategy search round 48": {
+   "map": [
+    "search-round48"
+   ],
+   "seen": "eea35fa2d1c5"
+  },
+  "2026-12-26 | The four teams on 2026": {
+   "map": [
+    "four-teams-2026"
+   ],
+   "seen": "33851b11cee3"
+  },
+  "2026-12-26 | Test the four teams on 2026 now": {
+   "map": [
+    "test-2026-now"
+   ],
+   "seen": "841962fb87ac"
+  },
+  "2026-12-26 | Score the search method itself": {
+   "map": [
+    "score-the-search"
+   ],
+   "seen": "19b19e4a1db3"
   }
  },
  "elsewhere": []

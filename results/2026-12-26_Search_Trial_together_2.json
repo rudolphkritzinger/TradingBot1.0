@@ -1,0 +1,40 @@
+{
+ "runs": 1000,
+ "results": {
+  "long: 10 + 10 years, check 14 | real 0 | kept 1": {
+   "locked_pct": 1.0,
+   "found_pct": 0.0,
+   "passed_pct": 0.0
+  },
+  "long: 10 + 10 years, check 14 | real 0.5 | kept 1": {
+   "locked_pct": 23.0,
+   "found_pct": 4.1000000000000005,
+   "passed_pct": 4.1000000000000005
+  },
+  "long: 10 + 10 years, check 14 | real 0.7 | kept 1": {
+   "locked_pct": 53.2,
+   "found_pct": 20.8,
+   "passed_pct": 20.8
+  },
+  "long: 10 + 10 years, check 14 | real 1.0 | kept 1": {
+   "locked_pct": 93.2,
+   "found_pct": 78.4,
+   "passed_pct": 78.4
+  },
+  "long: 10 + 10 years, check 14 | real 1.5 | kept 1": {
+   "locked_pct": 100.0,
+   "found_pct": 99.9,
+   "passed_pct": 99.9
+  },
+  "long: 10 + 10 years, check 14 | real 1.0 | kept 0.4": {
+   "locked_pct": 92.10000000000001,
+   "found_pct": 11.600000000000001,
+   "passed_pct": 11.600000000000001
+  },
+  "long: 10 + 10 years, check 14 | real 1.5 | kept 0.4": {
+   "locked_pct": 100.0,
+   "found_pct": 33.2,
+   "passed_pct": 33.2
+  }
+ }
+}

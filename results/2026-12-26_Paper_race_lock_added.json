@@ -1,0 +1,45 @@
+{
+ "locked": "2026-12-26",
+ "scored_from": "2027-01-01",
+ "size_from": "July 2020 to 2022, 20% worst drop",
+ "runners": {
+  "team A": {
+   "members": [
+    "bot",
+    "eth",
+    "nasdaq",
+    "carry",
+    "coinhold"
+   ],
+   "size": 0.024187814844610356,
+   "risk_pay_backtest": 1.9786404336121663,
+   "out_at_six_months_below_pct": -5.228645367684829,
+   "out_at_any_time_drop_pct": 21.688479643164058,
+   "pass_risk_pay_after_a_year": 0.9893202168060832,
+   "passes_pct": {
+    "as_good_as_backtest": 84.005,
+    "half_as_good": 48.435,
+    "no_edge": 17.34
+   }
+  },
+  "team C": {
+   "members": [
+    "bot",
+    "eth",
+    "carry",
+    "altfees",
+    "dips"
+   ],
+   "size": 0.04206694988960133,
+   "risk_pay_backtest": 1.6663665302232604,
+   "out_at_six_months_below_pct": -10.361654255108448,
+   "out_at_any_time_drop_pct": 27.660937366677796,
+   "pass_risk_pay_after_a_year": 0.8331832651116302,
+   "passes_pct": {
+    "as_good_as_backtest": 78.3,
+    "half_as_good": 47.24,
+    "no_edge": 20.5
+   }
+  }
+ }
+}
