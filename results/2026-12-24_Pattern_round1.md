@@ -1,5 +1,7 @@
 # Pattern ideas, first round: month end and Tokyo work, oil doesn't
 
+**Correction, 26 December 2026:** the random comparison for the month-end laggard was unfair, because it moved only the trading days inside months already picked for a big gap. With the whole rule moved to other days, the US result still beats 99.6% or more, so the grade didn't change then. Both month-end ideas later failed one exam on unseen prices and are now Drop ([retest](2026-12-26_Retest_potential.md)).
+
 **Result: three rules score 60 or more and deserve a deeper look: bonds at month end (97), Tokyo payday dollars (94) and the month-end laggard (60, capped).
 All three oil ideas score 0.** 15 versions tested. 2026 stayed locked, except oil Thursdays after the chart ended.
 

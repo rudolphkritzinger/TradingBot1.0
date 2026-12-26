@@ -11,8 +11,8 @@
   "2026-12-14_US500_ORB_v1": {
    "order": 1,
    "idea": "Trade the first break out of the opening box (the first 5 to 30 minutes after the US open).",
-   "grade": "Potential",
-   "grade_note": "2025 made only 1.0R"
+   "grade": "Drop",
+   "grade_note": "Failed its exam on 2005-2023: PF 0.85"
   },
   "2026-12-14_US500_GapFade_v1": {
    "order": 2,
@@ -83,8 +83,8 @@
   "2026-12-15_MULTI6_NR7_v1": {
    "order": 13,
    "idea": "After the quietest day of the last seven, trade the breakout.",
-   "grade": "Potential",
-   "grade_note": "Weak: profit factor 1.06, worst drop 39.9R"
+   "grade": "Drop",
+   "grade_note": "Failed its exam on 2003-2017: PF 1.11"
   },
   "2026-12-15_XAU_GOLDLDN_v1": {
    "order": 14,
@@ -180,8 +180,8 @@
   "2026-12-24_US500BOND_MONTHEND_v1": {
    "order": 28,
    "idea": "At month end, buy whichever of US stocks and bonds did worse, or simply hold bonds for the last days. These rows are 1998 to 2015; the two picks were then checked once on 2016 to 2025.",
-   "grade": "Potential",
-   "grade_note": "Checked on 2016-2025: bonds score 97, laggard 60 (81 trades). Holds weekends and needs a bond market"
+   "grade": "Drop",
+   "grade_note": "Missed good years in other countries: 57% and 67%, needed 75%"
   },
   "2026-12-24_USDJPY_TOKYOFIX_v1": {
    "order": 29,
@@ -226,8 +226,8 @@
   "2026-12-24_XAU_WEEKEND_v1": {
    "order": 35,
    "idea": "Buy gold on Thursday evening, sell on Friday evening. These rows are 2017 to 2025; 2006 to 2016 was scored too.",
-   "grade": "Potential",
-   "grade_note": "Score 67 on 2006-2016 and 78 on 2017-2025. Part of it is simply gold rising"
+   "grade": "Drop",
+   "grade_note": "Failed its exam on 1975-2006: PF 1.00"
   },
   "2026-12-24_XAU_WESTERN_v1": {
    "order": 36,
