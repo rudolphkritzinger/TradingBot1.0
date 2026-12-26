@@ -1,4 +1,5 @@
 <!-- COPY of the project doc, for checking only. Never edit this file: change the doc, then run check_sync.py --doc. -->
+<!-- COPY of the project doc, for checking only. Never edit this file: change the doc, then run check_sync.py --doc. -->
 # Algo trading bot: project doc (source of truth)
 
 Dec 14, 2026 · @Rudolph Kritzinger
