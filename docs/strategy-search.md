@@ -129,6 +129,8 @@ for teams that don't lean too heavily on the Bitcoin bot, on any platform: [roun
 
 **Learned in round 62:** insurance on the S&P 500 is priced fairly around news too. Leave it alone, sold or bought (rounds 9, 59, 62). The search method was reviewed ([scorecard](search-scorecard.md)): it isn't getting better, so from round 63 an idea needs a payer, costs of at most a third of the expected gain, and a market or kind of data that is new to us.
 
+**Learned in the retest of 26 December:** six ideas graded Potential took one exam on unseen prices and all failed ([report](../results/2026-12-26_Retest_potential.md)). A Potential grade on seen years is weak evidence. The Bitcoin rules are the exception: on 2013 to March 2018 luck explains them only 2% of the time, even after counting 576 tries.
+
 **The search doesn't stop until there is an edge** (Rudolph, 2026-12-25): "Edge must be better than my bitcoin bot, and must be better than simply holding". Claude's reading, fixed
 before round 3: **sized to the same 20% worst drop, it grows at least 1.1 times as fast as the Bitcoin bot and faster than holding Bitcoin or the Nasdaq.** The plain total return is
 reported beside it. From round 3 on, a team's trades are counted together: 50 or more entries a year.

@@ -177,13 +177,13 @@
    "id": "us-bonds-at-month-end",
    "name": "US bonds at month end",
    "market": "Bonds",
-   "grade": "potential",
+   "grade": "drop",
    "step": 4,
-   "text": "Last 3 days of the month: profit factor 1.79 on 2016-2025, 9 of 10 years profitable. Needs a bond market, not confirmed at Exness.",
+   "text": "Real for decades, but abroad only 57% good years (75% needed) and little since 2015.",
    "src": [
     [
-     "2026-12-24_Pattern_round1.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
+     "2026-12-26_Retest_potential.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Retest_potential.md"
     ]
    ]
   },
@@ -191,13 +191,13 @@
    "id": "month-end-laggard-stocks-or-bonds",
    "name": "Month-end laggard, stocks or bonds",
    "market": "Many markets",
-   "grade": "potential",
+   "grade": "drop",
    "step": 4,
-   "text": "Profit factor 2.32 on 2016-2025, but only 81 trades.",
+   "text": "Profit factor 1.50 abroad and in older years, but 67% good years (75% needed) and nothing since 2015 outside the US.",
    "src": [
     [
-     "2026-12-24_Pattern_round1.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Pattern_round1.md"
+     "2026-12-26_Retest_potential.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Retest_potential.md"
     ]
    ]
   },
@@ -205,13 +205,13 @@
    "id": "gold-into-the-weekend",
    "name": "Gold into the weekend",
    "market": "Gold",
-   "grade": "potential",
+   "grade": "drop",
    "step": 4,
-   "text": "Buy Thursday evening, sell Friday evening: profit factor 1.24 on 2006-2016 and 1.32 on 2017-2025. Part of it is simply gold rising.",
+   "text": "Earned nothing on 1975 to 2006: profit factor 1.00.",
    "src": [
     [
-     "2026-12-24_Gold_round1.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-24_Gold_round1.md"
+     "2026-12-26_Retest_potential.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Retest_potential.md"
     ]
    ]
   },
@@ -219,13 +219,13 @@
    "id": "nasdaq-above-its-200-day-average",
    "name": "Nasdaq above its 200-day average",
    "market": "US indices",
-   "grade": "potential",
+   "grade": "drop",
    "step": 4,
-   "text": "Without leverage it made 12.6% a year. It grows slower than just holding (14.7%), and its worst drop was 39.8%.",
+   "text": "In ten other countries it grew more slowly than holding at the same worst drop.",
    "src": [
     [
-     "2026-12-23_Three_Grades_regrade.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+     "2026-12-26_Retest_potential.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Retest_potential.md"
     ]
    ]
   },
@@ -247,13 +247,13 @@
    "id": "us500-opening-range-breakout",
    "name": "US500 opening range breakout",
    "market": "US indices",
-   "grade": "potential",
+   "grade": "drop",
    "step": 4,
-   "text": "Profit factor 1.16. 2025 made almost nothing, and it only breaks even at double costs.",
+   "text": "Lost on 2005 to 2023: profit factor 0.85 over 4,039 trades.",
    "src": [
     [
-     "2026-12-23_Three_Grades_regrade.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+     "2026-12-26_Retest_potential.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Retest_potential.md"
     ]
    ]
   },
@@ -289,13 +289,13 @@
    "id": "breakout-after-a-quiet-day",
    "name": "Breakout after a quiet day",
    "market": "Many markets",
-   "grade": "potential",
+   "grade": "drop",
    "step": 4,
-   "text": "Profit factor 1.06. It loses money at double costs.",
+   "text": "Profit factor 1.11 on 2003 to 2017, and nothing left at double costs.",
    "src": [
     [
-     "2026-12-23_Three_Grades_regrade.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+     "2026-12-26_Retest_potential.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Retest_potential.md"
     ]
    ]
   },
@@ -3403,9 +3403,9 @@
    ],
    "type": "result",
    "date": "2026-12-23",
-   "verdict": "potential",
+   "verdict": "fail",
    "title": "3x Nasdaq only above its 200-day average",
-   "text": "You asked for a deep dive and a test. Over 39 years it made 19.9% a year against 14.7% for the plain Nasdaq, but its worst drop was 88%. The same rule without the leverage gave more for its risk, so the average helps and the leverage doesn't. The plain Nasdaq with the same rule is graded Potential: 12.6% a year, worst drop 39.8%.",
+   "text": "You asked for a deep dive and a test. Over 39 years it made 19.9% a year against 14.7% for the plain Nasdaq, but its worst drop was 88%. The same rule without the leverage gave more for its risk, so the average helps and the leverage doesn't. The plain Nasdaq with the same rule was graded Potential: 12.6% a year, worst drop 39.8%. On 26 December 2026 that rule failed in ten other countries: now Drop.",
    "src": [
     [
      "2026-12-23_Nasdaq3x_Trend_v1.md",
@@ -3423,7 +3423,8 @@
    "rel": [
     "grades-result",
     "stocktrend-report",
-    "adapt-hold"
+    "adapt-hold",
+    "retest-potential"
    ],
    "tags": "TQQQ leveraged fund ETF leverage QQQ moving average crash dot-com small pot"
   },
@@ -3486,9 +3487,9 @@
    ],
    "type": "result",
    "date": "2026-12-14",
-   "verdict": "potential",
+   "verdict": "fail",
    "title": "US500 opening range breakout",
-   "text": "Trade the first break out of the morning range. 0 of 24 settings passed. The best reached profit factor 1.16, but made only +1.0R in 2025. Graded Potential on 23 December: it beats 97.5% of random entries, but 2025 is weak.",
+   "text": "Trade the first break out of the morning range. 0 of 24 settings passed. The best reached profit factor 1.16, but made only +1.0R in 2025. Graded Potential on 23 December: it beats 97.5% of random entries, but 2025 is weak. On 26 December 2026 it took one exam on prices it had never seen, 2005 to 2023, and lost: now Drop.",
    "src": [
     [
      "2026-12-14_US500_ORB_backtest.md",
@@ -3502,7 +3503,8 @@
    "rel": [
     "grades-result",
     "why-us500",
-    "tester"
+    "tester",
+    "retest-potential"
    ],
    "tags": "ORB S&P 500 box"
   },
@@ -5091,9 +5093,9 @@
    ],
    "type": "result",
    "date": "2026-12-24",
-   "verdict": "potential",
+   "verdict": "fail",
    "title": "Month end: bonds and the laggard",
-   "text": "Holding US bonds for the last three days of the month scored 97 of 100 on 2016 to 2025: profit factor 1.79, 9 of 10 years profitable. Buying whichever of stocks and bonds lagged scored 60, held down because it has only 81 trades. They are one bet, not two. It holds weekends and needs a bond market, which is not confirmed at Exness.",
+   "text": "Holding US bonds for the last three days of the month scored 97 of 100 on 2016 to 2025: profit factor 1.79, 9 of 10 years profitable. Buying whichever of stocks and bonds lagged scored 60, held down because it has only 81 trades. They are one bet, not two. It holds weekends and needs a bond market, which is not confirmed at Exness. On 26 December 2026 both took one exam in other countries and older years. Both missed one line, good years: now Drop.",
    "src": [
     [
      "2026-12-24_Pattern_round1.md",
@@ -5107,7 +5109,8 @@
    "rel": [
     "pattern-first",
     "pattern-tokyo",
-    "tries"
+    "tries",
+    "retest-potential"
    ],
    "tags": "rebalancing TLT SPY pension funds month end score"
   },
@@ -5288,9 +5291,9 @@
    ],
    "type": "result",
    "date": "2026-12-24",
-   "verdict": "potential",
+   "verdict": "fail",
    "title": "Gold into the weekend",
-   "text": "Buying gold on Thursday evening and selling on Friday evening scored 67 of 100: profit factor 1.24 on 2006 to 2016 and 1.32 on 2017 to 2025. Part of it is simply gold rising, because since 2017 the other days made almost as much. It is on the shelf, its 2026 check was not run, and whether swap-free covers gold is unknown.",
+   "text": "Buying gold on Thursday evening and selling on Friday evening scored 67 of 100: profit factor 1.24 on 2006 to 2016 and 1.32 on 2017 to 2025. Part of it is simply gold rising, because since 2017 the other days made almost as much. Its 2026 check was not run, and whether swap-free covers gold is unknown. On 26 December 2026 it took one exam on prices it had never seen, 1975 to 2006, and earned nothing: now Drop.",
    "src": [
     [
      "2026-12-24_Gold_round1.md",
@@ -5303,7 +5306,8 @@
    ],
    "rel": [
     "gold-dropped",
-    "tries"
+    "tries",
+    "retest-potential"
    ],
    "tags": "XAU XAUUSD Friday Thursday weekend score"
   },
@@ -5316,7 +5320,7 @@
    "type": "decision",
    "date": "2026-12-24",
    "title": "Leave gold here for now",
-   "text": "You chose not to use gold's once-only 2026 check on the weekend idea. It stays on the shelf as Potential, and gold's 2026 prices stay locked for a better idea.",
+   "text": "You chose not to use gold's once-only 2026 check on the weekend idea. It stayed on the shelf as Potential, and gold's 2026 prices stay locked for a better idea. Later, on 26 December 2026, the idea failed on 1975 to 2006 and was dropped.",
    "src": [
     [
      "Project doc, Decision log",
@@ -5328,7 +5332,8 @@
     ]
    ],
    "rel": [
-    "gold-round"
+    "gold-round",
+    "retest-potential"
    ],
    "tags": "XAU XAUUSD holdout 2026 shelf"
   },
@@ -5912,6 +5917,41 @@
     "january-funds"
    ],
    "tags": "january closed-end funds check"
+  },
+  {
+   "id": "retest-potential",
+   "branch": "ideas",
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Six ideas worth another try: one exam each, none passed",
+   "text": "Six ideas graded Potential were tested once on prices they had never seen, with unchanged rules. All failed and are now Drop. Month-end bonds and the month-end laggard came closest and missed one line, good years. On the side: the Bitcoin bot's rules did so well on 2013 to March 2018 that luck explains it only 2% of the time, but since 2021 the proof is weak. Team C passing 2026 is hardly evidence, because one of four teams would pass by luck about as often.",
+   "src": [
+    [
+     "2026-12-26_Retest_potential.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Retest_potential.md"
+    ],
+    [
+     "2026-12-26_Retest_potential_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Retest_potential_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-workflow"
+   ],
+   "tags": "retest potential month end gold weekend opening range quiet day 200-day luck tries team c",
+   "idea": [
+    "us500-opening-range-breakout",
+    "us-bonds-at-month-end",
+    "month-end-laggard-stocks-or-bonds",
+    "gold-into-the-weekend",
+    "breakout-after-a-quiet-day",
+    "nasdaq-above-its-200-day-average"
+   ]
   },
   {
    "id": "search-round62",
