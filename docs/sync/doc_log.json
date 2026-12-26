@@ -848,6 +848,24 @@
     "search-round42"
    ],
    "seen": "31dc46b7d1a6"
+  },
+  "2026-12-26 | Small US funds every January": {
+   "map": [
+    "january-funds"
+   ],
+   "seen": "1a4d0c62d1dc"
+  },
+  "2026-12-26 | Let the paper race read 2026": {
+   "map": [
+    "race-warm-up"
+   ],
+   "seen": "a2024c3e24fa"
+  },
+  "2026-12-26 | Check once if owning all small US funds": {
+   "map": [
+    "january-funds-yes"
+   ],
+   "seen": "bd2f5ca3e787"
   }
  },
  "elsewhere": []

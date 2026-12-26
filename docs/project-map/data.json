@@ -522,11 +522,15 @@
    "market": "US funds",
    "grade": "drop",
    "step": 4,
-   "text": "Funds sold for tax in December recover in January, but the gain is small and most of it came from two winters.",
+   "text": "Small funds do recover every January, but the gain halved after 2016 and is too small for its risk.",
    "src": [
     [
      "2026-12-26_Search_Round31.md",
      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round31.md"
+    ],
+    [
+     "2026-12-26_January_funds.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_January_funds.md"
     ]
    ]
   },
@@ -5015,6 +5019,81 @@
     "lean-less"
    ],
    "tags": "lean limit exception check once"
+  },
+  {
+   "id": "january-funds",
+   "branch": "ideas",
+   "idea": [
+    "closed-end-funds-that-sell-too-cheaply"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Small US funds every January: one check",
+   "text": "Buying all small US closed-end funds in mid-December and selling them at the end of January scored 0.90 for its risk on July 2006 to 2016, but only 0.50 on its one check, 2017 to 2025, where 0.70 was needed. December was still the best month to start, so the season is probably real, just too small. Dropped for good.",
+   "src": [
+    [
+     "2026-12-26_January_funds.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_January_funds.md"
+    ],
+    [
+     "2026-12-26_January_funds_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_January_funds_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round31",
+    "search-workflow"
+   ],
+   "tags": "january effect tax loss selling closed-end funds CEF december season"
+  },
+  {
+   "id": "race-warm-up",
+   "branch": "ideas",
+   "type": "decision",
+   "date": "2026-12-26",
+   "title": "Paper race may read 2026 prices to warm up, not to score",
+   "text": "Rudolph agreed that the paper race may read 2026 prices so that slow averages are ready on 1 January 2027. The teams' 2026 results are not worked out, so 2026 stays usable for a later check. The race runs every month; the first result comes on 6 February 2027.",
+   "src": [
+    [
+     "paper-race.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/paper-race.md"
+    ],
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-workflow"
+   ],
+   "tags": "paper race shadow race warm-up 2026 sealed"
+  },
+  {
+   "id": "january-funds-yes",
+   "branch": "ideas",
+   "type": "decision",
+   "date": "2026-12-26",
+   "title": "Check the January funds once on 2017 to 2025",
+   "text": "Rudolph agreed to one check of owning all small US closed-end funds every January, an idea found by looking at the old years after its round was dropped. It missed.",
+   "src": [
+    [
+     "2026-12-26_January_funds_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_January_funds_plan.md"
+    ],
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "january-funds"
+   ],
+   "tags": "january closed-end funds check"
   },
   {
    "id": "search-round42",

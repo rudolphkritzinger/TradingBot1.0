@@ -85,6 +85,8 @@ for teams that don't lean too heavily on the Bitcoin bot, on any platform: [roun
 
 **Learned in round 42:** outside signals for when to own Bitcoin pass on old years and fail on 2023 to 2025.
 
+**Learned from the January check:** a season can be real and still pay too little. Small US funds beat every other month on old and unseen years, but earned only 0.50 for their risk ([result](../results/2026-12-26_January_funds.md)).
+
 **The search doesn't stop until there is an edge** (Rudolph, 2026-12-25): "Edge must be better than my bitcoin bot, and must be better than simply holding". Claude's reading, fixed
 before round 3: **sized to the same 20% worst drop, it grows at least 1.1 times as fast as the Bitcoin bot and faster than holding Bitcoin or the Nasdaq.** The plain total return is
 reported beside it. From round 3 on, a team's trades are counted together: 50 or more entries a year.
