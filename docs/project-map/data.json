@@ -105,6 +105,33 @@
    ]
   },
   {
+   "id": "teamc",
+   "kind": "track",
+   "name": "Team C demo bot",
+   "short": "Team C bot",
+   "tiny": "Team C",
+   "line": "Bitcoin and ETH rules on one account, with one shared set of brakes.",
+   "step": 8,
+   "stopped": false,
+   "state": [
+    [
+     "Asked for by Rudolph on 2026-12-26, logged as an override. Index dips failed its full backtest on 2000 to June 2018 and is graded Drop. The confirmed risk limits work unchanged for two coins on one account: 10.5% a year at 0.25% risk, kill switch in 0.25% of three-year runs ("
+    ],
+    [
+     "checks",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_TeamC_bot_checks.md"
+    ],
+    [
+     "). The funding fees stay out, because Exness doesn't offer them"
+    ]
+   ],
+   "blocking": [
+    [
+     "Rudolph: choose what it runs. Claude: write the bot"
+    ]
+   ]
+  },
+  {
    "id": "teams",
    "kind": "race",
    "name": "Teams and the paper race",
@@ -206,13 +233,13 @@
    "id": "buy-index-dips",
    "name": "Buy index dips",
    "market": "US indices",
-   "grade": "potential",
+   "grade": "drop",
    "step": 4,
-   "text": "Profit factor 1.19 over 473 trades. It lost in 2022 and 2025.",
+   "text": "Failed on 2000 to June 2018, years it had never seen: profit factor 1.20 as raced, 1.03 with our weekend rule, and little better than random days.",
    "src": [
     [
-     "2026-12-23_Three_Grades_regrade.md",
-     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-23_Three_Grades_regrade.md"
+     "2026-12-26_TeamC_bot_checks.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_TeamC_bot_checks.md"
     ]
    ]
   },
@@ -3684,7 +3711,7 @@
    "date": "2026-12-15",
    "verdict": "fail",
    "title": "11 niche ideas on BTC, gold and indices",
-   "text": "0 of 133 settings passed. Gold trend, gold sessions, index dip-buying, turn of the month, quiet-day breakouts, Bitcoin evening hours and Bitcoin gap fills all failed. The BTC trend breakout was the near miss that became the bot. Graded again on 23 December: index dips and quiet-day breakouts are Potential. The US500 noise band, Bitcoin on Mondays, gold in Asia and gold at the London open were too, until their refined versions failed on 24 December. The rest stay dropped.",
+   "text": "0 of 133 settings passed. Gold trend, gold sessions, index dip-buying, turn of the month, quiet-day breakouts, Bitcoin evening hours and Bitcoin gap fills all failed. The BTC trend breakout was the near miss that became the bot. Graded again on 23 December: quiet-day breakouts are Potential. Index dips was too, until it failed on 2000 to June 2018 on 26 December. The US500 noise band, Bitcoin on Mondays, gold in Asia and gold at the London open were too, until their refined versions failed on 24 December. The rest stay dropped.",
    "src": [
     [
      "2026-12-15_Niche_v1.md",
@@ -5623,6 +5650,64 @@
     "search-workflow"
    ],
    "tags": "january effect tax loss selling closed-end funds CEF december season"
+  },
+  {
+   "id": "teamc-checks",
+   "teams": true,
+   "branch": "teamc",
+   "idea": [
+    "buy-index-dips"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Team C bot: index dips failed, the shared brakes passed",
+   "text": "Buying index dips had to pass on 2000 to June 2018, years it was never tested on. It beat only 87% of random days (95% needed), and with nothing open over weekends it earned almost nothing. Dropped. The confirmed limits (1% a day, 3% a week, kill switch 12%) fit Bitcoin and ETH on one account unchanged, as long as each coin may have its own open trade.",
+   "src": [
+    [
+     "2026-12-26_TeamC_bot_checks.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_TeamC_bot_checks.md"
+    ],
+    [
+     "2026-12-26_IndexDips_v2_and_TeamC_guard_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_IndexDips_v2_and_TeamC_guard_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "teamc-override",
+    "team-ranking",
+    "four-teams-2026",
+    "niche-round"
+   ],
+   "tags": "index dips QQQ SPY shared guard brakes daily cap weekly cap kill switch team C"
+  },
+  {
+   "id": "teamc-override",
+   "teams": true,
+   "branch": "teamc",
+   "type": "decision",
+   "date": "2026-12-26",
+   "title": "Write the team C demo bot now",
+   "text": "You asked for a demo bot for the winning team, next to the Bitcoin and ETH bots. Index dips still had its spec, full backtest and stress tests open, so this is logged as an override. The code needs your OK before merging.",
+   "src": [
+    [
+     "Project doc, Decision log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ],
+    [
+     "2026-12-26_IndexDips_v2_and_TeamC_guard_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_IndexDips_v2_and_TeamC_guard_plan.md"
+    ]
+   ],
+   "rel": [
+    "teamc-checks",
+    "team-ranking"
+   ],
+   "tags": "override demo account step 8 build"
   },
   {
    "id": "team-ranking",
