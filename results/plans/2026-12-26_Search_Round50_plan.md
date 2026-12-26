@@ -20,7 +20,7 @@ The 500 most traded US companies of that month, dead ones included. At least 50 
 Reports count only from the day after they were public. Changed on the first trading day from the 20th of February, May, August and November, at the next open. Costs 0.05% a side and 1% a year for borrowing shares. 9 versions, 7 teams.
 
 ## Years
-Old: 23 August 2016 to June 2018, and July 2018 to 2020. Kept aside: 2021 to 2025; those reports aren't downloaded. The prices of those years were not used for company ideas before. 2026 stays closed.
+Old: 23 August 2016 to June 2018, and July 2018 to 2020. Kept aside: 2021 to 2025; those reports aren't downloaded. Strong stocks and price trends were scored on those years in other tests, but nothing built on these reports. 2026 stays closed.
 
 ## The bar on old prices (unchanged)
 Both stretches judged as one (`judge_together`), holding the S&P 500 fund as the comparison. Four and a third years are short, so the helper line is higher:
