@@ -12,7 +12,6 @@ different numbers per market.
 | `BTC_trend_extra_bold.set` | Bitcoin, same bot | Extra Bold: 2% a trade, can halve the account. Demo only. Needs bot version 0.2.2 or newer |
 | `BTC_trend_extreme.set` | Bitcoin, same bot | Extreme: 2.5% a trade, the highest that passed the risk sweep. Demo only. Needs bot version 0.2.3 |
 | `ETH_trend.set` | Ethereum (Exness ETHUSDm), ETH trend breakout H4 bot | Same rules and risk values as Bitcoin, on its own demo account. Demo only. |
-| `TeamC.set` | Bitcoin and ETH on one account, team C demo bot | Same rules and risk values; both coins may be open at once. Demo only. [Guide](../docs/team-c-bot.md) |
 | USOIL | | Parked |
 
 Lines starting with `;` are comments; MT5 ignores them.

@@ -1028,6 +1028,18 @@
     "retest-potential"
    ],
    "seen": "f93caf629aab"
+  },
+  "2026-12-26 | Build the team bot on Bybit": {
+   "map": [
+    "bybit-plan"
+   ],
+   "seen": "e7d4b7d7452f"
+  },
+  "2026-12-26 | The Bitcoin and ETH fee player by itself": {
+   "map": [
+    "fee-player"
+   ],
+   "seen": "694d9b52254c"
   }
  },
  "elsewhere": []

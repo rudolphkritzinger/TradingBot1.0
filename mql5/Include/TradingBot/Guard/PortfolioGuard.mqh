@@ -77,7 +77,6 @@ private:
    CSpreadFilter    *m_spread;
    CNewsFilter      *m_news;
    bool              m_tester;
-   long              m_player;       // 0 = the losing streak counts every TradingBot trade; else only this magic number's
 
    uint              m_lastCalcMs;
    bool              m_dirty;
@@ -114,7 +113,7 @@ private:
         }
      }
 
-   //--- losing trades in a row (TradingBot trades only, or one player's) since `from`
+   //--- losing trades in a row (TradingBot trades only) since `from`
    int               LossStreakSince(const datetime from)
      {
       if(!HistorySelect(from, TimeCurrent() + 60))
@@ -126,8 +125,7 @@ private:
          ulong d = HistoryDealGetTicket(i);
          if(d == 0)
             continue;
-         long magic = HistoryDealGetInteger(d, DEAL_MAGIC);
-         if(!TB_IsBotMagic(magic) || (m_player != 0 && magic != m_player))
+         if(!TB_IsBotMagic(HistoryDealGetInteger(d, DEAL_MAGIC)))
             continue;
          long entry = HistoryDealGetInteger(d, DEAL_ENTRY);
          if(entry != DEAL_ENTRY_OUT && entry != DEAL_ENTRY_OUT_BY && entry != DEAL_ENTRY_INOUT)
@@ -165,12 +163,6 @@ private:
       return(total);
      }
 
-   // Name of a losing-streak variable: shared by all bots, or one per player
-   string            StreakGV(const string name)
-     {
-      return((m_player == 0) ? name : name + "_" + IntegerToString(m_player));
-     }
-
    double            GVGet(const string name, const double def)
      {
       if(GlobalVariableCheck(name))
@@ -179,7 +171,7 @@ private:
      }
 
 public:
-                     CPortfolioGuard(void) : m_time(NULL), m_log(NULL), m_spread(NULL), m_news(NULL), m_tester(false), m_player(0),
+                     CPortfolioGuard(void) : m_time(NULL), m_log(NULL), m_spread(NULL), m_news(NULL), m_tester(false),
                      m_lastCalcMs(0), m_dirty(true), m_dayStartEq(0), m_weekStartEq(0), m_dayLossPct(0), m_weekLossPct(0),
                      m_peak(0), m_ddPct(0), m_streak(0), m_kill(false), m_streakPaused(false) {}
 
@@ -195,10 +187,6 @@ public:
      }
 
    void              Invalidate(void) { m_dirty = true; }
-
-   // Several strategies on one account: each keeps its own losing-streak pause.
-   // The daily cap, weekly cap and kill switch always count the whole account.
-   void              SetPlayer(const long magic) { m_player = magic; m_dirty = true; }
 
    //--- recompute every limit (at most twice a second unless a trade happened)
    void              Update(void)
@@ -242,14 +230,14 @@ public:
 
       //--- losing streak: pause for the rest of the server day
       int today = TB_DayKey(now);
-      m_streakPaused = ((int)GVGet(StreakGV(TB_GV_STREAK_DAY), 0.0) == today);
-      datetime since = (datetime)MathMax((double)(now - 30 * 86400), GVGet(StreakGV(TB_GV_STREAK_RESET), 0.0));
+      m_streakPaused = ((int)GVGet(TB_GV_STREAK_DAY, 0.0) == today);
+      datetime since = (datetime)MathMax((double)(now - 30 * 86400), GVGet(TB_GV_STREAK_RESET, 0.0));
       m_streak = LossStreakSince(since);
       if(!m_streakPaused && m_s.maxLossStreak > 0 && m_streak >= m_s.maxLossStreak)
         {
          m_streakPaused = true;
-         GlobalVariableSet(StreakGV(TB_GV_STREAK_DAY), (double)today);
-         GlobalVariableSet(StreakGV(TB_GV_STREAK_RESET), (double)now);   // the next day starts a fresh count
+         GlobalVariableSet(TB_GV_STREAK_DAY, (double)today);
+         GlobalVariableSet(TB_GV_STREAK_RESET, (double)now);   // the next day starts a fresh count
          m_log.Event("GUARD", "PAUSE", StringFormat("%d losses in a row: no new trades until tomorrow", m_streak));
         }
      }

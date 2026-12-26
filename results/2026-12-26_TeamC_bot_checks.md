@@ -1,5 +1,7 @@
 # Team C's demo bot: index dips failed, the shared brakes passed
 
+**Update, later the same day:** Rudolph chose a bot on Bybit instead. The MT5 bot of parts 3 and 4 is shelved and not merged; its code and settings are in [PR 136](https://github.com/rudolphkritzinger/tradingbot1.0/pull/136), and `backtests/team_c_bot_check.py` needs them to run.
+
 26 December 2026, on Rudolph's request for a team C demo bot. [Plan and bars](plans/2026-12-26_IndexDips_v2_and_TeamC_guard_plan.md), written before the runs · scripts `backtests/index_dips_v2.py`,
 `backtests/team_guard_sim.py` · numbers: [index dips](2026-12-26_IndexDips_v2.json), [brakes](2026-12-26_TeamC_guard.json). 2026 prices were not read.
 

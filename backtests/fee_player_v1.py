@@ -28,6 +28,7 @@ HOUR = pd.Timedelta(hours=1)
 
 
 def fetch(out):
+    CD.LAST = "2026-11"
     with cf.ThreadPoolExecutor(24) as pool:
         for c in COINS:
             base = f"data/futures/um/monthly/klines/{c}USDT/1h/"
@@ -74,7 +75,7 @@ def deribit(coin):
 
 
 def walk(x, start, cost=COST, above=OPEN_ABOVE, days=DAYS, always=False):
-    """One coin. Hourly result as a share of the money set aside for it, and the list of trades. The pair is opened with all of that money."""
+    """One coin. Hourly result as a share of the money set aside for it, and the list of trades. The size is brought back to that money every midnight."""
     s, p, f = x.spot.to_numpy(), x.perp.to_numpy(), x.fee.to_numpy()
     mean = x.fee.rolling(24 * days).sum().to_numpy() / days * 365                              # a year; includes the fee paid at this moment
     midnight, go = x.index.hour == 0, x.index >= start
@@ -82,7 +83,10 @@ def walk(x, start, cost=COST, above=OPEN_ABOVE, days=DAYS, always=False):
     own = False
     for i in range(1, len(x)):
         if own:
-            gain = (s[i] - s[i - 1] - (p[i] - p[i - 1]) + f[i] * p[i]) / s0
+            gain = (s[i] - s[i - 1] - (p[i] - p[i - 1]) + f[i] * p[i]) / s[i - 1]
+            if midnight[i]:                                                                  # back to the set share of the account, both sides
+                gain -= cost * abs(s[i] / s0 - 1)
+                s0 = s[i]
             r[i], total, held[i] = gain, total + gain, True
             stop = not always and total <= -STOP
             if stop or (midnight[i] and not always and mean[i] < CLOSE_BELOW) or i == len(x) - 1:
@@ -119,6 +123,7 @@ def yearly(r):
 def backtest(out):
     got = {c: binance(out, c) for c in COINS}
     tables = {c: v[0] for c, v in got.items()}
+    assert all(v[1] < 100 for v in got.values()), {c: v[1] for c, v in got.items()}
     r, held, trades = account(tables, START)
     r2, *_ = account(tables, START, cost=2 * COST)
     a, *_ = account(tables, START, always=True)
@@ -153,6 +158,7 @@ def exam():
         raise SystemExit("Already opened. There is no second look.")
     got = {c: deribit(c) for c in COINS}
     tables = {c: v[0] for c, v in got.items()}
+    assert all(v[1] < 100 for v in got.values()), {c: v[1] for c, v in got.items()}
     r, held, trades = account(tables, "2019-06-01")
     r2, *_ = account(tables, "2019-06-01", cost=2 * COST)
     res = dict(prices="Deribit, hourly, June to December 2019", first_hour={c: str(x.index[0]) for c, x in tables.items()}, hours_filled={c: v[1] for c, v in got.items()}, passed=bool(grow(r) > 0 and drop(r) <= 3),

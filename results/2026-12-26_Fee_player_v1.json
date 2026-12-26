@@ -1,0 +1,89 @@
+{
+ "plan": "results/plans/2026-12-26_Fee_player_plan.md",
+ "prices": "Binance, hourly, 2020 to 23 November 2026",
+ "hours_filled": {
+  "BTC": 7,
+  "ETH": 7
+ },
+ "bar": {
+  "1 double costs": true,
+  "2 beats treasury bills": true,
+  "3 worst drop": true,
+  "4 good years": true,
+  "5 neighbours": true
+ },
+ "a_year_on_the_money_used": {
+  "whole": 10.49,
+  "double_costs": 7.73,
+  "treasury_bills": 2.77
+ },
+ "halves": {
+  "first half": {
+   "pair": 15.99,
+   "double_costs": 12.51,
+   "treasury_bills": 1.12,
+   "share_of_time_open": 83.1
+  },
+  "second half": {
+   "pair": 5.12,
+   "double_costs": 3.04,
+   "treasury_bills": 4.5,
+   "share_of_time_open": 79.8
+  }
+ },
+ "years": {
+  "2020": 21.22,
+  "2021": 35.9,
+  "2022": -0.92,
+  "2023": 6.33,
+  "2024": 11.05,
+  "2025": 2.64,
+  "2026": 0.62
+ },
+ "treasury_years": {
+  "2020": 0.4,
+  "2021": -0.09,
+  "2022": 1.38,
+  "2023": 4.95,
+  "2024": 5.19,
+  "2025": 4.15,
+  "2026": 3.66
+ },
+ "worst_drop_pct_of_account": 1.37,
+ "time_open_pct": 81.5,
+ "trades": 36,
+ "emergency_exits": [],
+ "worst_days_pct_of_account": {
+  "2020-03-14": -0.23,
+  "2022-11-10": -0.2,
+  "2020-03-13": -0.17,
+  "2021-05-19": -0.12,
+  "2021-06-24": -0.12
+ },
+ "neighbours_double_costs": {
+  "above 3%, 3 days": 4.77,
+  "above 3%, 7 days": 7.39,
+  "above 3%, 14 days": 8.58,
+  "above 5%, 3 days": 5.8,
+  "above 5%, 7 days": 7.73,
+  "above 5%, 14 days": 8.69,
+  "above 8%, 3 days": 6.72,
+  "above 8%, 7 days": 8.13,
+  "above 8%, 14 days": 8.63
+ },
+ "neighbours_ok": {
+  "above 3%, 3 days": true,
+  "above 3%, 7 days": true,
+  "above 3%, 14 days": true,
+  "above 5%, 3 days": true,
+  "above 5%, 7 days": true,
+  "above 5%, 14 days": true,
+  "above 8%, 3 days": true,
+  "above 8%, 7 days": true,
+  "above 8%, 14 days": true
+ },
+ "always_holding": {
+  "a_year": 11.22,
+  "worst_drop_pct_of_account": 1.71
+ }
+}
