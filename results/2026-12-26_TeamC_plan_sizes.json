@@ -1,0 +1,188 @@
+{
+ "as on the years seen": {
+  "all five": {
+   "growth_at_10_drop": 28.7,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 50.0,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 78.1,
+    "2022": -12.7,
+    "2023": 59.0,
+    "2024": 64.2,
+    "2025": 38.4
+   },
+   "growth_at_30_drop": 70.8,
+   "drop_at_30": 27.0
+  },
+  "four, without other coins' fees": {
+   "growth_at_10_drop": 29.0,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 50.2,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 75.4,
+    "2022": -12.2,
+    "2023": 59.8,
+    "2024": 65.1,
+    "2025": 39.8
+   },
+   "growth_at_30_drop": 71.0,
+   "drop_at_30": 26.8
+  },
+  "three, Bitcoin + ETH + their fees": {
+   "growth_at_10_drop": 23.1,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 36.4,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 36.6,
+    "2022": -0.3,
+    "2023": 49.4,
+    "2024": 39.3,
+    "2025": 31.8
+   },
+   "growth_at_30_drop": 50.8,
+   "drop_at_30": 30.0
+  },
+  "Bitcoin + ETH only": {
+   "growth_at_10_drop": 11.2,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 23.5,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 10.5,
+    "2022": -1.4,
+    "2023": 38.4,
+    "2024": 26.5,
+    "2025": 25.4
+   },
+   "growth_at_30_drop": 37.0,
+   "drop_at_30": 30.0
+  }
+ },
+ "same, index dips at most half the account": {
+  "all five": {
+   "growth_at_10_drop": 26.0,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 41.7,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 49.8,
+    "2022": -4.8,
+    "2023": 54.6,
+    "2024": 47.1,
+    "2025": 34.6
+   },
+   "growth_at_30_drop": 55.9,
+   "drop_at_30": 30.0
+  },
+  "four, without other coins' fees": {
+   "growth_at_10_drop": 26.2,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 42.2,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 47.6,
+    "2022": -4.2,
+    "2023": 55.8,
+    "2024": 48.2,
+    "2025": 36.2
+   },
+   "growth_at_30_drop": 56.3,
+   "drop_at_30": 30.0
+  },
+  "three, Bitcoin + ETH + their fees": {
+   "growth_at_10_drop": 23.1,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 36.4,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 36.6,
+    "2022": -0.3,
+    "2023": 49.4,
+    "2024": 39.3,
+    "2025": 31.8
+   },
+   "growth_at_30_drop": 50.8,
+   "drop_at_30": 30.0
+  },
+  "Bitcoin + ETH only": {
+   "growth_at_10_drop": 11.2,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 23.5,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 10.5,
+    "2022": -1.4,
+    "2023": 38.4,
+    "2024": 26.5,
+    "2025": 25.4
+   },
+   "growth_at_30_drop": 37.0,
+   "drop_at_30": 30.0
+  }
+ },
+ "harsh case": {
+  "all five": {
+   "growth_at_10_drop": 8.4,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 20.4,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 33.6,
+    "2022": -13.1,
+    "2023": 24.6,
+    "2024": 24.1,
+    "2025": 13.4
+   },
+   "growth_at_30_drop": 29.9,
+   "drop_at_30": 30.0
+  },
+  "four, without other coins' fees": {
+   "growth_at_10_drop": 9.1,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 20.4,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 30.8,
+    "2022": -12.5,
+    "2023": 25.4,
+    "2024": 24.4,
+    "2025": 14.4
+   },
+   "growth_at_30_drop": 29.9,
+   "drop_at_30": 30.0
+  },
+  "three, Bitcoin + ETH + their fees": {
+   "growth_at_10_drop": 8.8,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 17.7,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 23.2,
+    "2022": -8.7,
+    "2023": 23.3,
+    "2024": 19.6,
+    "2025": 12.7
+   },
+   "growth_at_30_drop": 27.2,
+   "drop_at_30": 30.0
+  },
+  "Bitcoin + ETH only": {
+   "growth_at_10_drop": 8.1,
+   "drop_at_10": 10.0,
+   "growth_at_20_drop": 16.8,
+   "drop_at_20": 20.0,
+   "years": {
+    "2021": 7.6,
+    "2022": -4.3,
+    "2023": 26.9,
+    "2024": 19.4,
+    "2025": 17.6
+   },
+   "growth_at_30_drop": 26.1,
+   "drop_at_30": 30.0
+  }
+ }
+}
