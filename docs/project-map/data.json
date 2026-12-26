@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "blank-cheque-companies-below-their-cash",
+   "name": "Blank-cheque companies below their cash",
+   "market": "US stocks",
+   "grade": "drop",
+   "step": 4,
+   "text": "A good score that comes from one boom isn't an edge. In their second year, a discount was a warning, not a bargain.",
+   "src": [
+    [
+     "2026-12-26_Search_Round32.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round32.md"
+    ]
+   ]
+  },
+  {
    "id": "closed-end-funds-that-sell-too-cheaply",
    "name": "Closed-end funds that sell too cheaply",
    "market": "US funds",
@@ -4863,6 +4877,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round32",
+   "branch": "ideas",
+   "idea": [
+    "blank-cheque-companies-below-their-cash"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 32: companies that are mostly a pile of cash",
+   "text": "Blank-cheque companies (SPACs) hold about $10 a share in cash until they buy a business. Buying them below that cash scored 1.49 for the risk on July 2017 to 2020, but owning all of them scored 1.55, and nearly all the profit came from the second half of 2020. Nothing was locked, and 2021 to 2025 is unopened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round32.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round32.md"
+    ],
+    [
+     "2026-12-26_Search_Round32_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round32_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round31",
+    "search-workflow"
+   ],
+   "tags": "SPAC blank cheque shell company trust cash discount merger"
+  },
+  {
    "id": "search-round31",
    "branch": "ideas",
    "idea": [
@@ -5965,7 +6010,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-one rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-two rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
