@@ -398,6 +398,34 @@
    ]
   },
   {
+   "id": "bonds-that-others-must-sell",
+   "name": "Bonds that others must sell",
+   "market": "US bond funds",
+   "grade": "drop",
+   "step": 4,
+   "text": "A forced seller's discount is mostly gone by the time a fund on the exchange passes it on",
+   "src": [
+    [
+     "2026-12-26_Search_Round58.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round58.md"
+    ]
+   ]
+  },
+  {
+   "id": "eth-that-pays-a-reward",
+   "name": "ETH that pays a reward",
+   "market": "Staked ETH and its future",
+   "grade": "drop",
+   "step": 4,
+   "text": "A coin that backs a bet must not fall on the same day the bet is under pressure",
+   "src": [
+    [
+     "2026-12-26_Search_Round57.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round57.md"
+    ]
+   ]
+  },
+  {
    "id": "companies-thrown-out-of-an-index",
    "name": "Companies thrown out of an index",
    "market": "US companies against small companies",
@@ -5830,6 +5858,77 @@
    "tags": "january closed-end funds check"
   },
   {
+   "id": "search-round58",
+   "branch": "ideas",
+   "idea": [
+    "bonds-that-others-must-sell"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 58: the discount on bonds others must sell is too small",
+   "text": "We owned bonds that big owners must sell after a downgrade, US home loans, and bonds that can be swapped for shares, each against ordinary funds. The best scored 0.32 for its risk on 2012 to 2019, and 0.81 was needed. 2020 to 2025 stays unopened. Dropped.",
+   "src": [
+    [
+     "2026-12-26_Search_Round58.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round58.md"
+    ],
+    [
+     "2026-12-26_Search_Round58_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round58_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round57",
+    "search-workflow"
+   ],
+   "tags": [
+    "search",
+    "bonds",
+    "funds"
+   ]
+  },
+  {
+   "id": "search-round57",
+   "branch": "ideas",
+   "idea": [
+    "eth-that-pays-a-reward"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 57: staked ETH earns more but can break on the worst day",
+   "text": "The funding-fee player with staked ETH earned 11.4% a year in 2023 to 2025, against 8.8% with plain ETH. But the gain for its risk halved, and staked ETH traded at a fifth of its value for a moment on 10 October 2025. With borrowed money that can end the trade. Dropped.",
+   "src": [
+    [
+     "2026-12-26_Search_Round57.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round57.md"
+    ],
+    [
+     "2026-12-26_Search_Round57_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round57_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round56",
+    "search-workflow"
+   ],
+   "tags": [
+    "search",
+    "crypto",
+    "fees",
+    "staking"
+   ]
+  },
+  {
    "id": "search-round56",
    "branch": "ideas",
    "idea": [
@@ -7716,7 +7815,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty-six rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty-eight rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",

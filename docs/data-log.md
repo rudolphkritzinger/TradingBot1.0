@@ -48,3 +48,4 @@ One line per data file you export. This lets anyone redo a test with the same da
 | 2026-12-26 | Quarterly share reports of all large US investors (13F), 2013 to 2020, Hugging Face `ZipLime/institutional-portfolio-13f` revision 990c70ab ([test](../results/2026-12-26_Search_Round50.md)) |
 | 2026-12-26 | Nasdaq-100 and S&P 500 daily with dividends from 1985, same sources as the 3x Nasdaq test ([test](../results/2026-12-26_Search_Round52.md)) |
 | 2026-12-26 | Changes in the S&P 500 and S&P 400 from Wikipedia, read on 26 December 2026 ([test](../results/2026-12-26_Search_Round56.md)) |
+| 2026-12-26 | Hourly prices of staked ETH (BETH, WBETH) in ETH, 2021 to 2025, Binance public archive ([test](../results/2026-12-26_Search_Round57.md)) |
