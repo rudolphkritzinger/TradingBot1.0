@@ -371,6 +371,20 @@
    ]
   },
   {
+   "id": "volume-knob-for-the-teams",
+   "name": "Volume knob for the teams",
+   "market": "All teams",
+   "grade": "drop",
+   "step": 4,
+   "text": "Changing the sizes by recent wildness or results didn't help in both periods.",
+   "src": [
+    [
+     "2026-12-26_Search_Round55.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round55.md"
+    ]
+   ]
+  },
+  {
    "id": "bet-against-young-theme-funds",
    "name": "Bet against young theme funds",
    "market": "US theme funds against the S&P 500",
@@ -5717,6 +5731,38 @@
    "tags": "january closed-end funds check"
   },
   {
+   "id": "search-round55",
+   "teams": true,
+   "branch": "ideas",
+   "idea": [
+    "volume-knob-for-the-teams"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 55: a volume knob for the teams",
+   "text": "Every player stays on, but once a month it gets less money when it has been wild and more when it has done well lately. Turning down wild players helped in 2023 to 2025 and hurt in 2020 to 2022. Turning up recent winners didn't help. The teams stay as they are.",
+   "src": [
+    [
+     "2026-12-26_Search_Round55.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round55.md"
+    ],
+    [
+     "2026-12-26_Search_Round55_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round55_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round54",
+    "search-workflow"
+   ],
+   "tags": "volume knob switch teams sizes market regime when to run which bot"
+  },
+  {
    "id": "search-round54",
    "branch": "ideas",
    "idea": [
@@ -7540,7 +7586,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty-four rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty-five rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
