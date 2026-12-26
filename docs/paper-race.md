@@ -1,9 +1,9 @@
 # The paper race: who runs, with what size, and when it ends
 
-Locked on 25 December 2026, before any price of the race existed. Numbers: [lock file](../results/2026-12-25_Paper_race_lock.json), made by `research/paper_race_lock.py` from prices up to 2025.
+Locked on 25 December 2026, before any price of the race existed. Numbers: [lock file](../results/2026-12-25_Paper_race_lock.json), made by `research/paper_race_lock.py` from prices up to 2025. Teams A and C joined on 26 December 2026, still before any price of the race existed, by the same method: [their lock file](../results/2026-12-26_Paper_race_lock_added.json).
 
 ## In plain words
-Four runners trade on paper from **1 January 2027**. Nothing about them changes on the way. No order is ever placed, on any account.
+Six runners trade on paper from **1 January 2027**. Nothing about them changes on the way. No order is ever placed, on any account.
 
 ## The runners
 | Runner | Players | Status |
@@ -15,17 +15,26 @@ Four runners trade on paper from **1 January 2027**. Nothing about them changes 
 
 Rules and costs are those of `backtests/team_round13.py`. The size is the one that gave a 20% worst drop in July 2020 to 2022, and it stays fixed.
 
+**Joined on 26 December 2026,** because Rudolph asked to test all four teams. Without the helper, because round 13 showed that it didn't help them:
+
+| Runner | Players | Status |
+|---|---|---|
+| Team A | Bitcoin bot, ETH bot, Nasdaq trend, Bitcoin and ETH fees, coins in uptrends | Passed its check on 2023 to 2025 ([round 4](../results/2026-12-25_Search_Round4.md)) |
+| Team C | Bitcoin bot, ETH bot, Bitcoin and ETH fees, other coins' fees, index dips | Same |
+
+More runners mean more chances that one passes by luck, and these teams share many players.
+
 ## When it ends
 These runners are judged by daily results, not by single trades, so the 100-trade rule of the [workflow](strategy-search.md) doesn't fit them.
 
-| | Helper | First team + helper | Team B + helper | No coin bot |
-|---|---|---|---|---|
-| Out after 6 months if the result is below | -13.7% | -7.1% | -5.9% | -1.9% |
-| Out at any time if the drop passes | 28.5% | 23.4% | 25.6% | 17.7% |
-| Pass after 12 months: gain for the risk taken at least | 0.60 | 0.96 | 1.11 | 1.14 |
-| Chance to pass if it is as good as the backtest | 71% | 81% | 84% | 86% |
-| Chance to pass if it is half as good | 51% | 47% | 49% | 50% |
-| Chance to pass with no edge at all | 30% | 19% | 17% | 14% |
+| | Helper | First team + helper | Team B + helper | No coin bot | Team A | Team C |
+|---|---|---|---|---|---|---|
+| Out after 6 months if the result is below | -13.7% | -7.1% | -5.9% | -1.9% | -5.2% | -10.4% |
+| Out at any time if the drop passes | 28.5% | 23.4% | 25.6% | 17.7% | 21.7% | 27.7% |
+| Pass after 12 months: gain for the risk taken at least | 0.60 | 0.96 | 1.11 | 1.14 | 0.99 | 0.83 |
+| Chance to pass if it is as good as the backtest | 71% | 81% | 84% | 86% | 84% | 78% |
+| Chance to pass if it is half as good | 51% | 47% | 49% | 50% | 48% | 47% |
+| Chance to pass with no edge at all | 30% | 19% | 17% | 14% | 17% | 21% |
 
 - The first two lines are where only 1 in 20 stretches of its own backtest ends up.
 - A team must also beat the Bitcoin bot's rules and holding Bitcoin and the Nasdaq fund at the same worst drop, over the same 12 months. The helper doesn't have to.
@@ -47,6 +56,6 @@ The lines are written once a month, because Binance's free archive publishes the
 - Repeat it with the commands at the top of the program.
 
 ## Reading 2026 prices to warm up
-Players such as the Nasdaq trend need 200 trading days of earlier prices. **Rudolph said yes on 26 December 2026: 2026 prices may be read to warm up, never to be scored.** How the teams did in 2026 is not worked out, so 2026 stays usable for a later check.
+Players such as the Nasdaq trend need 200 trading days of earlier prices. **Rudolph said yes on 26 December 2026: 2026 prices may be read to warm up, never to be scored.** The race itself never shows how a runner did in 2026. Later the same day Rudolph chose to test the four teams on 2026 once, outside the race: [plan](../results/plans/2026-12-26_Four_teams_2026_check_plan.md). The helper alone and the team without a coin bot are not worked out there.
 
 **It runs every month,** on the 6th at 07:48 South African time. The first scored month is January 2027, so the first result comes on 6 February 2027. If Binance has not published the month by then, it is tried again two days later.
