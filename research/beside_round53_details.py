@@ -46,3 +46,7 @@ for w in B.SPANS:
         print("  %s alone at a 20%% drop: %.1f%%" % (n, T.fit(x[n].to_numpy())[0]))
     print("  added a year, % of the account, by part:", {n: {k: round(100 * float(v), 1) for k, v in (x[n] * B.SIZE.get(n, 1)).groupby(x.index.year).sum().items()} for n in ("fund", *ALL)})
     print("  parts moving together:\n", x.corr().round(2).to_string())
+    cash = B.T3.close(B.T3.load(a.data / B.SPANS[w][0], "BIL"), B.T3.close(B.T3.load(a.data / B.SPANS[w][0], "BIL"), range(B.T3.day(str(x.index[0].date())), B.T3.day(str(x.index[-1].date())) + 1)).index).pct_change().fillna(0).to_numpy()
+    for label, names in (("fund", ()), ("fund + bot", ("bot",)), ("fund + all three", ALL[1:]), ("fund + bot + all three", ALL)):
+        g, d = loop(x.assign(fund=x.fund + cash), names)
+        print("  in plain money, interest and dividends included: %-24s %.1f%% a year, worst drop %.1f%%" % (label, g, d))

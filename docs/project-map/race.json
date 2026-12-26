@@ -3,7 +3,7 @@
  "start": "2027-01-01",
  "first_scores": "2027-02-06",
  "ends": "2027-12-31",
- "locks": ["results/2026-12-25_Paper_race_lock.json", "results/2026-12-26_Paper_race_lock_added.json", "results/2026-12-26_Paper_race_lock_fund.json"],
+ "locks": ["results/2026-12-25_Paper_race_lock.json", "results/2026-12-26_Paper_race_lock_added.json", "results/2026-12-26_Paper_race_lock_fund.json", "results/2026-12-26_Paper_race_lock_mix.json"],
  "test_2026": "results/2026-12-26_Four_teams_2026.json",
  "log": "results/paper-race-log.csv",
  "teams": ["team C", "team A", "team B + helper", "first team + helper"],
@@ -28,6 +28,7 @@
   "first team + helper": {"name": "First team + helper", "text": "Missed the 2026 test on three lines: your Bitcoin bot, the Nasdaq and double costs. Its bonds, weekend gold and Nasdaq trend all lost money.", "src": ["file:results/2026-12-26_Four_teams_2026.md", "file:results/2026-12-25_Search_Round13.md"]},
   "no coin bot": {"name": "No coin bot", "text": "The only team that doesn't use the Bitcoin or ETH bot. It missed one line of its earlier check, so it races to see if it can do without them.", "src": ["file:results/2026-12-25_Search_Round13.md"]},
   "Nasdaq fund + bot": {"name": "Nasdaq fund + bot", "text": "From your idea to improve on a strong fund. The whole account stays in the Nasdaq fund and the Bitcoin bot trades beside it with a small risk. It only has to beat the fund, not the bot.", "players": ["fund", "bot"], "src": ["file:results/2026-12-26_Search_Round51.md"]},
+  "Nasdaq fund + four": {"name": "Nasdaq fund + four", "text": "The Nasdaq fund and your Bitcoin bot, with the ETH bot, funding fees and the helper added. It has to beat the simpler Nasdaq fund + bot for its risk.", "players": ["fund", "bot", "eth", "carry", "helper"], "src": ["file:results/2026-12-26_Search_Round53.md"]},
   "helper alone": {"name": "Helper alone", "text": "A partner for other teams, not a star. It hardly moves with Bitcoin, but it lost about 20% in each of the last two quarters of 2025.", "src": ["file:results/2026-12-25_Search_Round12.md"]}
  }
 }
