@@ -12,6 +12,7 @@
 /* one colour per section: --c strong, --t tint */
 .btc{--c:light-dark(#23734f,#2f8560);--t:light-dark(#e5f4ec,#173528)}
 .eth{--c:light-dark(#2f5fa6,#4674bd);--t:light-dark(#e6eefa,#1a2940)}
+.teamc{--c:light-dark(#7a5a12,#93701f);--t:light-dark(#f8f0dc,#33290f)}
 .faq{--c:light-dark(#a2386f,#bf5088);--t:light-dark(#fae8f1,#3a1c2b)}
 .teams{--c:light-dark(#0b6a7c,#1d8599);--t:light-dark(#e0f2f5,#12303a)}
 .ideas{--c:light-dark(#6a4aa5,#8161c0);--t:light-dark(#efe9f9,#2a2142)}
@@ -174,9 +175,9 @@ const ONE={decision:'Decision',result:'Result',doc:'Document',topic:'Explained',
 const STATE={out:'Out',passed:'Passed',missed:'Missed',racing:'Racing'};
 const VERDICT={pass:'Passed',near:'Near miss',potential:'Potential',fail:'Failed'};
 const COMMON=new Set('a an and are about at be can could decide decided did do does for from how i in is it me my of on or our should that the this to was we were what when where which why with would you your'.split(' '));
-const ICON={teams:'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v6M8 20h8',btc:'M3 17l6-6 4 4 8-9M15 6h6v6',eth:'M12 3l6 9-6 9-6-9zM6 12l6 3 6-3',faq:'M4 5h16v11h-8l-5 4v-4H4zM10 9a2 2 0 1 1 2.6 1.9c-.5.2-.6.4-.6.9M12 13.6v.1',ideas:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z',rules:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',how:'M4 6h16M4 12h16M4 18h10'};
+const ICON={teams:'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v6M8 20h8',btc:'M3 17l6-6 4 4 8-9M15 6h6v6',eth:'M12 3l6 9-6 9-6-9zM6 12l6 3 6-3',teamc:'M9 8a4 4 0 1 0 .01 0M15 8a4 4 0 1 0 .01 0M4 20h16',faq:'M4 5h16v11h-8l-5 4v-4H4zM10 9a2 2 0 1 1 2.6 1.9c-.5.2-.6.4-.6.9M12 13.6v.1',ideas:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3z',rules:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',how:'M4 6h16M4 12h16M4 18h10'};
 /* where each bubble sits, in % of the map: [full map, small map] */
-const PLACE={faq:[[50,8],[50,10]],btc:[[26,25],[21,17]],eth:[[74,25],[79,17]],rules:[[14,52],[12,49]],how:[[86,52],[88,49]],ideas:[[27,81],[23,81]],teams:[[73,81],[77,81]]};
+const PLACE={faq:[[50,8],[50,10]],btc:[[26,25],[21,17]],eth:[[74,25],[79,17]],rules:[[14,52],[12,49]],how:[[86,52],[88,49]],ideas:[[24,72],[23,81]],teams:[[76,72],[77,81]],teamc:[[50,90],[50,90]]};
 const wide=matchMedia('(min-width:900px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 let D,byId={},byBranch={},sel=null,grp=null,idea=null,leaf=null,ovOpen=null,filter='all',edges=[];
 
