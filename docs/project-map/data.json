@@ -398,6 +398,34 @@
    ]
   },
   {
+   "id": "when-companies-may-buy-their-own-shares",
+   "name": "When companies may buy their own shares",
+   "market": "S&P 500",
+   "grade": "drop",
+   "step": 4,
+   "text": "A rule everybody can read in a calendar is already in the price",
+   "src": [
+    [
+     "2026-12-26_Search_Round60.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round60.md"
+    ]
+   ]
+  },
+  {
+   "id": "insurance-for-a-held-fund",
+   "name": "Insurance for a held fund",
+   "market": "S&P 500 fund and its options",
+   "grade": "drop",
+   "step": 4,
+   "text": "A real floor costs about 4 to 5 points of growth a year; holding less of the fund is cheaper",
+   "src": [
+    [
+     "2026-12-26_Search_Round59.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round59.md"
+    ]
+   ]
+  },
+  {
    "id": "bonds-that-others-must-sell",
    "name": "Bonds that others must sell",
    "market": "US bond funds",
@@ -5858,6 +5886,76 @@
    "tags": "january closed-end funds check"
   },
   {
+   "id": "search-round60",
+   "branch": "ideas",
+   "idea": [
+    "when-companies-may-buy-their-own-shares"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 60: company buying weeks make no difference",
+   "text": "We owned more of the S&P 500 in the weeks when most US companies may buy their own shares, and less in the weeks before their results. The best version scored 0.06 for its risk on 1995 to 2014, and 0.70 was needed. 2015 to 2025 stays unopened. Dropped.",
+   "src": [
+    [
+     "2026-12-26_Search_Round60.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round60.md"
+    ],
+    [
+     "2026-12-26_Search_Round60_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round60_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round59",
+    "search-workflow"
+   ],
+   "tags": [
+    "search",
+    "indices",
+    "calendar"
+   ]
+  },
+  {
+   "id": "search-round59",
+   "branch": "ideas",
+   "idea": [
+    "insurance-for-a-held-fund"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 59: insurance costs more than it saves",
+   "text": "We kept the S&P 500 fund and bought options that pay when it falls. At the same 20% worst drop, the best insured version grew 13.7% a year on 2010 to 2019 and the fund alone 14.3%. A real floor costs about 4 to 5 points of growth a year. 2020 to 2025 stays unopened. Dropped.",
+   "src": [
+    [
+     "2026-12-26_Search_Round59.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round59.md"
+    ],
+    [
+     "2026-12-26_Search_Round59_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round59_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round58",
+    "search-workflow"
+   ],
+   "tags": [
+    "search",
+    "funds",
+    "options"
+   ]
+  },
+  {
    "id": "search-round58",
    "branch": "ideas",
    "idea": [
@@ -7815,7 +7913,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty-eight rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Sixty rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
