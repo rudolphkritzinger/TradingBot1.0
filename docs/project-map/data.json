@@ -5569,6 +5569,31 @@
    "tags": "january effect tax loss selling closed-end funds CEF december season"
   },
   {
+   "id": "team-ranking",
+   "teams": true,
+   "branch": "ideas",
+   "idea": [
+    "team-of-five-ideas-equal-risk",
+    "three-more-teams-from-round-4"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "potential",
+   "title": "All teams side by side: no clear winner",
+   "text": "On July 2020 to 2025, all years seen before, team B + helper grew most at the same 20% worst drop: 65.0% a year, team A 58.0%, team C 47.5%, the Bitcoin bot 24.2%. But in 2026 team B did worse than the bot, and only team C passed. So there is no clear winner, and team C has the best evidence for a demo bot. Without its fees team C grew 40.0%.",
+   "src": [
+    [
+     "2026-12-26_Team_ranking.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Team_ranking.md"
+    ]
+   ],
+   "rel": [
+    "four-teams-2026",
+    "search-round53"
+   ],
+   "tags": "ranking best team winner compare demo bot team C fees"
+  },
+  {
    "id": "four-teams-2026",
    "teams": true,
    "branch": "ideas",
