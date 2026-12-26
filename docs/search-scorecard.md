@@ -20,10 +20,10 @@ Also counted: 32 teams took a first check on unseen years, and 5 passed. All fiv
 | Hidden in the prices | Short history: 5 years, then 3 (coins) | 10 years, then 7 | 20 years, then 14 |
 |---|---|---|---|
 | Nothing hidden (how often we're fooled) | 1% | 0% | 0% |
-| Small edge, 0.5 | 5% | 3% | 0% |
-| Edge just under our bot, 1.0 | 29% | 39% | 44% |
-| Strong edge, 1.5 | 71% | 87% | 96% |
-| Edge of 1.0 that fades to 0.4 in the check | 16% | 10% | 8% |
+| Small edge, 0.5 | 6% | 2% | 0% |
+| Edge just under our bot, 1.0 | 28% | 36% | 42% |
+| Strong edge, 1.5 | 68% | 88% | 96% |
+| Edge of 1.0 that fades to 0.4 in the check | 15% | 11% | 6% |
 
 ## What the start says
 1. **We are rarely fooled.** The strict lines do their job.

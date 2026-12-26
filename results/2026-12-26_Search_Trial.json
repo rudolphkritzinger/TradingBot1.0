@@ -1,75 +1,75 @@
 {
- "runs": 300,
+ "runs": 1000,
  "results": {
   "short: 2.5 + 2.5 years, check 3 | real 0 | kept 1": {
-   "locked_pct": 6.333333333333334,
+   "locked_pct": 6.9,
    "found_pct": 0.0,
-   "passed_pct": 0.6666666666666667
+   "passed_pct": 0.8999999999999999
   },
   "short: 2.5 + 2.5 years, check 3 | real 0.5 | kept 1": {
-   "locked_pct": 20.666666666666668,
-   "found_pct": 4.666666666666667,
-   "passed_pct": 4.666666666666667
+   "locked_pct": 19.400000000000002,
+   "found_pct": 5.8999999999999995,
+   "passed_pct": 5.8999999999999995
   },
   "short: 2.5 + 2.5 years, check 3 | real 0.7 | kept 1": {
-   "locked_pct": 27.333333333333332,
-   "found_pct": 8.333333333333332,
-   "passed_pct": 8.333333333333332
+   "locked_pct": 28.1,
+   "found_pct": 10.299999999999999,
+   "passed_pct": 10.299999999999999
   },
   "short: 2.5 + 2.5 years, check 3 | real 1.0 | kept 1": {
-   "locked_pct": 47.0,
-   "found_pct": 28.999999999999996,
-   "passed_pct": 28.999999999999996
+   "locked_pct": 47.4,
+   "found_pct": 27.800000000000004,
+   "passed_pct": 27.800000000000004
   },
   "short: 2.5 + 2.5 years, check 3 | real 1.5 | kept 1": {
-   "locked_pct": 81.0,
-   "found_pct": 70.66666666666667,
-   "passed_pct": 70.66666666666667
+   "locked_pct": 79.0,
+   "found_pct": 68.30000000000001,
+   "passed_pct": 68.30000000000001
   },
   "short: 2.5 + 2.5 years, check 3 | real 1.0 | kept 0.4": {
-   "locked_pct": 49.0,
-   "found_pct": 16.0,
-   "passed_pct": 16.0
+   "locked_pct": 51.6,
+   "found_pct": 14.799999999999999,
+   "passed_pct": 14.799999999999999
   },
   "short: 2.5 + 2.5 years, check 3 | real 1.5 | kept 0.4": {
-   "locked_pct": 78.33333333333333,
-   "found_pct": 31.333333333333336,
-   "passed_pct": 31.333333333333336
+   "locked_pct": 81.8,
+   "found_pct": 33.300000000000004,
+   "passed_pct": 33.300000000000004
   },
   "medium: 5 + 5 years, check 7 | real 0 | kept 1": {
-   "locked_pct": 0.6666666666666667,
+   "locked_pct": 1.2,
    "found_pct": 0.0,
    "passed_pct": 0.0
   },
   "medium: 5 + 5 years, check 7 | real 0.5 | kept 1": {
-   "locked_pct": 10.333333333333334,
-   "found_pct": 3.3333333333333335,
-   "passed_pct": 3.3333333333333335
+   "locked_pct": 9.1,
+   "found_pct": 2.1999999999999997,
+   "passed_pct": 2.1999999999999997
   },
   "medium: 5 + 5 years, check 7 | real 0.7 | kept 1": {
-   "locked_pct": 22.0,
-   "found_pct": 9.0,
-   "passed_pct": 9.0
+   "locked_pct": 22.2,
+   "found_pct": 9.2,
+   "passed_pct": 9.2
   },
   "medium: 5 + 5 years, check 7 | real 1.0 | kept 1": {
-   "locked_pct": 51.33333333333333,
-   "found_pct": 39.0,
-   "passed_pct": 39.0
+   "locked_pct": 51.7,
+   "found_pct": 36.1,
+   "passed_pct": 36.1
   },
   "medium: 5 + 5 years, check 7 | real 1.5 | kept 1": {
-   "locked_pct": 90.33333333333333,
-   "found_pct": 87.0,
-   "passed_pct": 87.0
+   "locked_pct": 91.8,
+   "found_pct": 87.7,
+   "passed_pct": 87.7
   },
   "medium: 5 + 5 years, check 7 | real 1.0 | kept 0.4": {
-   "locked_pct": 57.99999999999999,
-   "found_pct": 10.333333333333334,
-   "passed_pct": 10.333333333333334
+   "locked_pct": 55.300000000000004,
+   "found_pct": 10.6,
+   "passed_pct": 10.6
   },
   "medium: 5 + 5 years, check 7 | real 1.5 | kept 0.4": {
-   "locked_pct": 94.33333333333334,
-   "found_pct": 28.333333333333332,
-   "passed_pct": 28.333333333333332
+   "locked_pct": 92.80000000000001,
+   "found_pct": 34.300000000000004,
+   "passed_pct": 34.300000000000004
   },
   "long: 10 + 10 years, check 14 | real 0 | kept 1": {
    "locked_pct": 0.0,
@@ -77,34 +77,34 @@
    "passed_pct": 0.0
   },
   "long: 10 + 10 years, check 14 | real 0.5 | kept 1": {
-   "locked_pct": 3.0,
-   "found_pct": 0.33333333333333337,
-   "passed_pct": 0.33333333333333337
+   "locked_pct": 1.7000000000000002,
+   "found_pct": 0.2,
+   "passed_pct": 0.2
   },
   "long: 10 + 10 years, check 14 | real 0.7 | kept 1": {
-   "locked_pct": 9.333333333333334,
-   "found_pct": 5.333333333333334,
-   "passed_pct": 5.333333333333334
+   "locked_pct": 10.299999999999999,
+   "found_pct": 5.4,
+   "passed_pct": 5.4
   },
   "long: 10 + 10 years, check 14 | real 1.0 | kept 1": {
-   "locked_pct": 51.66666666666667,
-   "found_pct": 43.666666666666664,
-   "passed_pct": 43.666666666666664
+   "locked_pct": 51.0,
+   "found_pct": 42.3,
+   "passed_pct": 42.3
   },
   "long: 10 + 10 years, check 14 | real 1.5 | kept 1": {
-   "locked_pct": 97.33333333333334,
-   "found_pct": 96.33333333333334,
-   "passed_pct": 96.33333333333334
+   "locked_pct": 96.6,
+   "found_pct": 95.8,
+   "passed_pct": 95.8
   },
   "long: 10 + 10 years, check 14 | real 1.0 | kept 0.4": {
-   "locked_pct": 50.66666666666667,
-   "found_pct": 8.0,
-   "passed_pct": 8.0
+   "locked_pct": 48.6,
+   "found_pct": 5.6000000000000005,
+   "passed_pct": 5.6000000000000005
   },
   "long: 10 + 10 years, check 14 | real 1.5 | kept 0.4": {
-   "locked_pct": 98.33333333333333,
-   "found_pct": 32.33333333333333,
-   "passed_pct": 32.33333333333333
+   "locked_pct": 97.6,
+   "found_pct": 33.800000000000004,
+   "passed_pct": 33.800000000000004
   }
  }
 }
