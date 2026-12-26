@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "be-the-shop-on-a-prediction-market",
+   "name": "Be the shop on a prediction market",
+   "market": "Kalshi",
+   "grade": "drop",
+   "step": 4,
+   "text": "A standing order that waits an hour is hit when news comes. Only shops that change prices within seconds earn the gap.",
+   "src": [
+    [
+     "2026-12-26_Search_Round36.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round36.md"
+    ]
+   ]
+  },
+  {
    "id": "mispriced-odds-on-a-prediction-market",
    "name": "Mispriced odds on a prediction market",
    "market": "Kalshi",
@@ -4919,6 +4933,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round36",
+   "branch": "ideas",
+   "idea": [
+    "be-the-shop-on-a-prediction-market"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 36: be the shop on a prediction market",
+   "text": "Instead of buying in a hurry on Kalshi, we waited with standing orders just below the last price. They were filled mostly when news had made our price wrong, so all 15 versions lost on July 2021 to 2023, even when every touched order counted. Nothing was locked, and 2024 and 2025 are unopened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round36.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round36.md"
+    ],
+    [
+     "2026-12-26_Search_Round36_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round36_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round35",
+    "search-workflow"
+   ],
+   "tags": "kalshi market making maker standing orders limit orders"
+  },
+  {
    "id": "search-round35",
    "branch": "ideas",
    "idea": [
@@ -6145,7 +6190,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-five rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Thirty-six rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
