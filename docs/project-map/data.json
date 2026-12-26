@@ -363,6 +363,20 @@
    ]
   },
   {
+   "id": "good-companies-abroad-against-their-markets",
+   "name": "Good companies abroad against their markets",
+   "market": "Shares in Japan, Europe and Asia",
+   "grade": "drop",
+   "step": 4,
+   "text": "Kinds of big companies earn almost nothing against their market, in the US and abroad.",
+   "src": [
+    [
+     "2026-12-26_Search_Round41.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round41.md"
+    ]
+   ]
+  },
+  {
    "id": "shares-unless-the-economy-turns-down-too",
    "name": "Shares, unless the economy turns down too",
    "market": "US shares",
@@ -4989,6 +5003,37 @@
    "tags": "lean limit exception check once"
   },
   {
+   "id": "search-round41",
+   "branch": "ideas",
+   "idea": [
+    "good-companies-abroad-against-their-markets"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 41: good companies abroad against their markets",
+   "text": "Owning cheap, strong, sound or careful big companies in Japan, Europe and Asia and betting against their own markets hardly moved with shares, but earned almost nothing: 0.19 for the risk at best among the main settings on November 1991 to 2012. Nothing was locked, and 2013 to August 2025 is unopened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round41.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round41.md"
+    ],
+    [
+     "2026-12-26_Search_Round41_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round41_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round40",
+    "search-workflow"
+   ],
+   "tags": "value momentum quality profitability Fama French Japan Europe Asia factor market neutral"
+  },
+  {
    "id": "search-round40",
    "branch": "ideas",
    "idea": [
@@ -6370,7 +6415,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Forty rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Forty-one rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",
