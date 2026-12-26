@@ -371,6 +371,34 @@
    ]
   },
   {
+   "id": "bet-against-young-theme-funds",
+   "name": "Bet against young theme funds",
+   "market": "US theme funds against the S&P 500",
+   "grade": "drop",
+   "step": 4,
+   "text": "Hype can last longer than our money.",
+   "src": [
+    [
+     "2026-12-26_Search_Round54.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round54.md"
+    ]
+   ]
+  },
+  {
+   "id": "nasdaq-fund-with-four-earners-beside-it",
+   "name": "Nasdaq fund with four earners beside it",
+   "market": "Nasdaq fund, Bitcoin and coins",
+   "grade": "potential",
+   "step": 4,
+   "text": "Several small earners beside a held fund add up, but on years already seen.",
+   "src": [
+    [
+     "2026-12-26_Search_Round53.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round53.md"
+    ]
+   ]
+  },
+  {
    "id": "three-ways-to-improve-the-nasdaq-fund",
    "name": "Three ways to improve the Nasdaq fund",
    "market": "Nasdaq-100, S&P 500 as cross-check",
@@ -1713,6 +1741,33 @@
      [
       "2026-12-26_Search_Round51.md",
       "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round51.md"
+     ],
+     [
+      "paper-race.md",
+      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/docs/paper-race.md"
+     ]
+    ],
+    "state": "waiting"
+   },
+   {
+    "id": "race-nasdaq-fund-four",
+    "key": "Nasdaq fund + four",
+    "name": "Nasdaq fund + four",
+    "text": "The Nasdaq fund and your Bitcoin bot, with the ETH bot, funding fees and the helper added. It has to beat the simpler Nasdaq fund + bot for its risk.",
+    "players": [
+     "fund",
+     "bot",
+     "eth",
+     "carry",
+     "helper"
+    ],
+    "out_half": -8.6,
+    "out_drop": 27.4,
+    "luck": 38,
+    "src": [
+     [
+      "2026-12-26_Search_Round53.md",
+      "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round53.md"
      ],
      [
       "paper-race.md",
@@ -5637,6 +5692,69 @@
    "tags": "january closed-end funds check"
   },
   {
+   "id": "search-round54",
+   "branch": "ideas",
+   "idea": [
+    "bet-against-young-theme-funds"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "fail",
+   "title": "Search round 54: bet against young theme funds",
+   "text": "Fund companies launch theme funds when everybody talks about the theme, so we bet against young ones. That earned 8.9% in 2018 and lost 9.9% in 2020. Nothing was good enough, and 2021 to 2025 stays unopened.",
+   "src": [
+    [
+     "2026-12-26_Search_Round54.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round54.md"
+    ],
+    [
+     "2026-12-26_Search_Round54_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round54_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round53",
+    "search-workflow"
+   ],
+   "tags": "theme ETF hype robots AI thematic launch new funds short"
+  },
+  {
+   "id": "search-round53",
+   "teams": true,
+   "branch": "ideas",
+   "idea": [
+    "nasdaq-fund-with-four-earners-beside-it"
+   ],
+   "type": "result",
+   "date": "2026-12-26",
+   "verdict": "potential",
+   "title": "Search round 53: four earners beside the Nasdaq fund",
+   "text": "The Nasdaq fund stays, and the Bitcoin bot, ETH bot, funding fees and the new-coins helper run beside it: 72.3% a year in 2023 to 2025 against 45.1% with only the Bitcoin bot and 32.9% for the fund, with about the same worst drop. All years were seen before, so it isn't proof. It joins the paper race on 1 January 2027 as the eighth runner.",
+   "src": [
+    [
+     "2026-12-26_Search_Round53.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/2026-12-26_Search_Round53.md"
+    ],
+    [
+     "2026-12-26_Search_Round53_plan.md",
+     "https://github.com/rudolphkritzinger/tradingbot1.0/blob/main/results/plans/2026-12-26_Search_Round53_plan.md"
+    ],
+    [
+     "Project doc, Results log",
+     "https://claude.ai/artifact/Ne2oDvAjyoK23rnCTkcdeB"
+    ]
+   ],
+   "rel": [
+    "search-round52",
+    "search-workflow"
+   ],
+   "tags": "Nasdaq QQQ ETH fees helper mix fund overlay ETF paper race"
+  },
+  {
    "id": "search-round52",
    "branch": "ideas",
    "idea": [
@@ -7397,7 +7515,7 @@
    "type": "decision",
    "date": "2026-12-25",
    "title": "How we search for new strategies",
-   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty-two rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
+   "text": "Four official steps. Search widely on old prices, starting with ideas that have a reason to work. Lock the best 3 at most and check each once on prices kept aside. Race the survivors on new prices, on paper, next to the demo bot. Then combine the edges that hold up, even small ones, into one bot where feasible. Fifty-four rounds ran on 25 December; rounds 3 and 4 found four teams that still need newer prices as proof. You chose the steps, Claude chose the numbers.",
    "src": [
     [
      "Your message",

@@ -1,4 +1,4 @@
-"""The paper race: works out what the seven locked runners did on new prices. No order is ever placed, on any account.
+"""The paper race: works out what the eight locked runners did on new prices. No order is ever placed, on any account.
 
 Plain English: once a month, when the free price files of the past month are out, this downloads them, replays the locked rules and adds one line per runner per week to the
 log. Rules, costs and sizes come from the lock file and the scripts of the search rounds; nothing is chosen here. Terms: docs/paper-race.md.
@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT / "backtests"))
 LOCK = json.loads((ROOT / "results" / "2026-12-25_Paper_race_lock.json").read_text())
 LOCK["runners"].update(json.loads((ROOT / "results" / "2026-12-26_Paper_race_lock_added.json").read_text())["runners"])      # teams A and C, entered before the race began
 LOCK["runners"].update(json.loads((ROOT / "results" / "2026-12-26_Paper_race_lock_fund.json").read_text())["runners"])      # the Nasdaq fund with the bot beside it (round 51), same day
+LOCK["runners"].update(json.loads((ROOT / "results" / "2026-12-26_Paper_race_lock_mix.json").read_text())["runners"])      # the same fund with four earners beside it (round 53), same day
 LOG = ROOT / "results" / "paper-race-log.csv"
 START, OPEN_UNTIL = LOCK["scored_from"], "2025-12"
 # the coins of round 4's fee player, fixed
@@ -122,6 +123,11 @@ def book(out, start, until, times=1):
     try:
         b = V.Book(a, folder, start, end, times, 1.0)
         b.fund, b.bot = alone(out)
+        _, r, on, _ = pool(a, folder, end, times)
+        r.index = on.index = pd.to_datetime(r.index, unit="D")
+        paid = on["carry"].fillna(0)
+        b.parts = r[["bot", "eth", "carry", "helper"]].copy()          # results per unit of size; the fees pay for their trading and for borrowed money, as in round 53
+        b.parts["carry"] = r["carry"] * paid - paid * .01 / 365 - paid.diff().abs().fillna(0) * T.COST["carry"] * times
         return b
     finally:
         T.load, U.pool = load, pool4
@@ -142,6 +148,9 @@ def results(b):
     for name, r in LOCK["runners"].items():
         if "bot_size" in r:                                          # the fund is never sold, the bot trades beside it
             x[name] = (b.fund.reindex(b.dates).fillna(0) + r["bot_size"] * b.bot.reindex(b.dates).fillna(0)).to_numpy()
+            continue
+        if "sizes" in r:                                             # the same, with more earners beside the fund
+            x[name] = (b.fund.reindex(b.dates).fillna(0) + sum(k * b.parts[n].reindex(b.dates).fillna(0) for n, k in r["sizes"].items())).to_numpy()
             continue
         out = np.empty(len(b.rows))
         U.run(r["size"], b.idx(r["members"]), *b.arr, b.rows, out)
@@ -196,6 +205,10 @@ def verdict(x, b):
             pay = float(z.mean() / z.std(ddof=0) * YEAR ** .5)
             if "bot_size" in r:                                      # this one only has to be better for its risk than the fund alone
                 f = b.fund.reindex(z.index).fillna(0)
+                out[name] = ("PASS" if pay > f.mean() / f.std(ddof=0) * YEAR ** .5 else "missed") + f" after 12 months, gain for its risk {pay:.2f}"
+                continue
+            if "sizes" in r:                                         # this one has to be better for its risk than the simpler version, which has only the bot beside the fund
+                f = x[r["beats"]].iloc[:YEAR]
                 out[name] = ("PASS" if pay > f.mean() / f.std(ddof=0) * YEAR ** .5 else "missed") + f" after 12 months, gain for its risk {pay:.2f}"
                 continue
             ok = pay >= r["pass_risk_pay_after_a_year"]

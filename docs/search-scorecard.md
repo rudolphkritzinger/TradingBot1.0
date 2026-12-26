@@ -48,7 +48,7 @@ Also counted: 32 teams took a first check on unseen years, and 5 passed. All fiv
 |---|---|---|---|
 | 26 December 2026 | Start | see above | see above |
 | 26 December 2026, from round 47 on | **Old years are judged as one long stretch** | finds more, see below | early review after round 51, see below |
-| 26 December 2026, from round 52 on | **Start from something that already works, and add to it** | can't be tested there | review after round 54 |
+| 26 December 2026, from round 52 on | **Start from something that already works, and add to it** | can't be tested there | review after round 54, see below: two good mixes, on seen years only |
 
 ## Change 1: judge the old years together
 **Before:** an idea had to clear the full line in each of two short old stretches by itself. **Now:** the two are judged as one long stretch, with only a floor under each half.
@@ -93,6 +93,22 @@ Scores are gain for the risk. The share is growth against 1.1 times holding, or 
 **Why:** all teams that passed so far were built this way, and so was part B of round 51. The brand-new ideas passed once in 46 rounds.
 
 **The danger:** everything then leans on the same bot. So each such round must show the result without the bot too, and it counts to the 5 to 10 teams only within the limits on leaning that already exist. The made-up prices can't test this change, because it is about where we look. The real scores have to.
+
+## Review after round 54
+| | Start, rounds 1 to 46 | Rounds 47 to 54 |
+|---|---|---|
+| First checks on unseen years | 32 teams, 5 passed | 3 teams, **0 passed** |
+| What was left of the old score, middle round | 39% | 81% |
+| Share of the bar reached, middle round | 56% | 59% |
+| New sources of return tried | 35 | 6 more: a mix that predicts nothing, miner shares, markets that warn each other, big investors' lists, timing a good fund, theme funds |
+
+**Verdict: no proof yet that the changes helped.** 59% against 56% is far too small to mean anything, and 81% rests on three rounds.
+
+- **Change 1** (old years judged together) stays. It finds more hidden edges on made-up prices, and nothing real speaks against it.
+- **Change 2** (start from what works) gave the only two good results of these eight rounds: the fund with the bot ([51](../results/2026-12-26_Search_Round51.md)) and the fund with four earners ([53](../results/2026-12-26_Search_Round53.md)). But both were scored on years already seen, so they don't count in the scores above. The paper race has to decide.
+- **The bottleneck has moved.** For the earners that work, no unseen old years are left. More mixes of them would only look good. New prices are now the scarce thing, and they come one day at a time.
+- **So the next rounds** may not remix the same four earners again. A round that starts from something that works must add an earner that is new to it.
+- Next review after round 62.
 
 ## Tried and not used: give the later years more weight
 **The idea:** edges fade, so trust the second half of the old years more. Three versions, tested on 26 December 2026 on made-up prices, with a new case in which an edge shrinks slowly from 1.5 to 0 (700 to 1,500 rounds each, half of that for medium history):

@@ -3,7 +3,7 @@
 Locked on 25 December 2026, before any price of the race existed. Numbers: [lock file](../results/2026-12-25_Paper_race_lock.json), made by `research/paper_race_lock.py` from prices up to 2025. Teams A and C joined on 26 December 2026, still before any price of the race existed, by the same method: [their lock file](../results/2026-12-26_Paper_race_lock_added.json). The Nasdaq fund with the bot joined the same day: [lock file](../results/2026-12-26_Paper_race_lock_fund.json), made by `research/paper_race_lock_fund.py`.
 
 ## In plain words
-Seven runners trade on paper from **1 January 2027**. Nothing about them changes on the way. No order is ever placed, on any account.
+Eight runners trade on paper from **1 January 2027**. Nothing about them changes on the way. No order is ever placed, on any account.
 
 ## The runners
 | Runner | Players | Status |
@@ -28,6 +28,11 @@ More runners mean more chances that one passes by luck, and these teams share ma
 - Out after 6 months if the result is below -12.3%. Out at any time if the drop passes 29.2%.
 - Pass after 12 months: a better gain for its risk than the fund alone. It doesn't have to beat the bot.
 - Chance to pass: 84% if the bot is as good as its backtest, 64% if half as good, and **42% if the bot has no edge at all.** One year says little here.
+
+**The eighth runner, also on 26 December 2026: Nasdaq fund + four** ([round 53](../results/2026-12-26_Search_Round53.md), [lock file](../results/2026-12-26_Paper_race_lock_mix.json)). The whole account stays in the Nasdaq fund. Beside it run the Bitcoin bot and the ETH bot at 0.43% risk a trade each, and Bitcoin and ETH fees and the new-coins helper with half the account each. Its lines:
+- Out after 6 months if the result is below -8.6%. Out at any time if the drop passes 27.4%.
+- Pass after 12 months: a better gain for its risk than Nasdaq fund + bot.
+- Chance to pass: 96% if the additions are as good as in the backtest, 75% if half as good, and **38% if they have no edge.**
 
 ## When it ends
 These runners are judged by daily results, not by single trades, so the 100-trade rule of the [workflow](strategy-search.md) doesn't fit them.
