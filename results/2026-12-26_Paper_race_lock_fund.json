@@ -1,0 +1,23 @@
+{
+ "locked": "2026-12-26",
+ "scored_from": "2027-01-01",
+ "size_from": "2013 to March 2018, half of the fund's usual swing",
+ "runners": {
+  "Nasdaq fund + bot": {
+   "members": [
+    "QQQ, whole account, never sold",
+    "Bitcoin bot beside it"
+   ],
+   "bot_size": 1.7083169658423776,
+   "risk_per_trade_pct": 0.4270792414605944,
+   "beats": "fund",
+   "out_at_six_months_below_pct": -12.305266167822268,
+   "out_at_any_time_drop_pct": 29.20482366153145,
+   "passes_pct": {
+    "as_good_as_backtest": 83.91,
+    "half_as_good": 64.325,
+    "no_edge": 41.685
+   }
+  }
+ }
+}

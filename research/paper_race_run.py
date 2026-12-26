@@ -1,4 +1,4 @@
-"""The paper race: works out what the six locked runners did on new prices. No order is ever placed, on any account.
+"""The paper race: works out what the seven locked runners did on new prices. No order is ever placed, on any account.
 
 Plain English: once a month, when the free price files of the past month are out, this downloads them, replays the locked rules and adds one line per runner per week to the
 log. Rules, costs and sizes come from the lock file and the scripts of the search rounds; nothing is chosen here. Terms: docs/paper-race.md.
@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backtests"))
 LOCK = json.loads((ROOT / "results" / "2026-12-25_Paper_race_lock.json").read_text())
 LOCK["runners"].update(json.loads((ROOT / "results" / "2026-12-26_Paper_race_lock_added.json").read_text())["runners"])      # teams A and C, entered before the race began
+LOCK["runners"].update(json.loads((ROOT / "results" / "2026-12-26_Paper_race_lock_fund.json").read_text())["runners"])      # the Nasdaq fund with the bot beside it (round 51), same day
 LOG = ROOT / "results" / "paper-race-log.csv"
 START, OPEN_UNTIL = LOCK["scored_from"], "2025-12"
 # the coins of round 4's fee player, fixed
@@ -119,9 +120,19 @@ def book(out, start, until, times=1):
     pd.DataFrame({"RF": 0.0}, pd.date_range("2019-01-01", end)).to_pickle(a.long / "market.pkl")      # only used for holding, never for the helper
     T.load, U.pool = stand_in, pool
     try:
-        return V.Book(a, folder, start, end, times, 1.0)
+        b = V.Book(a, folder, start, end, times, 1.0)
+        b.fund, b.bot = alone(out)
+        return b
     finally:
         T.load, U.pool = load, pool4
+
+
+def alone(out):
+    """Daily results of the Nasdaq fund (dividends included) and of the bot at 0.25% risk, each by itself."""
+    f, z = np.load(out / "sealed" / "QQQ.npz"), np.load(out / "bot_1.npz")
+    f = pd.Series(f["c"], pd.to_datetime(f["t"], unit="s").normalize()).groupby(level=0).last()
+    v = pd.Series(z["v"], pd.to_datetime(z["d"], unit="D")).groupby(level=0).last()
+    return f.pct_change(), v.pct_change()
 
 
 def results(b):
@@ -129,6 +140,9 @@ def results(b):
     import team_round4 as U
     x = {}
     for name, r in LOCK["runners"].items():
+        if "bot_size" in r:                                          # the fund is never sold, the bot trades beside it
+            x[name] = (b.fund.reindex(b.dates).fillna(0) + r["bot_size"] * b.bot.reindex(b.dates).fillna(0)).to_numpy()
+            continue
         out = np.empty(len(b.rows))
         U.run(r["size"], b.idx(r["members"]), *b.arr, b.rows, out)
         x[name] = out / np.r_[1, out[:-1]] - 1
@@ -180,6 +194,10 @@ def verdict(x, b):
         if len(y) >= YEAR and says == "still running":
             z = y.iloc[:YEAR]
             pay = float(z.mean() / z.std(ddof=0) * YEAR ** .5)
+            if "bot_size" in r:                                      # this one only has to be better for its risk than the fund alone
+                f = b.fund.reindex(z.index).fillna(0)
+                out[name] = ("PASS" if pay > f.mean() / f.std(ddof=0) * YEAR ** .5 else "missed") + f" after 12 months, gain for its risk {pay:.2f}"
+                continue
             ok = pay >= r["pass_risk_pay_after_a_year"]
             if name != "helper alone":                              # a team must also beat the bot and holding at the same worst drop, over the same 12 months
                 keep, b.rows = b.rows, b.rows[:YEAR]

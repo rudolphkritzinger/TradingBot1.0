@@ -1,9 +1,9 @@
 # The paper race: who runs, with what size, and when it ends
 
-Locked on 25 December 2026, before any price of the race existed. Numbers: [lock file](../results/2026-12-25_Paper_race_lock.json), made by `research/paper_race_lock.py` from prices up to 2025. Teams A and C joined on 26 December 2026, still before any price of the race existed, by the same method: [their lock file](../results/2026-12-26_Paper_race_lock_added.json).
+Locked on 25 December 2026, before any price of the race existed. Numbers: [lock file](../results/2026-12-25_Paper_race_lock.json), made by `research/paper_race_lock.py` from prices up to 2025. Teams A and C joined on 26 December 2026, still before any price of the race existed, by the same method: [their lock file](../results/2026-12-26_Paper_race_lock_added.json). The Nasdaq fund with the bot joined the same day: [lock file](../results/2026-12-26_Paper_race_lock_fund.json), made by `research/paper_race_lock_fund.py`.
 
 ## In plain words
-Six runners trade on paper from **1 January 2027**. Nothing about them changes on the way. No order is ever placed, on any account.
+Seven runners trade on paper from **1 January 2027**. Nothing about them changes on the way. No order is ever placed, on any account.
 
 ## The runners
 | Runner | Players | Status |
@@ -23,6 +23,11 @@ Rules and costs are those of `backtests/team_round13.py`. The size is the one th
 | Team C | Bitcoin bot, ETH bot, Bitcoin and ETH fees, other coins' fees, index dips | Same |
 
 More runners mean more chances that one passes by luck, and these teams share many players.
+
+**Also joined on 26 December 2026,** from Rudolph's idea to improve on a strong fund ([round 51](../results/2026-12-26_Search_Round51.md)): **Nasdaq fund + bot.** The whole account stays in the Nasdaq fund, and the Bitcoin bot trades beside it at 0.43% risk a trade. Its lines:
+- Out after 6 months if the result is below -12.3%. Out at any time if the drop passes 29.2%.
+- Pass after 12 months: a better gain for its risk than the fund alone. It doesn't have to beat the bot.
+- Chance to pass: 84% if the bot is as good as its backtest, 64% if half as good, and **42% if the bot has no edge at all.** One year says little here.
 
 ## When it ends
 These runners are judged by daily results, not by single trades, so the 100-trade rule of the [workflow](strategy-search.md) doesn't fit them.
