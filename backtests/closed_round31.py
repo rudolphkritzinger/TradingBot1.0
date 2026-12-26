@@ -83,12 +83,12 @@ class Boxes(G.Markets):
         w = (s.rank(axis=1, method="first").le(k, axis=0) & (s < below)).astype(float)
         return w.div(w.sum(axis=1).clip(lower=1 / SLOT), axis=0)
 
-    def kept(self, s, when):
-        """Bought in the lowest fifth, sold only once it has left the lowest half: saves about half the trades. Equal money."""
+    def kept(self, s, when, until=.5):
+        """Bought in the lowest fifth, sold only once it has left the lowest half (`until`): saves about half the trades. Equal money."""
         q = s.where(self.live).rank(axis=1, pct=True).to_numpy()
         out, own = np.full(q.shape, np.nan), np.zeros(q.shape[1], bool)
         for i in np.flatnonzero(when):
-            own = (q[i] <= .2) | (own & (q[i] <= .5))
+            own = (q[i] <= .2) | (own & (q[i] <= until))
             out[i] = own / max(own.sum(), 1 / SLOT)
         return pd.DataFrame(out, self.days, s.columns).ffill()
 
